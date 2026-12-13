@@ -1,0 +1,68 @@
+# Đặt file này tại .github/workflows/sync-from-oosd.yml trong REPO TEST (môn Kiểm chứng phần mềm).
+#
+# Việc nó làm: mỗi thứ 5 lúc 12:00 (giờ Việt Nam) lấy ẢNH CHỤP code mới nhất của repo OOSD
+# và ghi đè lên repo test thành MỘT commit do bot đứng tên. Lịch sử commit của repo OOSD không
+# được kéo sang, nên biểu đồ đóng góp của repo test chỉ tính commit viết test của từng thành viên.
+# Các đường dẫn test (liệt kê trong EXCLUDES) không bao giờ bị ghi đè hay xóa.
+#
+# Chạy tay: tab Actions -> "Sync code from OOSD repo" -> Run workflow
+# (dùng khi sửa lỗi gấp ở repo OOSD sau giờ chốt và cần test lại trước buổi họp tối thứ 6).
+
+name: Sync code from OOSD repo
+
+on:
+  schedule:
+    - cron: '0 5 * * 4'   # 05:00 UTC thứ 5 = 12:00 giờ Việt Nam (UTC+7)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-from-oosd
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      OOSD_REPO: https://github.com/ngnsusinn/aquacare-oosd.git
+      OOSD_BRANCH: main
+    steps:
+      - name: Checkout repo test
+        uses: actions/checkout@v4
+
+      - name: Lấy ảnh chụp code của repo OOSD (không lấy lịch sử)
+        run: |
+          git clone --depth 1 --branch "$OOSD_BRANCH" "$OOSD_REPO" "$RUNNER_TEMP/oosd"
+          echo "OOSD_SHA=$(git -C "$RUNNER_TEMP/oosd" rev-parse --short HEAD)" >> "$GITHUB_ENV"
+          rm -rf "$RUNNER_TEMP/oosd/.git"
+
+      - name: Ghi đè code tính năng, giữ nguyên mọi file test
+        run: |
+          cat > "$RUNNER_TEMP/excludes.txt" <<'EOF'
+          .git/
+          .github/
+          tests/
+          src/test/
+          docs/testing/
+          README-TEST.md
+          EOF
+          sed -i 's/^ *//' "$RUNNER_TEMP/excludes.txt"
+          # --delete xóa file tính năng đã bị xóa bên repo OOSD;
+          # đường dẫn nằm trong excludes được bảo vệ, không bị xóa.
+          # --checksum: so theo nội dung, vì hai bản cùng kích thước và cùng giờ sửa
+          # sẽ bị rsync bỏ qua nếu chỉ so size + mtime (đã gặp khi chạy thử).
+          rsync -a --checksum --delete --exclude-from="$RUNNER_TEMP/excludes.txt" "$RUNNER_TEMP/oosd/" ./
+
+      - name: Commit bằng tài khoản bot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Không có thay đổi từ repo OOSD."
+            exit 0
+          fi
+          git commit -m "sync: code từ aquacare-oosd@${OOSD_SHA}"
+          git push
