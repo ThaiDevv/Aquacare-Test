@@ -1,0 +1,30 @@
+# Đặt file này tại .github/workflows/only-test-files.yml trong REPO TEST.
+#
+# Chặn pull request nào sửa file nằm ngoài các thư mục test. Code tính năng chỉ được sửa ở
+# repo OOSD rồi đồng bộ sang bằng bot (sync-from-oosd.yml), nhờ vậy hai repo luôn chung code.
+# Danh sách đường dẫn cho phép phải khớp với EXCLUDES trong sync-from-oosd.yml.
+
+name: Only test files
+
+on:
+  pull_request:
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Kiểm tra các file bị sửa
+        run: |
+          git diff --name-only "origin/${{ github.base_ref }}...HEAD" > changed.txt
+          allowed='(^|/)tests/|(^|/)src/test/|^docs/testing/|^\.github/|^README-TEST\.md$'
+          bad=$(grep -vE "$allowed" changed.txt || true)
+          if [ -n "$bad" ]; then
+            echo "::error::PR này sửa file ngoài thư mục test. Hãy sửa code tính năng ở repo aquacare-oosd:"
+            echo "$bad"
+            exit 1
+          fi
+          echo "OK: chỉ có file test bị sửa."

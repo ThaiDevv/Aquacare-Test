@@ -1,0 +1,491 @@
+asyncapi: 2.6.0
+info:
+  title: AquaCare Events & Device Messaging
+  version: 0.1.0
+  description: |
+    Hợp đồng bất đồng bộ của AquaCare (bản khung Sprint 1), gồm hai phần:
+
+    1. **Domain events** giữa 7 microservices trên `event-bus` (RabbitMQ, topic exchange `aquacare.events`).
+       Tên channel chính là routing key. Mọi sự kiện được ghi vào bảng `outbox_events` của service phát
+       trong cùng giao dịch rồi mới publish (Transactional Outbox). Consumer xử lý lũy đẳng theo `eventId`
+       và có hàng đợi DLQ riêng `<service>.<event>.dlq`.
+    2. **MQTT** giữa `svc-iot-device` và bo mạch ESP32 trên `mqtt-broker` (Mosquitto, TLS 8883).
+       ACL: chỉ `svc-iot-device` được publish vào `aquacare/nodes/+/commands`; mỗi bo mạch chỉ publish
+       vào các topic có đúng MAC của mình.
+servers:
+  event-bus:
+    url: amqps://localhost:5671
+    protocol: amqp
+    protocolVersion: 0.9.1
+    description: RabbitMQ 3.13 (môi trường demo Docker Compose)
+  mqtt-broker:
+    url: mqtts://localhost:8883
+    protocol: mqtt
+    protocolVersion: 3.1.1
+    description: Eclipse Mosquitto 2.x
+
+defaultContentType: application/json
+
+channels:
+  pond.sensor-mask.changed:
+    servers: [event-bus]
+    description: Người dùng Disable/Enable một kênh cảm biến.
+    publish:
+      operationId: publishPondSensorMaskChanged
+      summary: svc-pond-config phát
+      message: { $ref: '#/components/messages/SensorMaskChanged' }
+    subscribe:
+      operationId: subscribePondSensorMaskChanged
+      summary: svc-iot-device tiêu thụ, gửi SET_MASK xuống bo mạch và ngừng so ngưỡng kênh đó
+      message: { $ref: '#/components/messages/SensorMaskChanged' }
+  pond.threshold.updated:
+    servers: [event-bus]
+    description: Ngưỡng cảnh báo của một kênh thay đổi.
+    publish:
+      operationId: publishPondThresholdUpdated
+      summary: svc-pond-config phát (chủ sở hữu cấu hình ngưỡng)
+      message: { $ref: '#/components/messages/ThresholdUpdated' }
+    subscribe:
+      operationId: subscribePondThresholdUpdated
+      summary: svc-iot-device (so ngưỡng) và svc-feeding-vision (TEMP_OK, PH_OK) cập nhật bản sao
+      message: { $ref: '#/components/messages/ThresholdUpdated' }
+  device.telemetry.ingested:
+    servers: [event-bus]
+    publish:
+      operationId: publishDeviceTelemetryIngested
+      summary: svc-iot-device phát sau khi lưu bản ghi
+      message: { $ref: '#/components/messages/TelemetryIngested' }
+    subscribe:
+      operationId: subscribeDeviceTelemetryIngested
+      summary: svc-feeding-vision và svc-ai-rag tiêu thụ
+      message: { $ref: '#/components/messages/TelemetryIngested' }
+  device.threshold.breached:
+    servers: [event-bus]
+    description: Chỉ svc-iot-device quyết định vượt ngưỡng; svc-notification không tự so.
+    publish:
+      operationId: publishDeviceThresholdBreached
+      summary: svc-iot-device phát
+      message: { $ref: '#/components/messages/ThresholdBreached' }
+    subscribe:
+      operationId: subscribeDeviceThresholdBreached
+      summary: svc-notification gửi cảnh báo
+      message: { $ref: '#/components/messages/ThresholdBreached' }
+  device.threshold.recovered:
+    servers: [event-bus]
+    publish:
+      operationId: publishDeviceThresholdRecovered
+      summary: svc-iot-device phát khi giá trị trở lại trong ngưỡng
+      message: { $ref: '#/components/messages/ThresholdRecovered' }
+  device.offline:
+    servers: [event-bus]
+    publish:
+      operationId: publishDeviceOffline
+      summary: svc-iot-device phát khi quá hạn heartbeat
+      message: { $ref: '#/components/messages/DeviceOffline' }
+    subscribe:
+      operationId: subscribeDeviceOffline
+      summary: svc-notification gửi cảnh báo OFFLINE
+      message: { $ref: '#/components/messages/DeviceOffline' }
+  feeding.pulse.requested:
+    servers: [event-bus]
+    description: Yêu cầu xả máy cho ăn. Đây là đường duy nhất để svc-feeding-vision điều khiển máy cho ăn.
+    publish:
+      operationId: publishFeedingPulseRequested
+      summary: svc-feeding-vision phát
+      message: { $ref: '#/components/messages/FeedPulseRequested' }
+    subscribe:
+      operationId: subscribeFeedingPulseRequested
+      summary: svc-iot-device chuyển thành lệnh MQTT
+      message: { $ref: '#/components/messages/FeedPulseRequested' }
+  feeding.pulse.result:
+    servers: [event-bus]
+    publish:
+      operationId: publishFeedingPulseResult
+      summary: svc-iot-device phát khi nhận ACK hoặc hết thời gian chờ
+      message: { $ref: '#/components/messages/FeedPulseResult' }
+    subscribe:
+      operationId: subscribeFeedingPulseResult
+      summary: svc-feeding-vision cập nhật Q_used và phiên cho ăn
+      message: { $ref: '#/components/messages/FeedPulseResult' }
+  ai.water-trend.warning:
+    servers: [event-bus]
+    publish:
+      operationId: publishAiWaterTrendWarning
+      summary: svc-ai-rag phát cảnh báo sớm xu hướng
+      message: { $ref: '#/components/messages/WaterTrendWarning' }
+    subscribe:
+      operationId: subscribeAiWaterTrendWarning
+      summary: svc-notification gửi cảnh báo
+      message: { $ref: '#/components/messages/WaterTrendWarning' }
+  audit.sensitive-action.performed:
+    servers: [event-bus]
+    publish:
+      operationId: publishAuditSensitiveActionPerformed
+      summary: Bất kỳ service nào thực hiện thao tác nhạy cảm (cho ăn khẩn cấp, gắn MAC, Disable, OTA...)
+      message: { $ref: '#/components/messages/SensitiveActionPerformed' }
+    subscribe:
+      operationId: subscribeAuditSensitiveActionPerformed
+      summary: svc-identity ghi vào AUDIT_LOGS
+      message: { $ref: '#/components/messages/SensitiveActionPerformed' }
+  commerce.order.approved:
+    servers: [event-bus]
+    publish:
+      operationId: publishCommerceOrderApproved
+      summary: svc-commerce-ops phát (bước 1 của Saga)
+      message: { $ref: '#/components/messages/OrderApproved' }
+  commerce.serial.packed:
+    servers: [event-bus]
+    publish:
+      operationId: publishCommerceSerialPacked
+      summary: svc-commerce-ops phát khi kho quét đủ mã (bước 2)
+      message: { $ref: '#/components/messages/SerialPacked' }
+  commerce.device.installed:
+    servers: [event-bus]
+    publish:
+      operationId: publishCommerceDeviceInstalled
+      summary: svc-commerce-ops phát khi nghiệm thu lắp đặt (bước 3)
+      message: { $ref: '#/components/messages/DeviceInstalled' }
+    subscribe:
+      operationId: subscribeCommerceDeviceInstalled
+      summary: svc-pond-config cập nhật MacProjection (MAC hợp lệ để gắn ao)
+      message: { $ref: '#/components/messages/DeviceInstalled' }
+
+  aquacare/nodes/{mac}/telemetry:
+    servers: [mqtt-broker]
+    parameters:
+      mac: { $ref: '#/components/parameters/mac' }
+    publish:
+      operationId: publishNodesTelemetry
+      summary: Bo mạch gửi mẫu đo (QoS 1)
+      message: { $ref: '#/components/messages/MqttTelemetry' }
+  aquacare/nodes/{mac}/heartbeat:
+    servers: [mqtt-broker]
+    parameters:
+      mac: { $ref: '#/components/parameters/mac' }
+    publish:
+      operationId: publishNodesHeartbeat
+      summary: Bo mạch gửi heartbeat mỗi 15–30 giây (QoS 0)
+      message: { $ref: '#/components/messages/MqttHeartbeat' }
+  aquacare/nodes/{mac}/offline-sync:
+    servers: [mqtt-broker]
+    parameters:
+      mac: { $ref: '#/components/parameters/mac' }
+    publish:
+      operationId: publishNodesOfflineSync
+      summary: Bo mạch đẩy lô bản ghi lưu đệm Flash (QoS 1)
+      message: { $ref: '#/components/messages/MqttOfflineBatch' }
+  aquacare/nodes/{mac}/commands:
+    servers: [mqtt-broker]
+    parameters:
+      mac: { $ref: '#/components/parameters/mac' }
+    subscribe:
+      operationId: subscribeNodesCommands
+      summary: Bo mạch nhận lệnh từ svc-iot-device (QoS 1). Chỉ svc-iot-device được publish.
+      message:
+        oneOf:
+          - { $ref: '#/components/messages/MqttSetMask' }
+          - { $ref: '#/components/messages/MqttRelay' }
+          - { $ref: '#/components/messages/MqttFeeder' }
+          - { $ref: '#/components/messages/MqttSafetyParams' }
+          - { $ref: '#/components/messages/MqttOta' }
+  aquacare/nodes/{mac}/ack:
+    servers: [mqtt-broker]
+    parameters:
+      mac: { $ref: '#/components/parameters/mac' }
+    publish:
+      operationId: publishNodesAck
+      summary: Bo mạch xác nhận kết quả lệnh (QoS 1)
+      message: { $ref: '#/components/messages/MqttAck' }
+
+components:
+  parameters:
+    mac:
+      description: Địa chỉ MAC của ESP32, viết hoa, không dấu hai chấm (ví dụ A1B2C3D4E5F6)
+      schema:
+        type: string
+        pattern: '^[0-9A-F]{12}$'
+
+  schemas:
+    EventEnvelope:
+      type: object
+      required: [eventId, eventType, occurredAt, correlationId]
+      properties:
+        eventId: { type: string, format: uuid, description: Khóa lũy đẳng ở phía consumer }
+        eventType: { type: string }
+        occurredAt: { type: string, format: date-time }
+        correlationId: { type: string }
+    SensorChannel:
+      type: string
+      enum: [PH, TDS, TEMP, LEVEL]
+    FeedSource:
+      type: string
+      enum: [ADAPTIVE, MANUAL, TIMER, EMERGENCY]
+    AckStatus:
+      type: string
+      enum: [APPLIED, REJECTED_LOCAL, DUPLICATE, TIMEOUT]
+
+  messages:
+    SensorMaskChanged:
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            required: [pondId, deviceMac, channel, samplingEnabled]
+            properties:
+              pondId: { type: string, format: uuid }
+              deviceMac: { type: string }
+              channel: { $ref: '#/components/schemas/SensorChannel' }
+              samplingEnabled: { type: boolean }
+    ThresholdUpdated:
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            required: [pondId, channel, min, max]
+            properties:
+              pondId: { type: string, format: uuid }
+              channel: { $ref: '#/components/schemas/SensorChannel' }
+              min: { type: number }
+              max: { type: number }
+              holdSeconds: { type: integer }
+    TelemetryIngested:
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            required: [pondId, deviceMac, readings, recordedAt]
+            properties:
+              pondId: { type: string, format: uuid }
+              deviceMac: { type: string }
+              recordedAt: { type: string, format: date-time }
+              isOfflineSynced: { type: boolean }
+              readings:
+                type: object
+                additionalProperties: { type: number }
+              relayBitmap: { type: integer, description: 'bit0 PUMP, bit1 AERATOR, bit2 FEEDER' }
+    ThresholdBreached:
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            required: [pondId, channel, value, min, max]
+            properties:
+              pondId: { type: string, format: uuid }
+              channel: { $ref: '#/components/schemas/SensorChannel' }
+              value: { type: number }
+              min: { type: number }
+              max: { type: number }
+    ThresholdRecovered:
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            required: [pondId, channel, value]
+            properties:
+              pondId: { type: string, format: uuid }
+              channel: { $ref: '#/components/schemas/SensorChannel' }
+              value: { type: number }
+    DeviceOffline:
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            required: [deviceMac, lastHeartbeatAt]
+            properties:
+              deviceMac: { type: string }
+              pondId: { type: string, format: uuid }
+              lastHeartbeatAt: { type: string, format: date-time }
+    FeedPulseRequested:
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            required: [commandId, sessionId, pondId, source, pulseMs, count]
+            properties:
+              commandId: { type: string, format: uuid, description: Truyền nguyên xuống bo mạch để chống lặp }
+              sessionId: { type: string, format: uuid }
+              pondId: { type: string, format: uuid }
+              source: { $ref: '#/components/schemas/FeedSource' }
+              pulseMs: { type: integer, minimum: 1 }
+              count: { type: integer, minimum: 1 }
+              cloudMinterm: { type: [integer, 'null'], minimum: 0, maximum: 31, description: 'null khi source = EMERGENCY' }
+    FeedPulseResult:
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            required: [commandId, sessionId, status, pulsesDone]
+            properties:
+              commandId: { type: string, format: uuid }
+              sessionId: { type: string, format: uuid }
+              status: { $ref: '#/components/schemas/AckStatus' }
+              pulsesDone: { type: integer }
+              localMinterm: { type: [integer, 'null'] }
+    WaterTrendWarning:
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            required: [pondId, channel, predictedBreachAt, probability]
+            properties:
+              pondId: { type: string, format: uuid }
+              channel: { $ref: '#/components/schemas/SensorChannel' }
+              predictedBreachAt: { type: string, format: date-time }
+              probability: { type: number, minimum: 0, maximum: 1 }
+    SensitiveActionPerformed:
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            required: [actorUserId, actionCode, detail]
+            properties:
+              actorUserId: { type: string, format: uuid }
+              actionCode:
+                type: string
+                enum: [LOGIN, MAC_BOUND, MAC_UNBOUND, SENSOR_DISABLED, OTA_RELEASED, OTA_TRIGGERED, SERIAL_PACKED, ORDER_APPROVED, EMERGENCY_FEED, SAFETY_PROFILE_CHANGED]
+              detail: { type: object }
+    OrderApproved:
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            required: [orderId, customerId]
+            properties:
+              orderId: { type: string, format: uuid }
+              customerId: { type: string, format: uuid }
+    SerialPacked:
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            required: [orderId, deviceMacs]
+            properties:
+              orderId: { type: string, format: uuid }
+              deviceMacs:
+                type: array
+                items: { type: string }
+    DeviceInstalled:
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            required: [orderId, customerId, deviceMac]
+            properties:
+              orderId: { type: string, format: uuid }
+              customerId: { type: string, format: uuid }
+              deviceMac: { type: string }
+
+    MqttTelemetry:
+      payload:
+        type: object
+        required: [seq, recordedAt, readings]
+        properties:
+          seq: { type: integer }
+          recordedAt: { type: string, format: date-time }
+          readings:
+            type: object
+            additionalProperties: { type: number }
+          faults:
+            type: object
+            additionalProperties: { type: string }
+    MqttHeartbeat:
+      payload:
+        type: object
+        required: [uptimeSec, fwVersion]
+        properties:
+          uptimeSec: { type: integer }
+          fwVersion: { type: string }
+          rssi: { type: integer }
+    MqttOfflineBatch:
+      payload:
+        type: object
+        required: [batchId, records]
+        properties:
+          batchId: { type: string, description: Idempotency-Key của lô }
+          overflowed: { type: boolean, description: Bộ đệm vòng đã ghi đè bản ghi cũ }
+          records:
+            type: array
+            items:
+              type: object
+              required: [seq, recordedAt]
+              properties:
+                seq: { type: integer }
+                recordedAt: { type: string, format: date-time }
+                readings: { type: object, additionalProperties: { type: number } }
+                feederEvent:
+                  type: object
+                  description: Xung cho ăn do lịch hẹn giờ chạy lúc mất mạng (đã xả hoặc bị chặn)
+                  properties:
+                    status: { $ref: '#/components/schemas/AckStatus' }
+                    pulses: { type: integer }
+                    localMinterm: { type: integer }
+    MqttSetMask:
+      payload:
+        type: object
+        required: [cmd, commandId, adcMask]
+        properties:
+          cmd: { const: SET_MASK }
+          commandId: { type: string }
+          adcMask: { type: integer, minimum: 0, maximum: 15, description: 'bit0 PH, bit1 TDS, bit2 TEMP, bit3 LEVEL' }
+    MqttRelay:
+      payload:
+        type: object
+        required: [cmd, commandId, relay, on]
+        properties:
+          cmd: { const: RELAY }
+          commandId: { type: string }
+          relay: { type: string, enum: [PUMP, AERATOR] }
+          on: { type: boolean }
+    MqttFeeder:
+      payload:
+        type: object
+        required: [cmd, commandId, source, pulseMs, count]
+        properties:
+          cmd: { const: FEEDER }
+          commandId: { type: string }
+          source: { $ref: '#/components/schemas/FeedSource' }
+          pulseMs: { type: integer }
+          count: { type: integer }
+    MqttSafetyParams:
+      payload:
+        type: object
+        description: Tham số cho khóa an toàn cục bộ trên STM32 (FR-DEV-004)
+        required: [cmd, commandId, allowedMintermMask, maxPulseMs, dailyPulseCap, emergencyMaxPulses]
+        properties:
+          cmd: { const: SET_SAFETY_PARAMS }
+          commandId: { type: string }
+          safetyProfile: { type: string, enum: [FULL, NO_TEMP, NO_PH, NO_TEMP_NO_PH] }
+          allowedMintermMask:
+            type: integer
+            enum: [2147483648, 2147516416, 2155872256, 2155905152]
+            description: 'Chỉ 4 giá trị hợp lệ: 0x80000000, 0x80008000, 0x80800000, 0x80808080. Bo mạch từ chối giá trị khác (FR-DEV-004).'
+          tempRange: { type: array, items: { type: number }, minItems: 2, maxItems: 2 }
+          phRange: { type: array, items: { type: number }, minItems: 2, maxItems: 2 }
+          pumpQuietSeconds: { type: integer }
+          windows: { type: array, items: { type: string } }
+          cooldownMinutes: { type: integer }
+          dailyPulseCap: { type: integer }
+          maxPulseMs: { type: integer }
+          emergencyMaxPulses: { type: integer }
+          feederTimers: { type: array, items: { type: object } }
+    MqttOta:
+      payload:
+        type: object
+        required: [cmd, commandId, url, sha256]
+        properties:
+          cmd: { const: OTA }
+          commandId: { type: string }
+          url: { type: string }
+          sha256: { type: string }
+          targetMcu: { type: string, enum: [ESP32, STM32_BUNDLE] }
+    MqttAck:
+      payload:
+        type: object
+        required: [commandId, status]
+        properties:
+          commandId: { type: string }
+          status: { $ref: '#/components/schemas/AckStatus' }
+          pulsesDone: { type: integer }
+          localMinterm: { type: integer }
+          detail: { type: string }
+

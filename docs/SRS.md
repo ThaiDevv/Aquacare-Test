@@ -7,19 +7,18 @@
 | **Tên dự án (Tiếng Việt)** | AquaCare – Nền tảng IoT và Thị giác máy tính có thể cấu hình hỗ trợ giám sát, cho ăn thích ứng và quản lý thiết bị trong nuôi trồng thủy sản |
 | **Tên dự án (Tiếng Anh)** | AquaCare – A Configurable IoT and Computer Vision Platform for Aquaculture Monitoring, Adaptive Feeding, and Device Management |
 | **Mã tài liệu** | AQUACARE-OOSD-SRS-2026 |
-| **Phiên bản tài liệu** | 1.2 |
-| **Ngày ban hành** | 12/12/2026 |
-| **Nhóm tác giả** | Nhóm Phát triển Dự án AquaCare (6 thành viên `M1` – `M6` / OOSD & Microservices Team) |
+| **Phiên bản tài liệu** | 1.3 |
+| **Ngày ban hành** | 13/12/2026 |
+| **Nhóm tác giả** | Nhóm Phát triển Dự án AquaCare (6 thành viên `M1` – `M6`, danh sách họ tên và MSSV tại [README](../README.md#7-thành-viên-nhóm)) |
 | **Chuẩn áp dụng** | IEEE Std 830-1998 & Tiêu chuẩn Kiến trúc Microservices (DDD Bounded Contexts, Database-per-Service, Event-Driven) |
-| **Trạng thái** | Bản thảo hoàn chỉnh chờ phê duyệt (Under Review) |
+| **Trạng thái** | Bản chính thức v1.3 – nhóm tự thống nhất, không cần Giảng viên hướng dẫn phê duyệt |
 
 ## Lịch Sử Sửa Đổi
 
 | Phiên bản | Ngày | Tác giả | Mô tả thay đổi |
 |-----------|------|---------|----------------|
-| 1.0 | 12/12/2026 | Nhóm Dự án AquaCare | Khởi tạo đặc tả SRS hoàn chỉnh lần đầu theo chuẩn IEEE 830 dựa trên Đề cương Dự án AquaCare (Mục 3.1 & 3.2). |
-| 1.1 | 12/12/2026 | Nhóm Dự án AquaCare | Tối ưu hóa lộ trình triển khai hoàn thành trong **8 tuần** cho nhóm **6 thành viên**, đồng bộ với WBS và Ma trận RACI. |
-| 1.2 | 12/12/2026 | Nhóm Dự án AquaCare | Chuẩn hóa toàn bộ kiến trúc hệ thống theo tiêu chuẩn **Microservices** (API Gateway, Event Bus, 7 dịch vụ vi mô độc lập dữ liệu *Schema/Database-per-Service*, Saga/Outbox, Circuit Breaker, OpenTelemetry) và chuyển chu kỳ Agile Scrum sang **8 Sprint × 1 tuần/Sprint**. |
+| 1.0 – 1.2 | 12/12/2026 | Nhóm Dự án AquaCare | Các bản nháp nội bộ soạn trong cùng ngày, gộp lại thành một dòng: khởi tạo SRS theo IEEE 830 từ Đề cương (Mục 3.1 & 3.2), chuyển sang kiến trúc **Microservices** (API Gateway, Event Bus, 7 dịch vụ *Schema-per-Service*, Saga/Outbox, Circuit Breaker, OpenTelemetry) và lộ trình **8 Sprint × 1 tuần**. |
+| 1.3 | 13/12/2026 | Trần Văn Thái (rà soát) | Vá khóa an toàn cho ăn: mọi lệnh FEEDER (tay, hẹn giờ) qua bảng chân trị và trừ hạn mức, thêm `FR-FEED-006` (cho ăn khẩn cấp có xác nhận và nhật ký) và `FR-DEV-004` (khóa an toàn cục bộ trên STM32); lệnh xả chỉ đi qua `svc-iot-device`. Supabase chỉ còn là PostgreSQL được host sẵn (bỏ Supabase Auth/Realtime/RLS phía client). Chốt công nghệ: Spring Boot, FastAPI, RabbitMQ, Kong, Mosquitto. Bảng chân trị dùng **4 hồ sơ an toàn** theo cảm biến được lắp (mặt nạ minterm khác nhau, thêm `CON-ARCH-002`). Giao việc so ngưỡng cho `svc-iot-device`. Viết lại các chỉ tiêu không đo được, thêm ca kiểm thử riêng cho từng NFR, sơ đồ lớp theo từng service, use case UML và activity diagram. |
 
 ---
 
@@ -47,9 +46,9 @@ Trên tầng phần mềm, AquaCare cung cấp bảng điều khiển dạng th�
 
 ### 1.2.3 Mục Tiêu Hệ Thống (Objectives)
 - **BO-01 – Chuẩn hóa phần cứng, mềm hóa cấu hình:** Phục vụ nhiều loại hình ao/bể khác nhau bằng một thiết kế bo mạch Dual-MCU duy nhất, cho phép bật/tắt kênh cảm biến và chỉnh ngưỡng cảnh báo từ xa trong vòng dưới 2 giây mà không cần can thiệp mã nguồn nhúng.
-- **BO-02 – Triệt tiêu cảnh báo giả từ cổng trống:** Loại bỏ 100% cảnh báo sai và dữ liệu nhiễu trên các cổng cảm biến không lắp đặt thông qua cơ chế `Disable` phần cứng độc lập với cơ chế `Hide` giao diện.
-- **BO-03 – Tự động hóa cho ăn chính xác và an toàn sinh học:** Đảm bảo 100% các lần xả thức ăn tuân thủ bảng chân trị an toàn môi trường nước và hạn mức ngày, đồng thời giảm thiểu lượng thức ăn dư thừa chìm đáy nhờ xác thực mồi thử vi lượng và ngắt sớm khi cá no.
-- **BO-04 – Đảm bảo tính liên tục dữ liệu và bảo trì không chạm:** Bảo toàn 100% bản ghi đo đạc trong dung lượng bộ đệm Flash khi đứt kết nối WiFi và hỗ trợ nâng cấp firmware OTA từ xa với cơ chế tự động quay lui (rollback) khi gặp lỗi.
+- **BO-02 – Triệt tiêu cảnh báo giả từ cổng trống:** Kênh cảm biến đã `Disable` không phát sinh cảnh báo nào (đo bằng `TC-POND-06`: rút đầu dò, để kênh ở trạng thái `Disable` 1 giờ, đếm số cảnh báo phải bằng `0`), nhờ cơ chế `Disable` phần cứng độc lập với cơ chế `Hide` giao diện.
+- **BO-03 – Tự động hóa cho ăn chính xác và an toàn sinh học:** Đảm bảo 100% các lần xả tự động (chu trình thích ứng, hẹn giờ) và lệnh xả thủ công thông thường đi qua bảng chân trị an toàn và được trừ vào hạn mức ngày; ngoại lệ duy nhất là lệnh **Cho ăn khẩn cấp** (`FR-FEED-006`), bắt buộc xác nhận hai bước và ghi nhật ký kiểm toán. Đồng thời giảm thiểu thức ăn dư chìm đáy nhờ mồi thử vi lượng và ngắt sớm khi cá no.
+- **BO-04 – Đảm bảo tính liên tục dữ liệu và bảo trì không chạm:** Không mất bản ghi đo đạc nào khi đứt WiFi trong phạm vi dung lượng bộ đệm Flash (thiết kế `72 giờ`) và hỗ trợ nâng cấp firmware OTA từ xa với cơ chế tự động quay lui (rollback) khi gặp lỗi.
 - **BO-05 – Cảnh báo dự phòng và hỗ trợ kỹ thuật theo ngữ cảnh:** Cung cấp cảnh báo sớm trước khi thông số nước vượt ngưỡng nguy hiểm bằng học máy chuỗi thời gian và giải đáp kỹ thuật dựa trên tài liệu SOP kết hợp chỉ số telemetry thời gian thực của ao.
 - **BO-06 – Quản trị khép kín vòng đời thương mại và dịch vụ thiết bị:** Liên kết xuyên suốt từ đơn đặt hàng trực tuyến, đối soát mã vạch xuất kho, giao lắp đặt hiện trường đến xử lý phiếu bảo trì/bảo hành và chăm sóc khách hàng.
 
@@ -85,12 +84,13 @@ Trên tầng phần mềm, AquaCare cung cấp bảng điều khiển dạng th�
 |---------------|--------------|-----------|-----------------------|
 | **REF-001** | IEEE Std 830-1998: *IEEE Recommended Practice for Software Requirements Specifications* | 1998 | Institute of Electrical and Electronics Engineers (IEEE) |
 | **REF-002** | Đề cương Dự án AquaCare (Mục 3.1 & 3.2: *Main Proposal Content – Context, Proposed Solutions, Requirements, Deliverables & Tasks*) | 1.0 | Nhóm Dự án AquaCare, 2026 |
-| **REF-003** | Tài liệu Phân tích Yêu cầu Hệ thống AquaCare ([requirements-analysis.md](file:///home/ngnsusinn/coding/aquacare-oosd/docs/requirements-analysis.md)) | 1.2 | Nhóm Dự án AquaCare, 12/12/2026 |
-| **REF-004** | Cấu trúc Phân rã Công việc 8 Sprint × 1 Tuần ([WBS.md](file:///home/ngnsusinn/coding/aquacare-oosd/docs/WBS.md)) | 1.1 | Nhóm Dự án AquaCare (6 thành viên), 12/12/2026 |
-| **REF-005** | Ma trận Phân công Trách nhiệm RACI ([RACI-matrix.md](file:///home/ngnsusinn/coding/aquacare-oosd/docs/RACI-matrix.md)) | 1.1 | Nhóm Dự án AquaCare (6 thành viên), 12/12/2026 |
-| **REF-006** | Đặc tả Giao thức MQTT v3.1.1 / v5.0 OASIS Standard & OpenAPI 3.1 / AsyncAPI 2.6 Specification | Current | OASIS & Linux Foundation |
-| **REF-007** | Tài liệu Kỹ thuật Supabase / PostgreSQL (Multi-Schema Isolation, Auth, Realtime & `pgvector`) | Current | Supabase & PostgreSQL Docs |
+| **REF-003** | Tài liệu Phân tích Yêu cầu Hệ thống AquaCare ([requirements-analysis.md](./requirements-analysis.md)) | 1.3 | Nhóm Dự án AquaCare, 13/12/2026 |
+| **REF-004** | Cấu trúc Phân rã Công việc 8 Sprint × 1 Tuần ([WBS.md](./WBS.md)) | 1.2 | Nhóm Dự án AquaCare (6 thành viên), 13/12/2026 |
+| **REF-005** | Ma trận Phân công Trách nhiệm RACI ([RACI-matrix.md](./RACI-matrix.md)) | 1.2 | Nhóm Dự án AquaCare (6 thành viên), 13/12/2026 |
+| **REF-006** | Đặc tả Giao thức MQTT v3.1.1 / v5.0 OASIS Standard & OpenAPI 3.1 / AsyncAPI 2.6 Specification (hợp đồng của dự án đặt tại thư mục [`contracts/`](../contracts)) | Current | OASIS & Linux Foundation |
+| **REF-007** | Tài liệu PostgreSQL 15 (Schema, Role & `GRANT`, `pgvector`) và Supabase (chỉ dùng phần PostgreSQL được host sẵn) | Current | PostgreSQL & Supabase Docs |
 | **REF-008** | Hướng dẫn Tiêu chuẩn Khả năng Tiếp cận Nội dung Web (WCAG) & Chuẩn OpenTelemetry | 2.1 AA / v1.x | W3C & CNCF |
+| **REF-009** | Quy trình làm việc với hai repo OOSD và Kiểm chứng phần mềm ([workflow.md](./workflow.md)) | 1.0 | Nhóm Dự án AquaCare, 13/12/2026 |
 
 ## 1.5 Tổng Quan Tài Liệu (Overview)
 
@@ -98,7 +98,7 @@ Tài liệu SRS này được tổ chức thành 3 chương chính và 4 phụ l
 - **Chương 1 – Giới thiệu:** Xác định mục đích, phạm vi, mục tiêu định lượng, thuật ngữ viết tắt và tài liệu tham chiếu.
 - **Chương 2 – Mô tả tổng quan:** Trình bày bức tranh toàn cảnh về ngữ cảnh hệ thống, các giao diện phần cứng/phần mềm/truyền thông, tóm tắt chức năng, đặc điểm của 6 nhóm người dùng, ràng buộc, giả định và phụ thuộc.
 - **Chương 3 – Yêu cầu chi tiết:** Đặc tả tường minh toàn bộ yêu cầu giao diện bên ngoài (`UI`, `HW`, `SW`, `COM`), yêu cầu chức năng (`FR`) có tiêu chí nghiệm thu đo lường được, yêu cầu phi chức năng (`NFR`), ràng buộc thiết kế (`CON`) và các yêu cầu cơ sở dữ liệu/pháp lý.
-- **Các Phụ lục (A, B, C, D):** Bao gồm bảng thuật ngữ mở rộng, bộ mô hình phân tích & thiết kế hướng đối tượng OOSD bằng Mermaid (DFD, ERD, State Machine, Use Case, Domain Class, Sequence), Ma trận Truy vết Yêu cầu (RTM) và quy trình quản lý thay đổi.
+- **Các Phụ lục (A, B, C, D):** Bao gồm bảng thuật ngữ mở rộng, bộ mô hình phân tích & thiết kế hướng đối tượng OOSD (DFD, ERD, State Machine, Use Case UML, Activity, sơ đồ lớp theo từng service, Sequence; phần lớn vẽ bằng Mermaid, use case và activity vẽ bằng PlantUML tại [`docs/diagrams/`](./diagrams)), Ma trận Truy vết Yêu cầu (RTM) và quy trình quản lý thay đổi.
 
 ---
 
@@ -123,9 +123,9 @@ flowchart TB
 
     subgraph CloudMicro["Nền Tảng Đám Mây Microservices AquaCare (Containerized Platform)"]
         WebApp["Ứng dụng Web SPA React + TypeScript<br/>(6 Cổng giao diện theo vai trò)"]
-        APIGW["API Gateway / BFF<br/>(Auth Verify, Routing, Rate Limit, Circuit Breaker)"]
-        EventBus["Domain Event Bus<br/>(Async Events, Outbox & Saga)"]
-        MQTTBroker["MQTT Broker<br/>(TLS Port 8883)"]
+        APIGW["api-gateway: Kong<br/>(JWT Verify, Routing, Rate Limit, WebSocket Proxy)"]
+        EventBus["event-bus: RabbitMQ<br/>(Async Events, Outbox & Saga)"]
+        MQTTBroker["mqtt-broker: Mosquitto<br/>(TLS Port 8883)"]
         MediaGW["Media Streaming Gateway<br/>(RTSP sang WebRTC/LL-HLS)"]
 
         SvcAuth["svc-identity<br/>(identity_schema)"]
@@ -188,7 +188,7 @@ flowchart TB
 | **SYS-INT-002** | Kho Lưu trữ Gói OTA (`svc-iot-device`) | Phân phối tệp nhị phân firmware đã ký số và thông tin phiên bản/mã băm SHA-256 xuống ESP32/STM32. | HTTPS REST |
 | **SYS-INT-003** | Camera IP <-> Media Gateway <-> `svc-feeding-vision` | Thu nhận luồng RTSP, chuyển mã sang WebRTC/LL-HLS độ trễ thấp trên trình duyệt và trích xuất khung hình vùng ăn cho mô hình CV. | RTSP -> WebRTC / LL-HLS |
 | **SYS-INT-004** | SPA React/TS <-> `api-gateway` <-> 7 Microservices | Điểm vào thống nhất định tuyến mọi yêu cầu nghiệp vụ, kiểm tra JWT, giới hạn lưu lượng và gắn mã vết phân tán `X-Correlation-ID`. | HTTPS REST / gRPC / WSS |
-| **SYS-INT-005** | Giao tiếp Bất đồng bộ Liên Dịch vụ (`event-bus`) | Truyền phát sự kiện miền (*Outbox & Choreography Saga*) giữa `svc-pond-config`, `svc-iot-device`, `svc-feeding-vision`, `svc-ai-rag`, `svc-commerce-ops` và `svc-notification`. | Async Event Bus (AMQP / Redis Streams) |
+| **SYS-INT-005** | Giao tiếp Bất đồng bộ Liên Dịch vụ (`event-bus`) | Truyền phát sự kiện miền (*Outbox & Choreography Saga*) giữa `svc-pond-config`, `svc-iot-device`, `svc-feeding-vision`, `svc-ai-rag`, `svc-commerce-ops` và `svc-notification`. | RabbitMQ 3.13 (AMQP 0-9-1, topic exchange) |
 | **SYS-INT-006** | `svc-notification` & `svc-ai-rag` <-> Dịch vụ Ngoài | Gửi cảnh báo đa kênh (Web Push, SMTP, Messaging) và gọi API mô hình ngôn ngữ/embedding phục vụ trợ lý RAG. | HTTPS Webhook / SMTP |
 
 ### 2.1.3 Giao Diện Người Dùng (User Interfaces)
@@ -201,7 +201,7 @@ flowchart TB
 ### 2.1.4 Giao Diện Phần Cứng (Hardware Interfaces)
 
 - **Kiến trúc vi điều khiển kép (Dual-MCU Standardized PCB):**
-  - **STM32:** Đảm nhiệm lấy mẫu ADC chính xác cho các kênh cảm biến đang bật, thực thi khóa an toàn cục bộ và xuất tín hiệu điều khiển đóng/cắt rơ-le cách ly quang.
+  - **STM32:** Đảm nhiệm lấy mẫu ADC chính xác cho các kênh cảm biến đang bật, thực thi khóa an toàn cục bộ cho máy cho ăn (đặc tả tại `FR-DEV-004`) và xuất tín hiệu điều khiển đóng/cắt rơ-le cách ly quang.
   - **ESP32:** Đảm nhiệm kết nối WiFi 2.4 GHz, duy trì phiên MQTT/TLS, lưu trữ hệ thống tệp bộ đệm Flash không bay hơi và quản lý quy trình tải/nạp OTA.
 - **4 cổng cảm biến chuyên dụng (Polarized Sensor Ports):** (1) Cổng cảm biến pH, (2) Cổng cảm biến độ dẫn điện TDS, (3) Cổng cảm biến nhiệt độ nước chống thấm, (4) Cổng cảm biến mực nước. Tất cả sử dụng đầu cắm phân cực chống cắm ngược và chống ngắn mạch.
 - **3 cổng rơ-le điều khiển tải (Polarized Relay Outputs):** Điều khiển đóng/cắt (1) Máy bơm nước, (2) Máy sục khí/quạt nước, (3) Động cơ máy cho ăn tự động.
@@ -212,16 +212,17 @@ flowchart TB
 | Mã giao diện | Thành phần phần mềm | Phiên bản khuyến nghị | Mục đích tích hợp trong Kiến trúc Microservices |
 |--------------|---------------------|-----------------------|------------------------------------------------|
 | **SW-ENV-001** | React & TypeScript | React 18+, TS 5+ | Xây dựng ứng dụng SPA kiểu mạnh giao tiếp thống nhất qua `api-gateway` cho cả 6 cổng vai trò. |
-| **SW-ENV-002** | API Gateway & Docker Runtime | Docker 24+, Envoy/Kong/NGINX | Đóng gói độc lập 7 container microservices, định tuyến tập trung, Rate Limiting và Healthcheck. |
-| **SW-ENV-003** | Supabase / PostgreSQL (Multi-Schema) | PostgreSQL 15+, `pgvector` | Cô lập lược đồ dữ liệu riêng cho từng microservice (*Schema-per-Service*), xác thực JWT, Realtime và kho vector SOP. |
-| **SW-ENV-004** | MQTT Broker & Domain Event Bus | EMQX/Mosquitto + Redis Streams/RabbitMQ | Điều phối thông điệp IoT độ trễ `< 1s` và trục sự kiện bất đồng bộ (*Outbox / Saga*) giữa các microservices. |
+| **SW-ENV-002** | API Gateway & Docker Runtime | Docker 24+ & Docker Compose, **Kong Gateway 3.x** (DB-less, khai báo bằng `kong.yml`) | Đóng gói độc lập 7 container microservices; Kong định tuyến tập trung, kiểm chữ ký JWT (plugin `jwt`), Rate Limiting, proxy WebSocket và Healthcheck. |
+| **SW-ENV-003** | PostgreSQL 15 được host trên Supabase (Multi-Schema) | PostgreSQL 15+, `pgvector` | Chỉ dùng Supabase như một máy chủ PostgreSQL được host sẵn. Mỗi microservice có một schema và một DB role riêng, role chỉ được `GRANT` trên schema của mình. **Không dùng** Supabase Auth, Supabase Realtime và RLS phía client: xác thực do `svc-identity` đảm nhận, đẩy dữ liệu thời gian thực do `svc-iot-device` đảm nhận qua `api-gateway`. |
+| **SW-ENV-004** | MQTT Broker & Domain Event Bus | **Eclipse Mosquitto 2.x** (MQTT) + **RabbitMQ 3.13** (event bus) | Mosquitto điều phối thông điệp IoT độ trễ `< 1s` với ACL theo MAC; RabbitMQ (topic exchange `aquacare.events`, hàng đợi DLQ riêng cho từng consumer) làm trục sự kiện bất đồng bộ (*Outbox / Saga*). |
 | **SW-ENV-005** | Media Gateway (MediaMTX / WebRTC) | WebRTC / LL-HLS | Chuyển tiếp luồng camera IP sang trình duyệt độ trễ `<= 2s` và cấp luồng ảnh cho `svc-feeding-vision`. |
-| **SW-ENV-006** | Microservices AI (`svc-feeding-vision`, `svc-ai-rag`) | Python 3.11+, FastAPI, PyTorch/ONNX | Container dịch vụ độc lập thực thi nhận diện cá/hạt cám, dự báo chuỗi thời gian ML và pipeline RAG. |
-| **SW-ENV-007** | Toolchain Nhúng STM32 & ESP-IDF | C11 / C++17 | Phát triển firmware thời gian thực, mặt nạ ADC động, bộ đệm Flash và Dual-bank OTA bootloader. |
+| **SW-ENV-006** | Microservices AI (`svc-feeding-vision`, `svc-ai-rag`) | Python 3.11+, **FastAPI**, PyTorch/ONNX | Container dịch vụ độc lập thực thi nhận diện cá/hạt cám, dự báo chuỗi thời gian ML và pipeline RAG. |
+| **SW-ENV-007** | Toolchain Nhúng STM32 & ESP-IDF | C11 / C++17 | Phát triển firmware thời gian thực, mặt nạ ADC động, khóa an toàn cục bộ, bộ đệm Flash và Dual-bank OTA bootloader. |
+| **SW-ENV-008** | 5 Microservices nghiệp vụ (`svc-identity`, `svc-pond-config`, `svc-iot-device`, `svc-commerce-ops`, `svc-notification`) | Java 21 LTS, **Spring Boot 3.x**, Maven | Spring Web (REST), Spring Security + OAuth2 Resource Server (kiểm JWT RS256, `role`), Spring Data JPA + Flyway (mỗi service tự quản migration của schema mình), Spring AMQP (RabbitMQ), Eclipse Paho qua Spring Integration MQTT (chỉ `svc-iot-device`), Spring WebSocket (kênh live của `svc-iot-device`), Spring Boot Actuator (`/health/live`, `/health/ready`) và Micrometer Tracing (OpenTelemetry). Interface Java và client TypeScript cho frontend đều sinh từ `contracts/openapi.yaml` bằng `openapi-generator`. Mỗi container giới hạn heap `-Xmx256m` để 5 JVM chạy chung một máy demo. |
 
 ### 2.1.6 Giao Diện Truyền Thông (Communications Interfaces)
 
-- **Giao thức mạng:** MQTT over TLS (telemetry, heartbeat, lệnh rơ-le, lệnh `Disable`/`Enable` kênh ADC), HTTPS RESTful API qua `api-gateway` (giao tiếp Bắc – Nam giữa Web và hệ thống), gRPC / Internal REST có Circuit Breaker & Async Event Bus (giao tiếp Đông – Tây giữa 7 microservices), WebSocket Secure `WSS` (đồng bộ trạng thái dashboard tức thời), RTSP/WebRTC (luồng video trực tiếp), UART/SPI có kiểm tra CRC (nội bộ STM32 <-> ESP32).
+- **Giao thức mạng:** MQTT over TLS (telemetry, heartbeat, lệnh rơ-le, lệnh `Disable`/`Enable` kênh ADC), HTTPS RESTful API qua `api-gateway` (giao tiếp Bắc – Nam giữa Web và hệ thống), Internal REST có Circuit Breaker & RabbitMQ Event Bus (giao tiếp Đông – Tây giữa 7 microservices), WebSocket Secure `WSS` do `api-gateway` proxy tới `svc-iot-device` (đồng bộ số liệu và trạng thái dashboard tức thời), RTSP/WebRTC (luồng video trực tiếp), UART/SPI có kiểm tra CRC (nội bộ STM32 <-> ESP32).
 - **Định dạng dữ liệu & Hợp đồng giao diện:** Đặc tả hợp đồng dịch vụ trước khi lập trình (*Contract-First*) bằng **OpenAPI 3.1** (cho REST) và **AsyncAPI 2.6** (cho MQTT & Domain Events); truyền kèm header `X-Correlation-ID` và `Idempotency-Key` xuyên suốt các lệnh gọi dịch vụ.
 - **Bảo mật truyền thông:** Mã hóa TLS 1.2/1.3 trên mọi kết nối bên ngoài; xác thực chữ ký JWT tại `api-gateway` kết hợp kiểm tra quyền chi tiết tại từng microservice và thông tin xác thực riêng gắn với địa chỉ MAC cho từng node IoT.
 
@@ -245,14 +246,16 @@ flowchart TB
 | **F-002** | Dashboard dạng thẻ tùy biến & Cơ chế `Hide` vs `Disable` | Thêm, xóa, đổi kích thước, sắp xếp thẻ widget; tách biệt ẩn thẻ giao diện (`Hide`) với lệnh ngắt lấy mẫu ADC phần cứng (`Disable`). |
 | **F-003** | Giám sát chất lượng nước & Cảnh báo đa kênh | Hiển thị số liệu thời gian thực, trạng thái kết nối, biểu đồ lịch sử (pH, TDS, nhiệt độ, mực nước) và gửi cảnh báo tức thời qua Web/Email/Messaging. |
 | **F-004** | Dự báo xu hướng nước bằng ML & Trợ lý RAG | Phân tích quỹ đạo chuỗi thời gian để cảnh báo sớm suy giảm chất lượng nước; tư vấn kỹ thuật qua chatbot RAG có tiêm dữ liệu cảm biến trực tiếp. |
-| **F-005** | Cho ăn thích ứng 4 giai đoạn qua Thị giác & Cổng bảng chân trị | Kiểm tra khóa an toàn tổng hợp từ bảng chân trị Decoder + OR gate, đánh giá độ đói qua camera thẳng đứng, thử mồi vi lượng *micro-bait* và xả xung ngắt sớm khi cá no. |
+| **F-005** | Cho ăn thích ứng 4 giai đoạn qua Thị giác & Cổng bảng chân trị | Kiểm tra khóa an toàn tổng hợp từ bảng chân trị Decoder + OR gate, đánh giá độ đói qua camera thẳng đứng, thử mồi vi lượng *micro-bait* và xả xung ngắt sớm khi cá no; kèm nút **Cho ăn khẩn cấp** tách riêng, có xác nhận và ghi nhật ký. |
 | **F-006** | Phát trực tuyến Camera giám sát ao độ trễ thấp | Truyền hình ảnh trực tiếp từ camera IP ngoài ao lên trình duyệt web thông qua Media Gateway. |
-| **F-007** | Điều khiển thiết bị tự động & Đồng bộ ngoại tuyến | Điều khiển 3 rơ-le (bơm, sục khí, máy cho ăn) thủ công hoặc theo lịch hẹn giờ; giám sát heartbeat và lưu đệm Flash khi rớt WiFi. |
+| **F-007** | Điều khiển thiết bị tự động & Đồng bộ ngoại tuyến | Điều khiển 3 rơ-le (bơm, sục khí, máy cho ăn) thủ công hoặc theo lịch hẹn giờ (riêng máy cho ăn luôn đi qua cổng an toàn và hạn mức, cả trên cloud lẫn trên STM32); giám sát heartbeat và lưu đệm Flash khi rớt WiFi. |
 | **F-008** | Quản lý và Cập nhật Firmware OTA an toàn | Cho phép Admin phát hành gói firmware và người dùng kích hoạt cập nhật từ xa kèm cơ chế kiểm tra toàn vẹn & tự động rollback. |
 | **F-009** | Cửa hàng thiết bị trực tuyến & Yêu cầu bảo hành | Hỗ trợ khách hàng xem gói phần cứng, đặt mua trực tuyến, theo dõi đơn hàng và tạo phiếu yêu cầu bảo trì/bảo hành. |
 | **F-010** | Hệ thống Cổng quản trị & 4 Cổng nghiệp vụ nhân sự | Giao diện chuyên biệt cho Admin, Nhân viên kho (quét mã vạch), Kỹ thuật viên giao lắp, Kỹ thuật viên bảo trì và Nhân viên CSKH. |
 
 ### Sơ Đồ Tổng Quan Chức Năng Theo Tác Nhân (High-Level Use Case Summary)
+
+> Đây là sơ đồ tóm tắt dạng lưu đồ để đọc nhanh, **không** phải sơ đồ use case UML. Sơ đồ use case UML đầy đủ nằm ở Phụ lục B.4.
 
 ```mermaid
 flowchart LR
@@ -333,11 +336,12 @@ flowchart LR
 ### 2.4.2 Ràng Buộc Kỹ Thuật (Technical Constraints)
 - **Chuẩn hóa phần cứng cố định:** Mọi cấu hình ao nuôi phải vận hành trên cùng một thiết kế bo mạch Dual-MCU (STM32 + ESP32) giới hạn tối đa **4 cổng cảm biến nước** (pH, TDS, nhiệt độ, mực nước) và **3 rơ-le điều khiển** (máy bơm, sục khí, máy cho ăn).
 - **Kiến trúc Microservices & Cô lập dữ liệu bắt buộc:** Tầng Backend phải được phân tách thành các dịch vụ vi mô đóng gói container độc lập giao tiếp qua **API Gateway** và **Domain Event Bus**; mỗi microservice sở hữu lược đồ CSDL riêng biệt (*Schema/Database-per-Service* trên nền Supabase/PostgreSQL), nghiêm cấm truy vấn SQL `JOIN` trực tiếp xuyên qua bảng dữ liệu của dịch vụ khác.
-- **Ngăn xếp công nghệ bắt buộc:** Frontend xây dựng bằng **React và TypeScript**; hạ tầng dữ liệu, Auth, Realtime và Vector Store sử dụng **Supabase/PostgreSQL**; Firmware nhúng phát triển bằng **C/C++** giao tiếp qua **MQTT**; các microservice AI (`svc-feeding-vision`, `svc-ai-rag`) phải thực thi trên máy chủ chuyên dụng thay vì chạy trên vi điều khiển.
+- **Ngăn xếp công nghệ bắt buộc (chốt ở v1.3):** Frontend **React + TypeScript**; 5 microservice nghiệp vụ **Spring Boot (Java 21)**; 2 microservice AI (`svc-feeding-vision`, `svc-ai-rag`) **FastAPI (Python)** chạy trên máy chủ chuyên dụng thay vì trên vi điều khiển; `api-gateway` là **Kong**; `event-bus` là **RabbitMQ**; `mqtt-broker` là **Mosquitto**; cơ sở dữ liệu là **PostgreSQL 15** (host trên Supabase, kèm `pgvector`); firmware nhúng **C/C++** giao tiếp qua **MQTT**.
 - **Kiến trúc tổng hợp logic an toàn:** Cổng khóa liên động an toàn trước khi cho ăn bắt buộc phải được tổng hợp và kiểm chứng tự động từ bảng chân trị vét cạn dựa trên kiến trúc **Bộ giải mã và Cổng HOẶC (Decoder and OR-gate architecture)**, không được viết chuỗi rẽ nhánh thủ công thiếu kiểm chứng.
 
 ### 2.4.3 Ràng Buộc Kinh Doanh, Nhân Sự & Tiến Độ (Business & Resource Constraints)
-- **Thời gian thực hiện & Chu kỳ Sprint 1 tuần:** Toàn bộ hệ thống phần cứng, firmware, cụm 7 microservices, nền tảng web, mô hình AI, kiểm thử trên 2 kịch bản ao thực nghiệm và hồ sơ nghiên cứu khoa học phải hoàn thành trọn vẹn trong **8 tuần**, tổ chức thành **8 Sprint Agile Scrum liên tiếp (mỗi Sprint kéo dài đúng 1 tuần)** bởi đội ngũ **6 thành viên (`M1` – `M6`)** với tổng quỹ nỗ lực 1.200 giờ công.
+- **Thời gian thực hiện & Chu kỳ Sprint 1 tuần:** Toàn bộ hệ thống phần cứng, firmware, cụm 7 microservices, nền tảng web, mô hình AI, kiểm thử trên 2 kịch bản ao thực nghiệm và hồ sơ nghiên cứu khoa học phải hoàn thành trọn vẹn trong **8 tuần**, tổ chức thành **8 Sprint Agile Scrum liên tiếp (mỗi Sprint kéo dài đúng 1 tuần)** bởi đội ngũ **6 thành viên (`M1` – `M6`)** với tổng quỹ nỗ lực 1.200 giờ công (khoảng `25 giờ/tuần/người`).
+- **Điều chỉnh so với Đề cương:** Đề cương đã nộp (REF-002) chia 7 gói công việc, mỗi gói 2 tuần (tổng 14 tuần). Thời lượng thực tế của học phần là **8 tuần**, nên lộ trình được nén thành 8 Sprint × 1 tuần; phạm vi tính năng giữ nguyên, phần ưu tiên `Should`/`Could` (FR-MON-003, FR-MON-004, FR-DEV-003, FR-OPS-004, NFR-PERF-003) là phần được cắt giảm trước nếu tiến độ trễ (xem `WBS.md` Mục 7).
 - **Phạm vi bàn giao thực nghiệm:** Hệ thống phải chứng minh khả năng vận hành đồng thời tối thiểu **02 kịch bản ao mẫu khác nhau** (01 hệ thống tuần hoàn RAS và 01 bể ươm giống phụ trợ có cấu hình cảm biến và lịch cho ăn khác nhau) trên cùng một nền tảng Web duy nhất.
 
 ## 2.5 Giả Định và Phụ Thuộc (Assumptions and Dependencies)
@@ -355,10 +359,10 @@ flowchart LR
 
 | Mã phụ thuộc | Thành phần phụ thuộc | Loại phụ thuộc | Tác động tới hệ thống |
 |--------------|----------------------|----------------|-----------------------|
-| **D-001** | Dịch vụ đám mây Supabase (PostgreSQL, Auth, Realtime, `pgvector`) | Hạ tầng Đám mây bên thứ ba | Ảnh hưởng trực tiếp đến xác thực người dùng, lưu trữ dữ liệu lịch sử, đồng bộ UI thời gian thực và truy vấn tri thức RAG. |
+| **D-001** | PostgreSQL 15 + `pgvector` được host trên Supabase | Hạ tầng Đám mây bên thứ ba | Ảnh hưởng trực tiếp đến lưu trữ dữ liệu của cả 7 service và truy vấn tri thức RAG. Vì chỉ dùng phần PostgreSQL chuẩn, có thể chuyển sang container `postgres:15` + `pgvector` tự host mà không sửa mã nghiệp vụ. |
 | **D-002** | Hạ tầng Media Gateway & Máy chủ GPU/CPU Suy luận AI | Hạ tầng Máy chủ chuyên dụng | Quyết định độ trễ phát video trực tiếp và tốc độ phản hồi của thuật toán cho ăn thích ứng bằng thị giác máy tính. |
 | **D-003** | Dịch vụ LLM / Embedding API và Cổng gửi Email/Messaging | Dịch vụ API bên ngoài | Cần thiết để sinh câu trả lời ngôn ngữ tự nhiên cho chatbot RAG và chuyển phát cảnh báo ngoài trình duyệt (Email/Tin nhắn). |
-| **D-004** | Nguồn cung linh kiện phần cứng (STM32, ESP32, cảm biến nước, đầu cắm phân cực, Camera IP) | Phần cứng vật lý | Cần hoàn tất gia công, lắp ráp và tích hợp ở Gói công việc 2–3 (**Sprint 2 – Sprint 4 / Tuần 2–4**) để kịp phục vụ thử nghiệm cho ăn thích ứng và kiểm chứng 2 kịch bản ao ở Sprint 5–8. |
+| **D-004** | Nguồn cung linh kiện phần cứng (STM32, ESP32, cảm biến nước, đầu cắm phân cực, Camera IP) | Phần cứng vật lý | Phải đặt mua ngay trong **Sprint 1** (`WBS 1.5`, gồm cả bể kính, cá thí nghiệm và camera) và hoàn tất gia công, lắp ráp ở Gói công việc 2–3 (**Sprint 2 – Sprint 4 / Tuần 2–4**) để kịp thu dữ liệu CV từ Tuần 2, thử nghiệm cho ăn thích ứng và kiểm chứng 2 kịch bản ao ở Sprint 5–8. |
 
 ---
 
@@ -375,8 +379,8 @@ flowchart LR
 | **UI-003** | Bảng Điều khiển Dạng thẻ Tùy biến (Modular Card Dashboard) | Lưới hiển thị các thẻ widget cảm biến (pH, TDS, nhiệt độ, mực nước, trạng thái kết nối) và công tắc thiết bị; hỗ trợ thêm, xóa, thay đổi kích thước (resize) và kéo thả sắp xếp vị trí thẻ. |
 | **UI-004** | Bảng Điều khiển Kép `Hide` vs `Disable` & Cài đặt Cảnh báo | Cung cấp hai nút tác vụ tách biệt rõ ràng kèm nhãn giải thích: **Ẩn thẻ (`Hide`)** và **Tắt cảm biến phần cứng (`Disable`)**, đi kèm biểu mẫu cài đặt ngưỡng min/max và kênh thông báo độc lập cho từng thông số. |
 | **UI-005** | Màn hình Biểu đồ Lịch sử & Cảnh báo Dự báo ML | Biểu đồ chuỗi thời gian tương tác (theo giờ/ngày/tuần), đánh dấu các vùng dữ liệu đồng bộ bù từ offline và hiển thị dải dự báo xu hướng suy giảm chất lượng nước. |
-| **UI-006** | Màn hình Cho ăn Thích ứng & Xem Video Trực tiếp | Khung phát video trực tiếp độ trễ thấp tích hợp lớp phủ (overlay) trạng thái vùng cho ăn, bảng cấu hình hạn mức/khung giờ/thời gian nghỉ và thanh tiến trình 4 bước cho ăn thích ứng. |
-| **UI-007** | Bảng Điều khiển Thiết bị, Hẹn giờ & Cập nhật OTA | Công tắc bật/tắt thủ công có phản hồi trạng thái chạy thực tế cho bơm, sục khí, máy cho ăn; trình lập lịch hẹn giờ và nút kích hoạt nâng cấp firmware OTA kèm thanh tiến độ. |
+| **UI-006** | Màn hình Cho ăn Thích ứng & Xem Video Trực tiếp | Khung phát video trực tiếp độ trễ thấp tích hợp lớp phủ (overlay) trạng thái vùng cho ăn, bảng cấu hình hạn mức/khung giờ/thời gian nghỉ, nhãn **hồ sơ an toàn hiện hành** (`FULL`/`NO_TEMP`/`NO_PH`/`NO_TEMP_NO_PH`) kèm danh sách điều kiện đang được kiểm, thanh tiến trình 4 bước cho ăn thích ứng và nút **Cho ăn khẩn cấp** màu đỏ đặt tách biệt, mở hộp xác nhận hai bước (`FR-FEED-006`). |
+| **UI-007** | Bảng Điều khiển Thiết bị, Hẹn giờ & Cập nhật OTA | Công tắc bật/tắt thủ công có phản hồi trạng thái chạy thực tế cho bơm, sục khí, máy cho ăn (riêng máy cho ăn chỉ có nút "Xả 1 xung" và hiển thị lý do khi bị cổng an toàn chặn); trình lập lịch hẹn giờ và nút kích hoạt nâng cấp firmware OTA kèm thanh tiến độ. |
 | **UI-008** | Cửa sổ Trợ lý Kỹ thuật RAG Chatbot | Khung hội thoại trực tuyến hiển thị ngữ cảnh thông số hiện tại của ao đang chọn, trả lời tư vấn xử lý sự cố kèm trích dẫn quy trình SOP. |
 | **UI-009** | Cửa hàng Thiết bị Trực tuyến & Trung tâm Bảo hành | Trang danh mục gói phần cứng AquaCare, giỏ hàng, đặt mua trực tuyến, theo dõi tiến độ giao lắp và biểu mẫu gửi phiếu yêu cầu bảo trì/bảo hành. |
 | **UI-010** | Cổng Nhân viên Kho (Warehouse Portal) | Giao diện danh sách đơn chờ đóng gói tích hợp ô nhận tín hiệu máy quét mã vạch/camera để đối chiếu và gắn mã serial/MAC thiết bị vào đơn hàng. |
@@ -400,11 +404,11 @@ flowchart LR
 
 | Mã SW | Giao diện phần mềm | Mô tả tích hợp chi tiết trong hệ sinh thái Microservices |
 |-------|--------------------|---------------------------------------------------------|
-| **SW-001** | Cổng API Gateway (`api-gateway`) | Cổng định tuyến Bắc – Nam duy nhất cho ứng dụng Web; kiểm tra chữ ký JWT, kiểm soát Rate Limit, kích hoạt Circuit Breaker và gắn `X-Correlation-ID`. |
-| **SW-002** | Hạ tầng Supabase PostgreSQL (7 Isolated Schemas) | Cung cấp 7 schema dữ liệu cô lập tương ứng 7 microservices (`identity_schema`, `pond_config_schema`, `iot_device_schema`, `feeding_vision_schema`, `ai_rag_schema`, `commerce_ops_schema`, `notification_schema`) kèm RLS. |
-| **SW-003** | Trục Sự kiện Miền (`event-bus`) & Realtime Push | Phân phối sự kiện bất đồng bộ theo chuẩn AsyncAPI giữa các microservices (*Transactional Outbox / Saga*) và đẩy cập nhật WebSocket tức thời lên trình duyệt. |
+| **SW-001** | Cổng API Gateway (`api-gateway`, Kong) | Cổng định tuyến Bắc – Nam duy nhất cho ứng dụng Web (REST và WebSocket); kiểm tra chữ ký JWT do `svc-identity` cấp, kiểm soát Rate Limit và gắn `X-Correlation-ID`. Gateway chỉ xác thực *ai đang gọi*; việc *được làm gì* do từng service kiểm tra. |
+| **SW-002** | PostgreSQL 15 host trên Supabase (7 Isolated Schemas) | Cung cấp 7 schema dữ liệu cô lập tương ứng 7 microservices (`identity_schema`, `pond_config_schema`, `iot_device_schema`, `feeding_vision_schema`, `ai_rag_schema`, `commerce_ops_schema`, `notification_schema`). Mỗi service kết nối bằng một DB role riêng chỉ được `GRANT USAGE, SELECT, INSERT, UPDATE, DELETE` trên schema của mình; không role nào đọc được schema khác. |
+| **SW-003** | Trục Sự kiện Miền (`event-bus`, RabbitMQ) & Kênh Đẩy Thời gian thực | RabbitMQ phân phối sự kiện bất đồng bộ theo hợp đồng AsyncAPI giữa các microservices (*Transactional Outbox / Saga*). Việc đẩy cập nhật tức thời lên trình duyệt do `svc-iot-device` thực hiện qua kết nối WebSocket được `api-gateway` proxy (`/ws/v1/ponds/{pondId}/live`). |
 | **SW-004** | Kho Tri thức Vector (`pgvector` thuộc `svc-ai-rag`) | Lưu trữ vector embedding của sổ tay vận hành thủy sản (SOPs) độc quyền bên trong `ai_rag_schema` phục vụ truy vấn ngữ nghĩa cho trợ lý RAG. |
-| **SW-005** | Dịch vụ Thị giác & Cho ăn (`svc-feeding-vision`) | Nhận luồng khung hình từ Media Gateway, thực thi bảng chân trị Decoder + OR gate, chạy nhận diện cá/viên thức ăn và điều phối xung cho ăn qua `svc-iot-device`. |
+| **SW-005** | Dịch vụ Thị giác & Cho ăn (`svc-feeding-vision`) | Nhận luồng khung hình từ Media Gateway, thực thi bảng chân trị Decoder + OR gate, chạy nhận diện cá/viên thức ăn và điều phối xung cho ăn bằng cách phát sự kiện `FeedPulseRequested` cho `svc-iot-device`. Service này **không** kết nối MQTT trực tiếp. |
 | **SW-006** | Dịch vụ Dự báo ML & RAG (`svc-ai-rag`) | Tiêu thụ luồng sự kiện telemetry để dự báo xu hướng suy giảm chất lượng nước; gọi API nội bộ sang `svc-iot-device` lấy snapshot số liệu ao tiêm vào hội thoại LLM. |
 | **SW-007** | Media Streaming Gateway API | Chuyển đổi luồng RTSP của camera IP sang WebRTC / Low-Latency HLS có xác thực token phiên cấp bởi `api-gateway` / `svc-pond-config`. |
 
@@ -413,9 +417,9 @@ flowchart LR
 | Mã COM | Giao diện truyền thông | Mô tả đặc tả giao thức |
 |--------|------------------------|------------------------|
 | **COM-001** | Kênh Telemetry & Heartbeat MQTT | Chủ đề phân cấp theo địa chỉ MAC (`aquacare/nodes/{mac}/telemetry`, `aquacare/nodes/{mac}/heartbeat`) kết nối vào `svc-iot-device`, mã hóa TLS, QoS 1 cho mẫu đo. |
-| **COM-002** | Kênh Lệnh Điều khiển & Cấu hình MQTT | Chủ đề `aquacare/nodes/{mac}/commands` và `aquacare/nodes/{mac}/ack` với QoS 1 xác nhận hai chiều cho lệnh rơ-le, mặt nạ `Disable` kênh ADC và lệnh OTA. |
+| **COM-002** | Kênh Lệnh Điều khiển & Cấu hình MQTT | Chủ đề `aquacare/nodes/{mac}/commands` và `aquacare/nodes/{mac}/ack` với QoS 1 xác nhận hai chiều cho lệnh rơ-le, mặt nạ `Disable` kênh ADC và lệnh OTA. Chỉ `svc-iot-device` có quyền publish vào `commands` (ACL của Mosquitto). Mỗi lệnh mang `command_id` duy nhất để bo mạch bỏ qua lệnh lặp; lệnh máy cho ăn mang thêm `source` (`ADAPTIVE` / `MANUAL` / `TIMER` / `EMERGENCY`) và `pulse_ms`. |
 | **COM-003** | Kênh Đồng bộ Dữ liệu Ngoại tuyến MQTT/HTTPS | Truyền lô bản ghi lưu đệm từ Flash (`aquacare/nodes/{mac}/offline-sync`) kèm `recorded_at` và `Idempotency-Key` chống trùng lặp tại `svc-iot-device`. |
-| **COM-004** | Giao thức Gateway Bắc – Nam (HTTPS & WSS) | HTTPS (TLS 1.3, chuẩn OpenAPI 3.1) cho mọi yêu cầu từ SPA qua `api-gateway` và `WSS` cho kênh cập nhật trạng thái trực tuyến. |
+| **COM-004** | Giao thức Gateway Bắc – Nam (HTTPS & WSS) | HTTPS (TLS 1.3, chuẩn OpenAPI 3.1) cho mọi yêu cầu từ SPA qua `api-gateway` và `WSS` (`/ws/v1/ponds/{pondId}/live`, JWT gửi trong bản tin đầu tiên) cho kênh cập nhật số liệu và trạng thái trực tuyến do `svc-iot-device` phục vụ. |
 | **COM-005** | Giao thức Đông – Tây Liên Microservices (gRPC/REST & Event Bus) | Gọi đồng bộ nội bộ có Timeout/Circuit Breaker và truyền thông điệp sự kiện bất đồng bộ (AsyncAPI) có đính kèm `X-Correlation-ID` để truy vết phân tán. |
 | **COM-006** | Giao thức Truyền tải Video & Tải Gói OTA | WebRTC / LL-HLS cho luồng camera trực tiếp độ trễ `<= 2s`; HTTPS GET hỗ trợ `HTTP Range` và xác thực mã băm SHA-256 cho gói nhị phân OTA. |
 
@@ -444,9 +448,9 @@ flowchart LR
 - Đường dẫn tài nguyên hoặc yêu cầu gọi API kèm vai trò của tài khoản.
 
 **Xử lý (Processing):**
-1. Xác minh thông tin đăng nhập thông qua dịch vụ Supabase Auth và cấp phát cặp Access Token / Refresh Token có gắn thuộc tính vai trò (`role`).
-2. Kiểm tra quyền của vai trò trên cả tầng định tuyến giao diện React lẫn tầng chính sách cơ sở dữ liệu (Row-Level Security) trước khi trả dữ liệu hoặc thực thi thao tác.
-3. Ghi nhận nhật ký kiểm toán (audit log) đối với các thao tác nhạy cảm (phát hành OTA, thay đổi phân quyền, gắn kết mã MAC).
+1. `svc-identity` so mật khẩu với bản băm Argon2id lưu trong `identity_schema`, rồi tự cấp Access Token (JWT ký RS256, hạn 15 phút, chứa `sub` và `role`) và Refresh Token (hạn 7 ngày, lưu băm để có thể thu hồi).
+2. Kiểm tra quyền ở ba lớp: (a) `api-gateway` (Kong) kiểm chữ ký và hạn của JWT, từ chối `401` nếu sai; (b) mỗi microservice kiểm `role` của người gọi có được phép gọi API đó không (`403` nếu không); (c) mỗi microservice kiểm quyền sở hữu tài nguyên, ví dụ `svc-pond-config` chỉ trả ao có `owner_user_id = sub`. Giao diện React chỉ ẩn/hiện menu cho tiện, không phải lớp bảo mật.
+3. Ghi nhận nhật ký kiểm toán (audit log) đối với các thao tác nhạy cảm (phát hành OTA, thay đổi phân quyền, gắn kết mã MAC, cho ăn khẩn cấp).
 
 **Đầu ra (Outputs):**
 - Phiên đăng nhập hợp lệ và chuyển hướng tới đúng cổng giao diện tương ứng với vai trò người dùng.
@@ -510,7 +514,7 @@ flowchart LR
 
 **Xử lý (Processing):**
 1. Cập nhật cấu trúc bố cục lưới động (grid layout) theo kích thước màn hình hiện tại (Desktop/Mobile) mà không làm chồng lấn các thẻ.
-2. Lưu trữ bền vững cấu hình bố cục JSON của từng hồ sơ ao lên cơ sở dữ liệu Supabase gắn với tài khoản người dùng.
+2. Lưu trữ bền vững cấu hình bố cục JSON của từng hồ sơ ao vào `pond_config_schema` (do `svc-pond-config` sở hữu) gắn với tài khoản người dùng.
 
 **Đầu ra (Outputs):**
 - Giao diện dashboard cập nhật tức thời theo bố cục mới và giữ nguyên bố cục này trong các lần đăng nhập tiếp theo trên mọi thiết bị.
@@ -538,18 +542,18 @@ flowchart LR
 - Mã hồ sơ ao (`pond_id`), mã kênh cảm biến (`PH`, `TDS`, `TEMP`, `LEVEL`) và lệnh chuyển trạng thái từ người dùng: `HIDE_WIDGET` / `SHOW_WIDGET` hoặc `DISABLE_SENSOR` / `ENABLE_SENSOR`.
 
 **Xử lý (Processing):**
-1. **Nếu là thao tác `Hide` / `Show`:** Chỉ cập nhật cờ `is_hidden` trong cấu hình hiển thị UI trên Cloud; tuyệt đối không gửi lệnh ngắt ADC xuống bo mạch; luồng thu nhận dữ liệu và bộ kiểm tra ngưỡng cảnh báo vẫn giữ nguyên hoạt động.
+1. **Nếu là thao tác `Hide` / `Show`:** `svc-pond-config` chỉ cập nhật cờ `is_hidden`; tuyệt đối không phát sự kiện đổi mặt nạ ADC; luồng thu nhận dữ liệu và bộ so ngưỡng cảnh báo tại `svc-iot-device` vẫn giữ nguyên hoạt động.
 2. **Nếu là thao tác `Disable` / `Enable`:**
-   - Cập nhật trạng thái mong muốn của kênh và phát bản tin lệnh cấu hình MQTT QoS 1 tới ESP32 của bo mạch.
+   - `svc-pond-config` cập nhật `is_sampling_enabled` và phát sự kiện `SensorMaskChanged` qua Outbox.
+   - `svc-iot-device` nhận sự kiện, ngừng so ngưỡng cho kênh đó và gửi lệnh `SET_MASK` qua MQTT QoS 1 tới ESP32.
    - ESP32 chuyển lệnh qua UART/SPI xuống STM32 để cập nhật thanh ghi mặt nạ lấy mẫu (ADC channel sampling mask), dừng đọc kênh bị `Disable` và phản hồi bản tin xác nhận (`ACK`) lên Cloud.
-   - Trên Cloud, tạm dừng bộ kiểm tra cảnh báo vượt ngưỡng cho kênh đã bị `Disable` để triệt tiêu cảnh báo giả.
 
 **Đầu ra (Outputs):**
 - Trạng thái hiển thị thẻ và trạng thái lấy mẫu phần cứng (`Đang đo` / `Đang ẩn thẻ - vẫn đo ngầm` / `Đã tắt lấy mẫu phần cứng`) được phản ánh rõ ràng trên giao diện cấu hình ao.
 
 **Xử lý lỗi (Error Handling):**
 - Bo mạch đang ngoại tuyến khi người dùng bấm `Disable`: Hệ thống chuyển kênh sang trạng thái `Chờ đồng bộ lệnh (Pending Sync)`, tạm tắt cảnh báo giả trên Cloud ngay lập tức và tự động đẩy lệnh xuống bo mạch ngay khi thiết bị kết nối lại.
-- Người dùng cố tình `Disable` kênh cảm biến bắt buộc đang được gắn làm điều kiện khóa an toàn cho chế độ Cho ăn thích ứng (như pH hoặc Nhiệt độ): Hệ thống hiển thị hộp thoại cảnh báo tác động rõ ràng và yêu cầu xác nhận hoặc chuyển chế độ cho ăn phù hợp trước khi áp dụng.
+- Người dùng `Disable` kênh `TEMP` hoặc `PH` (hai kênh tham gia bảng chân trị cho ăn): Hệ thống hiển thị hộp thoại nêu rõ "Cổng an toàn cho ăn sẽ chuyển sang hồ sơ `NO_TEMP`/`NO_PH` và **không còn kiểm tra** nhiệt độ/pH trước khi xả". Chỉ khi người dùng xác nhận, kênh mới bị `Disable` và `svc-feeding-vision` tính lại mặt nạ minterm (`FR-FEED-002`); thao tác này được ghi nhật ký kiểm toán (`SAFETY_PROFILE_CHANGED`). Nếu hủy, kênh giữ nguyên trạng thái.
 
 **Tiêu chí nghiệm thu (Acceptance Criteria):**
 - [ ] Khi một cảm biến ở trạng thái `Hide`, thẻ biến mất khỏi dashboard chính nhưng dữ liệu mới vẫn tiếp tục ghi vào biểu đồ lịch sử và cảnh báo vượt ngưỡng vẫn kích hoạt bình thường.
@@ -572,7 +576,7 @@ flowchart LR
 
 **Xử lý (Processing):**
 1. Kiểm tra ràng buộc logic miền giá trị vật lý (ví dụ: `0 <= pH_min < pH_max <= 14`, `temp_min < temp_max`).
-2. Lưu cấu hình ngưỡng riêng biệt cho từng `pond_id` và áp dụng ngay cho luồng đánh giá cảnh báo thời gian thực cũng như thông số đầu vào của bảng chân trị khóa an toàn cho ăn.
+2. `svc-pond-config` lưu cấu hình ngưỡng riêng biệt cho từng `pond_id` (đây là nơi **sở hữu** cấu hình ngưỡng) và phát sự kiện `ThresholdUpdated`. `svc-iot-device` (nơi **so** ngưỡng) và `svc-feeding-vision` (nơi dùng ngưỡng nhiệt độ/pH cho bảng chân trị) cập nhật bản sao cục bộ của mình từ sự kiện này.
 
 **Đầu ra (Outputs):**
 - Cấu hình ngưỡng cảnh báo có hiệu lực tức thời mà không cần khởi động lại thiết bị nhúng.
@@ -599,10 +603,10 @@ flowchart LR
 | **Trạng thái** | Proposed |
 
 **Đầu vào (Inputs):**
-- Bản ghi dữ liệu cảm biến từ MQTT Broker lưu vào Supabase và bộ lọc khoảng thời gian xem lịch sử của người dùng (1 giờ, 24 giờ, 7 ngày, 30 ngày hoặc khoảng tùy chọn).
+- Bản ghi dữ liệu cảm biến do `svc-iot-device` nhận từ MQTT Broker và lưu vào `iot_device_schema`, cùng bộ lọc khoảng thời gian xem lịch sử của người dùng (1 giờ, 24 giờ, 7 ngày, 30 ngày hoặc khoảng tùy chọn).
 
 **Xử lý (Processing):**
-1. Đẩy bản ghi mới nhất qua kênh WebSocket (Supabase Realtime) lên các thẻ cảm biến đang hiển thị trên trình duyệt.
+1. `svc-iot-device` đẩy bản ghi mới nhất qua kết nối WebSocket `/ws/v1/ponds/{pondId}/live` (được `api-gateway` proxy, kiểm JWT và quyền sở hữu ao khi mở kết nối) lên các thẻ cảm biến đang hiển thị trên trình duyệt.
 2. Cập nhật huy hiệu trạng thái kết nối thiết bị (`Online` / `Offline` kèm thời điểm nhận bản tin cuối cùng).
 3. Truy vấn chuỗi dữ liệu lịch sử (đã gộp cả dữ liệu trực tuyến lẫn dữ liệu đồng bộ bù từ bộ đệm Flash) để dựng biểu đồ đường tương tác.
 
@@ -629,10 +633,15 @@ flowchart LR
 | **Trạng thái** | Proposed |
 
 **Đầu vào (Inputs):**
-- Dữ liệu telemetry mới, sự kiện cảnh báo xu hướng từ mô-đun ML, hoặc sự kiện quá hạn heartbeat của thiết bị; cấu hình ngưỡng và kênh nhận thông báo của chủ ao.
+- Ba loại sự kiện trên `event-bus`: `ThresholdBreached` và `DeviceOffline` do `svc-iot-device` phát, `WaterTrendWarning` do `svc-ai-rag` phát; cùng cấu hình kênh nhận thông báo của chủ ao.
 
-**Xử lý (Processing):**
-1. Đối chiếu giá trị đo của các kênh đang `Enabled` với ngưỡng `[min, max]` đã cài đặt (kể cả các kênh đang ở chế độ `Hide`).
+**Phân công trách nhiệm (một chủ duy nhất cho mỗi việc):**
+- `svc-pond-config` **lưu** ngưỡng `[min, max]` và độ trễ chống dao động.
+- `svc-iot-device` **so** giá trị đo của các kênh đang `Enabled` với ngưỡng (kể cả kênh đang `Hide`), áp dụng độ trễ chống dao động, rồi phát `ThresholdBreached` khi vượt và `ThresholdRecovered` khi trở lại bình thường.
+- `svc-notification` **chỉ gửi tin**, không tự so ngưỡng.
+
+**Xử lý (Processing) tại `svc-notification`:**
+1. Tiếp nhận sự kiện cảnh báo (xử lý lũy đẳng theo `event_id`).
 2. Áp dụng cơ chế chống bão thông báo (cooldown/deduplication) để không gửi lặp hàng trăm tin nhắn liên tục cho cùng một sự cố chưa khắc phục.
 3. Ghi bản ghi sự kiện vào lịch sử cảnh báo và kích hoạt gửi đồng thời qua các kênh đã đăng ký (Web Notification, Email, Messaging).
 
@@ -690,7 +699,7 @@ flowchart LR
 
 **Đầu vào (Inputs):**
 - Câu hỏi ngôn ngữ tự nhiên của người nuôi và mã ao nuôi đang chọn (`pond_id`).
-- Bản ghi telemetry mới nhất, danh sách kênh đang bật/tắt, trạng thái các rơ-le của ao đó và kho vector SOP trên Supabase `pgvector`.
+- Bản ghi telemetry mới nhất, danh sách kênh đang bật/tắt, trạng thái các rơ-le của ao đó và kho vector SOP trong `ai_rag_schema` (`pgvector`).
 
 **Xử lý (Processing):**
 1. Dịch vụ `svc-ai-rag` gọi API nội bộ sang `svc-iot-device` và `svc-pond-config` (có cơ chế Circuit Breaker & bản sao đệm sự kiện gần nhất, tuyệt đối không truy vấn SQL trực tiếp sang schema của dịch vụ khác) để trích xuất bức tranh trạng thái hiện thời của ao (giá trị pH, nhiệt độ, TDS, mực nước hiện tại, cảnh báo đang mở, trạng thái máy bơm/sục khí).
@@ -705,7 +714,7 @@ flowchart LR
 - Ao đang mất kết nối thiết bị: Chatbot ghi chú rõ đang phân tích dựa trên bản ghi đo gần nhất tại thời điểm trước khi rớt mạng.
 
 **Tiêu chí nghiệm thu (Acceptance Criteria):**
-- [ ] Trong 100% phiên hỏi đáp khi đã chọn ao, prompt ngữ cảnh của hệ thống có chứa chính xác các giá trị cảm biến mới nhất của ao đó mà người dùng không cần gõ tay lại số liệu.
+- [ ] Trong bộ 20 câu hỏi kiểm thử khi đã chọn ao, log prompt của cả 20 phiên đều chứa đúng giá trị cảm biến mới nhất của ao đó mà người dùng không cần gõ tay lại số liệu.
 - [ ] Câu trả lời hiển thị kèm trích dẫn tài liệu hướng dẫn chuẩn (SOP/Reference Manual) từ cơ sở dữ liệu vector.
 
 ---
@@ -746,28 +755,46 @@ flowchart LR
 | Thuộc tính | Giá trị |
 |------------|---------|
 | **Mã yêu cầu** | FR-FEED-002 |
-| **Mô tả** | Trước khi xả thức ăn, hệ thống phải đánh giá đồng thời các điều kiện an toàn gồm nhiệt độ nước, độ pH, trạng thái hoạt động gần đây của máy bơm, khung giờ cùng thời gian nghỉ bắt buộc và hạn mức tích lũy hằng ngày thông qua mô-đun cổng an toàn được tổng hợp và kiểm chứng tự động từ bảng chân trị vét cạn theo kiến trúc Bộ giải mã và Cổng HOẶC (Decoder and OR-gate architecture). |
+| **Mô tả** | Trước **mọi** lệnh xả thức ăn — chu trình thích ứng, lệnh tay thường (`FR-DEV-001`) và lệnh hẹn giờ — hệ thống phải đánh giá đồng thời các điều kiện an toàn gồm nhiệt độ nước, độ pH, trạng thái hoạt động gần đây của máy bơm, khung giờ cùng thời gian nghỉ bắt buộc và hạn mức tích lũy hằng ngày thông qua mô-đun cổng an toàn được tổng hợp và kiểm chứng tự động từ bảng chân trị vét cạn theo kiến trúc Bộ giải mã và Cổng HOẶC (Decoder and OR-gate architecture). Ngoại lệ duy nhất là lệnh Cho ăn khẩn cấp (`FR-FEED-006`). Cổng này chạy ở hai nơi với cùng một bảng chân trị: trong `svc-feeding-vision` (trên cloud) và trên STM32 (`FR-DEV-004`, dùng khi lệnh tới bo mạch và khi bo mạch tự chạy lịch hẹn giờ lúc mất mạng). |
 | **Độ ưu tiên** | Must (P1 - Critical) |
 | **Nguồn gốc** | Đề cương Mục 3.2.b, 3.2.e (Safety interlock & quota check via truth table – Decoder & OR gate) – Liên kết BO-03 |
 | **Trạng thái** | Proposed |
 
 **Đầu vào (Inputs):**
-- Vector 5 biến nhị phân trạng thái $(X_4, X_3, X_2, X_1, X_0)$ gồm: `TEMP_OK`, `PH_OK`, `PUMP_QUIET`, `WINDOW_COOLDOWN_OK`, `QUOTA_OK`.
+- Vector 5 biến nhị phân trạng thái $(X_4, X_3, X_2, X_1, X_0)$ gồm: `TEMP_OK` (trọng số 16), `PH_OK` (8), `PUMP_QUIET` (4), `WINDOW_COOLDOWN_OK` (2), `QUOTA_OK` (1).
+- **Hồ sơ an toàn** của ao, quyết định tập minterm được phép $\mathcal{M}_{\text{allow}}$ (bảng dưới).
+
+**Hồ sơ an toàn và tập minterm được phép:**
+
+Mỗi biến trong một hồ sơ là **bắt buộc** (phải bằng `1`) hoặc **không quan tâm** (bằng `0` hay `1` đều được). Tập được phép gồm mọi minterm có tất cả biến bắt buộc bằng `1`. Ba biến `PUMP_QUIET`, `WINDOW_COOLDOWN_OK`, `QUOTA_OK` **luôn bắt buộc** (`CON-ARCH-002`); chỉ `TEMP_OK` và `PH_OK` được "không quan tâm", và chỉ khi ao không lắp cảm biến tương ứng.
+
+| Hồ sơ | Khi nào dùng | Biến "không quan tâm" | $\mathcal{M}_{\text{allow}}$ | Mặt nạ 32 bit |
+|-------|--------------|-----------------------|-------------------------------|---------------|
+| `FULL` | Có cả cảm biến nhiệt độ và pH (ao RAS, ao thương phẩm, bể ươm) | – | $\{m_{31}\}$ | `0x80000000` |
+| `NO_TEMP` | Không lắp cảm biến nhiệt độ (ví dụ bể cảnh trong phòng có máy sưởi) | `TEMP_OK` | $\{m_{15}, m_{31}\}$ | `0x80008000` |
+| `NO_PH` | Không lắp cảm biến pH | `PH_OK` | $\{m_{23}, m_{31}\}$ | `0x80800000` |
+| `NO_TEMP_NO_PH` | Không lắp cả hai | `TEMP_OK`, `PH_OK` | $\{m_{7}, m_{15}, m_{23}, m_{31}\}$ | `0x80808080` |
+
+Ví dụ hồ sơ `NO_TEMP`: $m_{15} = 01111_2$ (nhiệt độ "không đạt" vì không có cảm biến, 4 điều kiện còn lại đạt) và $m_{31} = 11111_2$ đều cho phép, nên $F_{\text{safe}} = m_{15} + m_{31} = PH\_OK \cdot PUMP\_QUIET \cdot WINDOW\_COOLDOWN\_OK \cdot QUOTA\_OK$: biến nhiệt độ được loại khỏi hàm đúng như mong muốn.
 
 **Xử lý (Processing):**
-1. Chuẩn hóa các phép đo hiện thời và trạng thái hệ thống thành vector nhị phân 5-bit (tương ứng $2^5 = 32$ tổ hợp đầu vào của bảng chân trị).
-2. Giải mã vector đầu vào qua khối logic tương đương **Bộ giải mã 5-sang-32 (5-to-32 Decoder)** để kích hoạt duy nhất một đường minterm $m_k$ ($k \in \{0..31\}$) và tổng hợp đầu ra cho phép $F_{\text{safe}}$ qua **Cổng OR** trên tập minterm được phép.
-3. Nếu $F_{\text{safe}} = 0$, chặn tuyệt đối lệnh kích hoạt rơ-le máy cho ăn và ghi rõ mã tổ hợp minterm cùng nguyên nhân chặn vào nhật ký phiên cho ăn.
+1. Xác định hồ sơ an toàn từ trạng thái kênh: kênh `TEMP`/`PH` đang `Disable` (đã được người dùng xác nhận theo `FR-POND-003`) thì biến tương ứng là "không quan tâm". `svc-feeding-vision` tính lại mặt nạ mỗi khi nhận `SensorMaskChanged`, lưu vào `FEEDING_PROFILES` và đồng bộ xuống STM32 qua lệnh `SET_SAFETY_PARAMS`.
+2. Chuẩn hóa các phép đo hiện thời và trạng thái hệ thống thành vector nhị phân 5-bit (tương ứng $2^5 = 32$ tổ hợp đầu vào của bảng chân trị).
+3. Giải mã vector đầu vào qua khối logic tương đương **Bộ giải mã 5-sang-32 (5-to-32 Decoder)** để kích hoạt duy nhất một đường minterm $m_k$ ($k \in \{0..31\}$) và tổng hợp đầu ra cho phép $F_{\text{safe}}$ qua **Cổng OR** trên tập minterm được phép của hồ sơ hiện hành (trong phần mềm: tra bit $k$ của mặt nạ).
+4. Nếu $F_{\text{safe}} = 0$, chặn tuyệt đối lệnh kích hoạt rơ-le máy cho ăn và ghi rõ mã tổ hợp minterm, hồ sơ an toàn và nguyên nhân chặn vào nhật ký phiên cho ăn.
 
 **Đầu ra (Outputs):**
 - Tín hiệu quyết định cổng an toàn `ALLOW (1)` để chuyển sang bước đánh giá thị giác hoặc `BLOCK (0)` kèm mã nguyên nhân chi tiết trên dashboard.
 
 **Xử lý lỗi (Error Handling):**
-- Dữ liệu cảm biến pH hoặc Nhiệt độ quá cũ (stale telemetry do đứt kết nối vượt ngưỡng an toàn): Gán mặc định biến an toàn tương ứng về `0` (*fail-safe closed*) để ngăn xả thức ăn mù khi không rõ chất lượng nước.
+- Dữ liệu cảm biến pH hoặc Nhiệt độ quá cũ (stale telemetry do đứt kết nối vượt ngưỡng an toàn) trong khi kênh đang bật: biến đó là **bắt buộc** nên được gán `0` (*fail-safe closed*) và lệnh bị chặn. Không bao giờ tự chuyển sang hồ sơ "không quan tâm" chỉ vì mất dữ liệu.
+- Mặt nạ nhận được có bit nằm ngoài `0x80808080` (vi phạm `CON-ARCH-002`): từ chối mặt nạ đó, giữ mặt nạ cũ và báo lỗi cấu hình.
 
 **Tiêu chí nghiệm thu (Acceptance Criteria):**
-- [ ] Bộ kiểm thử đơn vị tự động quét vét cạn toàn bộ 100% các dòng tổ hợp của bảng chân trị ($32/32$ trường hợp) và xác nhận kết quả đầu ra khớp tuyệt đối với đặc tả thiết kế, không có bất kỳ nhánh bỏ sót nào.
-- [ ] Khi bất kỳ một điều kiện nào vi phạm (ví dụ máy bơm vừa chạy làm động mặt nước, pH vượt ngưỡng, hoặc đã hết hạn mức ngày), máy cho ăn bị khóa 100%.
+- [ ] Bộ kiểm thử đơn vị quét đủ $4 \times 32 = 128$ dòng (4 hồ sơ × 32 tổ hợp). Kết quả mong đợi của từng dòng được sinh độc lập từ luật "mọi biến bắt buộc bằng 1", không chép từ mã cần kiểm. Cùng bộ vector chạy trên cả bản cài đặt cloud (Python) và bản cài đặt firmware (C, chạy test trên máy tính).
+- [ ] Ở hồ sơ `NO_TEMP`, tổ hợp $m_{15}$ cho phép xả; ở hồ sơ `FULL`, cùng tổ hợp đó bị chặn.
+- [ ] Mọi mặt nạ có bit ngoài `0x80808080` bị cả cloud lẫn STM32 từ chối.
+- [ ] Trong mọi ca kiểm thử vi phạm một điều kiện (máy bơm vừa chạy, pH vượt ngưỡng, hết hạn mức ngày...), không có xung nào được phát, kể cả khi lệnh đến từ nút tay hoặc lịch hẹn giờ.
 
 ---
 
@@ -786,7 +813,7 @@ flowchart LR
 
 **Xử lý (Processing):**
 1. **Đánh giá phản xạ đói sơ bộ:** Mô hình thị giác trên máy chủ AI theo dõi chuyển động đàn cá qua cửa sổ thời gian quan sát để tính chỉ số mật độ tụ đàn (schooling density) và hoạt động mặt nước. Nếu chưa đạt ngưỡng tụ đàn, hoãn chu trình cho ăn.
-2. **Phát lệnh mồi thử vi lượng (`Micro-bait`):** Nếu đàn cá có dấu hiệu tụ tập, gửi lệnh MQTT kích hoạt rơ-le máy cho ăn trong một xung cực ngắn để thả vài viên mồi thử.
+2. **Phát lệnh mồi thử vi lượng (`Micro-bait`):** Nếu đàn cá có dấu hiệu tụ tập, `svc-feeding-vision` phát sự kiện `FeedPulseRequested {source: ADAPTIVE, pulse_ms: micro_bait_pulse_ms}`; `svc-iot-device` chuyển thành lệnh MQTT xuống bo mạch và trả kết quả qua sự kiện `FeedPulseResult`.
 3. **Quan sát xác thực:** Phân tích phản ứng mặt nước và tốc độ biến mất của viên mồi thử trong cửa sổ xác nhận ngắn:
    - Nếu cá lao tới đớp và tiêu thụ mồi nhanh chóng -> Xác nhận cá thực sự đói (`APPETITE_CONFIRMED`) -> Chuyển sang `FR-FEED-004`.
    - Nếu cá bỏ qua mồi thử, viên cám trôi nổi không được ăn -> Hủy ngay chu trình cho ăn (`CYCLE_ABORTED`) để bảo vệ độ sạch của nước.
@@ -817,7 +844,7 @@ flowchart LR
 - Trạng thái `APPETITE_CONFIRMED` từ `FR-FEED-003`, luồng khung hình vùng cho ăn liên tục sau mỗi xung xả và hạn mức khẩu phần còn lại của bữa/ngày.
 
 **Xử lý (Processing):**
-1. Phát lệnh kích hoạt máy cho ăn theo từng xung định lượng ngắn, mỗi xung cách nhau một khoảng nghỉ ngắn để cá tiêu thụ viên thức ăn.
+1. Phát lệnh kích hoạt máy cho ăn theo từng xung định lượng ngắn (mỗi xung là một sự kiện `FeedPulseRequested` gửi qua `svc-iot-device`), mỗi xung cách nhau một khoảng nghỉ ngắn để cá tiêu thụ viên thức ăn. Nếu `FeedPulseResult` báo bo mạch từ chối (`REJECTED_LOCAL`, xem `FR-DEV-004`), dừng bữa ăn và ghi lý do.
 2. Sau mỗi xung, mô hình phát hiện đối tượng đánh giá đồng thời: (a) mật độ đàn cá còn duy trì tại vùng ăn và (b) số lượng/tỷ lệ viên thức ăn dư (residual pellets) còn nổi tích tụ trên mặt nước, đồng thời kiểm tra lại điều kiện an toàn và hạn mức tích lũy.
 3. Ngắt chu trình cho ăn ngay lập tức (`EARLY_SATIATION_SHUTOFF`) khi xảy ra bất kỳ điều kiện nào sau đây: đàn cá tản ra dưới ngưỡng duy trì, số viên thức ăn dư vượt ngưỡng cho phép, chạm hạn mức bữa/ngày, hoặc người dùng bấm dừng khẩn cấp.
 4. Cộng lượng thức ăn thực tế đã xả vào tổng tiêu thụ trong ngày $Q_{\text{used}}$ và kích hoạt bộ đếm thời gian nghỉ bắt buộc (`cooldown`).
@@ -864,6 +891,42 @@ flowchart LR
 
 ---
 
+#### FR-FEED-006: Cho Ăn Khẩn Cấp Có Xác Nhận Hai Bước và Ghi Nhật Ký Kiểm Toán (`Emergency Feed Override`)
+
+| Thuộc tính | Giá trị |
+|------------|---------|
+| **Mã yêu cầu** | FR-FEED-006 |
+| **Mô tả** | Hệ thống phải cho phép chủ ao ra lệnh xả thức ăn ngay lập tức trong tình huống khẩn cấp (ví dụ lỡ bữa do mất điện kéo dài, cần cho ăn thức ăn trộn thuốc theo chỉ định), **vượt qua** bảng chân trị và hạn mức ngày, với điều kiện bắt buộc xác nhận hai bước và ghi nhật ký kiểm toán. Đây là đường duy nhất được phép bỏ qua cổng an toàn của `FR-FEED-002`. |
+| **Độ ưu tiên** | Must (P1 - Critical) |
+| **Nguồn gốc** | Quyết định của nhóm tại bản v1.3 (nhu cầu vận hành thực tế) – Liên kết BO-03 |
+| **Trạng thái** | Proposed |
+
+**Đầu vào (Inputs):**
+- `pond_id`, số xung yêu cầu (`1` đến `emergency_max_pulses`, mặc định tối đa `10`), lý do bắt buộc chọn (`THUỐC/VITAMIN`, `LỠ BỮA DO SỰ CỐ`, `KHÁC` kèm ghi chú tối thiểu 10 ký tự) và mật khẩu nhập lại ở bước xác nhận thứ hai.
+
+**Xử lý (Processing):**
+1. Nút **Cho ăn khẩn cấp** đặt tách riêng trên `UI-006`, màu đỏ, không nằm cạnh nút xả thường. Bấm nút mở hộp thoại bước 1, hiển thị rõ điều kiện nào đang không an toàn (ví dụ "pH 9,1 vượt ngưỡng 8,5", "đã dùng 105% hạn mức ngày").
+2. Bước 2: người dùng chọn lý do, nhập số xung và nhập lại mật khẩu. `svc-identity` xác thực lại và cấp token `step_up` có hạn 2 phút.
+3. `svc-feeding-vision` kiểm token `step_up` và quyền chủ ao, dừng chu trình thích ứng đang chạy (nếu có), ghi phiên `EMERGENCY` vào `feeding_sessions` rồi phát `FeedPulseRequested {source: EMERGENCY, count}` cho `svc-iot-device`.
+4. Phát sự kiện `SensitiveActionPerformed` để `svc-identity` ghi nhật ký kiểm toán: người thực hiện, thời điểm, lý do, mã minterm tại thời điểm bấm, số xung yêu cầu và số xung thực xả (theo ACK).
+5. Lượng xả vẫn được **cộng vào** $Q_{\text{used}}$ (dashboard hiển thị phần vượt hạn mức bằng màu đỏ) và kích hoạt thời gian nghỉ bắt buộc cho chu trình tự động tiếp theo.
+6. Giới hạn phần cứng không được bỏ qua: mỗi xung vẫn bị `hardware pulse timeout` và số xung mỗi lệnh không vượt `emergency_max_pulses` (STM32 kiểm lại, xem `FR-DEV-004`).
+7. `svc-notification` gửi thông báo xác nhận cho chủ ao ("Đã cho ăn khẩn cấp X xung lúc HH:MM, lý do ...").
+
+**Đầu ra (Outputs):**
+- Lệnh xả được thực thi trên bo mạch, bản ghi kiểm toán đầy đủ và thông báo xác nhận cho chủ ao.
+
+**Xử lý lỗi (Error Handling):**
+- Thiết bị đang ngoại tuyến: Không xếp hàng lệnh khẩn cấp (vì nếu xả trễ có thể không còn phù hợp); báo "Thiết bị đang ngoại tuyến, lệnh khẩn cấp chưa được gửi".
+- Nhập sai mật khẩu ở bước 2 hoặc token `step_up` hết hạn: Hủy lệnh, không phát xung nào.
+
+**Tiêu chí nghiệm thu (Acceptance Criteria):**
+- [ ] Khi pH mô phỏng nằm ngoài ngưỡng (cổng an toàn đang chặn), lệnh khẩn cấp đã xác nhận đủ hai bước vẫn xả đúng số xung yêu cầu.
+- [ ] Mỗi lệnh khẩn cấp có đúng 1 bản ghi kiểm toán đủ các trường; hủy ở bước 1 hoặc bước 2 thì không có xung nào được phát.
+- [ ] Tài khoản không phải chủ ao (hoặc vai trò khác `Customer`) gọi API cho ăn khẩn cấp bị từ chối `403`.
+
+---
+
 ### 3.2.5 Phân Hệ Tự Động Hóa Thiết Bị, Đồng Bộ Ngoại Tuyến & Quản Lý Firmware OTA
 
 #### FR-DEV-001: Điều Khiển Cơ Cấu Chấp Hành Thủ Công và Theo Bộ Hẹn Giờ Tự Động
@@ -871,27 +934,32 @@ flowchart LR
 | Thuộc tính | Giá trị |
 |------------|---------|
 | **Mã yêu cầu** | FR-DEV-001 |
-| **Mô tả** | Hệ thống phải cho phép người nuôi điều khiển bật/tắt máy bơm nước, máy sục khí và máy cho ăn tự động theo chế độ thủ công hoặc thông qua các bộ hẹn giờ tự động, đồng thời hiển thị chính xác trạng thái vận hành thực tế theo thời gian thực trên giao diện. |
+| **Mô tả** | Hệ thống phải cho phép người nuôi điều khiển máy bơm nước, máy sục khí và máy cho ăn theo chế độ thủ công hoặc theo bộ hẹn giờ, đồng thời hiển thị chính xác trạng thái vận hành thực tế trên giao diện. Riêng máy cho ăn, **mọi lệnh tay và lệnh hẹn giờ đều phải đi qua cổng an toàn bảng chân trị và được trừ vào hạn mức ngày** (`FR-FEED-002`); muốn bỏ qua cổng an toàn chỉ có đường Cho ăn khẩn cấp (`FR-FEED-006`). |
 | **Độ ưu tiên** | Must (P1 - Critical) |
 | **Nguồn gốc** | Đề cương Mục 3.2.a, 3.2.c (Device automation) – Liên kết BO-01, BO-03 |
 | **Trạng thái** | Proposed |
 
 **Đầu vào (Inputs):**
-- Thao tác gạt công tắc Bật/Tắt thủ công hoặc biểu mẫu lịch hẹn giờ (giờ bật, thời lượng chạy, các ngày lặp lại trong tuần) cho từng rơ-le (`PUMP`, `AERATOR`, `FEEDER`).
+- Bơm và sục khí: thao tác gạt công tắc Bật/Tắt hoặc biểu mẫu lịch hẹn giờ (giờ bật, thời lượng chạy, các ngày lặp lại trong tuần).
+- Máy cho ăn: nút "Xả N xung" (không có công tắc bật liên tục) hoặc biểu mẫu lịch hẹn giờ cho ăn (giờ, số xung).
 
 **Xử lý (Processing):**
-1. Đối với lệnh thủ công: Gửi bản tin lệnh MQTT QoS 1 xuống node IoT; hiển thị trạng thái trung gian `Đang chuyển trạng thái...` cho đến khi STM32 đóng/cắt rơ-le và gửi bản tin xác nhận trạng thái thực tế (`ACK`) ngược về Cloud.
-2. Đối với lịch hẹn giờ: Đồng bộ bảng lịch hẹn giờ xuống bộ nhớ của node IoT để thiết bị vẫn tự động bật/tắt sục khí hoặc bơm đúng giờ ngay cả khi mất kết nối Internet tạm thời.
+1. **Lệnh tay cho bơm và sục khí:** `svc-iot-device` gửi bản tin lệnh MQTT QoS 1 xuống node IoT; giao diện hiển thị trạng thái trung gian `Đang chuyển trạng thái...` cho đến khi STM32 đóng/cắt rơ-le và gửi `ACK` về Cloud.
+2. **Lịch hẹn giờ cho bơm và sục khí:** Đồng bộ bảng lịch hẹn giờ xuống bộ nhớ của node IoT để thiết bị vẫn tự động bật/tắt đúng giờ ngay cả khi mất kết nối Internet tạm thời.
+3. **Lệnh tay cho máy cho ăn:** Yêu cầu đi tới `svc-feeding-vision` (không đi thẳng tới `svc-iot-device`). Service chạy cổng bảng chân trị (`FR-FEED-002`) và kiểm hạn mức còn lại; nếu `ALLOW` thì phát `FeedPulseRequested {source: MANUAL}` và cộng lượng xả vào $Q_{\text{used}}$; nếu `BLOCK` thì trả về mã minterm và lý do để hiển thị (ví dụ "Máy bơm vừa tắt 40 giây, cần chờ thêm 80 giây").
+4. **Lịch hẹn giờ cho máy cho ăn:** Lịch do `svc-feeding-vision` lưu và kích hoạt; đến giờ, service chạy cổng bảng chân trị như bước 3 với `source: TIMER` (bỏ qua bước camera). Một bản sao lịch được đồng bộ xuống bo mạch; bo mạch **chỉ** tự chạy bản sao này khi đang mất mạng và **chỉ** khi khóa an toàn cục bộ trên STM32 cho phép (`FR-DEV-004`). Các xung xả lúc mất mạng được ghi vào Flash và đồng bộ bù để trừ hạn mức.
 
 **Đầu ra (Outputs):**
-- Rơ-le vật lý đóng/cắt đúng lệnh, giao diện cập nhật trạng thái thực tế (`Đang chạy` / `Đang dừng`) và ghi nhật ký vận hành thiết bị.
+- Rơ-le vật lý đóng/cắt đúng lệnh (hoặc lệnh máy cho ăn bị chặn kèm lý do), giao diện cập nhật trạng thái thực tế (`Đang chạy` / `Đang dừng`) và ghi nhật ký vận hành thiết bị.
 
 **Xử lý lỗi (Error Handling):**
 - Không nhận được `ACK` từ bo mạch sau khoảng timeout `3 giây`: Hoàn trả trạng thái hiển thị thực tế trên công tắc, thông báo `Thiết bị không phản hồi lệnh` để người nuôi không hiểu lầm thiết bị đã bật.
+- Bo mạch từ chối lệnh máy cho ăn (`REJECTED_LOCAL`) dù cloud đã cho phép, do số đo tại chỗ khác số đo trên cloud: hiển thị lý do từ bo mạch và không trừ hạn mức.
 
 **Tiêu chí nghiệm thu (Acceptance Criteria):**
-- [ ] Độ trễ từ lúc người dùng bấm công tắc trên web đến khi rơ-le phản hồi trạng thái mới lên màn hình đạt dưới 1 giây trong điều kiện mạng chuẩn.
-- [ ] Bộ hẹn giờ đã đồng bộ vẫn thực thi đúng lịch đóng/cắt rơ-le cục bộ khi rút cáp mạng/tắt WiFi thử nghiệm.
+- [ ] Độ trễ từ lúc người dùng bấm công tắc bơm/sục khí trên web đến khi rơ-le phản hồi trạng thái mới lên màn hình dưới 1 giây (P95 của 50 lần bấm) trong điều kiện mạng chuẩn.
+- [ ] Bộ hẹn giờ bơm/sục khí đã đồng bộ vẫn thực thi đúng lịch khi rút cáp mạng/tắt WiFi thử nghiệm.
+- [ ] Khi pH mô phỏng ngoài ngưỡng hoặc đã hết hạn mức ngày, cả nút "Xả N xung" lẫn lịch hẹn giờ cho ăn đều không phát xung nào và giao diện hiển thị đúng lý do chặn.
 
 ---
 
@@ -953,7 +1021,48 @@ flowchart LR
 
 **Tiêu chí nghiệm thu (Acceptance Criteria):**
 - [ ] Quản trị viên tải lên được bản firmware mới và người nuôi kích hoạt nâng cấp thành công từ xa ngay trên trình duyệt mà không cần cắm cáp nạp vật lý.
-- [ ] Khi giả lập tệp firmware sai mã băm hoặc lỗi khởi động, thiết bị tự động giữ nguyên / rollback về phiên bản ổn định cũ và tiếp tục vận hành bình thường 100%.
+- [ ] Trong 10 lần thử lỗi (5 lần gói sai mã băm, 5 lần ngắt điện giữa lúc nạp), cả 10 lần thiết bị đều giữ nguyên hoặc rollback về phiên bản ổn định cũ và tiếp tục gửi telemetry bình thường.
+
+---
+
+#### FR-DEV-004: Khóa An Toàn Cục Bộ Cho Máy Cho Ăn Trên STM32 (`Local Feeder Interlock`)
+
+| Thuộc tính | Giá trị |
+|------------|---------|
+| **Mã yêu cầu** | FR-DEV-004 |
+| **Mô tả** | Firmware STM32 phải tự kiểm tra mọi lệnh kích hoạt rơ-le máy cho ăn trước khi đóng rơ-le, độc lập với cloud, để lỗi phần mềm trên cloud, lệnh MQTT bị giao lặp (QoS 1), lệnh publish trái phép hoặc mất mạng không thể làm máy xả sai. Đây là lớp khóa thứ hai, sau cổng bảng chân trị trên cloud (`FR-FEED-002`). |
+| **Độ ưu tiên** | Must (P1 - Critical) |
+| **Nguồn gốc** | Đề cương Mục 3.2.b, 3.2.e (Safety interlock & quota check) – Liên kết BO-03, BO-04 |
+| **Trạng thái** | Proposed |
+
+**Đầu vào (Inputs):**
+- Lệnh máy cho ăn `{command_id, source, pulse_ms, count}` do ESP32 chuyển xuống qua UART/SPI.
+- Tham số an toàn do cloud đồng bộ và lưu trong Flash: mặt nạ minterm được phép `allowed_minterm_mask` (32 bit, cùng bảng với cloud), ngưỡng nhiệt độ/pH, khung giờ cho ăn và thời gian nghỉ, hạn mức xung trong ngày `daily_pulse_cap`, độ dài xung tối đa `max_pulse_ms`, số xung tối đa mỗi lệnh khẩn cấp `emergency_max_pulses`.
+- Số đo nhiệt độ/pH mới nhất tại chỗ, trạng thái rơ-le bơm, đồng hồ RTC và bộ đếm xung trong ngày (lưu Flash, tự đặt lại lúc `00:00`).
+
+**Xử lý (Processing):**
+1. **Chống lệnh lặp:** Nếu `command_id` nằm trong danh sách 32 lệnh gần nhất đã xử lý, trả `ACK {status: DUPLICATE}` và không đóng rơ-le.
+2. **Giới hạn độ dài xung:** Kẹp `pulse_ms` về tối đa `max_pulse_ms`; việc ngắt rơ-le do timer phần cứng thực hiện (`hardware pulse timeout`), không phụ thuộc vòng lặp phần mềm.
+3. **Cổng bảng chân trị cục bộ (khi `source` khác `EMERGENCY`):** Tính 5 biến từ dữ liệu tại chỗ: `TEMP_OK` và `PH_OK` từ mẫu ADC không cũ quá 60 giây, `PUMP_QUIET` từ trạng thái rơ-le bơm và thời điểm tắt bơm, `WINDOW_COOLDOWN_OK` từ RTC, `QUOTA_OK` từ bộ đếm xung trong ngày. Ghép thành chỉ số minterm $k$ (0–31) rồi tra bit $k$ của `allowed_minterm_mask`. Phép tra bit này chính là bộ giải mã 5-sang-32 nối cổng OR, cài bằng bảng tra 32 bit. Nếu bit bằng `0`, từ chối và trả `ACK {status: REJECTED_LOCAL, minterm: k}`.
+4. **Lệnh khẩn cấp (`source = EMERGENCY`):** Bỏ qua bước 3 nhưng vẫn áp dụng bước 1, bước 2 và giới hạn `count <= emergency_max_pulses`.
+5. Sau mỗi xung, tăng bộ đếm xung trong ngày, ghi vào Flash và trả `ACK {status: APPLIED, pulses_done}`.
+6. **Lịch hẹn giờ cho ăn lúc mất mạng:** Chỉ chạy khi bước 3 cho phép; kết quả (xả hay bị chặn, minterm) được ghi vào bộ đệm Flash để đồng bộ bù lên cloud.
+
+**Đầu ra (Outputs):**
+- Rơ-le máy cho ăn chỉ đóng khi lệnh qua được các bước kiểm tra; mỗi lệnh có `ACK` ghi rõ kết quả để cloud cập nhật hạn mức và nhật ký.
+
+**Xử lý lỗi (Error Handling):**
+- Bo mạch chưa từng nhận tham số an toàn (bo mới, Flash trống): Từ chối mọi lệnh không phải `EMERGENCY` (*fail-safe closed*).
+- Mẫu nhiệt độ/pH cũ quá 60 giây hoặc đầu dò báo lỗi: Biến tương ứng nhận giá trị `0`. Nếu biến đó là bắt buộc trong hồ sơ hiện hành thì lệnh bị chặn; nếu là "không quan tâm" (kênh đã `Disable` có xác nhận) thì giá trị của nó không ảnh hưởng kết quả.
+- Lệnh `SET_SAFETY_PARAMS` mang mặt nạ có bit ngoài `0x80808080`: Bỏ qua lệnh, giữ mặt nạ cũ và trả `ACK {status: REJECTED_LOCAL, detail: INVALID_MASK}`.
+- Mất thời gian RTC (ví dụ sau mất nguồn chưa đồng bộ lại NTP): `WINDOW_COOLDOWN_OK = 0` cho tới khi có giờ chuẩn.
+
+**Tiêu chí nghiệm thu (Acceptance Criteria):**
+- [ ] Publish thẳng một lệnh máy cho ăn vào MQTT (bỏ qua cloud) trong khi pH mô phỏng nằm ngoài ngưỡng: rơ-le không đóng và bo mạch trả `REJECTED_LOCAL`.
+- [ ] Gửi cùng một `command_id` hai lần: rơ-le chỉ đóng một xung.
+- [ ] Gửi `SET_SAFETY_PARAMS` với mặt nạ `0x80000001` (cho phép $m_0$, tức mọi điều kiện đều sai): bo mạch từ chối và giữ mặt nạ cũ.
+- [ ] Gửi lệnh `pulse_ms = 60000`: rơ-le tự ngắt sau `max_pulse_ms`.
+- [ ] Ngắt WiFi, để lịch hẹn giờ cho ăn đến giờ khi bộ đếm đã chạm `daily_pulse_cap`: không có xung nào; sau khi có mạng, cloud nhận được bản ghi "bị chặn" kèm minterm.
 
 ---
 
@@ -1189,7 +1298,8 @@ flowchart LR
 | **Mã yêu cầu** | NFR-PERF-003 |
 | **Mô tả** | Hệ thống đám mây phải xử lý ổn định kết nối đồng thời từ nhiều node IoT gửi dữ liệu liên tục và nhiều phiên người dùng truy cập trên các cổng vai trò mà không bị nghẽn hàng đợi thông điệp. |
 | **Chỉ số đo lường (Metric)** | Số node IoT kết nối đồng thời, thông lượng bản tin MQTT và số người dùng Web đồng thời. |
-| **Mục tiêu định lượng (Target)** | Hỗ trợ tối thiểu `500 node IoT` kết nối MQTT đồng thời (`>= 100 bản tin/giây`) và `200 người dùng Web` hoạt động đồng thời với tỷ lệ lỗi request `< 0.1%`. |
+| **Cách đo** | Nhóm chỉ có 2 bo mạch thật, nên tải được tạo bằng **bộ giả lập**: script Python (`paho-mqtt`) mở 500 kết nối MQTT, mỗi kết nối gửi 1 bản tin mỗi 5 giây; đồng thời chạy `k6` với 50 người dùng ảo gọi các API dashboard. Đo trong 15 phút trên cấu hình triển khai demo (1 máy chủ Docker Compose). |
+| **Mục tiêu định lượng (Target)** | `500 node giả lập` kết nối đồng thời (`>= 100 bản tin/giây`) không bị broker ngắt kết nối; `50 người dùng Web ảo` đồng thời với tỷ lệ lỗi request `< 1%`. Con số cho vận hành thật (hàng nghìn node) là mục tiêu thiết kế, ngoài phạm vi đo của đồ án. |
 | **Độ ưu tiên** | Should (P2) |
 
 #### NFR-PERF-004: Giới Hạn Sử Dụng Tài Nguyên Trên Vi Điều Khiển Nhúng
@@ -1220,7 +1330,7 @@ flowchart LR
 | Thuộc tính | Giá trị |
 |------------|---------|
 | **Mã yêu cầu** | NFR-SEC-002 |
-| **Mô tả** | Hệ thống phải áp dụng ranh giới phân quyền rõ ràng tách biệt Khách hàng, Quản trị viên và 4 bộ phận Nhân sự (Kho, Giao lắp, Bảo trì, CSKH) bằng chính sách Row-Level Security (RLS) trực tiếp trên cơ sở dữ liệu Supabase. |
+| **Mô tả** | Hệ thống phải áp dụng ranh giới phân quyền rõ ràng tách biệt Khách hàng, Quản trị viên và 4 bộ phận Nhân sự (Kho, Giao lắp, Bảo trì, CSKH). Phân quyền theo người dùng nằm trong **từng microservice**: kiểm `role` trong JWT và kiểm quyền sở hữu tài nguyên (ví dụ `owner_user_id = sub`) trước khi đọc/ghi. Ở tầng cơ sở dữ liệu, mỗi service kết nối bằng một DB role riêng chỉ được `GRANT` trên schema của mình, nên một service bị lỗi hoặc bị chiếm quyền cũng không đọc được dữ liệu của service khác. Trình duyệt không bao giờ kết nối trực tiếp tới cơ sở dữ liệu. |
 | **Phân loại** | Authorization (Phân quyền) |
 | **Độ ưu tiên** | Must (P1) |
 
@@ -1229,7 +1339,7 @@ flowchart LR
 | Thuộc tính | Giá trị |
 |------------|---------|
 | **Mã yêu cầu** | NFR-SEC-003 |
-| **Mô tả** | Hệ thống phải mã hóa 100% lưu lượng truyền thông qua mạng công cộng bằng giao thức TLS 1.2/1.3 (HTTPS, WSS, MQTTS), băm mật khẩu người dùng bằng thuật toán chuẩn (bcrypt/Argon2) và xác minh mã băm SHA-256 / chữ ký số cho mọi tệp nhị phân firmware OTA trước khi nạp. |
+| **Mô tả** | Hệ thống phải mã hóa 100% lưu lượng truyền thông qua mạng công cộng bằng giao thức TLS 1.2/1.3 (HTTPS, WSS, MQTTS), băm mật khẩu người dùng bằng Argon2id và xác minh mã băm SHA-256 / chữ ký số cho mọi tệp nhị phân firmware OTA trước khi nạp. |
 | **Phân loại** | Data Protection (Bảo vệ dữ liệu & Toàn vẹn firmware) |
 | **Độ ưu tiên** | Must (P1) |
 
@@ -1252,8 +1362,9 @@ flowchart LR
 |------------|---------|
 | **Mã yêu cầu** | NFR-REL-001 |
 | **Mô tả** | Nền tảng đám mây và dịch vụ thu thập dữ liệu phải duy trì hoạt động liên tục 24/7 với cơ chế sao lưu cơ sở dữ liệu định kỳ và khả năng phục hồi nhanh sau sự cố. |
-| **Chỉ số đo lường (Metric)** | Tỷ lệ thời gian hoạt động (Uptime Availability), Thời gian khôi phục mục tiêu (RTO) và Điểm khôi phục dữ liệu mục tiêu (RPO). |
-| **Mục tiêu định lượng (Target)** | Uptime `>= 99.5%`; `RTO <= 30 phút`; `RPO <= 5 phút` đối với dữ liệu giao dịch và `RPO = 0` đối với telemetry nằm trong dung lượng bộ đệm Flash cục bộ. |
+| **Chỉ số đo lường (Metric)** | Thời gian chạy liên tục không sự cố, Thời gian khôi phục (RTO) và Điểm khôi phục dữ liệu (RPO). |
+| **Cách đo** | Đồ án chỉ kéo dài 8 tuần nên không đo được uptime dài hạn (ví dụ `99.5%` theo tháng); chỉ số đó là mục tiêu thiết kế cho vận hành thật. Trong đồ án đo: (1) chạy liên tục 72 giờ ở Sprint 7–8 với probe gọi `/health/ready` mỗi 30 giây; (2) một lần diễn tập khôi phục: xóa schema thử nghiệm rồi khôi phục từ bản sao lưu `pg_dump`, bấm giờ. |
+| **Mục tiêu định lượng (Target)** | Trong 72 giờ chạy thử, không có lần nào dịch vụ cốt lõi (`svc-iot-device`, `api-gateway`) gián đoạn quá `5 phút`; `RTO <= 30 phút` trong buổi diễn tập; `RPO <= 24 giờ` đối với dữ liệu giao dịch (sao lưu `pg_dump` hằng ngày) và `RPO = 0` đối với telemetry nằm trong dung lượng bộ đệm Flash cục bộ. |
 | **Độ ưu tiên** | Must (P1) |
 
 #### NFR-REL-002: Bảo Toàn Dữ Liệu Cảm Biến Khi Mất Kết Nối Mạng
@@ -1261,9 +1372,10 @@ flowchart LR
 | Thuộc tính | Giá trị |
 |------------|---------|
 | **Mã yêu cầu** | NFR-REL-002 |
-| **Mô tả** | Bo mạch IoT phải ngăn chặn hoàn toàn việc thất thoát dữ liệu cảm biến trong các đợt mất kết nối WiFi gián đoạn thông qua bộ đệm Flash không bay hơi và đồng bộ chính xác 100% bản ghi khi mạng phục hồi. |
+| **Mô tả** | Bo mạch IoT không được làm mất bản ghi cảm biến nào trong các đợt mất kết nối WiFi nằm trong dung lượng thiết kế của bộ đệm Flash không bay hơi, và phải đồng bộ đủ các bản ghi đó khi mạng phục hồi. |
 | **Chỉ số đo lường (Metric)** | Dung lượng lưu đệm ngoại tuyến tối thiểu và tỷ lệ bảo toàn bản ghi sau đồng bộ bù. |
-| **Mục tiêu định lượng (Target)** | Lưu đệm ngoại tuyến tối thiểu `72 giờ` liên tục (ở chu kỳ lấy mẫu 60 giây cho 4 kênh) với tỷ lệ mất mát dữ liệu `0%` sau khi đồng bộ hoàn tất. |
+| **Cách đo** | Dung lượng 72 giờ được kiểm bằng hai cách: (1) tính toán: `72 h × 60 mẫu/h × 4 kênh = 17.280 bản ghi` × kích thước bản ghi nhị phân phải nhỏ hơn phân vùng đệm; (2) thử ghi nhanh: chạy firmware với chu kỳ lấy mẫu rút ngắn để ghi đủ 17.280 bản ghi rồi đồng bộ. Thêm hai lần mất mạng thật: 30 phút và 6 giờ. |
+| **Mục tiêu định lượng (Target)** | Bộ đệm chứa đủ `17.280` bản ghi (tương đương `72 giờ` ở chu kỳ 60 giây cho 4 kênh); số bản ghi bị mất sau đồng bộ bằng `0` trong cả ba phép thử. |
 | **Độ ưu tiên** | Must (P1) |
 
 #### NFR-REL-003: Phát Hiện Nhanh Trạng Thái Ngoại Tuyến và An Toàn Khôi Phục OTA
@@ -1271,9 +1383,9 @@ flowchart LR
 | Thuộc tính | Giá trị |
 |------------|---------|
 | **Mã yêu cầu** | NFR-REL-003 |
-| **Mô tả** | Hệ thống phải gắn cờ trạng thái ngoại tuyến nhanh chóng khi mất tín hiệu heartbeat từ thiết bị và đảm bảo khả năng tự động quay lui (rollback) an toàn tuyệt đối khi quá trình nạp firmware từ xa gặp sự cố. |
-| **Chỉ số đo lường (Metric)** | Thời gian phát hiện mất kết nối (Offline Detection Time) và tỷ lệ khôi phục thành công khi lỗi OTA. |
-| **Mục tiêu định lượng (Target)** | Phát hiện và cảnh báo `Offline` trong vòng `<= 90 giây` kể từ khi mất nguồn/mạng; tỷ lệ tự động rollback thành công về firmware cũ đạt `100%` khi tệp OTA lỗi hoặc mất nguồn giữa chừng. |
+| **Mô tả** | Hệ thống phải gắn cờ trạng thái ngoại tuyến nhanh chóng khi mất tín hiệu heartbeat từ thiết bị và tự động quay lui (rollback) về firmware cũ khi quá trình nạp firmware từ xa gặp sự cố. |
+| **Chỉ số đo lường (Metric)** | Thời gian phát hiện mất kết nối (Offline Detection Time) và số lần khôi phục thành công khi lỗi OTA. |
+| **Mục tiêu định lượng (Target)** | Trong 10 lần ngắt nguồn/mạng, cả 10 lần đều phát hiện và cảnh báo `Offline` trong vòng `<= 90 giây`; trong 10 lần OTA lỗi (5 lần gói sai mã băm, 5 lần ngắt điện giữa lúc nạp), cả 10 lần thiết bị đều rollback hoặc giữ nguyên firmware cũ và hoạt động lại. |
 | **Độ ưu tiên** | Must (P1) |
 
 #### NFR-REL-004: Cô Lập Lỗi Phân Tán (Fault Isolation), Ngắt Mạch Bảo Vệ (Circuit Breaker) và Tính Lũy Đẳng (Idempotency)
@@ -1283,7 +1395,7 @@ flowchart LR
 | **Mã yêu cầu** | NFR-REL-004 |
 | **Mô tả** | Các dịch vụ vi mô trong nền tảng phải được cô lập lỗi hoàn toàn (Bulkhead & Circuit Breaker) sao cho sự cố dừng hoặc quá tải tại một dịch vụ phụ trợ (như `svc-ai-rag` hoặc `svc-commerce-ops`) không làm gián đoạn luồng thu thập cảm biến và điều khiển rơ-le thời gian thực của `svc-iot-device`; đồng thời mọi bộ tiêu thụ sự kiện bất đồng bộ phải đảm bảo tính lũy đẳng (idempotent processing) kèm hàng đợi thư chết (Dead-Letter Queue - DLQ). |
 | **Chỉ số đo lường (Metric)** | Tỷ lệ duy trì thành công luồng IoT cốt lõi khi tắt thử dịch vụ khác; tỷ lệ bản ghi trùng lặp hoặc mất sự kiện trên Event Bus. |
-| **Mục tiêu định lượng (Target)** | Luồng Telemetry & Điều khiển Rơ-le duy trì `100%` hoạt động khi giả lập dừng `svc-ai-rag` hoặc `svc-commerce-ops`; Circuit Breaker ngắt kết nối lỗi trong `<= 2.0 giây`; `0%` bản ghi trùng lặp khi phát lại sự kiện. |
+| **Mục tiêu định lượng (Target)** | Trong 10 phút dừng hẳn container `svc-ai-rag` hoặc `svc-commerce-ops`: không có bản tin telemetry nào bị mất và mọi lệnh rơ-le gửi trong lúc đó đều nhận `ACK`; Circuit Breaker của `svc-ai-rag` chuyển sang trạng thái mở trong `<= 2.0 giây`; phát lại 1.000 sự kiện trùng `event_id` tạo ra `0` bản ghi trùng lặp. |
 | **Độ ưu tiên** | Must (P1) |
 
 ---
@@ -1329,7 +1441,7 @@ flowchart LR
 | Thuộc tính | Giá trị |
 |------------|---------|
 | **Mã yêu cầu** | NFR-MAINT-002 |
-| **Mô tả** | Mã nguồn Frontend phải tuân thủ kiểm tra kiểu tĩnh nghiêm ngặt (`TypeScript strict mode`), mã nguồn nhúng C/C++ tách biệt rõ lớp trình điều khiển phần cứng (HAL) và logic nghiệp vụ, còn mọi giao diện giữa 7 microservices phải được kiểm thử hợp đồng tự động (Contract Testing theo OpenAPI/AsyncAPI) kèm kiểm thử đơn vị. |
+| **Mô tả** | Mã nguồn Frontend phải tuân thủ kiểm tra kiểu tĩnh nghiêm ngặt (`TypeScript strict mode`), 5 service Spring Boot qua được Checkstyle (Google Java Style) và kiểm thử bằng JUnit 5 + Testcontainers (PostgreSQL, RabbitMQ thật trong Docker), mã nguồn nhúng C/C++ tách biệt rõ lớp trình điều khiển phần cứng (HAL) và logic nghiệp vụ, còn mọi giao diện giữa 7 microservices phải được kiểm thử hợp đồng tự động (Contract Testing theo OpenAPI/AsyncAPI) kèm kiểm thử đơn vị. Toàn bộ mã kiểm thử nằm ở **repo môn Kiểm chứng phần mềm** (repo OOSD không chứa test); độ bao phủ được đo trên repo đó. |
 | **Cách thức đo lường (Measure)** | Độ bao phủ kiểm thử đơn vị (Unit Test Coverage) và tỷ lệ khớp hợp đồng API/Event giữa các dịch vụ. |
 | **Mục tiêu định lượng (Target)** | Bao phủ kiểm thử `100%` bảng chân trị cổng an toàn cho ăn (`32/32` trạng thái), `100%` hợp đồng API/Event liên dịch vụ và `>= 80%` trên các dịch vụ xử lý nghiệp vụ cốt lõi. |
 | **Độ ưu tiên** | Should (P2) |
@@ -1340,8 +1452,8 @@ flowchart LR
 |------------|---------|
 | **Mã yêu cầu** | NFR-MAINT-003 |
 | **Mô tả** | Toàn bộ 7 microservices và `api-gateway` phải được đóng gói thành các Docker container phi trạng thái (stateless), cho phép xây dựng, nâng cấp hoặc khởi động lại độc lập từng dịch vụ; đồng thời mỗi dịch vụ bắt buộc cung cấp endpoint kiểm tra sức khỏe (`/health/live`, `/health/ready`) và ghi nhật ký JSON có gắn `X-Correlation-ID` theo chuẩn OpenTelemetry. |
-| **Cách thức đo lường (Measure)** | Khả năng triển khai lại một microservice đơn lẻ mà không gây downtime cho các dịch vụ còn lại; tỷ lệ request truy vết được xuyên dịch vụ qua `X-Correlation-ID`. |
-| **Mục tiêu định lượng (Target)** | Triển khai độc lập từng container dịch vụ với `0 giây` gián đoạn các dịch vụ khác; `100%` microservices có Healthcheck và `100%` giao dịch xuyên dịch vụ truy vết được qua `X-Correlation-ID`. |
+| **Cách thức đo lường (Measure)** | Trong lúc build và khởi động lại một container bằng `docker compose up -d --no-deps <service>`, chạy probe gọi `/health/ready` của 6 service còn lại mỗi giây và đếm lỗi. Kiểm tra 20 giao dịch đi qua từ 2 service trở lên xem có cùng `X-Correlation-ID` trong log hay không. |
+| **Mục tiêu định lượng (Target)** | `0` lỗi ở các service **còn lại** trong lúc triển khai lại một service (riêng service đang được triển khai lại được phép gián đoạn `<= 30 giây`, vì Docker Compose không có rolling update); 7/7 microservices có Healthcheck; 20/20 giao dịch mẫu truy vết được qua `X-Correlation-ID`. |
 | **Độ ưu tiên** | Must (P1) |
 
 ---
@@ -1366,12 +1478,14 @@ flowchart LR
 |--------------|-----------------------------|------------------------------------|
 | **CON-HW-001** | Sử dụng duy nhất bo mạch PCB chuẩn hóa tích hợp vi điều khiển kép **STM32 + ESP32** với đúng 4 cổng cảm biến (pH, TDS, nhiệt độ, mực nước) và 3 rơ-le (bơm, sục khí, máy cho ăn). | Chuẩn hóa sản xuất phần cứng đồng loạt, giảm chi phí thiết kế mạch riêng lẻ cho từng loại ao nuôi. |
 | **CON-HW-002** | Toàn bộ cổng kết nối cảm biến và tải rơ-le bắt buộc dùng **đầu cắm phân cực (polarized connectors)**. | Loại bỏ rủi ro cắm ngược dây gây chập mạch hoặc hỏng bo mạch khi lắp đặt và bảo trì ngoài môi trường ao ẩm ướt. |
-| **CON-ARCH-001** | Khối khóa liên động an toàn cho ăn bắt buộc tổng hợp tự động từ bảng chân trị vét cạn theo kiến trúc **Bộ giải mã và Cổng HOẶC (Decoder + OR gate)**. | Đảm bảo tính đúng đắn toán học tuyệt đối trên toàn bộ không gian trạng thái đầu vào, ngăn ngừa lỗi bỏ sót nhánh điều kiện khi lập trình thủ công. |
+| **CON-ARCH-001** | Khối khóa liên động an toàn cho ăn bắt buộc tổng hợp tự động từ bảng chân trị vét cạn theo kiến trúc **Bộ giải mã và Cổng HOẶC (Decoder + OR gate)**, dùng chung một bảng (mặt nạ 32 bit) cho bản cài trên cloud và bản cài trên STM32. | Kiểm chứng được bằng cách chạy đủ 32/32 tổ hợp đầu vào, tránh lỗi bỏ sót nhánh điều kiện khi viết `if/else` thủ công; luật được lưu dưới dạng dữ liệu nên hai bản cài không thể lệch nhau. |
+| **CON-ARCH-002** | Trong mọi hồ sơ an toàn, ba biến `PUMP_QUIET`, `WINDOW_COOLDOWN_OK`, `QUOTA_OK` luôn **bắt buộc**; chỉ `TEMP_OK`, `PH_OK` được là "không quan tâm" và chỉ khi kênh tương ứng đã `Disable` có xác nhận. Hệ quả: mặt nạ minterm hợp lệ luôn là tập con của `0x80808080` (chỉ có thể chứa $m_7, m_{15}, m_{23}, m_{31}$). | Không cấu hình nào được phép nới lỏng thời gian nghỉ, hạn mức ngày hay độ lặng mặt nước; cloud và STM32 đều kiểm được bất biến này bằng một phép AND bit. |
 | **CON-MICRO-001** | Tuân thủ nghiêm ngặt chuẩn **Database/Schema-per-Service**: mỗi microservice sở hữu riêng lược đồ dữ liệu độc lập, cấm truy vấn SQL `JOIN` hoặc khóa ngoại trực tiếp xuyên dịch vụ; đồng bộ liên miền thực hiện qua API hoặc **Event Bus (Outbox & Saga Pattern)**. | Loại bỏ sự phụ thuộc chặt tầng dữ liệu (tight data coupling), cho phép từng dịch vụ thay đổi lược đồ và mở rộng độc lập mà không làm vỡ dịch vụ khác. |
-| **CON-MICRO-002** | Ứng dụng Web chỉ giao tiếp qua điểm vào duy nhất **`api-gateway`** tới **7 container microservices phi trạng thái (stateless)** đóng gói bằng Docker. | Tập trung hóa bảo mật JWT, Rate Limiting, định tuyến và đảm bảo khả năng triển khai CI/CD độc lập từng dịch vụ theo từng tuần. |
-| **CON-TECH-001** | Ứng dụng Web Frontend phát triển bằng **React + TypeScript**; hạ tầng lưu trữ đa schema, Auth, Realtime và Vector Store sử dụng **Supabase / PostgreSQL**. | Tận dụng kiểm tra kiểu tĩnh an toàn trên UI lớn đa cổng vai trò và hợp nhất hạ tầng vận hành CSDL phân tách schema rõ ràng. |
-| **CON-TECH-002** | Các microservice AI (`svc-feeding-vision`, `svc-ai-rag`) phải triển khai trên **máy chủ chuyên dụng**, không nhúng trực tiếp mô hình CV/ML nặng lên STM32/ESP32. | Bảo vệ tuyệt đối tính thời gian thực, độ ổn định và tài nguyên bộ nhớ hạn chế của vi điều khiển nhúng. |
-| **CON-METH-001** | Quy trình phát triển tuân theo khung **Agile Scrum** gồm **8 Sprint liên tiếp (mỗi Sprint kéo dài đúng 1 tuần, tổng cộng 8 tuần)** với đội ngũ **6 thành viên**, tích hợp kiểm thử hợp đồng dịch vụ và bàn giao container chạy được vào cuối mỗi tuần. | Nhịp Sprint 1 tuần tạo vòng phản hồi siêu ngắn, khớp tự nhiên với kiến trúc Microservices để phát hiện sớm lỗi tích hợp phần cứng – phần mềm – AI. |
+| **CON-MICRO-002** | Ứng dụng Web chỉ giao tiếp qua điểm vào duy nhất **`api-gateway`** (REST và WebSocket) tới **7 container microservices phi trạng thái (stateless)** đóng gói bằng Docker; trình duyệt không kết nối trực tiếp tới cơ sở dữ liệu, MQTT Broker hay Event Bus. | Tập trung hóa bảo mật JWT, Rate Limiting, định tuyến và đảm bảo khả năng triển khai CI/CD độc lập từng dịch vụ theo từng tuần. |
+| **CON-MICRO-003** | Chỉ `svc-iot-device` được kết nối tới MQTT Broker với quyền publish lệnh; mọi service khác muốn điều khiển thiết bị phải gửi sự kiện/yêu cầu qua `svc-iot-device`. | Một điểm duy nhất ghi nhật ký và kiểm soát mọi lệnh xuống phần cứng; ACL của Mosquitto chặn mọi publish trái phép. |
+| **CON-TECH-001** | Frontend **React + TypeScript**; 5 microservice nghiệp vụ **Spring Boot 3 (Java 21)**; 2 microservice AI **FastAPI (Python)**; `api-gateway` **Kong**; `event-bus` **RabbitMQ**; `mqtt-broker` **Mosquitto**; lưu trữ **PostgreSQL 15** host trên Supabase (chỉ dùng phần PostgreSQL). | Java hướng đối tượng chặt (interface, kế thừa, kiểu tĩnh) nên các lớp và design pattern trong sơ đồ lớp Phụ lục B.5.2 chuyển thẳng thành mã, phù hợp môn OOSD; Spring có sẵn bảo mật JWT, AMQP, JPA, WebSocket và health check; kiểu dữ liệu dùng chung giữa Java và frontend được sinh từ hợp đồng OpenAPI. Python cho phần AI vì hệ sinh thái PyTorch/ONNX; các thành phần hạ tầng đều chạy được bằng Docker Compose trên một máy. |
+| **CON-TECH-002** | Các microservice AI (`svc-feeding-vision`, `svc-ai-rag`) phải triển khai trên **máy chủ chuyên dụng**, không nhúng trực tiếp mô hình CV/ML nặng lên STM32/ESP32. | Giữ tính thời gian thực, độ ổn định và tài nguyên bộ nhớ hạn chế của vi điều khiển nhúng. |
+| **CON-METH-001** | Quy trình phát triển theo **Agile Scrum**, **8 Sprint × 1 tuần** (mỗi Sprint từ thứ 7 đến thứ 6), đội ngũ **6 thành viên**. Mỗi tuần: làm tính năng ở repo OOSD (thứ 7 → thứ 4), **chốt code 12:00 thứ 5**, test ở repo môn Kiểm chứng phần mềm (thứ 5 → thứ 6), **họp chốt sprint trên Jira tối thứ 6**. Chi tiết tại [`workflow.md`](./workflow.md). | Hai học phần (OOSD và Kiểm chứng phần mềm) chạy song song trên cùng một bộ code nhưng chấm đóng góp trên hai repo riêng; nhịp 1 tuần cho vòng phản hồi ngắn giữa người viết tính năng và người test. |
 
 ---
 
@@ -1402,8 +1516,12 @@ flowchart LR
 | **Circuit Breaker (Ngắt mạch bảo vệ)** | Mẫu thiết kế chịu lỗi tự động ngắt tạm thời các cuộc gọi sang một microservice đang gặp sự cố để trả về phản hồi dự phòng nhanh, ngăn chặn lỗi lan truyền dây chuyền. |
 | **Compulsory Cooldown Interval** | Khoảng thời gian nghỉ tối thiểu bắt buộc giữa hai chu trình cho ăn liên tiếp nhằm đảm bảo cá có thời gian tiêu hóa và ngăn việc kích hoạt cho ăn dồn dập. |
 | **Database/Schema-per-Service** | Nguyên tắc kiến trúc bắt buộc mỗi microservice sở hữu kho/lược đồ dữ liệu riêng biệt, chỉ truy cập được thông qua API hoặc sự kiện của chính dịch vụ đó. |
-| **Decoder and OR-Gate Architecture** | Kiến trúc tổng hợp mạch/hàm logic tổ hợp gồm bộ giải mã $n$ đầu vào thành $2^n$ đường tích chuẩn (minterms) nối với cổng OR để cài đặt chính xác 100% bảng chân trị mà không bỏ sót trường hợp biên. |
+| **Decoder and OR-Gate Architecture** | Kiến trúc tổng hợp hàm logic tổ hợp gồm bộ giải mã $n$ đầu vào thành $2^n$ đường tích chuẩn (minterms) nối với cổng OR, cài đặt đủ mọi dòng của bảng chân trị. Trong phần mềm, bộ giải mã + cổng OR tương đương việc tra bit thứ $k$ của một mặt nạ $2^n$ bit. |
+| **Don't-care Variable (Biến không quan tâm)** | Biến đầu vào của bảng chân trị mà giá trị `0` hay `1` đều cho cùng kết quả. Trong AquaCare chỉ `TEMP_OK`, `PH_OK` được là biến không quan tâm, khi ao không lắp cảm biến tương ứng (`CON-ARCH-002`). |
 | **Early Satiation Shutoff** | Cơ chế ngắt sớm chu trình xả thức ăn ngay khi thuật toán thị giác phát hiện đàn cá đã tản khỏi vùng ăn hoặc hạt thức ăn thừa bắt đầu tích tụ trên mặt nước. |
+| **Safety Profile (Hồ sơ an toàn)** | Một trong 4 cấu hình `FULL`, `NO_TEMP`, `NO_PH`, `NO_TEMP_NO_PH` quyết định tập minterm được phép của bảng chân trị cho ăn (`FR-FEED-002`). |
+| **Emergency Feed Override (Cho ăn khẩn cấp)** | Lệnh xả thức ăn duy nhất được phép bỏ qua bảng chân trị và hạn mức ngày; bắt buộc xác nhận hai bước, ghi nhật ký kiểm toán và vẫn bị giới hạn phần cứng (`FR-FEED-006`). |
+| **Local Feeder Interlock (Khóa an toàn cục bộ)** | Lớp kiểm tra trên firmware STM32 chạy lại cùng bảng chân trị bằng dữ liệu đo tại chỗ trước khi đóng rơ-le máy cho ăn, độc lập với cloud (`FR-DEV-004`). |
 | **Heartbeat** | Gói tin báo danh định kỳ dung lượng nhỏ do ESP32 gửi lên máy chủ để xác nhận thiết bị vẫn đang có điện và duy trì kết nối mạng. |
 | **Non-volatile Flash Buffering** | Cơ chế ghi tạm các bản ghi cảm biến vào bộ nhớ Flash không bị mất dữ liệu khi rớt mạng hoặc mất nguồn, phục vụ đồng bộ bù khi có kết nối trở lại. |
 | **Overhead Camera** | Camera được lắp đặt phía trên mặt nước với góc nhìn chiếu thẳng đứng xuống vùng cho ăn để quan sát mật độ tụ đàn và viên thức ăn nổi. |
@@ -1488,14 +1606,14 @@ flowchart TB
     Node <-->|"MQTTS Telemetry, Flash,<br/>Lệnh Relay/ADC & OTA"| P2
     GW <--> P2
     P2 <--> D2
-    EB -->|"Lệnh Mask / Xung ăn"| P2
-    P2 -->|"TelemetryIngested /<br/>ThresholdBreached / Offline"| EB
+    EB -->|"SensorMaskChanged / ThresholdUpdated /<br/>FeedPulseRequested"| P2
+    P2 -->|"TelemetryIngested / ThresholdBreached /<br/>DeviceOffline / FeedPulseResult"| EB
 
     Cam -->|"RTSP Video"| P3
     GW <--> P3
     P3 <--> D3
-    EB -->|"Snapshot Nước & Trạng thái Bơm"| P3
-    P3 -->|"Lệnh xung Micro-bait / Bữa chính"| EB
+    EB -->|"TelemetryIngested, ThresholdUpdated<br/>& FeedPulseResult"| P3
+    P3 -->|"FeedPulseRequested<br/>(Micro-bait / Bữa chính / Tay / Hẹn giờ / Khẩn cấp)"| EB
 
     GW <--> P4
     P4 <--> D4
@@ -1508,9 +1626,10 @@ flowchart TB
     P5 -->|"DeviceProvisioned /<br/>TicketUpdated Saga"| EB
     EB -->|"Đồng bộ MAC hợp lệ"| P1
 
-    EB -->|"Mọi sự kiện Cảnh báo"| P6
+    EB -->|"ThresholdBreached, DeviceOffline,<br/>WaterTrendWarning, Saga Events"| P6
     P6 <--> D6
     P6 -->|"Web Push / Email / Messaging"| Farmer
+    EB -->|"SensitiveActionPerformed<br/>(Audit Log)"| P7
 ```
 
 ---
@@ -1534,6 +1653,8 @@ erDiagram
     DEVICE_RUNTIME_STATES ||--o{ TELEMETRY_LOGS : "ghi chuỗi đo theo MAC"
     FIRMWARE_RELEASES ||--o{ OTA_JOBS : "phát hành gói nhị phân"
     DEVICE_RUNTIME_STATES ||--o{ OTA_JOBS : "theo dõi tiến trình nạp"
+    DEVICE_RUNTIME_STATES ||--o{ FEEDER_COMMANDS : "lệnh xả & ACK"
+    DEVICE_RUNTIME_STATES ||--o{ THRESHOLD_PROJECTION : "bản sao ngưỡng để so"
 
     %% 4. feeding_vision_schema (svc-feeding-vision)
     FEEDING_PROFILES ||--o{ FEEDING_SESSIONS : "điều phối bữa ăn 4 bước"
@@ -1600,7 +1721,7 @@ erDiagram
         uuid pond_id FK
         string relay_code "PUMP|AERATOR|FEEDER"
         string control_mode "MANUAL|TIMER|ADAPTIVE"
-        jsonb timer_schedules
+        jsonb timer_schedules "Chỉ PUMP/AERATOR; lịch FEEDER ở FEEDING_PROFILES"
     }
 
     DASHBOARD_WIDGETS {
@@ -1636,6 +1757,26 @@ erDiagram
         timestamp ingested_at
     }
 
+    THRESHOLD_PROJECTION {
+        uuid logical_pond_id PK "iot_device_schema (Sync từ ThresholdUpdated)"
+        string channel_code PK
+        float min_threshold
+        float max_threshold
+        int hold_seconds "Chống dao động"
+        boolean is_sampling_enabled
+    }
+
+    FEEDER_COMMANDS {
+        uuid command_id PK "iot_device_schema"
+        string device_mac FK
+        string source "ADAPTIVE|MANUAL|TIMER|EMERGENCY"
+        int pulse_ms
+        int pulse_count
+        string ack_status "PENDING|APPLIED|REJECTED_LOCAL|DUPLICATE|TIMEOUT"
+        int local_minterm
+        timestamp requested_at
+    }
+
     FIRMWARE_RELEASES {
         uuid id PK "iot_device_schema"
         string version_tag UK
@@ -1662,17 +1803,22 @@ erDiagram
         jsonb schedule_windows
         int micro_bait_pulse_ms
         int main_pulse_ms
+        string safety_profile "FULL|NO_TEMP|NO_PH|NO_TEMP_NO_PH"
+        int allowed_minterm_mask "Sinh từ safety_profile, đồng bộ xuống STM32"
+        int emergency_max_pulses
+        jsonb feeder_timer_schedules
     }
 
     FEEDING_SESSIONS {
         uuid id PK "feeding_vision_schema"
         uuid profile_id FK
+        string trigger_source "ADAPTIVE|MANUAL|TIMER|EMERGENCY"
         int truth_table_minterm
         float schooling_score
         boolean micro_bait_passed
         int pulses_dispensed
         float dispensed_grams
-        string end_reason "COMPLETED|BLOCKED_SAFETY|NO_APPETITE|EARLY_SATIATION"
+        string end_reason "COMPLETED|BLOCKED_SAFETY|BLOCKED_LOCAL|NO_APPETITE|EARLY_SATIATION"
         timestamp started_at
     }
 
@@ -1793,9 +1939,14 @@ erDiagram
 stateDiagram-v2
     [*] --> Idle_Waiting : Khởi tạo bộ điều phối ao
 
-    Idle_Waiting --> Stage1_TruthTableGate : Đến khung giờ cho ăn / Kích hoạt kiểm tra
+    Idle_Waiting --> Stage1_TruthTableGate : Đến khung giờ thích ứng / Lệnh tay "Xả N xung" / Lịch hẹn giờ cho ăn
     Stage1_TruthTableGate --> Idle_Waiting : F_safe = 0 (Vi phạm pH, Nhiệt độ, Bơm vừa chạy, Cooldown hoặc hết Quota)
-    Stage1_TruthTableGate --> Stage2_VisionHungerCheck : F_safe = 1 (Thỏa mãn bảng chân trị Decoder + OR gate)
+    Stage1_TruthTableGate --> Stage2_VisionHungerCheck : F_safe = 1 và nguồn lệnh ADAPTIVE
+    Stage1_TruthTableGate --> Direct_Dispense : F_safe = 1 và nguồn lệnh MANUAL / TIMER (bỏ qua camera)
+    Direct_Dispense --> Cooldown_Lock : Xả đủ N xung hoặc STM32 từ chối (REJECTED_LOCAL)
+
+    Idle_Waiting --> Emergency_Dispense : Chủ ao xác nhận Cho ăn khẩn cấp đủ 2 bước (bỏ qua bảng chân trị & hạn mức, ghi Audit Log)
+    Emergency_Dispense --> Cooldown_Lock : Xả xong (tối đa emergency_max_pulses)
 
     Stage2_VisionHungerCheck --> Idle_Waiting : Mật độ tụ đàn thấp sau cửa sổ quan sát
     Stage2_VisionHungerCheck --> Stage3_MicroBaitTest : Phát hiện cá gom đàn tại vùng ăn
@@ -1851,77 +2002,30 @@ stateDiagram-v2
 
 ---
 
-## B.4 Sơ Đồ Use Case Chi Tiết Theo Phân Hệ (Detailed Use Case Diagram)
+## B.4 Sơ Đồ Use Case UML & Sơ Đồ Hoạt Động (Use Case & Activity Diagrams)
 
-```mermaid
-flowchart TB
-    Farmer["Tác nhân: Khách hàng / Người nuôi"]
-    Admin["Tác nhân: Quản trị viên"]
-    WH["Tác nhân: Nhân viên kho"]
-    DLV["Tác nhân: KTV Giao lắp"]
-    MNT["Tác nhân: KTV Bảo trì"]
-    SUP["Tác nhân: Nhân viên CSKH"]
-    Node["Tác nhân hệ thống: Bo mạch STM32+ESP32"]
+Sơ đồ tại Mục 2.2 chỉ là sơ đồ tổng quan. Hai sơ đồ dưới đây vẽ đúng ký hiệu UML (tác nhân, use case hình elip, ranh giới hệ thống, quan hệ `<<include>>`, `<<extend>>` và tổng quát hóa tác nhân). Mermaid không có loại sơ đồ use case và activity, nên các sơ đồ này được vẽ bằng **PlantUML**; mã nguồn `.puml` và ảnh `.svg` nằm trong thư mục [`docs/diagrams/`](./diagrams).
 
-    subgraph SubPond["Phân hệ Ao nuôi & Dashboard Dạng Thẻ"]
-        UC_P1("Tạo/Sửa đa hồ sơ ao & gắn mã MAC")
-        UC_P2("Thêm, xóa, co giãn, kéo thả thẻ Widget")
-        UC_P3("Ẩn thẻ giao diện (Hide - vẫn đo & cảnh báo)")
-        UC_P4("Vô hiệu hóa kênh cảm biến (Disable - dừng ADC)")
-        UC_P5("Cài đặt ngưỡng & kênh thông báo độc lập")
-    end
+### B.4.1 Use Case Của Người Nuôi
 
-    subgraph SubSmart["Phân hệ Giám sát, AI & Cho Ăn Thích Ứng"]
-        UC_S1("Xem Telemetry thời gian thực & Biểu đồ lịch sử")
-        UC_S2("Nhận cảnh báo vượt ngưỡng & Dự báo xu hướng ML")
-        UC_S3("Tư vấn kỹ thuật qua RAG Chatbot có ngữ cảnh ao")
-        UC_S4("Cấu hình hạn mức, khung giờ & thời gian nghỉ ăn")
-        UC_S5("Thực thi cho ăn 4 bước: Bảng chân trị -> CV -> Micro-bait -> Xả xung")
-        UC_S6("Xem luồng Video Camera trực tiếp độ trễ thấp")
-    end
+![Use case của Người nuôi](./diagrams/usecase-farmer.svg)
 
-    subgraph SubDev["Phân hệ Thiết Bị & Firmware"]
-        UC_D1("Điều khiển Bơm/Sục khí/Máy ăn thủ công & hẹn giờ")
-        UC_D2("Lưu đệm Flash khi mất mạng & đồng bộ bù")
-        UC_D3("Phát hành & kích hoạt cập nhật OTA có Rollback")
-    end
+Các điểm cần chú ý:
+- Ba use case xả thức ăn thường (thích ứng, lệnh tay, hẹn giờ) đều `<<include>>` use case **Kiểm tra cổng an toàn**. Riêng **Cho ăn khẩn cấp** không đi qua cổng này mà `<<include>>` **Xác nhận 2 bước & ghi Audit Log** (`FR-FEED-006`).
+- **Ẩn thẻ** và **Tắt kênh cảm biến** là `<<extend>>` của **Tùy biến thẻ dashboard**, vì chúng là lựa chọn thêm trên cùng màn hình cấu hình.
+- Bo mạch và Camera là tác nhân hệ thống (`<<system>>`).
 
-    subgraph SubBiz["Phân hệ Thương Mại & Nghiệp Vụ Nhân Sự"]
-        UC_B1("Đặt mua gói phần cứng & gửi phiếu bảo hành")
-        UC_B2("Duyệt đơn, quản lý kho Serial, phân công & xem Analytics")
-        UC_B3("Quét mã vạch đối chiếu thiết bị đóng gói đơn hàng")
-        UC_B4("Cập nhật tiến độ giao hàng & nghiệm thu lắp đặt")
-        UC_B5("Ghi nhận chẩn đoán & nhật ký sửa chữa thiết bị")
-        UC_B6("Xử lý câu hỏi hỗ trợ & chuyển tuyến kỹ thuật")
-    end
+### B.4.2 Use Case Của Quản Trị Viên Và Nhân Sự
 
-    Farmer --> UC_P1
-    Farmer --> UC_P2
-    Farmer --> UC_P3
-    Farmer --> UC_P4
-    Farmer --> UC_P5
-    Farmer --> UC_S1
-    Farmer --> UC_S2
-    Farmer --> UC_S3
-    Farmer --> UC_S4
-    Farmer --> UC_S6
-    Farmer --> UC_D1
-    Farmer --> UC_D3
-    Farmer --> UC_B1
+![Use case của Quản trị viên và Nhân sự](./diagrams/usecase-staff.svg)
 
-    UC_P4 --> Node
-    UC_S5 --> Node
-    UC_D1 --> Node
-    Node --> UC_D2
-    UC_D3 --> Node
+Năm vai trò nội bộ là tác nhân con của tác nhân trừu tượng **Nhân sự nội bộ** (quan hệ tổng quát hóa), nên đều thừa hưởng use case **Đăng nhập (theo vai trò)**.
 
-    Admin --> UC_D3
-    Admin --> UC_B2
-    WH --> UC_B3
-    DLV --> UC_B4
-    MNT --> UC_B5
-    SUP --> UC_B6
-```
+### B.4.3 Sơ Đồ Hoạt Động: Một Lần Cho Ăn Với Mọi Nguồn Lệnh
+
+![Activity một lần cho ăn](./diagrams/activity-feeding.svg)
+
+Sơ đồ chia làn (swimlane) theo nơi xử lý: người nuôi hoặc bộ lập lịch, `svc-feeding-vision`, `svc-iot-device` và STM32. Mọi nguồn lệnh cuối cùng đều đi qua `svc-iot-device` rồi tới khóa an toàn cục bộ trên STM32 (`FR-DEV-004`); chỉ nhánh khẩn cấp bỏ qua bảng chân trị, nhưng vẫn bị giới hạn số xung và `hardware pulse timeout`.
 
 ---
 
@@ -1981,7 +2085,29 @@ flowchart TB
     S1 & S2 & S3 & S4 & S5 & S6 & S7 -.->|"Traces & Health"| OTEL
 ```
 
-### B.5.2 Sơ Đồ Lớp Miền Nghiệp Vụ Hướng Đối Tượng (OOSD Domain Class Diagram)
+### B.5.2 Sơ Đồ Lớp Theo Từng Microservice (Per-Service Class Diagrams)
+
+**Quy ước chung cho cả 7 sơ đồ:**
+- Mỗi sơ đồ chỉ chứa lớp **thuộc một service**. Khi cần nhắc tới đối tượng của service khác, lớp chỉ giữ **định danh** (ví dụ `ownerUserId: UUID`, `deviceMac: String`, `pondId: UUID`), không có đường quan hệ đối tượng vượt ranh giới service.
+- Thông tin service khác cần dùng thường xuyên được lưu thành **bản sao cục bộ** (*projection*), cập nhật từ sự kiện trên `event-bus`, ví dụ `ThresholdProjection` trong `svc-iot-device`.
+- Hành vi của firmware (ghi Flash, khóa an toàn cục bộ) **không** nằm trong các lớp phía server; xem sơ đồ mô-đun firmware ở cuối mục.
+- Ký hiệu: `<<interface>>` là giao diện, `..|>` là hiện thực hóa, `*--` là hợp thành, `o--` là kết tập, `-->` là liên kết, `..>` là phụ thuộc.
+
+**Bảng design pattern sử dụng:**
+
+| Pattern | Service | Lớp minh họa | Lý do dùng |
+|---------|---------|--------------|------------|
+| Repository | Tất cả | `PondRepository`, `FeedingSessionRepository`… | Tách logic nghiệp vụ khỏi SQL, dễ thay bằng bản giả khi test. |
+| Transactional Outbox | Các service phát sự kiện | `OutboxPublisher` | Ghi dữ liệu và sự kiện trong cùng một giao dịch, không mất sự kiện. |
+| Factory Method | `svc-pond-config` | `PondProfileFactory` | Tạo cấu hình kênh mặc định khác nhau cho ao RAS, bể ươm, bể cảnh. |
+| Adapter | `svc-iot-device` | `MqttDeviceGateway` hiện thực `DeviceGateway` | Che giấu chi tiết MQTT; test được bằng `FakeDeviceGateway`. |
+| Observer (Pub/Sub) | `svc-iot-device` | `LiveTelemetryHub` | Đẩy số liệu tới mọi kết nối WebSocket đang xem cùng một ao. |
+| State | `svc-feeding-vision`, `svc-commerce-ops` | `FeedingState` và các lớp con; `OrderState` | Mỗi giai đoạn cho ăn / trạng thái đơn hàng là một lớp, tránh khối `switch` lớn. |
+| Strategy | `svc-feeding-vision`, `svc-notification`, `svc-identity` | `FeedingPolicy`, `NotificationSender`, `PasswordHasher` | Đổi cách xử lý theo nguồn lệnh / kênh gửi / thuật toán băm mà không sửa nơi gọi. |
+| Proxy (Circuit Breaker) | `svc-ai-rag` | `CircuitBreakerSnapshotClient` | Bọc lời gọi sang `svc-iot-device`, trả bản sao gần nhất khi service kia lỗi. |
+| Choreography Saga | `svc-commerce-ops` | `OrderSagaHandler` | Chuỗi duyệt đơn → đóng gói → lắp đặt chạy qua sự kiện, không khóa dữ liệu chéo service. |
+
+#### (1) `svc-identity`
 
 ```mermaid
 classDiagram
@@ -1990,112 +2116,467 @@ classDiagram
         +String email
         +String fullName
         +UserRole role
-        +authenticate() Boolean
-        +hasPermission(action) Boolean
+        +String passwordHash
+        +boolean locked
     }
-
-    class Pond {
+    class UserRole {
+        <<enumeration>>
+        CUSTOMER
+        ADMIN
+        WAREHOUSE
+        DELIVERY
+        MAINTENANCE
+        SUPPORT
+    }
+    class AuthService {
+        +login(email, password) TokenPair
+        +refresh(refreshToken) TokenPair
+        +stepUp(userId, password) StepUpToken
+    }
+    class PasswordHasher {
+        <<interface>>
+        +hash(raw) String
+        +verify(raw, hash) boolean
+    }
+    class Argon2idHasher
+    class JwtIssuer {
+        +issueAccess(user) String
+        +issueStepUp(user, ttlSeconds) String
+    }
+    class RefreshToken {
         +UUID id
-        +String pondName
+        +UUID userId
+        +String tokenHash
+        +Instant expiresAt
+        +revoke() void
+    }
+    class AuditLog {
+        +UUID id
+        +UUID actorUserId
+        +String actionCode
+        +String correlationId
+        +Json detail
+        +Instant loggedAt
+    }
+    class AuditEventConsumer {
+        +onSensitiveActionPerformed(event) void
+    }
+    User --> UserRole
+    AuthService --> PasswordHasher
+    AuthService --> JwtIssuer
+    AuthService --> RefreshToken
+    Argon2idHasher ..|> PasswordHasher
+    AuditEventConsumer --> AuditLog : ghi
+```
+
+#### (2) `svc-pond-config`
+
+```mermaid
+classDiagram
+    class Pond {
+        <<aggregate root>>
+        +UUID id
+        +UUID ownerUserId
+        +String deviceMac
         +PondType pondType
-        +String boundMacAddress
-        +String cameraStreamUrl
-        +bindHardwareNode(mac) void
-        +getLiveTelemetrySnapshot() Map
+        +String pondName
+        +bindDevice(mac) void
+        +hideWidget(channel) void
+        +disableSensor(channel) void
+        +updateThreshold(channel, rule) void
     }
-
-    class DashboardLayout {
-        +UUID pondId
-        +List~WidgetCard~ widgets
-        +addWidget(card) void
-        +removeWidget(widgetId) void
-        +resizeAndMove(widgetId, x, y, w, h) void
-    }
-
     class SensorChannelConfig {
         +SensorType channelCode
-        +Boolean isHidden
-        +Boolean isSamplingEnabled
-        +Float minThreshold
-        +Float maxThreshold
-        +hideWidgetOnly() void
-        +disableHardwareSampling() MqttCommand
-        +evaluateThreshold(value) AlertStatus
+        +boolean isHidden
+        +boolean isSamplingEnabled
+        +ThresholdRule threshold
+        +Set~NotifyChannel~ notifyChannels
     }
+    class ThresholdRule {
+        <<value object>>
+        +float min
+        +float max
+        +int holdSeconds
+        +validate() void
+    }
+    class ActuatorConfig {
+        +RelayType relayCode
+        +List~TimerSchedule~ timers
+    }
+    class DashboardLayout {
+        +List~WidgetCard~ widgets
+        +moveAndResize(widgetId, x, y, w, h) void
+    }
+    class PondProfileFactory {
+        +create(pondType, ownerUserId) Pond
+    }
+    class PondRepository {
+        <<interface>>
+        +findByIdAndOwner(id, ownerUserId) Pond
+        +save(pond) void
+    }
+    class MacProjection {
+        +String deviceMac
+        +UUID ownerUserId
+        +String lifecycleStatus
+    }
+    class OutboxPublisher {
+        +append(event) void
+    }
+    Pond *-- "4" SensorChannelConfig
+    Pond *-- "3" ActuatorConfig
+    Pond *-- "1" DashboardLayout
+    SensorChannelConfig *-- ThresholdRule
+    PondProfileFactory ..> Pond : tạo
+    PondRepository ..> Pond
+    Pond ..> MacProjection : kiểm MAC hợp lệ
+    Pond ..> OutboxPublisher : SensorMaskChanged, ThresholdUpdated
+```
 
-    class HardwareNode {
+Lớp `SensorChannelConfig` chỉ **lưu** ngưỡng; phương thức so ngưỡng đã chuyển sang `ThresholdEvaluator` của `svc-iot-device`.
+
+#### (3) `svc-iot-device`
+
+```mermaid
+classDiagram
+    class DeviceRuntimeState {
+        +String deviceMac
+        +UUID pondId
+        +uint8 adcMask
+        +uint8 relayBitmap
+        +boolean online
+        +Instant lastHeartbeatAt
+        +markOffline() void
+    }
+    class TelemetryIngestor {
+        +onTelemetry(mac, record) void
+        +onOfflineBatch(mac, records) void
+    }
+    class ThresholdProjection {
+        +UUID pondId
+        +SensorType channel
+        +float min
+        +float max
+        +int holdSeconds
+        +boolean samplingEnabled
+    }
+    class ThresholdEvaluator {
+        +evaluate(pondId, channel, value, at) Optional~ThresholdBreached~
+    }
+    class DeviceGateway {
+        <<interface>>
+        +sendCommand(mac, command) void
+    }
+    class MqttDeviceGateway
+    class FeederCommandHandler {
+        +onFeedPulseRequested(event) void
+        +onAck(mac, ack) void
+    }
+    class FeederCommand {
+        +UUID commandId
+        +FeedSource source
+        +int pulseMs
+        +int count
+        +AckStatus ackStatus
+        +int localMinterm
+    }
+    class LiveTelemetryHub {
+        +subscribe(pondId, socket) void
+        +publish(pondId, payload) void
+    }
+    class OtaService {
+        +startJob(mac, releaseId) OtaJob
+    }
+    TelemetryIngestor --> ThresholdEvaluator
+    ThresholdEvaluator --> ThresholdProjection
+    TelemetryIngestor --> LiveTelemetryHub : Observer
+    TelemetryIngestor --> DeviceRuntimeState
+    MqttDeviceGateway ..|> DeviceGateway
+    FeederCommandHandler --> DeviceGateway
+    FeederCommandHandler *-- FeederCommand
+    OtaService --> DeviceGateway
+```
+
+Đây là service **duy nhất** gửi lệnh xuống phần cứng (`CON-MICRO-003`).
+
+#### (4) `svc-feeding-vision`
+
+```mermaid
+classDiagram
+    class FeedingProfile {
+        +UUID pondId
+        +float dailyQuotaGrams
+        +float usedTodayGrams
+        +int cooldownMinutes
+        +SafetyProfile safetyProfile
+        +int emergencyMaxPulses
+        +remainingQuota() float
+        +onSensorMaskChanged(event) void
+    }
+    class SafetyProfile {
+        <<enumeration>>
+        FULL
+        NO_TEMP
+        NO_PH
+        NO_TEMP_NO_PH
+        +dontCareVariables() Set~GateVariable~
+    }
+    class MintermMaskBuilder {
+        +INVARIANT_MASK = 0x80808080
+        +build(profile) uint32
+        +validate(mask) void
+    }
+    class TruthTableSafetyGate {
+        +uint32 allowedMintermMask
+        +toMinterm(inputs) int
+        +evaluate(inputs) GateDecision
+    }
+    class SafetyInputs {
+        <<value object>>
+        +boolean tempOk
+        +boolean phOk
+        +boolean pumpQuiet
+        +boolean windowCooldownOk
+        +boolean quotaOk
+    }
+    class FeedingSession {
+        +UUID id
+        +FeedSource source
+        +FeedingState state
+        +int minterm
+        +int pulsesDispensed
+        +transitionTo(state) void
+    }
+    class FeedingState {
+        <<interface>>
+        +onEnter(session) void
+        +onEvent(session, event) void
+    }
+    class GateCheckState
+    class VisionCheckState
+    class MicroBaitState
+    class PulsedMealState
+    class CooldownState
+    class FeedingPolicy {
+        <<interface>>
+        +start(session) void
+    }
+    class AdaptivePolicy
+    class DirectPolicy
+    class EmergencyPolicy
+    class HungerDetector {
+        <<interface>>
+        +schoolingScore(frames) float
+        +residualPellets(frame) int
+    }
+    class OnnxFishDetector
+    FeedingProfile --> TruthTableSafetyGate
+    FeedingProfile --> SafetyProfile
+    MintermMaskBuilder ..> SafetyProfile
+    TruthTableSafetyGate ..> MintermMaskBuilder : lấy mặt nạ
+    TruthTableSafetyGate ..> SafetyInputs
+    FeedingSession --> FeedingState
+    GateCheckState ..|> FeedingState
+    VisionCheckState ..|> FeedingState
+    MicroBaitState ..|> FeedingState
+    PulsedMealState ..|> FeedingState
+    CooldownState ..|> FeedingState
+    AdaptivePolicy ..|> FeedingPolicy
+    DirectPolicy ..|> FeedingPolicy
+    EmergencyPolicy ..|> FeedingPolicy
+    AdaptivePolicy --> HungerDetector
+    OnnxFishDetector ..|> HungerDetector
+    DirectPolicy --> TruthTableSafetyGate
+    AdaptivePolicy --> TruthTableSafetyGate
+```
+
+`MintermMaskBuilder` sinh mặt nạ từ hồ sơ an toàn theo luật "mọi biến bắt buộc bằng 1" và từ chối mặt nạ vi phạm `CON-ARCH-002`. `AdaptivePolicy` dùng cho chu trình 4 giai đoạn, `DirectPolicy` cho lệnh tay và hẹn giờ (qua cổng an toàn, bỏ camera), `EmergencyPolicy` cho `FR-FEED-006` (không dùng cổng an toàn, yêu cầu token `step_up`). Service này không có lớp nào kết nối MQTT; mọi xung được gửi bằng sự kiện `FeedPulseRequested`.
+
+#### (5) `svc-ai-rag`
+
+```mermaid
+classDiagram
+    class TrendForecaster {
+        +onTelemetryIngested(event) void
+        +forecast(pondId, channel) Forecast
+    }
+    class RagAssistant {
+        +answer(userId, pondId, question) ChatResponse
+    }
+    class SopRetriever {
+        +topK(queryEmbedding, k) List~SopChunk~
+    }
+    class PondSnapshotClient {
+        <<interface>>
+        +getSnapshot(pondId) PondSnapshot
+    }
+    class HttpSnapshotClient
+    class CircuitBreakerSnapshotClient {
+        -PondSnapshotClient inner
+        -PondSnapshot lastKnown
+        -BreakerState state
+    }
+    class LlmClient {
+        <<interface>>
+        +complete(prompt) String
+    }
+    RagAssistant --> SopRetriever
+    RagAssistant --> PondSnapshotClient
+    RagAssistant --> LlmClient
+    HttpSnapshotClient ..|> PondSnapshotClient
+    CircuitBreakerSnapshotClient ..|> PondSnapshotClient
+    CircuitBreakerSnapshotClient o-- HttpSnapshotClient : bọc
+```
+
+#### (6) `svc-commerce-ops`
+
+```mermaid
+classDiagram
+    class Order {
+        +UUID id
+        +UUID customerId
+        +OrderState state
+        +approve(adminId) void
+        +markPacked() void
+        +markInstalled() void
+        +cancel(reason) void
+    }
+    class OrderState {
+        <<interface>>
+        +next(order, action) OrderState
+    }
+    class PendingState
+    class ApprovedState
+    class PackedState
+    class InstallingState
+    class InstalledState
+    class DeviceInventoryItem {
         +String serialNumber
         +String macAddress
-        +String firmwareVersion
-        +Boolean isOnline
-        +uint8 adcChannelMask
-        +applyChannelMask(mask) void
-        +bufferToFlash(record) void
-        +flushOfflineBuffer() List~TelemetryRecord~
-        +executeOtaWithRollback(pkg) Boolean
+        +LifecycleStatus status
     }
-
-    class ActuatorChannel {
-        +RelayType relayCode
-        +Boolean isRunning
-        +ControlMode mode
-        +switchManual(state) Boolean
-        +syncTimerSchedule(schedules) void
-        +pulseDispense(durationMs) void
+    class PackingService {
+        +scan(orderId, barcode) ScanResult
     }
-
-    class TruthTableSafetyGate {
-        +uint8 inputVector5Bit
-        +uint32 allowedMintermMask
-        +decodeToMinterm(tempOk, phOk, pumpQuiet, windowOk, quotaOk) int
-        +evaluateOrGate(mintermIndex) Boolean
-    }
-
-    class AdaptiveFeedingController {
-        +Float dailyQuotaGrams
-        +Float consumedTodayGrams
-        +Int cooldownMinutes
-        +runSafetyCheck() Boolean
-        +assessVisionHunger() Float
-        +verifyMicroBait() Boolean
-        +runPulsedMealWithEarlyShutoff() FeedingSession
-    }
-
-    class RagTechnicalAssistant {
-        +retrieveSopChunks(query, topK) List~DocumentChunk~
-        +injectPondTelemetry(pond) String
-        +generateGroundedAdvice(question, pond) ChatResponse
-    }
-
-    class OrderWorkflow {
+    class InstallationTask {
         +UUID orderId
-        +OrderStatus status
-        +approveOrder(adminId) void
-        +scanAndBindSerial(barcode) Boolean
-        +completeFieldInstallation(checklist) void
+        +UUID technicianId
+        +complete(checklist) void
     }
-
     class ServiceTicket {
-        +UUID ticketId
+        +UUID customerId
+        +String deviceSerial
         +TicketType type
-        +TicketStatus status
-        +assignTechnician(staffId) void
-        +logRepairAction(diagnosis, fix) void
+        +assign(staffId) void
+        +escalateToMaintenance() void
     }
-
-    User "1" --> "0..*" Pond : manages
-    User "1" --> "0..*" OrderWorkflow : places / processes
-    User "1" --> "0..*" ServiceTicket : submits / resolves
-    Pond "1" *-- "1" DashboardLayout : customizes
-    Pond "1" *-- "4" SensorChannelConfig : configures
-    Pond "1" *-- "3" ActuatorChannel : controls
-    Pond "1" --> "1" HardwareNode : bound via MAC
-    Pond "1" *-- "1" AdaptiveFeedingController : automates
-    AdaptiveFeedingController "1" *-- "1" TruthTableSafetyGate : validates via
-    RagTechnicalAssistant ..> Pond : reads live telemetry
-    OrderWorkflow "1" --> "1..*" HardwareNode : allocates serial
-    ServiceTicket "*" --> "1" HardwareNode : tracks warranty
+    class OrderSagaHandler {
+        +onOrderApproved(e) void
+        +onSerialPacked(e) void
+        +onDeviceInstalled(e) void
+    }
+    Order --> OrderState
+    PendingState ..|> OrderState
+    ApprovedState ..|> OrderState
+    PackedState ..|> OrderState
+    InstallingState ..|> OrderState
+    InstalledState ..|> OrderState
+    PackingService --> DeviceInventoryItem
+    PackingService ..> Order
+    InstallationTask ..> Order : orderId
+    OrderSagaHandler ..> Order
+    ServiceTicket --> DeviceInventoryItem : serial
 ```
+
+#### (7) `svc-notification`
+
+```mermaid
+classDiagram
+    class AlertConsumer {
+        +onThresholdBreached(e) void
+        +onDeviceOffline(e) void
+        +onWaterTrendWarning(e) void
+    }
+    class Alert {
+        +UUID id
+        +UUID pondId
+        +AlertSource source
+        +Severity severity
+        +String message
+    }
+    class DedupPolicy {
+        +shouldSend(alert) boolean
+    }
+    class NotificationSender {
+        <<interface>>
+        +send(recipient, alert) DeliveryResult
+    }
+    class WebPushSender
+    class EmailSender
+    class MessagingSender
+    class SenderFactory {
+        +forChannel(channel) NotificationSender
+    }
+    class Delivery {
+        +DeliveryChannel channel
+        +int retryCount
+        +DeliveryStatus status
+        +scheduleRetry() void
+        +moveToDlq() void
+    }
+    AlertConsumer --> Alert
+    AlertConsumer --> DedupPolicy
+    AlertConsumer --> SenderFactory
+    SenderFactory ..> NotificationSender
+    WebPushSender ..|> NotificationSender
+    EmailSender ..|> NotificationSender
+    MessagingSender ..|> NotificationSender
+    Alert *-- Delivery
+```
+
+`svc-notification` không so ngưỡng; nó chỉ nhận sự kiện cảnh báo đã được `svc-iot-device` hoặc `svc-ai-rag` quyết định.
+
+#### (8) Mô-đun Firmware (C, không phải lớp server)
+
+```mermaid
+classDiagram
+    class FeederInterlock {
+        <<module stm32>>
+        +uint32 allowedMintermMask
+        +uint16 dailyPulseCap
+        +uint16 pulsesToday
+        +handleCommand(cmd) AckStatus
+        -isDuplicate(commandId) bool
+        -localMinterm() uint8
+    }
+    class PulseTimer {
+        <<module stm32>>
+        +start(pulseMs) void
+        +onTimeout() void
+    }
+    class AdcSampler {
+        <<module stm32>>
+        +uint8 channelMask
+        +applyMask(mask) void
+        +latest(channel) Sample
+    }
+    class FlashRingBuffer {
+        <<module esp32>>
+        +append(record) bool
+        +readBatch(max) Batch
+        +release(seq) void
+    }
+    class OtaManager {
+        <<module esp32>>
+        +download(url, sha256) bool
+        +switchPartition() void
+        +confirmOrRollback() void
+    }
+    FeederInterlock --> AdcSampler
+    FeederInterlock --> PulseTimer
+```
+
+Phương thức `bufferToFlash` của lớp `HardwareNode` cũ (bản v1.2) đã được chuyển về đây (`FlashRingBuffer`), vì đây là việc của firmware ESP32, không phải của service trên server.
 
 ---
 
@@ -2122,7 +2603,7 @@ sequenceDiagram
         PondSvc->>PondSvc: Lưu pond_config_schema (is_hidden=true, giữ is_sampling_enabled=true)
         PondSvc-->>UI: 200 OK -> Ẩn thẻ TDS khỏi màn hình chính
         Node->>MQTT: Vẫn tiếp tục đọc ADC kênh TDS & gửi Telemetry định kỳ
-        MQTT->>IoTSvc: Ghi iot_device_schema & phát sự kiện kiểm tra ngưỡng bình thường
+        MQTT->>IoTSvc: Ghi iot_device_schema & ThresholdEvaluator vẫn so ngưỡng kênh TDS như bình thường
     end
 
     rect rgb(255, 243, 230)
@@ -2136,46 +2617,63 @@ sequenceDiagram
         IoTSvc->>MQTT: Publish QoS 1 tới aquacare/nodes/{mac}/commands {cmd: "SET_MASK", tds: 0}
         MQTT->>Node: Chuyển lệnh xuống ESP32 -> STM32 xóa bit kênh TDS khỏi mặt nạ ADC
         Node-->>MQTT: Publish ACK {cmd: "SET_MASK", status: "APPLIED"}
-        MQTT-->>IoTSvc: Cập nhật trạng thái đồng bộ & đẩy Realtime WSS qua Gateway
-        IoTSvc-->>UI: Hiển thị trạng thái Disabled & triệt tiêu 100% cảnh báo giả
+        MQTT-->>IoTSvc: ACK tới svc-iot-device, cập nhật trạng thái đồng bộ
+        IoTSvc-->>UI: Đẩy trạng thái Disabled qua WebSocket (Gateway), kênh TDS không còn sinh cảnh báo
     end
 ```
 
-### B.6.2 Sơ Đồ Tuần Tự: Chu Trình Cho Ăn Thích Ứng 4 Giai Đoạn (Bảng Chân Trị + CV + Micro-bait + Xả Xung)
+### B.6.2 Sơ Đồ Tuần Tự Microservices: Chu Trình Cho Ăn Thích Ứng 4 Giai Đoạn (Bảng Chân Trị + CV + Micro-bait + Xả Xung)
+
+Mọi lệnh xả đi theo đường `svc-feeding-vision` → `event-bus` → `svc-iot-device` → MQTT → bo mạch. `svc-feeding-vision` không kết nối MQTT (`CON-MICRO-003`), và bo mạch kiểm tra lại lệnh bằng khóa an toàn cục bộ (`FR-DEV-004`) trước khi đóng rơ-le.
 
 ```mermaid
 sequenceDiagram
-    participant Sched as Bộ điều phối Cho ăn
-    participant Gate as Cổng Bảng chân trị (Decoder + OR)
-    participant CV as Máy chủ Thị giác Máy tính
-    participant Cam as Camera IP Thẳng đứng
-    participant MQTT as MQTT Broker
-    participant Node as Bo mạch ESP32 + STM32 (Relay Máy ăn)
+    participant Feed as svc-feeding-vision<br/>(Bộ điều phối + Cổng bảng chân trị)
+    participant Cam as Camera IP / Media GW
+    participant Bus as event-bus (RabbitMQ)
+    participant IoT as svc-iot-device
+    participant MQTT as mqtt-broker (Mosquitto)
+    participant Node as STM32 + ESP32<br/>(Khóa cục bộ FR-DEV-004)
 
-    Sched->>Gate: 1. Yêu cầu kiểm tra an toàn (Nhiệt độ, pH, Trạng thái Bơm, Khung giờ/Cooldown, Quota)
-    Gate->>Gate: Giải mã 5-to-32 Decoder -> Tổng hợp cổng OR trên bảng chân trị vét cạn
-    alt F_safe == 0 (Không an toàn hoặc hết hạn mức)
-        Gate-->>Sched: BLOCK (Ghi mã minterm chặn & Kết thúc an toàn)
-    else F_safe == 1 (Mọi điều kiện an toàn thỏa mãn)
-        Gate-->>Sched: ALLOW -> Chuyển sang Giai đoạn 2
-        Sched->>CV: 2. Yêu cầu đánh giá phản xạ đói tại vùng cho ăn
-        Cam->>CV: Truyền chuỗi khung hình cửa sổ quan sát
-        CV-->>Sched: Mật độ tụ đàn đạt ngưỡng -> Đề xuất thử mồi vi lượng
-        Sched->>MQTT: 3. Lệnh xả Micro-bait (xung rất ngắn vài viên cám)
-        MQTT->>Node: Kích hoạt Relay Máy cho ăn theo xung Micro-bait (có hardware timeout)
-        Node-->>MQTT: ACK đã nhả mồi thử
-        Cam->>CV: Quan sát phản ứng đớp mồi trên mặt nước
-        alt Cá thờ ơ / Viên mồi thử còn nguyên
-            CV-->>Sched: NO_APPETITE -> Hủy ngay chu trình để tránh bẩn nước
-        else Cá lao tới ăn hết mồi thử nhanh chóng
-            CV-->>Sched: APPETITE_CONFIRMED -> Bắt đầu bữa chính theo xung
-            loop 4. Xả từng xung ngắn cho đến khi cá no hoặc đủ khẩu phần
-                Sched->>MQTT: Lệnh xả 1 xung ngắn bữa chính
-                MQTT->>Node: Đóng/ngắt Relay theo xung định lượng
-                Cam->>CV: Kiểm tra mật độ đàn cá & hạt thức ăn dư trên mặt nước
-                CV-->>Sched: Trả về {schoolDispersed, residualPellets}
-                opt Đàn cá tản ra HOẶC Thức ăn dư tích tụ
-                    Sched->>Sched: Ngắt sớm (Early Satiation Shutoff) & Kích hoạt Cooldown
+    Feed->>Feed: 1. Đến khung giờ: đọc bản sao telemetry (nhiệt độ, pH, bơm), Q_used, cooldown
+    Feed->>Feed: Tính minterm k, tra bit k của allowed_minterm_mask
+    alt F_safe = 0
+        Feed->>Feed: Ghi phiên BLOCKED_SAFETY kèm minterm, kết thúc
+    else F_safe = 1
+        Cam->>Feed: 2. Chuỗi khung hình cửa sổ quan sát
+        Feed->>Feed: Mật độ tụ đàn đạt ngưỡng -> thử mồi
+        Feed->>Bus: 3. FeedPulseRequested {commandId, source: ADAPTIVE, pulseMs: micro-bait}
+        Bus->>IoT: Tiêu thụ (lũy đẳng theo commandId)
+        IoT->>MQTT: Publish aquacare/nodes/{mac}/commands
+        MQTT->>Node: Lệnh FEEDER
+        Node->>Node: Chống lặp, chạy lại bảng chân trị bằng số đo tại chỗ
+        alt Bo mạch từ chối
+            Node-->>MQTT: ACK REJECTED_LOCAL + minterm
+            MQTT-->>IoT: ACK
+            IoT->>Bus: FeedPulseResult {REJECTED_LOCAL}
+            Bus->>Feed: Dừng phiên (BLOCKED_LOCAL)
+        else Bo mạch cho phép
+            Node->>Node: Đóng rơ-le, timer phần cứng tự ngắt
+            Node-->>MQTT: ACK APPLIED
+            MQTT-->>IoT: ACK
+            IoT->>Bus: FeedPulseResult {APPLIED}
+            Bus->>Feed: Đã nhả mồi thử
+            Cam->>Feed: Quan sát phản ứng đớp mồi
+            alt Cá thờ ơ
+                Feed->>Feed: NO_APPETITE -> hủy chu trình, bật cooldown
+            else Cá ăn hết mồi thử
+                loop 4. Từng xung bữa chính đến khi no hoặc đủ khẩu phần
+                    Feed->>Bus: FeedPulseRequested {source: ADAPTIVE, pulseMs: main}
+                    Bus->>IoT: Tiêu thụ
+                    IoT->>MQTT: Lệnh FEEDER
+                    MQTT->>Node: Khóa cục bộ kiểm tra rồi xả 1 xung
+                    Node-->>IoT: ACK qua MQTT
+                    IoT->>Bus: FeedPulseResult
+                    Bus->>Feed: Cộng vào Q_used
+                    Cam->>Feed: Mật độ đàn cá & cám dư
+                    opt Đàn cá tản ra HOẶC cám dư tích tụ HOẶC hết hạn mức
+                        Feed->>Feed: Ngắt sớm (Early Satiation Shutoff), bật cooldown
+                    end
                 end
             end
         end
@@ -2220,34 +2718,38 @@ sequenceDiagram
 
 | Mã mục tiêu nghiệp vụ | Mô tả mục tiêu | Các yêu cầu chức năng & phi chức năng đáp ứng |
 |-----------------------|----------------|-----------------------------------------------|
-| **BO-01** | Chuẩn hóa phần cứng Dual-MCU, cấu hình linh hoạt qua phần mềm không cần nạp lại firmware thủ công | `FR-POND-001`, `FR-POND-002`, `FR-POND-003`, `FR-POND-004`, `FR-DEV-001`, `FR-DEV-003`, `NFR-MAINT-001`, `NFR-USA-001` |
-| **BO-02** | Tách biệt `Hide` và `Disable`, loại bỏ 100% cảnh báo giả trên cổng cảm biến trống | `FR-POND-002`, `FR-POND-003`, `FR-POND-004`, `FR-MON-001`, `FR-MON-002`, `NFR-PERF-001` |
-| **BO-03** | Tự động hóa cho ăn thích ứng an toàn bằng bảng chân trị Decoder + OR gate và thị giác máy tính thử mồi vi lượng | `FR-FEED-001`, `FR-FEED-002`, `FR-FEED-003`, `FR-FEED-004`, `FR-FEED-005`, `FR-DEV-001`, `NFR-PERF-002`, `NFR-PERF-004` |
-| **BO-04** | Chống chịu rớt mạng bằng bộ đệm Flash, cô lập lỗi phân tán Microservices và cập nhật firmware OTA an toàn có rollback | `FR-MON-001`, `FR-MON-002`, `FR-DEV-002`, `FR-DEV-003`, `NFR-REL-001`, `NFR-REL-002`, `NFR-REL-003`, `NFR-REL-004`, `NFR-MAINT-003`, `NFR-SEC-003` |
+| **BO-01** | Chuẩn hóa phần cứng Dual-MCU, cấu hình linh hoạt qua phần mềm không cần nạp lại firmware thủ công | `FR-POND-001`, `FR-POND-002`, `FR-POND-003`, `FR-POND-004`, `FR-DEV-001`, `FR-DEV-003`, `NFR-MAINT-001`, `NFR-USA-001`, `NFR-USA-002`, `NFR-PORT-001` |
+| **BO-02** | Tách biệt `Hide` và `Disable`; kênh đã `Disable` không sinh cảnh báo nào | `FR-POND-002`, `FR-POND-003`, `FR-POND-004`, `FR-MON-001`, `FR-MON-002`, `NFR-PERF-001` |
+| **BO-03** | Mọi lần xả tự động và lệnh tay thường đi qua bảng chân trị Decoder + OR gate (cả trên cloud và STM32) và trừ hạn mức; chỉ Cho ăn khẩn cấp được vượt, có xác nhận và nhật ký | `FR-FEED-001`, `FR-FEED-002`, `FR-FEED-003`, `FR-FEED-004`, `FR-FEED-005`, `FR-FEED-006`, `FR-DEV-001`, `FR-DEV-004`, `NFR-PERF-002`, `NFR-PERF-004`, `NFR-SEC-004` |
+| **BO-04** | Chống chịu rớt mạng bằng bộ đệm Flash, cô lập lỗi phân tán Microservices và cập nhật firmware OTA an toàn có rollback | `FR-MON-001`, `FR-MON-002`, `FR-DEV-002`, `FR-DEV-003`, `FR-DEV-004`, `NFR-REL-001`, `NFR-REL-002`, `NFR-REL-003`, `NFR-REL-004`, `NFR-MAINT-002`, `NFR-MAINT-003`, `NFR-SEC-003`, `NFR-PERF-003` |
 | **BO-05** | Dự báo sớm suy giảm chất lượng nước bằng Time-series ML và tư vấn kỹ thuật bằng RAG Chatbot | `FR-MON-002`, `FR-MON-003`, `FR-MON-004`, `NFR-PERF-002` |
 | **BO-06** | Số hóa chuỗi thương mại điện tử và 5 cổng quản trị/nhân sự kèm phân quyền RBAC | `FR-AUTH-001`, `FR-COM-001`, `FR-COM-002`, `FR-OPS-001`, `FR-OPS-002`, `FR-OPS-003`, `FR-OPS-004`, `FR-ADM-001`, `NFR-SEC-001`, `NFR-SEC-002`, `NFR-SEC-004` |
 
 ## C.2 Truy Vết Từ Yêu Cầu Tới Kịch Bản Kiểm Thử (Requirement to Test Case Tracing)
+
+> Các ca `TC-*` dưới đây được hiện thực và chạy ở **repo môn Kiểm chứng phần mềm**, theo quy trình tại [`workflow.md`](./workflow.md). Mỗi task kiểm thử trên Jira (label `kiem-chung`) ghi mã `TC-*` mà nó hiện thực.
 
 | Mã yêu cầu | Mã ca kiểm thử (Test Cases) | Nội dung xác minh chính (Bao gồm kịch bản thuận & kịch bản âm/biên) |
 |------------|-----------------------------|---------------------------------------------------------------------|
 | **FR-AUTH-001** | `TC-AUTH-01`, `TC-AUTH-02` | Đăng nhập đúng điều hướng đúng 6 cổng vai trò; thử gọi API chéo vai trò hoặc đọc trộm ao của khách khác bị chặn `403`. |
 | **FR-POND-001** | `TC-POND-01`, `TC-POND-02` | Tạo 2 hồ sơ ao (RAS & Bể ươm) dưới 1 tài khoản; thử gắn trùng 1 địa chỉ MAC cho 2 ao đang hoạt động bị từ chối. |
 | **FR-POND-002** | `TC-POND-03`, `TC-POND-04` | Thêm, xóa, đổi cỡ, kéo thả thẻ widget trên Desktop & Mobile; tải lại trang xác nhận bố cục được khôi phục 100%. |
-| **FR-POND-003** | `TC-POND-05`, `TC-POND-06`, `TC-POND-07` | Kiểm chứng `Hide` vẫn ghi DB và vẫn bắn cảnh báo; kiểm chứng `Disable` trên cổng rút đầu dò làm STM32 ngừng đọc ADC và không sinh cảnh báo giả; thử `Disable` khi thiết bị đang offline tự đồng bộ khi có mạng lại. |
+| **FR-POND-003** | `TC-POND-05`, `TC-POND-06`, `TC-POND-07`, `TC-POND-10` | Kiểm chứng `Hide` vẫn ghi DB và vẫn bắn cảnh báo; kiểm chứng `Disable` trên cổng rút đầu dò làm STM32 ngừng đọc ADC và không sinh cảnh báo giả; thử `Disable` khi thiết bị đang offline tự đồng bộ khi có mạng lại.; `Disable` kênh `TEMP`/`PH` phải hiện hộp thoại nêu rõ cổng an toàn sẽ bỏ kiểm tra nhiệt độ/pH, hủy thì kênh giữ nguyên. |
 | **FR-POND-004** | `TC-POND-08`, `TC-POND-09` | Cài đặt ngưỡng độc lập giữa 2 ao; nhập ngưỡng `min >= max` hoặc ngoài dải vật lý bị chặn lỗi tại chỗ. |
 | **FR-MON-001** | `TC-MON-01`, `TC-MON-02` | Đo độ trễ cập nhật số liệu mới `< 1s`; kiểm tra hiển thị biểu đồ lịch sử và mã lỗi đầu dò hỏng. |
 | **FR-MON-002** | `TC-MON-03`, `TC-MON-04` | Giả lập pH vượt ngưỡng để xác minh thông báo Web/Email/Messaging và cơ chế chống gửi lặp liên tục. |
 | **FR-MON-003** | `TC-MON-05`, `TC-MON-06` | Đưa chuỗi dữ liệu suy giảm dần vào mô hình Time-series ML để xác nhận phát cảnh báo sớm trước khi chạm ngưỡng; kiểm tra ao mới chưa đủ dữ liệu lịch sử. |
 | **FR-MON-004** | `TC-MON-07`, `TC-MON-08` | Đặt câu hỏi xử lý nước, kiểm tra log xác nhận thông số ao hiện tại được tiêm tự động và có trích dẫn SOP; hỏi ngoài phạm vi không sinh thông tin bịa đặt. |
 | **FR-FEED-001** | `TC-FEED-01`, `TC-FEED-02` | Lưu hạn mức ngày, khung giờ, thời gian nghỉ; kiểm tra tự động reset bộ đếm hạn mức qua mốc ngày mới. |
-| **FR-FEED-002** | `TC-FEED-03`, `TC-FEED-04` | Chạy kiểm thử tự động vét cạn toàn bộ `32/32` tổ hợp bảng chân trị Decoder + OR gate; kiểm tra fail-safe chặn cho ăn khi dữ liệu cảm biến bị cũ do đứt mạng. |
+| **FR-FEED-002** | `TC-FEED-03`, `TC-FEED-04`, `TC-FEED-14` | Chạy kiểm thử tự động đủ `4 × 32 = 128` dòng (4 hồ sơ an toàn) trên cả bản Python (cloud) và bản C (firmware), kết quả mong đợi sinh độc lập từ luật; kiểm tra fail-safe chặn cho ăn khi dữ liệu cảm biến của kênh đang bật bị cũ; `Disable` kênh `TEMP` có xác nhận thì hồ sơ chuyển sang `NO_TEMP`, hủy hộp thoại thì hồ sơ giữ `FULL`; mặt nạ có bit ngoài `0x80808080` bị từ chối. |
 | **FR-FEED-003** | `TC-FEED-05`, `TC-FEED-06`, `TC-FEED-07` | Thử nghiệm trên bể thật: cá đói đớp mồi thử -> vào bữa chính; cá no bỏ qua mồi thử -> hủy ngay chu trình; mất luồng camera -> tự hủy an toàn. |
 | **FR-FEED-004** | `TC-FEED-08`, `TC-FEED-09` | Xác nhận xả theo xung và ngắt sớm khi cá tản/cám dư nổi; rút mạng đột ngột giữa lúc xả để xác nhận hardware pulse timeout tự ngắt rơ-le. |
 | **FR-FEED-005** | `TC-FEED-10`, `TC-FEED-11` | Đo độ trễ luồng video trực tiếp WebRTC `<= 2s`; rút nguồn camera kiểm tra thông báo mất tín hiệu. |
-| **FR-DEV-001** | `TC-DEV-01`, `TC-DEV-02` | Bật/tắt thủ công 3 rơ-le phản hồi `< 1s`; ngắt WiFi xác minh lịch hẹn giờ sục khí cục bộ vẫn chạy đúng giờ. |
+| **FR-FEED-006** | `TC-FEED-12`, `TC-FEED-13` | Khi pH mô phỏng ngoài ngưỡng, lệnh khẩn cấp đủ 2 bước vẫn xả đúng số xung và tạo đúng 1 bản ghi audit; hủy ở bước 1/2 hoặc sai mật khẩu thì không có xung nào; tài khoản không phải chủ ao bị `403`. |
+| **FR-DEV-001** | `TC-DEV-01`, `TC-DEV-02`, `TC-DEV-10` | Bật/tắt thủ công bơm/sục khí phản hồi `< 1s`; ngắt WiFi xác minh lịch hẹn giờ sục khí cục bộ vẫn chạy đúng giờ; nút "Xả N xung" và lịch hẹn giờ cho ăn bị chặn khi pH ngoài ngưỡng hoặc hết hạn mức. |
 | **FR-DEV-002** | `TC-DEV-03`, `TC-DEV-04` | Ngắt WiFi 30 phút cho lưu vào Flash rồi kết nối lại: kiểm tra `0%` mất bản ghi, không trùng lặp; tắt nguồn kiểm tra cảnh báo mất heartbeat `<= 90s`. |
-| **FR-DEV-003** | `TC-DEV-05`, `TC-DEV-06` | Nâng cấp OTA bản firmware hợp lệ từ xa thành công; nạp gói firmware cố tình làm sai mã băm hoặc lỗi boot để xác nhận tự động rollback 100%. |
+| **FR-DEV-003** | `TC-DEV-05`, `TC-DEV-06` | Nâng cấp OTA bản firmware hợp lệ từ xa thành công; 10 lần nạp gói cố tình sai mã băm hoặc ngắt điện giữa chừng, cả 10 lần đều rollback hoặc giữ firmware cũ. |
+| **FR-DEV-004** | `TC-DEV-07`, `TC-DEV-08`, `TC-DEV-09` | Publish thẳng lệnh FEEDER qua MQTT khi pH mô phỏng ngoài ngưỡng -> `REJECTED_LOCAL`; gửi trùng `command_id` -> chỉ 1 xung; `pulse_ms = 60000` -> rơ-le tự ngắt ở `max_pulse_ms`; lịch hẹn giờ lúc mất mạng khi đã chạm `daily_pulse_cap` -> không xả. |
 | **FR-COM-001** | `TC-COM-01`, `TC-COM-02` | Đặt đơn mua gói phần cứng thành công; thử đặt vượt số lượng tồn kho bị chặn. |
 | **FR-COM-002** | `TC-COM-03` | Tạo phiếu yêu cầu bảo hành gắn với thiết bị đã mua và kiểm tra dòng thời gian theo dõi. |
 | **FR-OPS-001** | `TC-OPS-01`, `TC-OPS-02` | Nhân viên kho quét đúng mã vạch Serial/MAC hoàn tất đóng gói; quét sai loại thiết bị hoặc mã đã xuất bị báo lỗi đỏ tức thời. |
@@ -2255,9 +2757,24 @@ sequenceDiagram
 | **FR-OPS-003** | `TC-OPS-04`, `TC-OPS-05` | KTV bảo trì ghi biên bản sửa chữa/thay bo mạch mới; thử đóng phiếu khi bỏ trống nguyên nhân chẩn đoán bị từ chối. |
 | **FR-OPS-004** | `TC-OPS-06` | Nhân viên CSKH nhận phiếu tư vấn, phản hồi khách hàng và chuyển tuyến sang phiếu bảo trì kỹ thuật. |
 | **FR-ADM-001** | `TC-ADM-01`, `TC-ADM-02` | Admin nhập lô MAC mới (chặn MAC trùng), duyệt đơn, phân công giao lắp/bảo trì và đối chiếu số liệu bảng thống kê. |
-| **NFR-REL-004** | `TC-MICRO-01`, `TC-MICRO-02` | Dừng thử container `svc-ai-rag` & `svc-commerce-ops` để xác nhận `svc-iot-device` vẫn đo đạc/đóng cắt rơ-le `100%` và Circuit Breaker ngắt trong `<= 2s`; phát lặp sự kiện kiểm tra Idempotency `0%` trùng bản ghi. |
-| **NFR-MAINT-003** | `TC-MICRO-03`, `TC-MICRO-04` | Triển khai bản build mới của 1 container microservice độc lập với `0s` downtime dịch vụ khác; kiểm tra `/health/ready` và truy vết `X-Correlation-ID` xuyên suốt 7 dịch vụ. |
-| **NFR-ALL (Khác)** | `TC-NFR-01` .. `TC-NFR-06` | Kiểm thử tải MQTT/Gateway, kiểm thử cô lập 7 schema CSDL & RLS, kiểm thử đệm Flash 72h, đo Lighthouse Accessibility `>= 90` và nghiệm thu 2 kịch bản ao với `0` dòng sửa code. |
+| **NFR-REL-004** | `TC-MICRO-01`, `TC-MICRO-02` | Dừng hẳn container `svc-ai-rag` và `svc-commerce-ops` trong 10 phút: đếm telemetry mất (`0`) và lệnh rơ-le không có `ACK` (`0`); đo thời gian Circuit Breaker mở (`<= 2s`); phát lại 1.000 sự kiện trùng `event_id`, đếm bản ghi trùng (`0`). |
+| **NFR-MAINT-003** | `TC-MICRO-03`, `TC-MICRO-04` | Triển khai lại 1 container trong khi probe 6 service còn lại mỗi giây: `0` lỗi ở các service còn lại; kiểm tra `/health/ready` và 20 giao dịch mẫu truy vết được qua `X-Correlation-ID`. |
+| **NFR-PERF-001** | `TC-NFR-01` | Đo P95 độ trễ của 50 lệnh rơ-le (bấm trên web tới nhận `ACK`) và 100 mẫu telemetry (ESP32 gửi tới hiện trên UI), so với ngưỡng `< 1s`. |
+| **NFR-PERF-002** | `TC-NFR-02` | Đo độ trễ video bằng cách quay đồng hồ bấm giây đặt trước camera và màn hình cùng lúc; đo FPS suy luận CV từ log; đo thời gian tải biểu đồ 24h và thời gian phản hồi đầu tiên của RAG. |
+| **NFR-PERF-003** | `TC-NFR-03` | Chạy bộ giả lập 500 node MQTT và `k6` 50 người dùng ảo trong 15 phút; ghi số kết nối bị ngắt và tỷ lệ lỗi request. |
+| **NFR-PERF-004** | `TC-NFR-04` | Đọc mức SRAM đỉnh và tải CPU trung bình qua log debug của STM32/ESP32 khi bật đủ 4 kênh và phiên MQTT TLS trong 1 giờ. |
+| **NFR-SEC-001** | `TC-NFR-05` | Gọi API bằng JWT hết hạn, JWT sửa chữ ký -> `401`; bo mạch dùng sai thông tin xác thực MQTT bị Mosquitto từ chối kết nối. |
+| **NFR-SEC-002** | `TC-NFR-06` | Gọi API chéo vai trò và chéo chủ ao -> `403`; dùng DB role của service A truy vấn schema của service B -> bị PostgreSQL từ chối (`permission denied`). |
+| **NFR-SEC-003** | `TC-NFR-07` | Quét cổng dịch vụ công khai: không có cổng nhận kết nối không mã hóa; kiểm tra cột mật khẩu chỉ chứa băm Argon2id; nạp gói OTA sai chữ ký bị từ chối. |
+| **NFR-SEC-004** | `TC-NFR-08` | Thực hiện 7 thao tác nhạy cảm (đăng nhập, gắn MAC, `Disable`, phát hành OTA, kích hoạt OTA, quét xuất kho, cho ăn khẩn cấp) và kiểm tra đủ 7 bản ghi audit; dùng role của service thử `UPDATE`/`DELETE` bảng audit -> bị từ chối. |
+| **NFR-REL-001** | `TC-NFR-09` | Chạy liên tục 72 giờ với probe `/health/ready` mỗi 30 giây; một buổi diễn tập khôi phục từ `pg_dump`, bấm giờ RTO. |
+| **NFR-REL-002** | `TC-NFR-10` | Ghi đủ 17.280 bản ghi vào bộ đệm Flash bằng chu kỳ lấy mẫu rút ngắn rồi đồng bộ; thêm 2 lần mất mạng thật 30 phút và 6 giờ; đếm bản ghi mất. |
+| **NFR-REL-003** | `TC-NFR-11` | 10 lần ngắt nguồn/mạng đo thời gian chuyển `Offline`; 10 lần OTA lỗi kiểm tra rollback. |
+| **NFR-USA-001** | `TC-NFR-12` | 5 người dùng thử chưa từng dùng hệ thống, bấm giờ 3 thao tác: tùy biến thẻ, chỉnh ngưỡng, `Disable` một kênh trống. |
+| **NFR-USA-002** | `TC-NFR-13` | Chạy Lighthouse trên 6 cổng giao diện; rà danh mục thông báo lỗi xem có lộ mã lỗi thô không; kiểm tooltip `Hide`/`Disable`. |
+| **NFR-MAINT-001** | `TC-NFR-14` | Chuyển một bo mạch từ cấu hình ao RAS (4 cảm biến) sang bể ươm (2 cảm biến) chỉ bằng giao diện web; `git diff` của mã nguồn web và firmware phải rỗng. |
+| **NFR-MAINT-002** | `TC-NFR-15` | Đọc báo cáo coverage từ CI (JaCoCo cho Java, `pytest-cov` cho Python, Vitest cho frontend); chạy kiểm thử hợp đồng tự động đối chiếu các service với `contracts/openapi.yaml` và `contracts/asyncapi.yaml`. |
+| **NFR-PORT-001** | `TC-NFR-16` | Chạy checklist chức năng cốt lõi trên Chrome, Edge, Firefox, Safari ở cả màn hình ngang và dọc. |
 
 ## C.3 Ma Trận Phụ Thuộc Giữa Các Yêu Cầu (Requirement Dependencies)
 
@@ -2270,7 +2787,9 @@ sequenceDiagram
 | **FR-POND-004** | `FR-POND-001` | `FR-MON-002`, `FR-MON-003`, `FR-FEED-002` |
 | **FR-MON-001** | `FR-POND-001`, `FR-POND-003` | `FR-MON-002`, `FR-MON-003`, `FR-MON-004`, `FR-FEED-002` |
 | **FR-FEED-001** | `FR-POND-001` | `FR-FEED-002`, `FR-FEED-004` |
-| **FR-FEED-002** | `FR-POND-004`, `FR-MON-001`, `FR-FEED-001`, `FR-DEV-001` | `FR-FEED-003` |
+| **FR-FEED-002** | `FR-POND-003`, `FR-POND-004`, `FR-MON-001`, `FR-FEED-001` | `FR-FEED-003`, `FR-DEV-001` (nhánh máy cho ăn), `FR-DEV-004` |
+| **FR-FEED-006** | `FR-AUTH-001`, `FR-FEED-001`, `FR-DEV-004` | – |
+| **FR-DEV-004** | `FR-FEED-001`, `FR-FEED-002`, `FR-POND-004` | `FR-FEED-003`, `FR-FEED-004`, `FR-FEED-006` |
 | **FR-FEED-003** | `FR-FEED-002`, `FR-FEED-005` | `FR-FEED-004` |
 | **FR-COM-001** | `FR-AUTH-001` | `FR-ADM-001`, `FR-OPS-001`, `FR-COM-002` |
 | **FR-OPS-001** | `FR-COM-001`, `FR-ADM-001` | `FR-OPS-002`, `FR-COM-002` |
@@ -2280,14 +2799,15 @@ sequenceDiagram
 
 # Phụ Lục D: Thông Tin Bổ Trợ (Supporting Information)
 
-## D.1 Xác Nhận Phê Duyệt Của Các Bên Liên Quan (Stakeholder Sign-Off)
+## D.1 Xác Nhận Thống Nhất Của Nhóm (Team Sign-Off)
 
-| Đại diện Bên liên quan | Vai trò trong Dự án (Nhóm 6 Thành viên) | Chữ ký xác nhận | Ngày phê duyệt |
+SRS do nhóm tự thống nhất, không cần Giảng viên hướng dẫn phê duyệt. Mỗi thành viên ký xác nhận đã đọc và đồng ý với phần mình phụ trách.
+
+| Thành viên | Vai trò trong Dự án (Nhóm 6 Thành viên) | Chữ ký xác nhận | Ngày xác nhận |
 |------------------------|------------------------------------------|-----------------|----------------|
-| Giảng viên Hướng dẫn / Hội đồng Chuyên môn | Cố vấn học thuật & Thẩm định kiến trúc OOSD | _________________ | ___ / ___ / 2026 |
 | Thành viên `M1` – Trưởng nhóm Dự án | Project Manager & Kiến trúc sư Hệ thống | _________________ | ___ / ___ / 2026 |
 | Thành viên `M2` & `M3` – Khối Nhúng & IoT | Kỹ sư Phần cứng/STM32 (`M2`) & Kỹ sư ESP32/OTA/Streaming (`M3`) | _________________ | ___ / ___ / 2026 |
-| Thành viên `M4` & `M5` – Khối AI & Cloud/Dashboard | Kỹ sư AI/CV/RAG (`M4`) & Kỹ sư Supabase/Dashboard Người nuôi (`M5`) | _________________ | ___ / ___ / 2026 |
+| Thành viên `M4` & `M5` – Khối AI & Cloud/Dashboard | Kỹ sư AI/CV/RAG (`M4`) & Kỹ sư Core Services/Dashboard Người nuôi (`M5`) | _________________ | ___ / ___ / 2026 |
 | Thành viên `M6` – Khối Cổng Vận hành & QA | Kỹ sư Frontend Cổng Nhân sự/Admin & Trưởng nhóm Kiểm thử QA | _________________ | ___ / ___ / 2026 |
 
 ## D.2 Quy Trình Quản Lý Thay Đổi Yêu Cầu (Change Request Process)
@@ -2295,7 +2815,7 @@ sequenceDiagram
 Mọi đề xuất điều chỉnh, bổ sung hoặc lược bỏ yêu cầu đối với tài liệu SRS này trong suốt **8 Sprint liên tiếp (mỗi Sprint kéo dài đúng 1 tuần, tổng cộng 8 tuần)** phải tuân theo quy trình kiểm soát thay đổi 4 bước trong khung Agile Scrum:
 1. **Ghi nhận Phiếu Yêu cầu Thay đổi (Change Request - CR):** Nêu rõ mã yêu cầu bị ảnh hưởng (`FR-XXX` / `NFR-XXX`), microservice chịu tác động, mã công việc WBS liên quan, lý do kỹ thuật và mức độ ưu tiên.
 2. **Phân tích Tác động Liên Dịch vụ (Cross-Service Impact Analysis):** Đánh giá đồng thời ảnh hưởng tới bo mạch phần cứng chuẩn hóa, hợp đồng OpenAPI/AsyncAPI, lược đồ cô lập của từng microservice, phân công RACI của 6 thành viên và quỹ thời gian của các Sprint 1 tuần còn lại.
-3. **Thẩm định và Phê duyệt Hàng Tuần:** Các thay đổi ảnh hưởng đến giao diện phần cứng, hợp đồng API/Event liên dịch vụ hoặc mục tiêu cốt lõi (`Must`) phải được Trưởng nhóm dự án (`M1`) và Giảng viên hướng dẫn thông qua tại buổi **Sprint Review / Sprint Planning diễn ra mỗi tuần một lần**.
+3. **Thẩm định và Thống nhất Hàng Tuần:** Các thay đổi ảnh hưởng đến giao diện phần cứng, hợp đồng API/Event liên dịch vụ hoặc mục tiêu cốt lõi (`Must`) phải được Trưởng nhóm (`M1`) chốt tại buổi **Sprint Review / Sprint Planning hằng tuần**, sau khi hỏi ý kiến các thành viên có phần việc bị ảnh hưởng (người giữ vai trò `A` hoặc `C` trong RACI).
 4. **Cập nhật Truy vết & Phiên bản Hợp đồng:** Cập nhật mã phiên bản trong bảng *Lịch sử sửa đổi*, phiên bản API (`/api/v1`...), đồng bộ lại Ma trận Truy vết Yêu cầu (Phụ lục C), WBS và bộ kiểm thử hợp đồng tương ứng.
 
 ## D.3 Danh Mục Tham Số Hiệu Chuẩn Thực Nghiệm (Empirical Calibration Tracking)
@@ -2307,3 +2827,4 @@ Các ngưỡng tham số vận hành dưới đây đã được thiết lập g
 | **CAL-001** | Thời lượng xung mồi thử vi lượng (`Micro-bait pulse`) và hệ số quy đổi thời gian quay động cơ sang gam thức ăn theo kích cỡ hạt cám. | `M2` (STM32) & `M4` (`svc-feeding-vision`) | Đã có cấu hình mặc định (`500 ms` cho mồi thử, cho phép hiệu chuẩn trên UI tại `FR-FEED-001`) – Đo kiểm thực tế ở **Sprint 5 (Tuần 5)**. |
 | **CAL-002** | Ngưỡng mật độ tụ đàn cá (`schooling_score`) và ngưỡng số lượng hạt thức ăn dư trên mặt nước để kích hoạt ngắt sớm. | `M4` (`svc-feeding-vision`) | Đã thiết lập biến môi trường cấu hình động trên container AI – Tinh chỉnh trên tập dữ liệu bể RAS và bể ươm ở **Sprint 5 – Sprint 7 (Tuần 5–7)**. |
 | **CAL-003** | Độ dài cửa sổ thời gian tĩnh sau khi tắt máy bơm nước (`PUMP_QUIET` stabilization delay) trước khi đánh giá camera mặt nước. | `M2` (Nhúng) & `M6` (QA) | Đã đặt mặc định cơ sở `120 giây` trong cấu hình ao – Xác nhận thực nghiệm độ lặng mặt nước ở **Sprint 7 (Tuần 7)**. |
+| **CAL-004** | Độ dài xung tối đa `max_pulse_ms`, hạn mức xung ngày `daily_pulse_cap` trên STM32 và số xung tối đa mỗi lệnh khẩn cấp `emergency_max_pulses`. | `M2` (STM32) & `M4` (`svc-feeding-vision`) | Mặc định `max_pulse_ms = 3000 ms`, `emergency_max_pulses = 10`; `daily_pulse_cap` quy đổi từ hạn mức gam theo hệ số của `CAL-001` – Đo kiểm ở **Sprint 5 (Tuần 5)**. |

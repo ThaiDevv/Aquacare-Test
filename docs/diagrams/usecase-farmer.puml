@@ -1,0 +1,68 @@
+@startuml usecase-farmer
+!pragma layout smetana
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+title AquaCare – Use case của Người nuôi (UML)
+
+actor "Người nuôi" as Farmer
+actor "Bo mạch\nSTM32 + ESP32" as Node <<system>>
+actor "Camera IP" as Cam <<system>>
+
+rectangle "Hệ thống AquaCare" {
+  usecase "Đăng nhập" as UC_Login
+  usecase "Quản lý hồ sơ ao\n& gắn MAC" as UC_Pond
+  usecase "Tùy biến thẻ dashboard" as UC_Layout
+  usecase "Ẩn thẻ (Hide)" as UC_Hide
+  usecase "Tắt kênh cảm biến\n(Disable)" as UC_Disable
+  usecase "Cài ngưỡng & kênh\nthông báo" as UC_Threshold
+  usecase "Xem số liệu thời gian thực\n& biểu đồ lịch sử" as UC_Monitor
+  usecase "Nhận cảnh báo" as UC_Alert
+  usecase "Hỏi trợ lý RAG" as UC_Rag
+  usecase "Cấu hình hạn mức,\nkhung giờ, cooldown" as UC_FeedCfg
+  usecase "Cho ăn thích ứng\n4 giai đoạn" as UC_Adaptive
+  usecase "Kiểm tra cổng an toàn\n(bảng chân trị + hạn mức)" as UC_Gate
+  usecase "Xả máy cho ăn\nN xung (lệnh tay)" as UC_Manual
+  usecase "Đặt lịch hẹn giờ\ncho ăn" as UC_Timer
+  usecase "Cho ăn khẩn cấp" as UC_Emergency
+  usecase "Xác nhận 2 bước\n& ghi Audit Log" as UC_StepUp
+  usecase "Điều khiển bơm / sục khí\n(tay, hẹn giờ)" as UC_Relay
+  usecase "Xem video trực tiếp" as UC_Video
+  usecase "Kích hoạt cập nhật OTA" as UC_Ota
+  usecase "Đặt mua thiết bị &\ngửi phiếu bảo hành" as UC_Shop
+}
+
+Farmer --> UC_Pond
+Farmer --> UC_Layout
+Farmer --> UC_Monitor
+Farmer --> UC_Threshold
+Farmer --> UC_Rag
+Farmer --> UC_FeedCfg
+Farmer --> UC_Adaptive
+Farmer --> UC_Manual
+Farmer --> UC_Timer
+Farmer --> UC_Emergency
+Farmer --> UC_Relay
+Farmer --> UC_Video
+Farmer --> UC_Ota
+Farmer --> UC_Shop
+UC_Alert --> Farmer
+
+UC_Hide .> UC_Layout : <<extend>>
+UC_Disable .> UC_Layout : <<extend>>
+UC_Adaptive ..> UC_Gate : <<include>>
+UC_Manual ..> UC_Gate : <<include>>
+UC_Timer ..> UC_Gate : <<include>>
+UC_Emergency ..> UC_StepUp : <<include>>
+UC_Pond ..> UC_Login : <<include>>
+UC_Monitor ..> UC_Login : <<include>>
+
+UC_Disable --> Node
+UC_Gate --> Node
+UC_Emergency --> Node
+UC_Relay --> Node
+UC_Ota --> Node
+Cam --> UC_Adaptive
+Cam --> UC_Video
+@enduml

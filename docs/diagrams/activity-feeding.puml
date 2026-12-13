@@ -1,0 +1,81 @@
+@startuml activity-feeding
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+title AquaCare – Activity: một lần cho ăn (mọi nguồn lệnh)
+
+|Người nuôi / Bộ lập lịch|
+start
+switch (Nguồn lệnh?)
+case (Cho ăn khẩn cấp)
+  :Bấm nút đỏ "Cho ăn khẩn cấp";
+  :Bước 1: xem điều kiện đang không an toàn;
+  :Bước 2: chọn lý do, số xung, nhập lại mật khẩu;
+  |svc-feeding-vision|
+  if (Token step_up hợp lệ\nvà là chủ ao?) then (có)
+    :Ghi phiên EMERGENCY;
+    :Phát SensitiveActionPerformed (Audit Log);
+    :Phát FeedPulseRequested\n{source: EMERGENCY, count};
+  else (không)
+    :Hủy, không xả;
+    stop
+  endif
+case (Thích ứng / Tay / Hẹn giờ)
+  |svc-feeding-vision|
+  :Đọc bản sao telemetry (nhiệt độ, pH, bơm),\ngiờ hiện tại, Q_used;
+  :Tính 5 biến -> minterm k;
+  if (Bit k của allowed_minterm_mask = 1?) then (ALLOW)
+    if (Nguồn = ADAPTIVE?) then (có)
+      :Camera đo mật độ tụ đàn;
+      if (Cá tụ đàn?) then (có)
+        :Phát FeedPulseRequested (micro-bait);
+        :Quan sát phản ứng đớp mồi;
+        if (Cá ăn mồi thử?) then (có)
+          repeat
+            :Phát FeedPulseRequested (1 xung bữa chính);
+            :Camera đo đàn cá & cám dư;
+          repeat while (Cá còn ăn, không cám dư,\ncòn hạn mức?) is (đúng)
+          ->sai;
+        else (không)
+          :Hủy chu trình (NO_APPETITE);
+        endif
+      else (không)
+        :Hoãn chu trình;
+        stop
+      endif
+    else (Tay / Hẹn giờ)
+      :Phát FeedPulseRequested\n{source: MANUAL/TIMER, count};
+    endif
+  else (BLOCK)
+    :Ghi minterm & lý do chặn,\nhiển thị cho người nuôi;
+    stop
+  endif
+endswitch
+
+|svc-iot-device|
+:Gửi lệnh MQTT kèm command_id;
+
+|STM32|
+if (command_id đã xử lý?) then (rồi)
+  :ACK DUPLICATE;
+else (chưa)
+  if (Nguồn = EMERGENCY?) then (có)
+    :Giới hạn count <= emergency_max_pulses;
+  else (không)
+    :Chạy lại bảng chân trị\nbằng số đo tại chỗ;
+  endif
+  if (Được phép?) then (có)
+    :Đóng rơ-le, timer phần cứng\nngắt sau tối đa max_pulse_ms;
+    :Tăng bộ đếm xung ngày (Flash);
+    :ACK APPLIED;
+  else (không)
+    :ACK REJECTED_LOCAL + minterm;
+  endif
+endif
+
+|svc-iot-device|
+:Phát FeedPulseResult;
+
+|svc-feeding-vision|
+:Cộng lượng đã xả vào Q_used,\nbật cooldown, ghi phiên;
+stop
+@enduml

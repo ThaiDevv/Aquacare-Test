@@ -2,9 +2,9 @@
 
 **Tên đề tài (Tiếng Việt):** AquaCare – Nền tảng IoT và Thị giác máy tính có thể cấu hình hỗ trợ giám sát, cho ăn thích ứng và quản lý thiết bị trong nuôi trồng thủy sản  
 **Tên đề tài (Tiếng Anh):** AquaCare – A Configurable IoT and Computer Vision Platform for Aquaculture Monitoring, Adaptive Feeding, and Device Management  
-**Phiên bản:** 1.2  
-**Ngày cập nhật:** 12/12/2026  
-**Quy mô thực hiện:** Nhóm 6 thành viên (`M1` – `M6`) | Thời gian hoàn thành: **8 tuần** (**8 Sprint × 1 tuần/Sprint**)  
+**Phiên bản:** 1.3  
+**Ngày cập nhật:** 13/12/2026  
+**Quy mô thực hiện:** Nhóm 6 thành viên (`M1` – `M6`, danh sách tại [README](../README.md#7-thành-viên-nhóm)) | Thời gian hoàn thành: **8 tuần** (**8 Sprint × 1 tuần/Sprint**; Đề cương ban đầu ghi 14 tuần, đã nén theo thời lượng học phần)  
 **Kiến trúc & Phương pháp:** Kiến trúc **Microservices** hướng sự kiện (DDD Bounded Contexts, Database-per-Service) & Agile Scrum chu kỳ 1 tuần (OOSD - UML)
 
 ---
@@ -27,8 +27,8 @@ Tuy nhiên, các giải pháp thiết bị IoT thủy sản hiện có trên th�
 
 ### 1.2 Hệ thống Mục tiêu Nghiệp vụ (Business Objectives)
 - **BO-01 (Tính cấu hình linh hoạt trên phần cứng chuẩn hóa):** Triển khai một thiết kế bo mạch PCB duy nhất (STM32 + ESP32, 4 cổng cảm biến, 3 rơ-le) phục vụ đa dạng cấu hình ao nuôi thông qua phần mềm mà không cần biên dịch hay nạp lại firmware thủ công.
-- **BO-02 (Loại bỏ cảnh báo giả và tối ưu trải nghiệm giám sát):** Tách biệt rõ thao tác ẩn thẻ hiển thị trên giao diện (**Hide**) và lệnh ngừng lấy mẫu phần cứng (**Disable**), loại bỏ 100% cảnh báo giả từ các cổng cảm biến không gắn thiết bị.
-- **BO-03 (Tối ưu hóa hiệu quả cho ăn và bảo vệ môi trường nước):** Ngăn chặn tuyệt đối việc xả thức ăn khi thông số nước không an toàn hoặc cá không đói thông qua cổng logic bảng chân trị và thị giác máy tính kết hợp thử mồi vi lượng.
+- **BO-02 (Loại bỏ cảnh báo giả và tối ưu trải nghiệm giám sát):** Tách biệt rõ thao tác ẩn thẻ hiển thị trên giao diện (**Hide**) và lệnh ngừng lấy mẫu phần cứng (**Disable**), để kênh đã `Disable` không sinh cảnh báo nào từ cổng cảm biến không gắn thiết bị.
+- **BO-03 (Tối ưu hóa hiệu quả cho ăn và bảo vệ môi trường nước):** 100% các lần xả tự động (thích ứng, hẹn giờ) và lệnh xả tay thông thường đi qua cổng logic bảng chân trị (chạy cả trên cloud và trên STM32) và được trừ hạn mức; chu trình thích ứng còn dùng thị giác máy tính kết hợp thử mồi vi lượng để không xả khi cá không đói. Ngoại lệ duy nhất là **Cho ăn khẩn cấp**, bắt buộc xác nhận hai bước và ghi nhật ký kiểm toán.
 - **BO-04 (Độ tin cậy vận hành và bảo trì từ xa):** Bảo toàn dữ liệu đo đạc trong thời gian mất kết nối mạng và cho phép nâng cấp firmware qua mạng (OTA) có cơ chế khôi phục an toàn (rollback).
 - **BO-05 (Hỗ trợ ra quyết định chủ động bằng AI):** Cảnh báo sớm xu hướng suy giảm chất lượng nước bằng học máy chuỗi thời gian và tư vấn kỹ thuật theo ngữ cảnh số liệu thực tế của từng ao qua chatbot RAG.
 - **BO-06 (Số hóa toàn diện chuỗi cung ứng và dịch vụ thiết bị):** Quản lý khép kín từ đặt hàng trực tuyến, quét mã đóng gói tại kho, giao lắp đặt hiện trường, xử lý phiếu bảo trì đến chăm sóc khách hàng.
@@ -80,7 +80,7 @@ Hệ thống phục vụ **6 tác nhân con người (Human Actors)** và giao t
 | **Lệnh mạng xuống Node IoT** | Không cần (hoặc lệnh Enable) | Không gửi lệnh dừng phần cứng (chỉ lưu cấu hình UI trên Cloud) | Gửi gói tin lệnh cấu hình MQTT xuống ESP32 -> STM32 cập nhật mặt nạ kênh (channel mask) |
 
 ### 3.2 Quy tắc Cổng An Toàn Cho Ăn Tổng Hợp Từ Bảng Chân Trị (Decoder + OR Gate Safety Interlock)
-Trước khi bất kỳ chu trình cho ăn tự động nào được phép kích hoạt, hệ thống bắt buộc đánh giá tập biến điều kiện an toàn nhị phân. Để loại trừ hoàn toàn sai sót bỏ sót nhánh logic (`branching omissions`) khi lập trình câu lệnh điều kiện thủ công, hàm quyết định cho phép cho ăn $F_{\text{safe}}$ được thiết kế theo mô hình tổ hợp chuẩn tắc tuyển chính tắc (Canonical Sum-of-Minterms) tương đương kiến trúc **Bộ giải mã $n$-sang-$2^n$ kết hợp cổng OR (Decoder + OR-gate architecture)**:
+Trước **mọi** lệnh xả thức ăn — chu trình thích ứng, lệnh tay "Xả N xung" và lịch hẹn giờ (chỉ trừ Cho ăn khẩn cấp ở Mục 3.3) — hệ thống bắt buộc đánh giá tập biến điều kiện an toàn nhị phân. Để loại trừ hoàn toàn sai sót bỏ sót nhánh logic (`branching omissions`) khi lập trình câu lệnh điều kiện thủ công, hàm quyết định cho phép cho ăn $F_{\text{safe}}$ được thiết kế theo mô hình tổ hợp chuẩn tắc tuyển chính tắc (Canonical Sum-of-Minterms) tương đương kiến trúc **Bộ giải mã $n$-sang-$2^n$ kết hợp cổng OR (Decoder + OR-gate architecture)**:
 
 - **Tập đầu vào nhị phân chuẩn hóa (5 biến trạng thái cốt lõi -> $2^5 = 32$ tổ hợp bảng chân trị vét cạn):**
   - $X_4$ (`TEMP_OK`): `1` nếu nhiệt độ nước nằm trong ngưỡng tiêu hóa an toàn $[T_{\min}, T_{\max}]$ (hoặc kênh nhiệt độ được cấu hình bỏ qua hợp lệ theo hồ sơ ao; mặc định bắt buộc bật cho cho ăn thích ứng), `0` nếu ngoài ngưỡng.
@@ -91,7 +91,20 @@ Trước khi bất kỳ chu trình cho ăn tự động nào được phép kíc
 
 - **Tổng hợp và kiểm chứng vét cạn:**
   - Bộ giải mã $5\text{-to-}32$ ánh xạ vector đầu vào $(X_4, X_3, X_2, X_1, X_0)$ thành đúng một đường minterm $m_i$ ($i \in \{0..31\}$).
-  - Cổng OR tổng hợp đầu ra $F_{\text{safe}} = \bigvee_{i \in \mathcal{M}_{\text{allow}}} m_i$, trong đó tập minterm hợp lệ chuẩn là $\mathcal{M}_{\text{allow}} = \{m_{31}\}$ (tức $(1,1,1,1,1)$ — mọi điều kiện an toàn đều thỏa mãn). Trong trường hợp hồ sơ ao đặc biệt cho phép cấu hình miễn trừ một biến không lắp đặt theo chính sách quản trị rõ ràng, bảng chân trị 32 dòng vẫn được sinh tự động và kiểm chứng vét cạn 100% các trường hợp trước khi nạp/thực thi.
+  - Cổng OR tổng hợp đầu ra $F_{\text{safe}} = \bigvee_{i \in \mathcal{M}_{\text{allow}}} m_i$, trong đó tập minterm được phép $\mathcal{M}_{\text{allow}}$ **phụ thuộc hồ sơ an toàn của ao**:
+
+    | Hồ sơ | Biến "không quan tâm" | $\mathcal{M}_{\text{allow}}$ | Mặt nạ |
+    |-------|-----------------------|-------------------------------|--------|
+    | `FULL` (có cảm biến nhiệt độ và pH) | – | $\{m_{31}\}$ | `0x80000000` |
+    | `NO_TEMP` (không lắp cảm biến nhiệt độ) | `TEMP_OK` | $\{m_{15}, m_{31}\}$ | `0x80008000` |
+    | `NO_PH` (không lắp cảm biến pH) | `PH_OK` | $\{m_{23}, m_{31}\}$ | `0x80800000` |
+    | `NO_TEMP_NO_PH` | `TEMP_OK`, `PH_OK` | $\{m_7, m_{15}, m_{23}, m_{31}\}$ | `0x80808080` |
+
+  - **Luật sinh tập được phép:** một minterm được phép khi mọi biến bắt buộc của hồ sơ bằng `1`. Ba biến `PUMP_QUIET`, `WINDOW_COOLDOWN_OK`, `QUOTA_OK` luôn bắt buộc, nên mặt nạ hợp lệ luôn nằm trong `0x80808080` (bất biến `CON-ARCH-002`).
+  - **Vì sao cần nhiều hồ sơ:** nếu chỉ có $\{m_{31}\}$ thì hàm $F_{\text{safe}}$ chỉ là phép AND 5 đầu vào, và ao không lắp cảm biến nhiệt độ hoặc pH sẽ không bao giờ tự cho ăn được (kênh `Disable` làm biến luôn bằng `0`). Với nhiều hồ sơ, cổng OR thật sự gộp nhiều minterm, và bài kiểm thử vét cạn $4 \times 32 = 128$ dòng kiểm được điều có nghĩa: cùng một tổ hợp ($m_{15}$) bị chặn ở hồ sơ `FULL` nhưng được phép ở hồ sơ `NO_TEMP`.
+  - **Đổi hồ sơ là thao tác nhạy cảm:** chỉ xảy ra khi người dùng `Disable` kênh `TEMP`/`PH` và xác nhận hộp thoại cảnh báo; được ghi nhật ký kiểm toán. Mất dữ liệu cảm biến **không** làm đổi hồ sơ (biến vẫn bắt buộc, bị gán `0`, lệnh bị chặn).
+
+- **Hai nơi thực thi, một bảng chân trị:** Cùng mặt nạ minterm 32 bit được dùng ở `svc-feeding-vision` (trên cloud) và ở firmware STM32 (khóa an toàn cục bộ `FR-DEV-004`). Bản trên STM32 dùng số đo tại chỗ, nên vẫn chặn được lệnh sai khi cloud lỗi, khi lệnh MQTT bị giao lặp hoặc khi bo mạch tự chạy lịch hẹn giờ lúc mất mạng.
 
 ### 3.3 Quy trình Cho Ăn Thích Ứng 4 Giai Đoạn Khép Kín
 1. **Giai đoạn 1 – Kiểm tra khóa liên động & hạn mức (`Safety Interlock & Quota Gate`):** Đánh giá bảng chân trị $F_{\text{safe}}$. Nếu $F_{\text{safe}} = 0$, từ chối chu trình và ghi nhật ký lý do chặn (mã minterm).
@@ -100,6 +113,13 @@ Trước khi bất kỳ chu trình cho ăn tự động nào được phép kíc
    - Nếu tốc độ tiêu thụ mồi cao / cá quẫy đớp mạnh -> Xác nhận cá thực sự đói -> sang Giai đoạn 4.
    - Nếu cá thờ ơ, viên mồi còn nguyên trên mặt nước -> **Hủy ngay lập tức (`Abort`)** để tránh ô nhiễm nước và đánh dấu chống lặp nhờ thời gian chờ.
 4. **Giai đoạn 4 – Xả khẩu phần theo xung & Ngắt sớm khi no (`Pulsed Dispensing & Early Satiation Shutoff`):** Xả từng đợt ngắn xen kẽ khoảng dừng quan sát. Chu trình kết thúc khi đạt một trong các điều kiện dừng: (a) Đàn cá tản ra khỏi vùng cho ăn, (b) Phát hiện viên thức ăn dư tích tụ trên mặt nước vượt ngưỡng, (c) Chạm hạn mức khẩu phần bữa/ngày, hoặc (d) Có lệnh dừng khẩn cấp/biến động thông số an toàn.
+
+**Ba nguồn lệnh xả khác ngoài chu trình thích ứng:**
+| Nguồn lệnh | Qua bảng chân trị? | Trừ hạn mức? | Qua camera? | Ghi chú |
+|------------|:------------------:|:------------:|:-----------:|---------|
+| Lệnh tay "Xả N xung" (`MANUAL`) | Có | Có | Không | Bị chặn thì hiển thị lý do (mã minterm). |
+| Lịch hẹn giờ cho ăn (`TIMER`) | Có | Có | Không | Lúc mất mạng, bo mạch chỉ tự chạy nếu khóa cục bộ cho phép. |
+| Cho ăn khẩn cấp (`EMERGENCY`) | **Không** | Vẫn cộng vào lượng đã dùng | Không | Nút đỏ riêng, xác nhận 2 bước (nhập lại mật khẩu), ghi nhật ký kiểm toán, tối đa `emergency_max_pulses` xung mỗi lệnh. |
 
 ### 3.4 Cơ chế Bền Bỉ Mạng (Offline Flash Buffering) & OTA An Toàn
 - **Heartbeat & Phát hiện mất kết nối:** ESP32 phát gói tin `heartbeat` định kỳ lên Cloud. Nếu quá ngưỡng timeout không nhận được heartbeat, Backend chuyển trạng thái thiết bị sang `OFFLINE` và gửi cảnh báo cho người nuôi.
@@ -113,20 +133,20 @@ Trước khi bất kỳ chu trình cho ăn tự động nào được phép kíc
 Để đáp ứng chuẩn **Kiến trúc Vi dịch vụ (Microservices Architecture)** — đảm bảo khả năng triển khai container độc lập, cô lập lỗi (fault isolation), mở rộng ngang theo tải và cho phép 6 thành viên phát triển song song ở tốc độ **1 tuần/Sprint** mà không xung đột mã nguồn — phần mềm đám mây của AquaCare được phân rã theo **Domain-Driven Design (DDD)** thành **01 lớp Cổng & Bus sự kiện**, **07 Microservices độc lập dữ liệu (Database/Schema-per-Service)** và **01 phân hệ Nhúng biên**:
 
 ### 4.1 Lớp Điều Phối Giao Tiếp (`Gateway & Asynchronous Messaging Layer`)
-- **API Gateway / BFF (`api-gateway`):** Điểm truy cập duy nhất (Single Entry Point) cho ứng dụng React/TypeScript (6 cổng vai trò); đảm nhiệm xác thực chữ ký JWT tập trung, định tuyến REST/WebSocket tới từng microservice, giới hạn tốc độ (Rate Limiting), ngắt mạch bảo vệ (Circuit Breaking) và gắn mã vết `X-Correlation-ID`.
-- **Trục Sự kiện Miền & MQTT Broker (`event-bus` & `mqtt-broker`):** `mqtt-broker` duy trì kênh MQTTS độ trễ dưới 1 giây với các bo mạch ESP32; `event-bus` (Message Broker bất đồng bộ) truyền phát các sự kiện nghiệp vụ giữa 7 microservices theo mẫu **Transactional Outbox** và **Choreography Saga**, loại bỏ hoàn toàn truy vấn SQL xuyên dịch vụ.
+- **API Gateway (`api-gateway`, Kong):** Điểm truy cập duy nhất (Single Entry Point) cho ứng dụng React/TypeScript (6 cổng vai trò); đảm nhiệm kiểm chữ ký JWT do `svc-identity` cấp, định tuyến REST/WebSocket tới từng microservice, giới hạn tốc độ (Rate Limiting), ngắt mạch bảo vệ (Circuit Breaking) và gắn mã vết `X-Correlation-ID`.
+- **Trục Sự kiện Miền & MQTT Broker (`event-bus` & `mqtt-broker`):** `mqtt-broker` (Mosquitto) duy trì kênh MQTTS độ trễ dưới 1 giây với các bo mạch ESP32, ACL chỉ cho `svc-iot-device` publish lệnh; `event-bus` (RabbitMQ) truyền phát các sự kiện nghiệp vụ giữa 7 microservices theo mẫu **Transactional Outbox** và **Choreography Saga**, loại bỏ hoàn toàn truy vấn SQL xuyên dịch vụ.
 
 ### 4.2 Bảy Dịch Vụ Vi Mô Miền Nghiệp Vụ (`7 Core Domain Microservices`)
-1. **`svc-identity` (`Identity & Access Microservice` – sở hữu `identity_schema`):** Quản lý tài khoản, phát hành/làm mới JWT (tích hợp Supabase Auth), thực thi chính sách phân quyền RBAC cho 6 vai trò (`Customer`, `Admin`, `Warehouse`, `Delivery`, `Maintenance`, `Support`) và ghi nhật ký kiểm toán bảo mật (`Audit Logs`).
-2. **`svc-pond-config` (`Pond & Dashboard Configuration Microservice` – sở hữu `pond_config_schema`):** Quản lý đa hồ sơ ao nuôi, gắn kết 1-1 địa chỉ MAC (đối chiếu qua bản chiếu sự kiện thiết bị hợp lệ), lưu bố cục thẻ widget động, tách biệt trạng thái `isHidden` (ẩn UI) với `isSamplingEnabled` (bật/tắt ADC phần cứng) và quản lý cấu hình ngưỡng cảnh báo; phát sự kiện `SensorMaskChangedEvent` và `ThresholdUpdatedEvent`.
-3. **`svc-iot-device` (`IoT Telemetry, Device Control & OTA Microservice` – sở hữu `iot_device_schema`):** Thu nhận luồng telemetry & heartbeat từ `mqtt-broker`, đồng bộ bù dữ liệu từ bộ đệm Flash ngoại tuyến theo cơ chế lũy đẳng (*idempotent ingestion*), đẩy số liệu trực tiếp qua Realtime WebSocket, gửi lệnh đóng/cắt 3 rơ-le & mặt nạ `Disable` kênh ADC, đồng thời quản lý kho nhị phân & tiến trình cập nhật Secure OTA.
-4. **`svc-feeding-vision` (`Adaptive Feeding & Vision Microservice` – sở hữu `feeding_vision_schema`):** Tích hợp Media Streaming Gateway (RTSP -> WebRTC/LL-HLS), thực thi cổng khóa an toàn tổng hợp từ bảng chân trị **Decoder + OR gate** ($2^5 = 32$ tổ hợp), chạy suy luận Object Detection (đàn cá & viên thức ăn) trên máy chủ AI và điều phối máy trạng thái Cho ăn thích ứng 4 giai đoạn (*Micro-bait* & xả xung ngắt sớm).
+1. **`svc-identity` (`Identity & Access Microservice` – sở hữu `identity_schema`):** Quản lý tài khoản, băm mật khẩu Argon2id, tự phát hành/làm mới JWT (RS256) và token xác nhận lại `step_up` cho thao tác nhạy cảm, định nghĩa 6 vai trò (`Customer`, `Admin`, `Warehouse`, `Delivery`, `Maintenance`, `Support`) và ghi nhật ký kiểm toán (`Audit Logs`) từ sự kiện `SensitiveActionPerformed`. Không dùng Supabase Auth.
+2. **`svc-pond-config` (`Pond & Dashboard Configuration Microservice` – sở hữu `pond_config_schema`):** Quản lý đa hồ sơ ao nuôi, gắn kết 1-1 địa chỉ MAC (đối chiếu qua bản chiếu sự kiện thiết bị hợp lệ), lưu bố cục thẻ widget động, tách biệt trạng thái `isHidden` (ẩn UI) với `isSamplingEnabled` (bật/tắt ADC phần cứng) và **lưu** cấu hình ngưỡng cảnh báo (không tự so ngưỡng); phát sự kiện `SensorMaskChangedEvent` và `ThresholdUpdatedEvent`.
+3. **`svc-iot-device` (`IoT Telemetry, Device Control & OTA Microservice` – sở hữu `iot_device_schema`):** Thu nhận luồng telemetry & heartbeat từ `mqtt-broker`, đồng bộ bù dữ liệu từ bộ đệm Flash ngoại tuyến theo cơ chế lũy đẳng (*idempotent ingestion*), **so ngưỡng** từng bản ghi với bản sao ngưỡng nhận từ `ThresholdUpdatedEvent` rồi phát `ThresholdBreachedEvent`, đẩy số liệu trực tiếp lên trình duyệt qua WebSocket do `api-gateway` proxy, là **service duy nhất** gửi lệnh xuống phần cứng (rơ-le, mặt nạ `Disable`, xung cho ăn từ `FeedPulseRequested`), đồng thời quản lý kho nhị phân & tiến trình cập nhật Secure OTA.
+4. **`svc-feeding-vision` (`Adaptive Feeding & Vision Microservice` – sở hữu `feeding_vision_schema`):** Tích hợp Media Streaming Gateway (RTSP -> WebRTC/LL-HLS), thực thi cổng khóa an toàn tổng hợp từ bảng chân trị **Decoder + OR gate** ($2^5 = 32$ tổ hợp), chạy suy luận Object Detection (đàn cá & viên thức ăn) trên máy chủ AI, điều phối máy trạng thái Cho ăn thích ứng 4 giai đoạn (*Micro-bait* & xả xung ngắt sớm), xử lý lệnh tay/hẹn giờ cho ăn qua cổng an toàn và lệnh Cho ăn khẩn cấp. Service này không kết nối MQTT; mọi xung được gửi bằng sự kiện `FeedPulseRequested` qua `svc-iot-device`.
 5. **`svc-ai-rag` (`Time-Series ML & RAG Assistant Microservice` – sở hữu `ai_rag_schema` với `pgvector`):** Tiêu thụ sự kiện `TelemetryIngestedEvent` để chạy mô hình dự báo sớm suy giảm chất lượng nước; vận hành trợ lý kỹ thuật RAG truy vấn kho vector SOPs và gọi API nội bộ sang `svc-iot-device` (kèm Circuit Breaker/Cache) để tiêm snapshot thông số hiện thời của ao vào hội thoại.
 6. **`svc-commerce-ops` (`E-Commerce, Inventory & Staff Workflow Microservice` – sở hữu `commerce_ops_schema`):** Quản lý Storefront đặt mua gói thiết bị, kho định danh Serial/MAC, quy trình quét mã vạch đóng gói tại kho, nhiệm vụ giao lắp hiện trường, phiếu bảo trì/bảo hành, cổng CSKH và Analytics quản trị; phát chuỗi sự kiện Saga (`OrderApprovedEvent` -> `SerialPackedEvent` -> `DeviceInstalledEvent`) sang `svc-pond-config` và `svc-notification`.
-7. **`svc-notification` (`Multi-Channel Notification Microservice` – sở hữu `notification_schema`):** Tiêu thụ bất đồng bộ mọi sự kiện cảnh báo vượt ngưỡng, dự báo xu hướng ML, mất heartbeat thiết bị và cập nhật đơn hàng/bảo hành để gửi Web Push, Email và Messaging kèm chống bão thông báo (deduplication), Retry Exponential Backoff và hàng đợi thư chết (Dead-Letter Queue - DLQ).
+7. **`svc-notification` (`Multi-Channel Notification Microservice` – sở hữu `notification_schema`):** Chỉ tiêu thụ sự kiện cảnh báo đã được quyết định ở nơi khác (`ThresholdBreachedEvent` từ `svc-iot-device`, `WaterTrendWarningEvent` từ `svc-ai-rag`, không tự so ngưỡng), sự kiện mất heartbeat thiết bị và cập nhật đơn hàng/bảo hành để gửi Web Push, Email và Messaging kèm chống bão thông báo (deduplication), Retry Exponential Backoff và hàng đợi thư chết (Dead-Letter Queue - DLQ).
 
 ### 4.3 Phân Hệ Phần Mềm Nhúng Tầng Biên (`Dual-MCU Edge Firmware - STM32 & ESP32`)
-- Trình điều khiển 4 cảm biến & 3 rơ-le (có `hardware pulse timeout`) trên STM32, quản lý mặt nạ kênh ADC động, giao tiếp UART/SPI kiểm tra CRC với ESP32, truyền thông MQTTS, bộ đệm vòng Flash không bay hơi (`>= 72h`) và trình nạp Dual-bank OTA có Rollback trên ESP32.
+- Trình điều khiển 4 cảm biến & 3 rơ-le (có `hardware pulse timeout`) và **khóa an toàn cục bộ cho máy cho ăn** (chống lệnh lặp, chạy lại bảng chân trị bằng số đo tại chỗ, đếm xung trong ngày) trên STM32, quản lý mặt nạ kênh ADC động, giao tiếp UART/SPI kiểm tra CRC với ESP32, truyền thông MQTTS, bộ đệm vòng Flash không bay hơi (`>= 72h`) và trình nạp Dual-bank OTA có Rollback trên ESP32.
 
 ---
 
@@ -145,7 +165,7 @@ Trước khi bất kỳ chu trình cho ăn tự động nào được phép kíc
 | **US-09** | Người nuôi | Như một người nuôi cá thương phẩm, tôi muốn cấu hình hạn mức thức ăn ngày, khung giờ cho ăn và thời gian nghỉ giữa các bữa để kiểm soát chi phí thức ăn chặt chẽ. | Must | FR-FEED-001 |
 | **US-10** | Người nuôi | Như một người nuôi, tôi muốn hệ thống tự động kiểm tra an toàn nước, quan sát độ đói của cá qua camera, nhả mồi thử vi lượng và tự ngắt khi cá no để không còn thức ăn dư làm bẩn nước. | Must | FR-FEED-002, FR-FEED-003, FR-FEED-004 |
 | **US-11** | Người nuôi | Như một người nuôi ở xa trại, tôi muốn xem luồng video trực tiếp độ trễ thấp từ camera ao ngay trên trình duyệt web để kiểm tra tình trạng thực tế bất cứ lúc nào. | Must | FR-FEED-005 |
-| **US-12** | Người nuôi | Như một người nuôi, tôi muốn bật/tắt máy bơm, máy sục khí, máy cho ăn thủ công hoặc hẹn giờ tự động và thấy ngay trạng thái chạy thực tế trên giao diện. | Must | FR-DEV-001 |
+| **US-12** | Người nuôi | Như một người nuôi, tôi muốn bật/tắt máy bơm, máy sục khí thủ công hoặc hẹn giờ, và xả máy cho ăn theo số xung hoặc theo lịch (vẫn qua cổng an toàn), rồi thấy ngay trạng thái chạy thực tế hoặc lý do bị chặn trên giao diện. | Must | FR-DEV-001, FR-DEV-004 |
 | **US-13** | Người nuôi | Như một người nuôi ở khu vực mạng chập chờn, tôi muốn thiết bị tự lưu dữ liệu đo vào bộ nhớ trong khi mất WiFi và đồng bộ lại lên biểu đồ khi có mạng trở lại để không bị đứt quãng lịch sử. | Must | FR-DEV-002 |
 | **US-14** | Người nuôi | Như một người nuôi, tôi muốn nhấn cập nhật firmware mới cho bo mạch ngay trên ứng dụng web với cơ chế tự khôi phục nếu lỗi để không phải tháo lắp tủ điện ngoài ao. | Should | FR-DEV-003 |
 | **US-15** | Khách hàng | Như một khách hàng, tôi muốn xem các gói thiết bị AquaCare, đặt mua trực tuyến và gửi phiếu yêu cầu bảo trì/bảo hành khi thiết bị gặp trục trặc. | Must | FR-COM-001, FR-COM-002 |
@@ -154,6 +174,7 @@ Trước khi bất kỳ chu trình cho ăn tự động nào được phép kíc
 | **US-18** | Kỹ thuật viên bảo trì | Như một kỹ thuật viên bảo trì, tôi muốn tiếp nhận phiếu sửa chữa và ghi nhật ký chẩn đoán, khắc phục kỹ thuật để theo dõi lịch sử bảo hành của từng thiết bị. | Must | FR-OPS-003 |
 | **US-19** | Nhân viên CSKH | Như một nhân viên hỗ trợ, tôi muốn quản lý và phản hồi các yêu cầu tư vấn của khách hàng trên giao diện chuyên biệt để nâng cao chất lượng dịch vụ. | Should | FR-OPS-004 |
 | **US-20** | Quản trị viên | Như một quản trị viên, tôi muốn duyệt đơn hàng, quản lý tồn kho serial thiết bị, phát hành bản firmware OTA, phân công nhân sự và xem báo cáo vận hành tổng thể. | Must | FR-ADM-001, FR-DEV-003 |
+| **US-21** | Người nuôi | Như một người nuôi gặp tình huống khẩn cấp (lỡ bữa do mất điện, cần cho ăn thức ăn trộn thuốc), tôi muốn cho ăn ngay cả khi cổng an toàn đang chặn, sau khi xác nhận hai bước, để xử lý kịp thời mà vẫn có nhật ký truy lại. | Must | FR-FEED-006 |
 
 ---
 
@@ -167,14 +188,15 @@ Trước khi bất kỳ chu trình cho ăn tự động nào được phép kíc
 | **RSK-04** | Bộ nhớ Flash nội bộ bị đầy hoặc hao mòn (flash wear) khi mất mạng kéo dài nhiều ngày. | Trung bình | Tổ chức cấu trúc vòng (circular ring buffer) trên hệ thống file nhẹ (LittleFS/SPIFFS), nén bản ghi nhị phân gọn nhẹ và ghi theo chu kỳ tối ưu tuổi thọ ô nhớ. |
 | **RSK-05** | Đấu nối nhầm dây cảm biến hoặc nguồn rơ-le ngoài thực địa gây chập cháy bo mạch. | Cao | Chuẩn hóa đầu cắm phân cực (polarized connectors) chống cắm ngược cho toàn bộ 4 cổng cảm biến và 3 cổng rơ-le, đi kèm tài liệu sơ đồ chân an toàn. |
 | **RSK-06** | Lỗi dây chuyền (cascading failure) hoặc bất nhất dữ liệu giữa các Microservices khi một dịch vụ bị chậm/khởi động lại. | Cao | Cô lập dữ liệu **Database/Schema-per-Service**, giao tiếp bất đồng bộ qua Event Bus với **Transactional Outbox / Saga**, áp dụng **Circuit Breaker**, **Idempotency Key** và **Dead-Letter Queue (DLQ)** để bảo vệ tuyệt đối luồng IoT thời gian thực. |
+| **RSK-07** | Lỗi phần mềm trên cloud, lệnh MQTT bị giao lặp (QoS 1) hoặc lệnh publish trái phép làm máy cho ăn xả sai. | Rất cao | Chỉ `svc-iot-device` được publish lệnh (ACL Mosquitto); STM32 chạy lại bảng chân trị bằng số đo tại chỗ, chống lặp theo `command_id`, đếm xung ngày và ngắt xung bằng timer phần cứng (`FR-DEV-004`). |
 
 ---
 
 ## 7. Lộ Trình Triển Khai 8 Tuần Theo Chu Kỳ Sprint 1 Tuần (8 Sprint × 1 Tuần)
 
-Dự án được thực hiện bởi đội ngũ **6 thành viên (`M1` – `M6`)** trong tổng thời gian **8 tuần**, chia thành **8 Sprint ngắn hạn (mỗi Sprint kéo dài đúng 1 tuần)** để phù hợp hoàn hảo với kiến trúc **Microservices** — mỗi tuần đều đóng gói, kiểm thử hợp đồng API/Event (Contract Testing) và bàn giao các container dịch vụ/firmware chạy độc lập. Chi tiết phân rã công việc và phân quyền trách nhiệm được đặc tả tại [WBS.md](file:///home/ngnsusinn/coding/aquacare-oosd/docs/WBS.md) và [RACI-matrix.md](file:///home/ngnsusinn/coding/aquacare-oosd/docs/RACI-matrix.md):
+Dự án được thực hiện bởi đội ngũ **6 thành viên (`M1` – `M6`)** trong tổng thời gian **8 tuần**, chia thành **8 Sprint ngắn hạn (mỗi Sprint kéo dài đúng 1 tuần)** để phù hợp hoàn hảo với kiến trúc **Microservices** — mỗi tuần đều đóng gói, kiểm thử hợp đồng API/Event (Contract Testing) và bàn giao các container dịch vụ/firmware chạy độc lập. Chi tiết phân rã công việc và phân quyền trách nhiệm được đặc tả tại [WBS.md](./WBS.md) và [RACI-matrix.md](./RACI-matrix.md):
 
-1. **Sprint 1 (Tuần 1) – Đặc tả SRS, Kiến trúc Microservices & Thiết kế PCB (`MS-01`):** Chốt SRS v1.2, ranh giới 7 Microservices + API Gateway + Event Bus, hợp đồng OpenAPI/AsyncAPI, lược đồ cô lập Schema-per-Service trên PostgreSQL/Supabase và hoàn thiện bản vẽ PCB Dual-MCU (STM32 + ESP32) với đầu cắm phân cực.
+1. **Sprint 1 (Tuần 1) – Đặc tả SRS, Kiến trúc Microservices, Thiết kế PCB & Mua vật tư (`MS-01`):** Đặt mua linh kiện, camera, bể và cá thí nghiệm; chốt SRS v1.3, ranh giới 7 Microservices + API Gateway + Event Bus, hợp đồng OpenAPI/AsyncAPI, lược đồ cô lập Schema-per-Service trên PostgreSQL/Supabase và hoàn thiện bản vẽ PCB Dual-MCU (STM32 + ESP32) với đầu cắm phân cực.
 2. **Sprint 2 (Tuần 2) – Hạ tầng Container/Gateway, `svc-identity`, Khởi tạo `svc-pond-config` & Hàn lắp PCB Mẫu (`MS-02`):** Dựng Docker Compose, API Gateway, MQTT Broker & Event Bus; hoàn tất `svc-identity` (JWT/RBAC 6 vai trò) và quản lý đa hồ sơ ao gắn MAC; lắp ráp bo mạch phần cứng mẫu; thu thập dữ liệu ảnh cá/cám và tài liệu SOP ban đầu.
 3. **Sprint 3 (Tuần 3) – Firmware Cốt lõi, `svc-iot-device` & Card Dashboard `Hide/Disable` (`MS-03`):** Lập trình STM32 đọc 4 cảm biến & 3 rơ-le, lệnh `Disable` kênh ADC từ xa, ESP32 MQTTS + bộ đệm Flash `>= 72h`; triển khai `svc-iot-device` (ingestion + đồng bộ bù idempotent) và giao diện Card-based Dashboard kéo thả với cơ chế kép `Hide` vs `Disable`.
 4. **Sprint 4 (Tuần 4) – Secure OTA Rollback, Live Video WebRTC, `svc-notification` & Storefront (`MS-04`):** Hoàn thiện Bootloader Dual-bank OTA có Rollback & API phát hành OTA; tích hợp Media Gateway phát Live Camera WebRTC `<= 2s`; triển khai `svc-notification` đa kênh bất đồng bộ (Web/Email/Messaging) kèm biểu đồ lịch sử và giao diện Storefront đặt hàng/bảo hành.

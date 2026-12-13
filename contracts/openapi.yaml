@@ -1,0 +1,721 @@
+openapi: 3.1.0
+info:
+  title: AquaCare Public API (qua api-gateway)
+  version: 0.1.0
+  description: |
+    Hợp đồng REST Bắc – Nam giữa SPA React và 7 microservices, đi qua `api-gateway` (Kong).
+    Đây là bản khung (Sprint 1): đủ đường dẫn, tham số và lược đồ chính để các nhóm làm song song.
+    Trường `x-service` ở mỗi operation cho biết Kong định tuyến tới service nào.
+
+    Quy ước chung:
+    - Mọi request (trừ `/auth/login`, `/auth/refresh`) gửi `Authorization: Bearer <JWT>`. Kong kiểm chữ ký,
+      service kiểm `role` và quyền sở hữu tài nguyên.
+    - Mọi request nên gửi `X-Correlation-ID`; Kong tự sinh nếu thiếu.
+    - Lệnh thay đổi trạng thái thiết bị gửi kèm `Idempotency-Key`.
+    - Kênh thời gian thực không nằm trong tài liệu này: WebSocket `wss://<host>/ws/v1/ponds/{pondId}/live`
+      do Kong proxy tới `svc-iot-device`; bản tin đầu tiên client gửi `{ "type": "auth", "token": "<JWT>" }`.
+servers:
+  - url: https://localhost:8443/api/v1
+    description: Kong trên máy chạy Docker Compose (môi trường demo)
+security:
+  - bearerAuth: []
+tags:
+  - name: identity
+  - name: pond-config
+  - name: iot-device
+  - name: feeding-vision
+  - name: ai-rag
+  - name: commerce-ops
+  - name: notification
+
+paths:
+  /auth/login:
+    post:
+      operationId: postAuthLogin
+      tags: [identity]
+      x-service: svc-identity
+      summary: Đăng nhập, nhận cặp token
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string, minLength: 8 }
+      responses:
+        '200':
+          description: Đăng nhập thành công
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TokenPair' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '429': { description: Thử sai quá nhiều lần }
+  /auth/refresh:
+    post:
+      operationId: postAuthRefresh
+      tags: [identity]
+      x-service: svc-identity
+      summary: Đổi refresh token lấy access token mới
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [refreshToken]
+              properties:
+                refreshToken: { type: string }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TokenPair' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /auth/step-up:
+    post:
+      operationId: postAuthStepUp
+      tags: [identity]
+      x-service: svc-identity
+      summary: Xác nhận lại mật khẩu để lấy token step_up (hạn 2 phút) cho thao tác nhạy cảm
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [password, purpose]
+              properties:
+                password: { type: string }
+                purpose: { type: string, enum: [EMERGENCY_FEED, OTA_RELEASE] }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [stepUpToken, expiresInSeconds]
+                properties:
+                  stepUpToken: { type: string }
+                  expiresInSeconds: { type: integer, example: 120 }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /ponds:
+    get:
+      operationId: getPonds
+      tags: [pond-config]
+      x-service: svc-pond-config
+      summary: Danh sách ao của người đang đăng nhập
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Pond' }
+    post:
+      operationId: postPonds
+      tags: [pond-config]
+      x-service: svc-pond-config
+      summary: Tạo hồ sơ ao và gắn bo mạch qua MAC (FR-POND-001)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PondCreate' }
+      responses:
+        '201':
+          description: Đã tạo
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Pond' }
+        '409': { description: MAC đang gắn với một ao khác }
+        '422': { description: MAC sai định dạng hoặc không có trong danh mục thiết bị }
+  /ponds/{pondId}:
+    parameters: [ { $ref: '#/components/parameters/PondId' } ]
+    get:
+      operationId: getPond
+      tags: [pond-config]
+      x-service: svc-pond-config
+      summary: Chi tiết ao kèm cấu hình 4 kênh và 3 rơ-le
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Pond' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { description: Không tìm thấy }
+  /ponds/{pondId}/layout:
+    parameters: [ { $ref: '#/components/parameters/PondId' } ]
+    put:
+      operationId: putPondsLayout
+      tags: [pond-config]
+      x-service: svc-pond-config
+      summary: Lưu bố cục thẻ dashboard (FR-POND-002)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items: { $ref: '#/components/schemas/WidgetCard' }
+      responses:
+        '204': { description: Đã lưu }
+  /ponds/{pondId}/sensors/{channel}:
+    parameters:
+      - $ref: '#/components/parameters/PondId'
+      - name: channel
+        in: path
+        required: true
+        schema: { $ref: '#/components/schemas/SensorChannel' }
+    patch:
+      operationId: patchPondsSensors
+      tags: [pond-config]
+      x-service: svc-pond-config
+      summary: Hide / Disable kênh và cài ngưỡng (FR-POND-003, FR-POND-004)
+      description: |
+        `isHidden` chỉ đổi giao diện. `isSamplingEnabled = false` phát sự kiện `SensorMaskChanged`
+        để `svc-iot-device` gửi lệnh `SET_MASK` xuống STM32. Đổi `threshold` phát `ThresholdUpdated`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              minProperties: 1
+              properties:
+                isHidden: { type: boolean }
+                isSamplingEnabled: { type: boolean }
+                threshold: { $ref: '#/components/schemas/ThresholdRule' }
+                notifyChannels:
+                  type: array
+                  items: { type: string, enum: [WEB_PUSH, EMAIL, MESSAGING] }
+      responses:
+        '200':
+          description: OK, trả trạng thái kênh (có thể là PENDING_SYNC nếu bo mạch đang offline)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SensorChannelConfig' }
+        '409': { description: 'Kênh đang dùng cho cổng an toàn cho ăn, cần xác nhận (FR-POND-003)' }
+        '422': { description: Ngưỡng không hợp lệ (min >= max hoặc ngoài dải đo) }
+
+  /ponds/{pondId}/telemetry:
+    parameters: [ { $ref: '#/components/parameters/PondId' } ]
+    get:
+      operationId: getPondsTelemetry
+      tags: [iot-device]
+      x-service: svc-iot-device
+      summary: Chuỗi lịch sử đo (FR-MON-001)
+      parameters:
+        - { name: channel, in: query, required: true, schema: { $ref: '#/components/schemas/SensorChannel' } }
+        - { name: from, in: query, required: true, schema: { type: string, format: date-time } }
+        - { name: to, in: query, required: true, schema: { type: string, format: date-time } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/TelemetryPoint' }
+  /ponds/{pondId}/relays/{relay}:
+    parameters:
+      - $ref: '#/components/parameters/PondId'
+      - name: relay
+        in: path
+        required: true
+        description: Chỉ PUMP và AERATOR. Máy cho ăn đi qua `/feeding/manual-pulses`.
+        schema: { type: string, enum: [PUMP, AERATOR] }
+    post:
+      operationId: postPondsRelays
+      tags: [iot-device]
+      x-service: svc-iot-device
+      summary: Bật/tắt bơm hoặc sục khí thủ công (FR-DEV-001)
+      parameters: [ { $ref: '#/components/parameters/IdempotencyKey' } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [on]
+              properties:
+                on: { type: boolean }
+      responses:
+        '202': { description: 'Đã gửi lệnh, chờ ACK qua WebSocket' }
+        '504': { description: Bo mạch không phản hồi trong 3 giây }
+  /devices/{mac}/ota-jobs:
+    parameters:
+      - name: mac
+        in: path
+        required: true
+        schema: { $ref: '#/components/schemas/MacAddress' }
+    post:
+      operationId: postDevicesOtaJobs
+      tags: [iot-device]
+      x-service: svc-iot-device
+      summary: Kích hoạt cập nhật firmware OTA (FR-DEV-003)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [releaseId]
+              properties:
+                releaseId: { type: string, format: uuid }
+      responses:
+        '202': { description: Đã tạo OTA job }
+        '409': { description: Thiết bị offline hoặc đang trong xung cho ăn }
+
+  /ponds/{pondId}/feeding/profile:
+    parameters: [ { $ref: '#/components/parameters/PondId' } ]
+    get:
+      operationId: getPondsFeedingProfile
+      tags: [feeding-vision]
+      x-service: svc-feeding-vision
+      summary: Hạn mức, khung giờ, cooldown, lịch hẹn giờ cho ăn (FR-FEED-001)
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/FeedingProfile' }
+    put:
+      operationId: putPondsFeedingProfile
+      tags: [feeding-vision]
+      x-service: svc-feeding-vision
+      summary: Cập nhật cấu hình cho ăn
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/FeedingProfile' }
+      responses:
+        '200': { description: OK }
+        '422': { description: Khung giờ chồng chéo hoặc hạn mức <= 0 }
+  /ponds/{pondId}/feeding/manual-pulses:
+    parameters: [ { $ref: '#/components/parameters/PondId' } ]
+    post:
+      operationId: postPondsFeedingManualPulses
+      tags: [feeding-vision]
+      x-service: svc-feeding-vision
+      summary: Xả máy cho ăn N xung bằng tay, có qua cổng an toàn (FR-DEV-001, FR-FEED-002)
+      parameters: [ { $ref: '#/components/parameters/IdempotencyKey' } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [pulses]
+              properties:
+                pulses: { type: integer, minimum: 1, maximum: 20 }
+      responses:
+        '202':
+          description: Cổng an toàn cho phép, đã phát FeedPulseRequested
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/FeedingSessionRef' }
+        '409':
+          description: Cổng an toàn chặn
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/GateBlocked' }
+  /ponds/{pondId}/feeding/emergency:
+    parameters: [ { $ref: '#/components/parameters/PondId' } ]
+    post:
+      operationId: postPondsFeedingEmergency
+      tags: [feeding-vision]
+      x-service: svc-feeding-vision
+      summary: Cho ăn khẩn cấp, bỏ qua cổng an toàn và hạn mức (FR-FEED-006)
+      description: Bắt buộc header `X-Step-Up-Token` lấy từ `/auth/step-up` với purpose `EMERGENCY_FEED`.
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - name: X-Step-Up-Token
+          in: header
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [pulses, reason]
+              properties:
+                pulses: { type: integer, minimum: 1, maximum: 10 }
+                reason: { type: string, enum: [MEDICATION, MISSED_MEAL, OTHER] }
+                note: { type: string, minLength: 10, description: Bắt buộc khi reason = OTHER }
+      responses:
+        '202':
+          description: Đã phát FeedPulseRequested {source EMERGENCY} và ghi audit
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/FeedingSessionRef' }
+        '401': { description: Thiếu hoặc hết hạn step_up token }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { description: 'Thiết bị đang offline, lệnh không được xếp hàng' }
+  /ponds/{pondId}/feeding/sessions:
+    parameters: [ { $ref: '#/components/parameters/PondId' } ]
+    get:
+      operationId: getPondsFeedingSessions
+      tags: [feeding-vision]
+      x-service: svc-feeding-vision
+      summary: Nhật ký các phiên cho ăn
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/FeedingSession' }
+
+  /ai/chat:
+    post:
+      operationId: postAiChat
+      tags: [ai-rag]
+      x-service: svc-ai-rag
+      summary: Hỏi trợ lý RAG có ngữ cảnh ao (FR-MON-004)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [pondId, question]
+              properties:
+                pondId: { type: string, format: uuid }
+                question: { type: string, maxLength: 2000 }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  answer: { type: string }
+                  snapshotUsed: { type: object }
+                  snapshotIsStale: { type: boolean }
+                  citations:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        manualCode: { type: string }
+                        excerpt: { type: string }
+
+  /orders:
+    get:
+      operationId: getOrders
+      tags: [commerce-ops]
+      x-service: svc-commerce-ops
+      summary: Đơn hàng của khách (Customer) hoặc toàn bộ (Admin)
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Order' }
+    post:
+      operationId: postOrders
+      tags: [commerce-ops]
+      x-service: svc-commerce-ops
+      summary: Đặt mua gói thiết bị (FR-COM-001)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [items, shippingAddress]
+              properties:
+                items:
+                  type: array
+                  minItems: 1
+                  items:
+                    type: object
+                    required: [packageId, quantity]
+                    properties:
+                      packageId: { type: string, format: uuid }
+                      quantity: { type: integer, minimum: 1 }
+                shippingAddress: { type: string }
+      responses:
+        '201':
+          description: Đã tạo
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Order' }
+        '409': { description: Vượt số lượng tồn kho }
+  /orders/{orderId}/approve:
+    parameters: [ { $ref: '#/components/parameters/OrderId' } ]
+    post:
+      operationId: postOrdersApprove
+      tags: [commerce-ops]
+      x-service: svc-commerce-ops
+      summary: Admin duyệt đơn (FR-ADM-001), phát OrderApproved
+      responses:
+        '200': { description: OK }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /warehouse/orders/{orderId}/scan:
+    parameters: [ { $ref: '#/components/parameters/OrderId' } ]
+    post:
+      operationId: postWarehouseOrdersScan
+      tags: [commerce-ops]
+      x-service: svc-commerce-ops
+      summary: Nhân viên kho quét mã vạch Serial/MAC (FR-OPS-001)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [barcode]
+              properties:
+                barcode: { type: string }
+      responses:
+        '200':
+          description: Khớp đơn
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  matched: { type: boolean }
+                  remainingItems: { type: integer }
+        '422': { description: Sai loại thiết bị hoặc mã đã xuất }
+  /tickets:
+    post:
+      operationId: postTickets
+      tags: [commerce-ops]
+      x-service: svc-commerce-ops
+      summary: Gửi phiếu bảo hành / hỗ trợ (FR-COM-002)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [deviceSerial, type, description]
+              properties:
+                deviceSerial: { type: string }
+                type: { type: string, enum: [SUPPORT, MAINTENANCE, WARRANTY] }
+                description: { type: string }
+      responses:
+        '201': { description: Đã tạo }
+
+  /alerts:
+    get:
+      operationId: getAlerts
+      tags: [notification]
+      x-service: svc-notification
+      summary: Lịch sử cảnh báo của các ao thuộc người dùng
+      parameters:
+        - { name: pondId, in: query, schema: { type: string, format: uuid } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Alert' }
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    PondId:
+      name: pondId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    OrderId:
+      name: orderId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema: { type: string, format: uuid }
+  responses:
+    Unauthorized:
+      description: Thiếu, sai hoặc hết hạn JWT
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Forbidden:
+      description: Vai trò không được phép hoặc không phải chủ tài nguyên
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+  schemas:
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code: { type: string }
+        message: { type: string, description: 'Câu thông báo bằng ngôn ngữ nghiệp vụ, không lộ lỗi hệ thống thô' }
+        correlationId: { type: string }
+    TokenPair:
+      type: object
+      required: [accessToken, refreshToken, role]
+      properties:
+        accessToken: { type: string }
+        refreshToken: { type: string }
+        role: { $ref: '#/components/schemas/UserRole' }
+    UserRole:
+      type: string
+      enum: [CUSTOMER, ADMIN, WAREHOUSE, DELIVERY, MAINTENANCE, SUPPORT]
+    MacAddress:
+      type: string
+      pattern: '^([0-9A-F]{2}:){5}[0-9A-F]{2}$'
+    SensorChannel:
+      type: string
+      enum: [PH, TDS, TEMP, LEVEL]
+    PondType:
+      type: string
+      enum: [ORNAMENTAL, NURSERY, COMMERCIAL, RAS]
+    ThresholdRule:
+      type: object
+      required: [min, max]
+      properties:
+        min: { type: number }
+        max: { type: number }
+        holdSeconds: { type: integer, minimum: 0, default: 60 }
+    SensorChannelConfig:
+      type: object
+      properties:
+        channel: { $ref: '#/components/schemas/SensorChannel' }
+        isHidden: { type: boolean }
+        isSamplingEnabled: { type: boolean }
+        syncStatus: { type: string, enum: [APPLIED, PENDING_SYNC] }
+        threshold: { $ref: '#/components/schemas/ThresholdRule' }
+    WidgetCard:
+      type: object
+      required: [widgetType, x, y, w, h]
+      properties:
+        id: { type: string, format: uuid }
+        widgetType: { type: string }
+        targetCode: { type: string }
+        x: { type: integer }
+        y: { type: integer }
+        w: { type: integer }
+        h: { type: integer }
+    PondCreate:
+      type: object
+      required: [pondName, pondType, deviceMac]
+      properties:
+        pondName: { type: string }
+        pondType: { $ref: '#/components/schemas/PondType' }
+        deviceMac: { $ref: '#/components/schemas/MacAddress' }
+        cameraStreamUrl: { type: string }
+    Pond:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        pondName: { type: string }
+        pondType: { $ref: '#/components/schemas/PondType' }
+        deviceMac: { $ref: '#/components/schemas/MacAddress' }
+        sensors:
+          type: array
+          items: { $ref: '#/components/schemas/SensorChannelConfig' }
+        layout:
+          type: array
+          items: { $ref: '#/components/schemas/WidgetCard' }
+    TelemetryPoint:
+      type: object
+      properties:
+        recordedAt: { type: string, format: date-time }
+        value: { type: number }
+        isOfflineSynced: { type: boolean }
+        faultCode: { type: [string, 'null'] }
+    FeedingProfile:
+      type: object
+      required: [dailyQuotaGrams, cooldownMinutes, scheduleWindows]
+      properties:
+        dailyQuotaGrams: { type: number, exclusiveMinimum: 0 }
+        usedTodayGrams: { type: number, readOnly: true }
+        safetyProfile:
+          type: string
+          enum: [FULL, NO_TEMP, NO_PH, NO_TEMP_NO_PH]
+          readOnly: true
+          description: 'Tự suy ra từ kênh TEMP/PH đang Disable (FR-FEED-002), không sửa trực tiếp'
+        allowedMintermMask: { type: integer, readOnly: true, description: 'Luôn là tập con của 0x80808080' }
+        cooldownMinutes: { type: integer, minimum: 1 }
+        scheduleWindows:
+          type: array
+          items:
+            type: object
+            required: [start, end]
+            properties:
+              start: { type: string, pattern: '^\d{2}:\d{2}$' }
+              end: { type: string, pattern: '^\d{2}:\d{2}$' }
+        feederTimers:
+          type: array
+          items:
+            type: object
+            required: [at, pulses]
+            properties:
+              at: { type: string, pattern: '^\d{2}:\d{2}$' }
+              pulses: { type: integer, minimum: 1 }
+        microBaitPulseMs: { type: integer }
+        mainPulseMs: { type: integer }
+        emergencyMaxPulses: { type: integer, maximum: 10 }
+    FeedingSessionRef:
+      type: object
+      properties:
+        sessionId: { type: string, format: uuid }
+        minterm: { type: integer, minimum: 0, maximum: 31 }
+    GateBlocked:
+      type: object
+      required: [minterm, reasons]
+      properties:
+        minterm: { type: integer, minimum: 0, maximum: 31 }
+        reasons:
+          type: array
+          items: { type: string, enum: [TEMP_NOT_OK, PH_NOT_OK, PUMP_NOT_QUIET, OUTSIDE_WINDOW_OR_COOLDOWN, QUOTA_EXCEEDED] }
+        message: { type: string, example: 'Máy bơm vừa tắt 40 giây, cần chờ thêm 80 giây' }
+    FeedingSession:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        source: { type: string, enum: [ADAPTIVE, MANUAL, TIMER, EMERGENCY] }
+        minterm: { type: integer }
+        pulsesDispensed: { type: integer }
+        dispensedGrams: { type: number }
+        endReason: { type: string, enum: [COMPLETED, BLOCKED_SAFETY, BLOCKED_LOCAL, NO_APPETITE, EARLY_SATIATION] }
+        startedAt: { type: string, format: date-time }
+    Order:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        status: { type: string, enum: [PENDING, APPROVED, PACKED, DELIVERING, INSTALLED, CANCELLED] }
+        totalAmount: { type: number }
+    Alert:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        pondId: { type: string, format: uuid }
+        source: { type: string, enum: [THRESHOLD, ML_FORECAST, OFFLINE] }
+        channel: { $ref: '#/components/schemas/SensorChannel' }
+        severity: { type: string, enum: [INFO, WARNING, CRITICAL] }
+        message: { type: string }
+        triggeredAt: { type: string, format: date-time }

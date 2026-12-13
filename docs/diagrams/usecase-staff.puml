@@ -1,0 +1,52 @@
+@startuml usecase-staff
+!pragma layout smetana
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+title AquaCare – Use case của Quản trị viên và Nhân sự (UML)
+
+actor "Nhân sự nội bộ" as Staff
+actor "Quản trị viên" as Admin
+actor "Nhân viên kho" as WH
+actor "KTV giao lắp" as DLV
+actor "KTV bảo trì" as MNT
+actor "Nhân viên CSKH" as SUP
+Admin -|> Staff
+WH -|> Staff
+DLV -|> Staff
+MNT -|> Staff
+SUP -|> Staff
+
+rectangle "Hệ thống AquaCare" {
+  usecase "Đăng nhập\n(theo vai trò)" as UC_Login
+  usecase "Duyệt đơn hàng" as UC_Approve
+  usecase "Quản lý kho Serial/MAC" as UC_Inventory
+  usecase "Phân công nhân sự" as UC_Assign
+  usecase "Phát hành firmware OTA" as UC_Release
+  usecase "Xem thống kê vận hành" as UC_Analytics
+  usecase "Quét mã vạch\nđóng gói đơn" as UC_Scan
+  usecase "Báo lỗi quét sai mã" as UC_ScanErr
+  usecase "Cập nhật tiến độ giao lắp" as UC_Delivery
+  usecase "Nghiệm thu lắp đặt\n(checklist)" as UC_Install
+  usecase "Ghi chẩn đoán &\nnhật ký sửa chữa" as UC_Repair
+  usecase "Xử lý yêu cầu hỗ trợ" as UC_Support
+  usecase "Chuyển tuyến sang\nphiếu bảo trì" as UC_Escalate
+}
+
+Staff --> UC_Login
+Admin --> UC_Approve
+Admin --> UC_Inventory
+Admin --> UC_Assign
+Admin --> UC_Release
+Admin --> UC_Analytics
+WH --> UC_Scan
+DLV --> UC_Delivery
+MNT --> UC_Repair
+SUP --> UC_Support
+
+UC_ScanErr .> UC_Scan : <<extend>>
+UC_Install .> UC_Delivery : <<extend>>
+UC_Escalate .> UC_Support : <<extend>>
+UC_Scan ..> UC_Inventory : <<include>>
+@enduml

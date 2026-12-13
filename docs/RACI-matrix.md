@@ -6,12 +6,12 @@
 |------------------|---------|
 | **Tên dự án** | AquaCare – Nền tảng IoT và Thị giác máy tính có thể cấu hình hỗ trợ giám sát, cho ăn thích ứng và quản lý thiết bị trong nuôi trồng thủy sản |
 | **Mã tài liệu** | AQUACARE-PM-RACI-2026 |
-| **Phiên bản** | 1.1 |
-| **Ngày ban hành** | 12/12/2026 |
+| **Phiên bản** | 1.2 |
+| **Ngày ban hành** | 13/12/2026 |
 | **Quy mô đội ngũ** | **06 thành viên cốt lõi (`M1` – `M6`)** + Cố vấn học thuật (`GVHD`) |
 | **Khung thời gian áp dụng** | **08 tuần** (**8 Sprint Agile Scrum × 1 tuần/Sprint**) |
 | **Kiến trúc hệ thống** | **Microservices** (`api-gateway`, `event-bus`, 7 container dịch vụ cô lập Schema) & Dual-MCU Edge |
-| **Tài liệu liên kết** | Đồng bộ 1-1 với [WBS.md](file:///home/ngnsusinn/coding/aquacare-oosd/docs/WBS.md) v1.1 và [SRS.md](file:///home/ngnsusinn/coding/aquacare-oosd/docs/SRS.md) v1.2 |
+| **Tài liệu liên kết** | Đồng bộ 1-1 với [WBS.md](./WBS.md) v1.2 và [SRS.md](./SRS.md) v1.3 |
 
 ---
 
@@ -33,15 +33,17 @@
 
 ## 2. Hồ Sơ Vai Trò Nhóm 6 Thành Viên & Cố Vấn (`M1` – `M6` & `GVHD`)
 
-| Mã vai trò | Họ tên (Điền khi phân công) | Chức danh trong dự án | Phạm vi chịu trách nhiệm giải trình (`A`) cốt lõi |
+| Mã vai trò | Họ tên | Chức danh trong dự án | Phạm vi chịu trách nhiệm giải trình (`A`) cốt lõi |
 |------------|-----------------------------|-----------------------|---------------------------------------------------|
-| **`M1`** | `[Thành viên 1]` | **Trưởng nhóm & Kiến trúc sư Microservices** (*PM & System Architect*) | Kiến trúc 7 Microservices, `api-gateway` & `event-bus`, hợp đồng OpenAPI/AsyncAPI, bảng chân trị **Decoder + OR gate**, điều phối **8 Sprint × 1 tuần**, thực nghiệm 2 ao & bài báo khoa học. |
-| **`M2`** | `[Thành viên 2]` | **Kỹ sư Phần cứng & Firmware STM32** (*Hardware & STM32 Engineer*) | Lắp ráp bo mạch PCB chuẩn hóa & đầu cắm phân cực, firmware STM32 đọc 4 cảm biến, mặt nạ `Disable` kênh ADC, điều khiển 3 rơ-le & `hardware pulse timeout`. |
-| **`M3`** | `[Thành viên 3]` | **Kỹ sư IoT ESP32, OTA & `svc-iot-device`** (*ESP32, IoT Service & Media Engineer*) | Kết nối ESP32 MQTTS, Heartbeat, đệm Flash `>= 72h`, container `svc-iot-device` đồng bộ lũy đẳng, Bootloader Dual-bank OTA Rollback & Media Gateway WebRTC. |
-| **`M4`** | `[Thành viên 4]` | **Kỹ sư Microservices AI & Thị giác** (*AI, CV & RAG Services Engineer*) | Container `svc-feeding-vision` (CV cá/viên thức ăn, *Micro-bait* 4 bước) và container `svc-ai-rag` (Time-series ML, `pgvector` SOP & RAG Chatbot có Circuit Breaker). |
-| **`M5`** | `[Thành viên 5]` | **Kỹ sư Core Microservices & Farmer SPA** (*Core Services & Farmer UI Engineer*) | Container `svc-identity`, `svc-pond-config`, `svc-notification` (cô lập Schema & Outbox), API phát hành OTA và giao diện SPA cổng Người nuôi (`Hide/Disable`, Chart). |
-| **`M6`** | `[Thành viên 6]` | **Kỹ sư Commerce Microservice & QA Lead** (*Commerce/Ops Service & QA Lead*) | Container `svc-commerce-ops` (Saga đơn hàng/kho/bảo hành), UI Storefront + Admin + 4 Cổng Nhân sự, chủ trì kiểm thử Contract, Fault Isolation & E2E (`TC-*`). |
-| **`GVHD`** | `[Giảng viên Hướng dẫn]` | **Cố vấn Học thuật & Hội đồng Thẩm định** (*Academic Advisor*) | Tham vấn định hướng kiến trúc Microservices/phương pháp nghiên cứu tại các mốc lớn và nghiệm thu chất lượng học thuật của đồ án / bài báo. |
+| **`M1`** | Trần Văn Thái (Trưởng nhóm) | **Trưởng nhóm & Kiến trúc sư Microservices** (*PM & System Architect*) | Kiến trúc 7 Microservices, `api-gateway` & `event-bus`, hợp đồng OpenAPI/AsyncAPI, bảng chân trị **Decoder + OR gate**, điều phối **8 Sprint × 1 tuần**, thực nghiệm 2 ao & bài báo khoa học. |
+| **`M2`** | *Chốt tại Sprint Planning 1* | **Kỹ sư Phần cứng & Firmware STM32** (*Hardware & STM32 Engineer*) | Lắp ráp bo mạch PCB chuẩn hóa & đầu cắm phân cực, firmware STM32 đọc 4 cảm biến, mặt nạ `Disable` kênh ADC, điều khiển 3 rơ-le & `hardware pulse timeout`. |
+| **`M3`** | *Chốt tại Sprint Planning 1* | **Kỹ sư IoT ESP32, OTA & `svc-iot-device`** (*ESP32, IoT Service & Media Engineer*) | Kết nối ESP32 MQTTS, Heartbeat, đệm Flash `>= 72h`, container `svc-iot-device` đồng bộ lũy đẳng, Bootloader Dual-bank OTA Rollback & Media Gateway WebRTC. |
+| **`M4`** | *Chốt tại Sprint Planning 1* | **Kỹ sư Microservices AI & Thị giác** (*AI, CV & RAG Services Engineer*) | Container `svc-feeding-vision` (CV cá/viên thức ăn, *Micro-bait* 4 bước) và container `svc-ai-rag` (Time-series ML, `pgvector` SOP & RAG Chatbot có Circuit Breaker). |
+| **`M5`** | *Chốt tại Sprint Planning 1* | **Kỹ sư Core Microservices & Farmer SPA** (*Core Services & Farmer UI Engineer*) | Container `svc-identity`, `svc-pond-config`, `svc-notification` (cô lập Schema & Outbox), API phát hành OTA và giao diện SPA cổng Người nuôi (`Hide/Disable`, Chart). |
+| **`M6`** | *Chốt tại Sprint Planning 1* | **Kỹ sư Commerce Microservice & QA Lead** (*Commerce/Ops Service & QA Lead*) | Container `svc-commerce-ops` (Saga đơn hàng/kho/bảo hành), UI Storefront + Admin + 4 Cổng Nhân sự, chủ trì kiểm thử Contract, Fault Isolation & E2E (`TC-*`). |
+| **`GVHD`** | Giảng viên hướng dẫn | **Cố vấn Học thuật & Hội đồng Thẩm định** (*Academic Advisor*) | Tham vấn định hướng kiến trúc Microservices/phương pháp nghiên cứu tại các mốc lớn và nghiệm thu chất lượng học thuật của đồ án / bài báo. |
+
+> Danh sách 6 thành viên kèm MSSV nằm ở [README](../README.md#7-thành-viên-nhóm). Ngoài `M1` là trưởng nhóm, việc gán `M2`–`M6` cho từng người sẽ được chốt ở buổi Sprint Planning đầu tiên và cập nhật vào bảng trên.
 
 ### Sơ Đồ Luồng Phối Hợp Theo Ranh Giới Microservices Giữa 6 Thành Viên
 
@@ -70,20 +72,21 @@ flowchart LR
 
 ---
 
-## 3. Ma Trận RACI Chi Tiết Theo 29 Gói Công Việc WBS (8 Sprint × 1 Tuần)
+## 3. Ma Trận RACI Chi Tiết Theo 30 Gói Công Việc WBS (8 Sprint × 1 Tuần)
 
 | Mã WBS | Hạng mục công việc & Sản phẩm bàn giao (Chuẩn Microservices) | Sprint | `M1` (PM/Arch) | `M2` (HW/STM32) | `M3` (ESP32/IoT) | `M4` (AI Svcs) | `M5` (Core/Farmer) | `M6` (Biz/QA) | `GVHD` (Cố vấn) |
 |--------|--------------------------------------------------------------|:------:|:--------------:|:---------------:|:----------------:|:--------------:|:------------------:|:-------------:|:---------------:|
 | **1.0** | **GÓI 1: KIẾN TRÚC MICROSERVICES, HỢP ĐỒNG API/EVENT & PCB** | **S1** | | | | | | | |
-| `1.1` | Khảo sát nghiệp vụ, Bounded Contexts & Đặc tả SRS IEEE 830 v1.2 | S1 | **A/R** | C | C | C | R | R | C |
-| `1.2` | Thiết kế OOSD/UML & phân tách 7 Schema độc lập (*Schema-per-Service*) | S1 | **A/R** | I | I | C | R | C | I |
+| `1.1` | Khảo sát nghiệp vụ, Bounded Contexts & Đặc tả SRS IEEE 830 v1.3 | S1 | **A/R** | C | C | C | R | R | C |
+| `1.2` | Thiết kế OOSD/UML (use case, activity, lớp từng service) & 7 Schema + DB role riêng | S1 | **A/R** | I | I | C | R | C | I |
 | `1.3` | Đặc tả hợp đồng OpenAPI (`api-gateway`), AsyncAPI (`event-bus` & MQTT) | S1 | **A** | C | R | I | C | I | I |
 | `1.4` | Thiết kế mạch nguyên lý PCB chuẩn hóa & Đầu cắm phân cực | S1 | **A** | R | C | I | I | I | C |
+| `1.5` | Mua linh kiện, camera, máy cho ăn, bể kính & cá thí nghiệm; dựng bể thử | S1 | C | **A/R** | R | R | I | R | I |
 | **2.0** | **GÓI 2: PHẦN CỨNG DUAL-MCU, FIRMWARE & `svc-iot-device`** | **S2–S3** | | | | | | | |
 | `2.1` | Gia công, hàn lắp PCB Dual-MCU, bấm đầu phân cực & đo an toàn | S2 | I | **A/R** | R | I | I | C | I |
-| `2.2` | Lập trình STM32 đọc 4 cảm biến & 3 Rơ-le có `hardware pulse timeout` | S2–S3 | I | **A/R** | C | I | I | I | I |
+| `2.2` | Lập trình STM32 đọc 4 cảm biến, 3 Rơ-le có `hardware pulse timeout` & khóa an toàn cục bộ | S2–S3 | I | **A/R** | C | I | I | I | I |
 | `2.3` | Giao tiếp UART/SPI CRC, Timer cục bộ & lệnh tắt ADC từ xa (`Disable`) | S3 | C | **A/R** | R | I | I | I | I |
-| `2.4` | ESP32 MQTTS, đệm Flash `>= 72h` & container `svc-iot-device` đồng bộ bù | S2–S3 | I | C | **A/R** | I | C | I | I |
+| `2.4` | ESP32 MQTTS, đệm Flash `>= 72h` & container `svc-iot-device` (đồng bộ bù, so ngưỡng, WebSocket) | S2–S3 | I | C | **A/R** | I | C | I | I |
 | **3.0** | **GÓI 3: CẬP NHẬT FIRMWARE OTA & TÍCH HỢP CAMERA TRỰC TIẾP** | **S3–S4** | | | | | | | |
 | `3.1` | Xây dựng Bootloader Dual-bank OTA, kiểm tra SHA-256 & Rollback | S3–S4 | C | R | **A/R** | I | I | I | I |
 | `3.2` | Mở rộng API phát hành OTA qua Gateway & UI kích hoạt cập nhật | S4 | I | I | C | I | **A/R** | C | I |
@@ -91,21 +94,21 @@ flowchart LR
 | **4.0** | **GÓI 4: CORE MICROSERVICES, DASHBOARD DẠNG THẺ & STOREFRONT** | **S2–S4** | | | | | | | |
 | `4.1` | Dựng `api-gateway`, container `svc-identity` (JWT/RBAC) & Đa ao gắn MAC | S2 | C | I | I | I | **A/R** | R | I |
 | `4.2` | Container `svc-pond-config` (Outbox) & Card Dashboard `Hide/Disable` | S3 | C | I | I | I | **A/R** | C | I |
-| `4.3` | Container `svc-notification` (Retry/DLQ), ngưỡng độc lập & Biểu đồ lịch sử | S3–S4 | I | I | C | I | **A/R** | C | I |
+| `4.3` | Container `svc-notification` (Retry/DLQ), màn hình cài ngưỡng & Biểu đồ lịch sử | S3–S4 | I | I | C | I | **A/R** | C | I |
 | `4.4` | Giao diện Storefront đặt mua gói thiết bị & Trung tâm bảo hành KH | S4 | I | I | I | I | C | **A/R** | I |
 | **5.0** | **GÓI 5: CỤM AI MICROSERVICES (`svc-feeding-vision` & `svc-ai-rag`)** | **S2, S5–S6** | | | | | | | |
 | `5.1` | Thu thập, gán nhãn dữ liệu CV cá/hạt cám & nhúng `pgvector` SOPs | S2, S4 | C | C | I | **A/R** | I | C | I |
-| `5.2` | Tổng hợp tự động & kiểm chứng (`32/32`) bảng chân trị **Decoder + OR** | S5 | **A/R** | C | I | R | I | C | C |
-| `5.3` | Container `svc-feeding-vision`: CV cá/cám, *Micro-bait* & xả xung ngắt sớm | S5–S6 | C | I | C | **A/R** | C | I | I |
+| `5.2` | Kiểm chứng `128` dòng bảng chân trị **Decoder + OR** (4 hồ sơ an toàn) trên bản cloud & bản STM32 | S5 | **A/R** | C | I | R | I | C | C |
+| `5.3` | Container `svc-feeding-vision`: CV, *Micro-bait*, xả xung, lệnh tay/hẹn giờ & Cho ăn khẩn cấp | S5–S6 | C | I | C | **A/R** | C | I | I |
 | `5.4` | Mô-đun Time-series ML trong `svc-ai-rag` dự báo sớm xu hướng nước | S5–S6 | I | I | I | **A/R** | C | I | I |
 | `5.5` | RAG Chatbot trong `svc-ai-rag` gọi API nội bộ có Circuit Breaker lấy số liệu ao | S6 | C | I | I | **A/R** | C | I | I |
 | **6.0** | **GÓI 6: MICROSERVICE `svc-commerce-ops` & 5 CỔNG ADMIN/NHÂN SỰ** | **S5–S6** | | | | | | | |
 | `6.1` | Container `svc-commerce-ops` & Cổng Admin (Đơn, Kho Serial, Analytics) | S5 | C | I | I | I | C | **A/R** | I |
 | `6.2` | Cổng Nhân viên Kho quét mã vạch Serial/MAC & phát sự kiện Saga `SerialPacked` | S5 | I | C | I | I | C | **A/R** | I |
 | `6.3` | Cổng KTV Giao lắp (`DeviceInstalled` Saga) & Cổng KTV Bảo trì | S6 | I | I | I | I | C | **A/R** | I |
-| `6.4` | Cổng Nhân viên CSKH & Kiểm định cô lập 7 Schema CSDL / RBAC | S6 | C | I | I | I | C | **A/R** | I |
+| `6.4` | Cổng Nhân viên CSKH & Kiểm định phân quyền (RBAC trong service, DB role) | S6 | C | I | I | I | C | **A/R** | I |
 | **7.0** | **GÓI 7: KIỂM THỬ CONTRACT/FAULT/E2E, THỰC NGHIỆM 2 AO & BÀI BÁO** | **S7–S8** | | | | | | | |
-| `7.1` | Kiểm thử Contract, Fault Isolation (`NFR-REL-004`), E2E & Hiệu chuẩn | S7 | C | R | R | R | R | **A/R** | I |
+| `7.1` | Tích hợp hệ thống, sửa lỗi theo báo cáo kiểm thử, diễn tập Fault Isolation (`NFR-REL-004`) & Hiệu chuẩn | S7 | C | R | R | R | R | **A/R** | I |
 | `7.2` | Vận hành thực nghiệm đồng thời 2 kịch bản ao (RAS & Bể ươm giống) | S7–S8 | **A/R** | R | R | R | C | R | C |
 | `7.3` | Đóng gói Dataset thực nghiệm, Bài báo khoa học & Hồ sơ bảo vệ đồ án | S8 | **A/R** | C | C | R | C | C | C |
 | **8.0** | **GÓI 8: QUẢN TRỊ 8 SPRINT 1 TUẦN, DOCKER CI/CD & OBSERVABILITY** | **S1–S8** | | | | | | | |
@@ -116,13 +119,13 @@ flowchart LR
 
 ## 4. Ma Trận RACI Cho Nghi Thức Scrum 1 Tuần & Quản Trị Microservices (Governance RACI)
 
-Bên cạnh 29 gói công việc sản xuất sản phẩm, bảng dưới đây phân định quyền hạn trong chu kỳ **Sprint 1 tuần (`Sprint 1` – `Sprint 8`)** và kiểm soát phát hành container:
+Bên cạnh 30 gói công việc sản xuất sản phẩm, bảng dưới đây phân định quyền hạn trong chu kỳ **Sprint 1 tuần (`Sprint 1` – `Sprint 8`)** và kiểm soát phát hành container:
 
 | Hoạt động Quản trị / Nghi thức Scrum 1 Tuần | Tần suất | `M1` | `M2` | `M3` | `M4` | `M5` | `M6` | `GVHD` |
 |---------------------------------------------|----------|:----:|:----:|:----:|:----:|:----:|:----:|:------:|
-| **Họp Lập kế hoạch Sprint 1 Tuần (Weekly Sprint Planning – 60 phút)** | Đầu mỗi tuần (Sáng Thứ Hai `S1..S8`) | **A/R** | R | R | R | R | R | I |
-| **Đồng bộ Nhanh Hằng ngày (Daily Standup – 15 phút)** | Hằng ngày (Thứ 2 – Thứ 7) | **A/R** | R | R | R | R | R | I |
-| **Kiểm thử Hợp đồng OpenAPI/AsyncAPI & Merge PR Container** | Liên tục trước mỗi bản build dịch vụ | **A** | C | C | C | C | R | I |
+| **Họp chốt sprint & Lập kế hoạch sprint mới trên Jira (60–90 phút)** | Tối thứ 6 hằng tuần (`S1..S8`) | **A/R** | R | R | R | R | R | I |
+| **Đồng bộ Nhanh Hằng ngày (Daily Standup – 15 phút)** | Hằng ngày (thứ 7 – thứ 5) | **A/R** | R | R | R | R | R | I |
+| **Chốt code repo OOSD & đồng bộ sang repo test** | 12:00 thứ 5 hằng tuần | **A** | C | C | C | C | R | I |
 | **Phê duyệt Đóng băng 7 DB Schemas, Hợp đồng Event & PCB (`MS-01`)** | Cuối Sprint 1 (W1) | **A** | R | R | I | R | I | C |
 | **Phê duyệt Phát hành Gói Firmware OTA lên `svc-iot-device`** | Sprint 4 – Sprint 8 | C | C | **A/R** | I | R | C | I |
 | **Sprint Review, Demo Container & Retrospective (`MS-01..MS-06`)** | Cuối mỗi tuần (`S1` đến `S6`) | **A/R** | R | R | R | R | R | C |
@@ -133,21 +136,21 @@ Bên cạnh 29 gói công việc sản xuất sản phẩm, bảng dưới đây
 
 ## 5. Kiểm Định Cân Bằng Trách Nhiệm Theo Cột Dọc & Hàng Ngang (RACI Audit)
 
-### 5.1 Thống Kê Phân Bổ Vai Trò Trên 29 Đầu Việc WBS
+### 5.1 Thống Kê Phân Bổ Vai Trò Trên 30 Đầu Việc WBS
 
 | Thành viên / Vai trò | Số đầu việc giữ `A` thuần | Số đầu việc giữ `A/R` | Số đầu việc giữ `R` thuần | Tổng đầu việc chịu trách nhiệm `A` | Tổng đầu việc trực tiếp làm `R` | Số lần Tham vấn `C` | Số lần Thông báo `I` | Tổng dòng kiểm đối | Quỹ giờ WBS |
 |----------------------|:-------------------------:|:---------------------:|:-------------------------:|:----------------------------------:|:-------------------------------:|:-------------------:|:--------------------:|:------------------:|:-----------:|
-| **`M1` (PM & System Arch)** | 2 | 7 | 0 | **9** | **7** | 10 | 10 | 29 / 29 | **200h** |
-| **`M2` (Hardware & STM32)** | 0 | 3 | 5 | **3** | **8** | 9 | 12 | 29 / 29 | **200h** |
-| **`M3` (ESP32, OTA & Media)** | 0 | 3 | 6 | **3** | **9** | 8 | 12 | 29 / 29 | **200h** |
-| **`M4` (AI, CV & RAG)** | 0 | 4 | 5 | **4** | **9** | 4 | 16 | 29 / 29 | **200h** |
-| **`M5` (Core Svcs & Farmer UI)** | 0 | 4 | 5 | **4** | **9** | 13 | 7 | 29 / 29 | **200h** |
-| **`M6` (Ops UI & QA Lead)** | 0 | 6 | 4 | **6** | **10** | 9 | 10 | 29 / 29 | **200h** |
-| **`GVHD` (Cố vấn Học thuật)** | 0 | 0 | 0 | **0** *(1 ở mốc MS-08)* | **0** | 5 | 24 | 29 / 29 | — |
-| **Cộng ngang toàn ma trận** | **2** | **27** | **25** | **29 (Đúng 1 `A`/dòng)** | **52 lượt thực thi** | **58** | **91** | **100% Hợp lệ** | **1.200h** |
+| **`M1` (PM & System Arch)** | 2 | 7 | 0 | **9** | **7** | 11 | 10 | 30 / 30 | **200h** |
+| **`M2` (Hardware & STM32)** | 0 | 4 | 5 | **4** | **9** | 9 | 12 | 30 / 30 | **200h** |
+| **`M3` (ESP32, OTA & Media)** | 0 | 3 | 7 | **3** | **10** | 8 | 12 | 30 / 30 | **200h** |
+| **`M4` (AI, CV & RAG)** | 0 | 4 | 6 | **4** | **10** | 4 | 16 | 30 / 30 | **200h** |
+| **`M5` (Core Svcs & Farmer UI)** | 0 | 4 | 5 | **4** | **9** | 13 | 8 | 30 / 30 | **200h** |
+| **`M6` (Ops UI & QA Lead)** | 0 | 6 | 5 | **6** | **11** | 9 | 10 | 30 / 30 | **200h** |
+| **`GVHD` (Cố vấn Học thuật)** | 0 | 0 | 0 | **0** *(1 ở mốc MS-08)* | **0** | 5 | 25 | 30 / 30 | — |
+| **Cộng ngang toàn ma trận** | **2** | **28** | **28** | **30 (Đúng 1 `A`/dòng)** | **56 lượt thực thi** | **59** | **93** | **Hợp lệ** | **1.200h** |
 
 ### 5.2 Nhận Xét Kiểm Định Cân Bằng Tải
-- **100% tuân thủ quy tắc hàng ngang:** Toàn bộ `29/29` dòng công việc WBS đều có đúng **01 người chịu trách nhiệm giải trình (`A`)** (`2 + 27 = 29`) và ít nhất 01 người thực thi (`R`).
+- **Tuân thủ quy tắc hàng ngang:** Cả `30/30` dòng công việc WBS đều có đúng **01 người chịu trách nhiệm giải trình (`A`)** (`2 + 28 = 30`) và ít nhất 01 người thực thi (`R`). Các số liệu trong bảng trên được đếm lại bằng script từ Mục 3, không ước lượng tay.
 - **Phân quyền tự chủ theo chuyên môn sâu:** Không dồn toàn bộ chữ `A` lên vai Trưởng nhóm `M1`. Thay vào đó, mỗi thành viên từ `M2` đến `M6` đều làm chủ giải trình (`A/R`) từ **3 đến 6 gói công việc cốt lõi** đúng sở trường của mình (`M2` làm chủ mạch & STM32; `M3` làm chủ ESP32, Flash, OTA & Streaming; `M4` làm chủ AI/CV/RAG; `M5` làm chủ Cloud & Dashboard Người nuôi; `M6` làm chủ Storefront, 5 Cổng Vận hành & Kiểm thử E2E).
 - **Vai trò kết nối tích hợp rõ nét:** `M5` có số lượt tham vấn cao nhất (`C = 13`) do sở hữu nhóm dịch vụ lõi (`svc-identity`, `svc-pond-config`, `svc-notification`) và đầu mối tích hợp `api-gateway` / `event-bus` với `svc-iot-device` (`M3`), `svc-ai-rag` (`M4`) và `svc-commerce-ops` (`M6`).
 
@@ -159,5 +162,5 @@ Trong lịch trình rút gọn **8 tuần**, mọi vướng mắc kỹ thuật l
 
 1. **Mức 1 – Phối hợp trực tiếp giữa `R` và `C` (Trong vòng `<= 4 giờ`):** Khi phát sinh sai lệch dữ liệu giữa hai phân hệ (ví dụ định dạng JSON lệnh `Disable` kênh ADC giữa `M5` và `M3/M2`, hoặc tọa độ khung hình vùng ăn giữa `M3` và `M4`), hai thành viên trực tiếp mở phiên gỡ lỗi chung dựa trên tài liệu hợp đồng giao thức `WBS 1.2 / 1.3`.
 2. **Mức 2 – Giải quyết bởi Người giữ vai trò `A` của gói việc (Trong vòng `<= 12 giờ`):** Nếu chưa thống nhất được phương án kỹ thuật, thành viên giữ vai trò `A` của gói việc đó ra quyết định chốt phương án khả thi nhất trong phạm vi yêu cầu SRS hiện hành.
-3. **Mức 3 – Điều phối cấp Dự án tại Daily Standup bởi `M1` (Trong vòng `<= 24 giờ`):** Nếu một đầu việc thuộc Đường găng (Critical Path – xem Mục 5.2 của [WBS.md](file:///home/ngnsusinn/coding/aquacare-oosd/docs/WBS.md)) có nguy cơ trễ quá `1 ngày`, Trưởng nhóm `M1` điều động nhân sự hỗ trợ chéo ngay trong Sprint đó hoặc kích hoạt phương án dự phòng phần cứng/giả lập.
+3. **Mức 3 – Điều phối cấp Dự án tại Daily Standup bởi `M1` (Trong vòng `<= 24 giờ`):** Nếu một đầu việc thuộc Đường găng (Critical Path – xem Mục 5.2 của [WBS.md](./WBS.md)) có nguy cơ trễ quá `1 ngày`, Trưởng nhóm `M1` điều động nhân sự hỗ trợ chéo ngay trong Sprint đó hoặc kích hoạt phương án dự phòng phần cứng/giả lập.
 4. **Mức 4 – Tham vấn `GVHD` (Tại buổi họp tuần hoặc khẩn cấp):** Áp dụng khi cần phê duyệt Phiếu Yêu cầu Thay đổi (Change Request) ảnh hưởng đến mục tiêu cốt lõi (`Must`) hoặc điều chỉnh thiết kế thí nghiệm trên 2 kịch bản ao mẫu.
