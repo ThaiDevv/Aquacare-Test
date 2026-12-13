@@ -33,7 +33,7 @@ Toàn bộ tài liệu phân tích thiết kế hướng đối tượng (OOSD),
 | [**`docs/requirements-analysis.md`**](./docs/requirements-analysis.md) | `v1.3` | OOSD / DDD & INVEST | Phân tích miền bài toán, 6 nhóm tác nhân, quy tắc `Hide` vs `Disable`, bảng chân trị an toàn 5 biến ($2^5 = 32$ tổ hợp), 4 nguồn lệnh cho ăn, phân rã 7 Microservices, 21 User Stories và 7 rủi ro. |
 | [**`docs/WBS.md`**](./docs/WBS.md) | `v1.2` | PMI PMBOK (*100% Rule*) | Cấu trúc phân rã 8 gói công việc lớn / 30 hạng mục thực thi (có gói mua sắm vật tư ở Sprint 1), phân bổ chuẩn **1.200 giờ công** (`200 giờ/thành viên`), sơ đồ Đường găng và 8 mốc nghiệm thu qua **8 Sprint 1 tuần**. |
 | [**`docs/RACI-matrix.md`**](./docs/RACI-matrix.md) | `v1.2` | PMI RACI Governance | Ma trận phân quyền trách nhiệm (`R`, `A`, `C`, `I`) đồng bộ 1-1 với 30 gói việc WBS cho 6 thành viên (`M1` – `M6`) & Cố vấn (`GVHD`), nghi thức Scrum hàng tuần và SLA xử lý ách tắc. |
-| [**`docs/validation-report.md`**](./docs/validation-report.md) | `v2.0` | IEEE 830 / SMART / INVEST | Checklist rà soát trung thực: mục nào đạt, mục nào chưa đạt, việc còn tồn đọng và cách kiểm từng con số (không tự chấm điểm). |
+| [**`docs/validation-report.md`**](./docs/validation-report.md) | `v2.0` | IEEE 830 / SMART / INVEST | Checklist rà soát trung thực: mục nào đạt, mục nào chưa đạt và cách kiểm từng con số (không tự chấm điểm). |
 | [**`docs/workflow.md`**](./docs/workflow.md) | `v1.0` | Scrum 1 tuần | Quy trình hai repo (OOSD và Kiểm chứng phần mềm): lịch một tuần, chốt code 12:00 thứ 5, bot đồng bộ code, quy ước Jira, họp tối thứ 6. |
 | [**`contracts/`**](./contracts) | `v0.1.0` | OpenAPI 3.1 / AsyncAPI 2.6 | Hợp đồng REST qua gateway, sự kiện RabbitMQ và topic MQTT (bản khung Sprint 1, đã qua kiểm tra hợp lệ). |
 
@@ -130,7 +130,7 @@ aquacare-oosd/
 │   ├── SRS.md                      # Đặc tả SRS chuẩn IEEE 830 & Microservices (26 FR, 18 NFR)
 │   ├── WBS.md                      # Phân rã công việc 8 Sprint × 1 tuần (30 việc, 1.200 giờ công)
 │   ├── RACI-matrix.md              # Ma trận phân quyền trách nhiệm cho nhóm 6 thành viên
-│   └── validation-report.md        # Checklist rà soát: đạt / chưa đạt / còn tồn đọng
+│   └── validation-report.md        # Checklist rà soát: đạt / chưa đạt
 ├── contracts/                      # (Đã có bản khung) openapi.yaml & asyncapi.yaml
 ├── gateway/                        # (Sprint 2) Cấu hình API Gateway, Auth Middleware & Routing
 ├── services/                       # (Sprint 2–6) Cụm 7 Container Microservices độc lập

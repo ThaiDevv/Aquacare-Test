@@ -96,14 +96,3 @@ Vì vậy bản 2.0 **bỏ hoàn toàn phần chấm điểm**, chỉ ghi: mục
 | 22 | Danh sách thành viên có họ tên và MSSV | 🟡 | Đủ 6 người trong README Mục 7. Mới gán `M1` = Trần Văn Thái; `M2`–`M6` chờ chốt ở Sprint Planning 1. |
 | 23 | Lịch sử phiên bản trung thực | ✅ | Ba bản nháp cùng ngày 12/12 đã gộp thành một dòng "1.0 – 1.2"; bản 1.3 ghi ngày 13/12. |
 | 24 | Liên kết, tên thư mục đúng với repo trên GitHub | ✅ | Đã đổi 11 liên kết `file:///home/...` sang liên kết tương đối. Tên repo thật là `ngnsusinn/aquacare-oosd` (các tên cũ `oosd`, `aquacare` chỉ là đường chuyển hướng), nên sơ đồ thư mục giữ `aquacare-oosd/` như bản gốc. |
-
----
-
-## 4. Việc Còn Tồn Đọng
-
-| Ưu tiên | Việc | Người chịu trách nhiệm | Hạn đề xuất |
-|:-------:|------|------------------------|-------------|
-| 1 | Gán `M2`–`M6` cho từng thành viên, cập nhật README và RACI. | `M1` | Sprint Planning 1 |
-| 2 | Mỗi thành viên đọc lại phần mình phụ trách và giải thích được mọi con số trong đó (giờ công, ngưỡng, chỉ tiêu). | Cả nhóm | Cuối Sprint 1 |
-| 3 | Đưa lệnh lint OpenAPI/AsyncAPI và kiểm thử hợp đồng vào CI. | `M1`, `M6` | Sprint 2 |
-| 4 | Bổ sung license, mô tả tag và mã lỗi 4xx còn thiếu trong `openapi.yaml`. | `M1` | Sprint 2 |
