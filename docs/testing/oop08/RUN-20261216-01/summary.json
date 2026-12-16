@@ -1,0 +1,15 @@
+{
+  "run": "RUN-20261216-01",
+  "sha": "0e5d6e90b52ed49371641840f8dabad879845c2dab80d116754ac4e3cbd02627",
+  "total": 23,
+  "status": {
+    "PASSED": 22,
+    "BLOCKED": 1
+  },
+  "pass_rate": 100.0,
+  "conclusion_rate": 95.65217391304348,
+  "screenshot_capture": "BLOCKED: Orca CDP Page.captureScreenshot no frame; DOM/snapshot evidence substituted. Earlier 400px and user REST screenshots retained with their original provenance.",
+  "ci": "Workflow prepared, not run remotely",
+  "review": "",
+  "completion_status": "COMPLETED_CURRENT_SCOPE"
+}

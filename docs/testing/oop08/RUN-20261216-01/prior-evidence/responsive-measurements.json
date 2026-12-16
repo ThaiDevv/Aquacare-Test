@@ -1,0 +1,42 @@
+[
+  {
+    "viewport": 400,
+    "page": 400,
+    "url": "http://localhost:5173/installation",
+    "menu": "open",
+    "menuLabel": "Đóng menu",
+    "navigationWidth": 400,
+    "timestamp": "2026-12-16T15:20:21.906Z",
+    "screenshot": "installation-menu-open.png"
+  },
+  {
+    "viewport": 400,
+    "page": 400,
+    "url": "http://localhost:5173/installation",
+    "menu": "closed",
+    "menuLabel": "Mở menu",
+    "navigationWidth": 0,
+    "timestamp": "2026-12-16T15:20:23.149Z",
+    "screenshot": "installation-menu-closed.png"
+  },
+  {
+    "viewport": 400,
+    "page": 400,
+    "url": "http://localhost:5173/support",
+    "menu": "closed",
+    "menuLabel": "Mở menu",
+    "navigationWidth": 0,
+    "timestamp": "2026-12-16T15:20:24.805Z",
+    "screenshot": "support-menu-closed.png"
+  },
+  {
+    "viewport": 400,
+    "page": 400,
+    "url": "http://localhost:5173/support",
+    "menu": "open",
+    "menuLabel": "Đóng menu",
+    "navigationWidth": 400,
+    "timestamp": "2026-12-16T15:20:26.389Z",
+    "screenshot": "support-menu-open.png"
+  }
+]

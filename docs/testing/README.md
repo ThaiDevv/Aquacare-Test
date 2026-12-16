@@ -4,12 +4,34 @@
 
 ## Cách sử dụng
 
+### Báo cáo riêng của từng task
+
+Báo cáo kết quả kiểm thử của mỗi task được soạn và bàn giao bằng **Word (.docx)**. Dùng [mẫu báo cáo chung](templates/TEST-REPORT-TEMPLATE.docx), sao chép vào thư mục của task và đặt tên `REPORT.docx`, ví dụ [báo cáo OOP-08](oop08/REPORT.docx). Không duy trì thêm `REPORT.md` có cùng nội dung để tránh hai bản kết luận khác nhau. Các README hướng dẫn kỹ thuật vẫn có thể dùng Markdown.
+
+Mỗi task có cấu trúc hồ sơ:
+
+```text
+docs/testing/<task>/
+  REPORT.docx
+  <Test_Run_ID>/
+    test-results.csv
+    [ảnh, log và các tệp bằng chứng]
+```
+
+Báo cáo cần có thông tin kiểm soát tài liệu (mã task, phiên bản, ngày, người lập, người rà soát và trạng thái), kết luận kiểm thử, build/môi trường, phạm vi, kết quả theo ca, lỗi/phụ thuộc còn mở, bằng chứng và điều kiện chốt task. Không tự điền người phê duyệt hoặc ngày phê duyệt khi chưa rà soát.
+
+Khi soạn, dùng các Heading của Word, bảng có tiêu đề cột, ảnh có chú thích và nguồn/thời điểm, header/footer và số trang. Trình bày đơn sắc: nền bảng trắng, tiêu đề cột chữ đen đậm, đường kẻ mảnh; không dùng nền hoặc khung bảng màu xanh. Ghi nhận số liệu từ CSV; phân biệt kết quả hành vi, mức đầy đủ bằng chứng và quyết định chốt task. Phần bị chặn phải ghi điều kiện cần để tiếp tục. Báo cáo chỉ xác nhận phạm vi đã kiểm tra, không suy ra hệ thống sẵn sàng production từ tỷ lệ ca đạt.
+
+Trước bàn giao, mở hoặc xuất bản DOCX để kiểm tra tất cả các trang: font tiếng Việt, ngắt trang, bảng, ảnh, số trang và các liên kết bằng chứng. Gửi `REPORT.docx` cùng thư mục bằng chứng hoặc gói ZIP giữ nguyên cấu trúc. Cập nhật phiên bản và lịch sử sửa đổi trong Word khi có thay đổi; retest tiếp tục ghi dòng CSV mới theo quy tắc bên dưới.
+
+### Nhật ký thực thi CSV
+
 1. Mở CSV bằng Excel, LibreOffice hoặc nhập vào Google Sheets. Chọn UTF-8 và dấu phẩy nếu ứng dụng yêu cầu. File có UTF-8 BOM để hỗ trợ tiếng Việt trong Excel.
 2. Mỗi dòng ghi **một test case trong một lần thực thi trên một build, môi trường và bộ dữ liệu cụ thể**. Một case chạy trên nhiều trình duyệt hoặc hồ sơ phần cứng cần nhiều dòng riêng.
 3. Gán `Test_Run_ID` cho đợt chạy và `Execution_ID` duy nhất cho từng dòng. Ví dụ định dạng: `RUN-20261215-001`, `EXE-20261215-0001`; đây chỉ là ví dụ mã, không phải kết quả đã chạy.
 4. Dùng mã `TC-*` và `FR-*` / `NFR-*` trong [SRS, Phụ lục C.2](../SRS.md#c2-truy-vết-từ-yêu-cầu-tới-kịch-bản-kiểm-thử-requirement-to-test-case-tracing). Với case chi tiết mới, ghi mã riêng và liên kết về case SRS ở `Notes`.
 5. Trước khi chạy, điền thông tin nhận diện, môi trường, điều kiện, dữ liệu, bước thực hiện và kết quả mong đợi; đặt `Status=NOT_RUN`. Sau khi chạy, ghi kết quả quan sát và bằng chứng rồi cập nhật trạng thái.
-6. Kiểm thử lại tạo dòng mới, giữ kết quả cũ và điền `Retest_Of_Execution_ID`. Khi cần sửa thông tin cũ, ghi lý do trong `Notes` và lưu thay đổi qua Git.
+6. Kiểm thử lại tạo dòng mới, giữ kết quả cũ và ghi mã Execution_ID của lượt cũ trong `Notes`. Khi cần sửa thông tin cũ, ghi lý do trong `Notes` và lưu thay đổi qua Git.
 
 ## Danh mục trường
 
@@ -20,7 +42,6 @@
 | `Execution_ID` | Mã duy nhất của bản ghi thực thi; không dùng lại khi retest. |
 | `Test_Run_ID` | Mã đợt chạy để lọc và tổng hợp báo cáo. |
 | `Sprint` | Sprint liên quan, ví dụ `Sprint 1`; để trống nếu không áp dụng. |
-| `Release_Version` | Phiên bản phát hành nếu có. |
 | `Build_Commit` | Commit SHA hoặc build ID bất biến của sản phẩm được kiểm thử. Nếu nhiều service/firmware khác phiên bản, ghi dạng `service=SHA;firmware=version`. |
 | `Environment` | `LOCAL`, `DEV`, `QA`, `STAGING`, `UAT` hoặc `PROD`; mô tả cấu hình cụ thể trong `Notes` hoặc liên kết hồ sơ môi trường. |
 | `Platform` | OS, trình duyệt và phiên bản; hoặc model bo mạch, firmware, hồ sơ cảm biến. Ghi đủ để tái hiện. |
@@ -38,18 +59,12 @@
 | `Expected_Result` | Tiêu chí đạt đo được; với NFR phải có chỉ số, ngưỡng và đơn vị từ SRS. |
 | `Actual_Result` | Kết quả thực tế, giá trị đo, thông báo hoặc bước thất bại; bắt buộc với `PASSED`, `FAILED`, `BLOCKED`, `SKIPPED`. |
 | `Status` | Một giá trị trong bảng trạng thái bên dưới. |
-| `Defect_IDs` | Mã/link bug Jira; nhiều bug tách bằng `;`. Bắt buộc với `FAILED`, hoặc giải thích lý do chưa có bug trong `Notes`. |
-| `Defect_Severity` | `S1_CRITICAL` = nguy cơ an toàn, mất dữ liệu nghiêm trọng hoặc hệ thống ngừng; `S2_MAJOR` = hỏng chức năng chính; `S3_MINOR` = ảnh hưởng hạn chế; `S4_COSMETIC` = lỗi trình bày. Chỉ điền khi có lỗi; nếu nhiều bug, ghi `bugID=severity;...`. |
 | `Evidence_URLs` | Link ảnh, video, log, báo cáo CI hoặc đường dẫn tương đối trong repo; nhiều mục tách bằng `;`. Bắt buộc với `PASSED`/`FAILED`; với `BLOCKED` ghi bằng chứng nếu có. |
-| `Correlation_ID` | Giá trị `X-Correlation-ID`, trace ID hoặc command ID thực tế để tra log; để trống nếu không áp dụng. |
 | `Tester` | Người thực hiện; với test tự động ghi người phụ trách và tên job CI. Bắt buộc khi bắt đầu chạy. |
 | `Started_At` | Thời điểm bắt đầu thực tế, ISO 8601 có múi giờ, ví dụ `2026-12-15T09:00:00+07:00`. Bắt buộc với `IN_PROGRESS`, `PASSED`, `FAILED`. |
 | `Finished_At` | Thời điểm kết thúc cùng định dạng; bắt buộc với `PASSED`, `FAILED`. Với `BLOCKED`/`SKIPPED`, ghi thời điểm quyết định trạng thái. |
 | `Duration_Seconds` | Thời lượng tính bằng giây, bằng `Finished_At - Started_At`; để trống nếu chưa chạy hoặc không đủ mốc thời gian. |
-| `Retest_Of_Execution_ID` | Mã bản ghi được kiểm thử lại; chỉ điền cho lần chạy lại. |
-| `Reviewer` | Người rà soát kết quả. |
-| `Reviewed_At` | Thời điểm rà soát, ISO 8601 có múi giờ. |
-| `Review_Status` | `PENDING`, `APPROVED` hoặc `CHANGES_REQUESTED`; để trống khi chưa gửi rà soát. `APPROVED`/`CHANGES_REQUESTED` cần có người và thời điểm rà soát. |
+| `Review_Status` | `PENDING`, `APPROVED` hoặc `CHANGES_REQUESTED`; để trống khi chưa gửi rà soát. Nếu có rà soát, ghi người và thời điểm trong Notes; chỉ điền APPROVED/CHANGES_REQUESTED sau khi việc đó diễn ra. |
 | `Notes` | Lý do bị chặn/bỏ qua, phụ thuộc, giới hạn, mã task Jira có label `kiem-chung`, hoặc thông tin bổ sung. |
 
 ## Trạng thái thực thi
@@ -63,7 +78,7 @@
 | `BLOCKED` | Không thể tiếp tục do thiếu điều kiện hoặc phụ thuộc; ghi rõ nguyên nhân. |
 | `SKIPPED` | Chủ động không chạy trong đợt này; ghi lý do và người quyết định trong `Notes`. |
 
-Trạng thái thực thi và trạng thái rà soát độc lập: một kết quả `FAILED` vẫn có thể được `APPROVED` nếu bản ghi đầy đủ, chính xác.
+Rà soát là tùy chọn, trừ khi nhóm hoặc giảng viên có quy định riêng. Trạng thái thực thi và trạng thái rà soát độc lập: một kết quả `FAILED` vẫn có thể được `APPROVED` nếu bản ghi đầy đủ, chính xác.
 
 ## Quy tắc CSV và báo cáo
 
@@ -73,3 +88,5 @@ Trạng thái thực thi và trạng thái rà soát độc lập: một kết q
 - Không điền `PASSED`, thời gian hay bằng chứng giả định. Không ghi dữ liệu khách hàng, bí mật hoặc thông tin xác thực thật.
 - Khi báo cáo một đợt chạy, lọc theo `Test_Run_ID`, build, môi trường và biến thể dữ liệu/nền tảng. Nếu có retest, dùng lần kết luận mới nhất của từng tổ hợp case + biến thể để tính kết quả cuối; giữ các lần trước cho lịch sử.
 - Báo cáo số lượng riêng cho từng trạng thái. Tỷ lệ đạt = `PASSED / (PASSED + FAILED) × 100%`; nếu mẫu số bằng 0, ghi `N/A`. Tỷ lệ đã kết luận = `(PASSED + FAILED) / tổng số case-biến thể đã lên kế hoạch × 100%`. Luôn công bố cả hai tỷ lệ và số `BLOCKED`/`SKIPPED` để thể hiện đầy đủ phạm vi.
+
+Bản CSV gọn lược bỏ bảy trường tùy chọn đang trống. Khi phát sinh phiên bản phát hành, Bug, mức độ lỗi, correlation ID hoặc liên kết retest, ghi thông tin đó trong Notes và dẫn bằng chứng ở Evidence_URLs.

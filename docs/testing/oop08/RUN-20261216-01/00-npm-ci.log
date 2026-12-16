@@ -1,0 +1,13 @@
+Started: 2026-12-16T22:53:30.018032+07:00
+Command: ['npm', 'ci']
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 317 packages, and audited 318 packages in 2s
+
+84 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+Exit code: 0
+Finished: 2026-12-16T22:53:32.071961+07:00

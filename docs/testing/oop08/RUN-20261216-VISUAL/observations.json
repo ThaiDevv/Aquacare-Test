@@ -1,0 +1,180 @@
+[
+  {
+    "at": "2026-12-16T16:36:58.079Z",
+    "case": "02",
+    "route": "/",
+    "operation": "direct",
+    "started": "2026-12-16T16:36:57.741Z",
+    "url": "http://127.0.0.1:5173/farmer",
+    "h1": "Cổng Người nuôi",
+    "passed": true
+  },
+  {
+    "at": "2026-12-16T16:36:59.878Z",
+    "case": "02",
+    "route": "/farmer",
+    "operation": "direct",
+    "started": "2026-12-16T16:36:59.781Z",
+    "url": "http://127.0.0.1:5173/farmer",
+    "h1": "Cổng Người nuôi",
+    "passed": true
+  },
+  {
+    "at": "2026-12-16T16:37:01.654Z",
+    "case": "02",
+    "route": "/farmer",
+    "operation": "reload",
+    "started": "2026-12-16T16:37:01.579Z",
+    "url": "http://127.0.0.1:5173/farmer",
+    "h1": "Cổng Người nuôi",
+    "passed": true
+  },
+  {
+    "at": "2026-12-16T16:37:03.431Z",
+    "case": "02",
+    "route": "/admin",
+    "operation": "direct",
+    "started": "2026-12-16T16:37:03.355Z",
+    "url": "http://127.0.0.1:5173/admin",
+    "h1": "Cổng Quản trị",
+    "passed": true
+  },
+  {
+    "at": "2026-12-16T16:37:05.217Z",
+    "case": "02",
+    "route": "/admin",
+    "operation": "reload",
+    "started": "2026-12-16T16:37:05.132Z",
+    "url": "http://127.0.0.1:5173/admin",
+    "h1": "Cổng Quản trị",
+    "passed": true
+  },
+  {
+    "at": "2026-12-16T16:37:07.013Z",
+    "case": "02",
+    "route": "/warehouse",
+    "operation": "direct",
+    "started": "2026-12-16T16:37:06.918Z",
+    "url": "http://127.0.0.1:5173/warehouse",
+    "h1": "Cổng Kho",
+    "passed": true
+  },
+  {
+    "at": "2026-12-16T16:37:08.800Z",
+    "case": "02",
+    "route": "/warehouse",
+    "operation": "reload",
+    "started": "2026-12-16T16:37:08.715Z",
+    "url": "http://127.0.0.1:5173/warehouse",
+    "h1": "Cổng Kho",
+    "passed": true
+  },
+  {
+    "at": "2026-12-16T16:37:10.588Z",
+    "case": "02",
+    "route": "/installation",
+    "operation": "direct",
+    "started": "2026-12-16T16:37:10.500Z",
+    "url": "http://127.0.0.1:5173/installation",
+    "h1": "Cổng KTV lắp đặt",
+    "passed": true
+  },
+  {
+    "at": "2026-12-16T16:37:12.381Z",
+    "case": "02",
+    "route": "/installation",
+    "operation": "reload",
+    "started": "2026-12-16T16:37:12.290Z",
+    "url": "http://127.0.0.1:5173/installation",
+    "h1": "Cổng KTV lắp đặt",
+    "passed": true
+  },
+  {
+    "at": "2026-12-16T16:37:14.172Z",
+    "case": "02",
+    "route": "/maintenance",
+    "operation": "direct",
+    "started": "2026-12-16T16:37:14.082Z",
+    "url": "http://127.0.0.1:5173/maintenance",
+    "h1": "Cổng KTV bảo trì",
+    "passed": true
+  },
+  {
+    "at": "2026-12-16T16:37:15.959Z",
+    "case": "02",
+    "route": "/maintenance",
+    "operation": "reload",
+    "started": "2026-12-16T16:37:15.874Z",
+    "url": "http://127.0.0.1:5173/maintenance",
+    "h1": "Cổng KTV bảo trì",
+    "passed": true
+  },
+  {
+    "at": "2026-12-16T16:37:17.733Z",
+    "case": "02",
+    "route": "/support",
+    "operation": "direct",
+    "started": "2026-12-16T16:37:17.661Z",
+    "url": "http://127.0.0.1:5173/support",
+    "h1": "Cổng CSKH",
+    "passed": true
+  },
+  {
+    "at": "2026-12-16T16:37:19.521Z",
+    "case": "02",
+    "route": "/support",
+    "operation": "reload",
+    "started": "2026-12-16T16:37:19.435Z",
+    "url": "http://127.0.0.1:5173/support",
+    "h1": "Cổng CSKH",
+    "passed": true
+  },
+  {
+    "at": "2026-12-16T16:37:21.307Z",
+    "case": "02",
+    "route": "/qa-not-found",
+    "operation": "direct",
+    "started": "2026-12-16T16:37:21.222Z",
+    "url": "http://127.0.0.1:5173/qa-not-found",
+    "h1": "Không tìm thấy trang",
+    "passed": true
+  },
+  {
+    "at": "2026-12-16T16:40:21.842Z",
+    "case": "04",
+    "variant": "missing",
+    "started": "2026-12-16T16:40:20.725Z",
+    "url": "http://127.0.0.1:5173/",
+    "configuration": "",
+    "body": "!\nAQUACARE / CONFIGURATION\nLỗi khởi động ứng dụng\n\nThiếu biến môi trường VITE_KONG_BASE_URL. Hãy tạo file .env.local từ .env.example.\n\nVui lòng kiểm tra cấu hình môi trường và khởi động lại ứng dụng.\nThử lại",
+    "passed": true,
+    "screenshot": "04-missing.png"
+  },
+  {
+    "at": "2026-12-16T16:40:23.721Z",
+    "case": "04",
+    "variant": "invalid",
+    "started": "2026-12-16T16:40:22.681Z",
+    "url": "http://127.0.0.1:5173/",
+    "configuration": "not-a-url",
+    "body": "!\nAQUACARE / CONFIGURATION\nLỗi khởi động ứng dụng\n\nVITE_KONG_BASE_URL không phải địa chỉ URL hợp lệ.\n\nVui lòng kiểm tra cấu hình môi trường và khởi động lại ứng dụng.\nThử lại",
+    "passed": true,
+    "screenshot": "04-invalid.png"
+  },
+  {
+    "at": "2026-12-16T16:40:25.730Z",
+    "case": "04",
+    "variant": "restored",
+    "started": "2026-12-16T16:40:24.446Z",
+    "url": "http://127.0.0.1:5173/farmer",
+    "configuration": "http://localhost:8000",
+    "body": "Không gian làm việc\n/\nNgười nuôi\nSprint 1\nAC\nAquaCare\nAQUACULTURE PLATFORM\nAC\nAquaCare Workspace\nKhông gian phát triển\n\nCỔNG CHỨC NĂNG\n\nNgười nuôi\n›\nQuản trị\n›\nKho\n›\nKTV lắp đặt\n›\nKTV bảo trì\n›\nCSKH\n›\nPhiên bản nền tảng · Sprint 1\nTỔNG QUAN KHÔNG GIAN\nCổng Người nuôi\n\nGiám sát và quản lý ao nuôi thủy sản.\n\nAQUACARE / SPRINT 1\nCổng Người nuôi\n\nGiám sát và quản lý ao nuôi thủy sản. Một không gian thống nhất cho các chức năng sẽ được triển khai trong những sprint tiếp theo.\n\nKhung ứng dụng\nCổng chức năng\n\nĐiều hướng đến không gian làm việc khác.\n\n06 cổng\nNgười nuôi\n\nGiám sát và quản lý ao nuôi thủy sản.\n\nĐang mở\n•\nQuản trị\n\nQuản trị và cấu hình hệ thống AquaCare.\n\nMở cổng\n↗\nKho\n\nQuản lý kho và thiết bị.\n\nMở cổng\n↗\nKTV lắp đặt\n\nQuản lý công việc lắp đặt thiết bị.\n\nMở cổng\n↗\nKTV bảo trì\n\nTheo dõi và bảo trì thiết bị.\n\nMở cổng\n↗\nCSKH\n\nHỗ trợ và chăm sóc khách hàng.\n\nMở cổng\n↗\ni\nThông tin phiên bản\n\nHiện tại là khung giao diện Sprint 1. Các chức năng nghiệp vụ và phân quyền chưa được triển khai.\n\n© AquaCare · OOSD\nIoT & Computer Vision Platform",
+    "passed": true,
+    "screenshot": "04-restored.png"
+  },
+  {
+    "at": "2026-12-16T16:40:26.036Z",
+    "platform": "Chromium headed on isolated Xvfb display :92; full display recording includes browser chrome; screenshots show real xterm process and application together",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+  }
+]
