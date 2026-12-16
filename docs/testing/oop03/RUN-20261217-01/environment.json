@@ -1,0 +1,11 @@
+{
+  "os": "Windows 11 (10.0.26200)",
+  "python": "3.13.0",
+  "docker": "29.9.3",
+  "postgres": "postgres (PostgreSQL) 15.20 (Debian 15.20-1.pgdg13+1)",
+  "flyway": "Flyway OSS Edition 10.22.0",
+  "images": {
+    "pgvector/pgvector:pg15": "pgvector/pgvector@sha256:a5d6858530e7969de86f546e075b1abb7fb875d002a7b3053154576ab7811a1a",
+    "flyway/flyway:10": "flyway/flyway@sha256:43592cc125eb0594d9b013e8dced2fa67d473c091abaa5dec03b22f49e682949"
+  }
+}

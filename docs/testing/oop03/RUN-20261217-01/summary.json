@@ -1,0 +1,21 @@
+{
+  "run": "RUN-20261217-01",
+  "sha": "9b9819988bc8c89f3c725338cbc3523e20d008882064f2d80e6078657fd1be5f",
+  "total": 7,
+  "status": {
+    "PASSED": 7,
+    "FAILED": 0,
+    "BLOCKED": 0,
+    "SKIPPED": 0,
+    "NOT_RUN": 0
+  },
+  "pass_rate": 100.0,
+  "conclusion_rate": 100.0,
+  "methods": {
+    "total": 15,
+    "passed": 15
+  },
+  "ci": "Không thêm workflow CI; chạy LOCAL",
+  "review": "",
+  "completion_status": "COMPLETED_CURRENT_SCOPE"
+}
