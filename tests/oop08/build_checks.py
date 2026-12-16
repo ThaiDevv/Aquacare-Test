@@ -86,7 +86,6 @@ def main():
     summary['finished'] = now()
     summary['passed'] = all([summary['strict'], len(summary['api_classes']) == 7, summary['negative_expected_error'], summary['schema_restored'], summary['generated_restored']])
     (out / 'build-results.json').write_text(json.dumps(summary, indent=2, ensure_ascii=False))
-    (out / 'work-path.txt').write_text(str(work))
     if not summary['passed']:
         raise SystemExit('Build/contract criteria failed; inspect build-results.json')
 

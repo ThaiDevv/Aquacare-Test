@@ -41,7 +41,7 @@
   "browser-results.json": "fbadf0e1f9d87ea05558c5b0553c9908655e9d842a7bd42e18b5bf89cf961210",
   "build-results.json": "9e54620bb16066e7232e7c789b4e8d005c289b1da555a0a837a95541999274be",
   "environment.json": "a62f0ef061350a27b5e4d55d15bd0434d7160ab5cf97947061f2b36ee723c94c",
-  "prior-evidence/README.md": "04cab09902486332cd22a48e23ddde25ff28d93934f11faba225a580f91cf4e7",
+  "prior-evidence/README.md": "c8da6528782674f33f17367c5cd3cb412849a813aa8bc8b7247c710ea84d4855",
   "prior-evidence/installation-menu-closed.png": "74630011aac938874e0b7078fd78547151b1f3f1d9e2af06a6db4cd5329dd196",
   "prior-evidence/installation-menu-open.png": "47e831eac79cbef2d48b1987ebda4916102d7da7e6b3004d5f78c81fcfef55ef",
   "prior-evidence/kong-user-supplied.log": "f49088ceff5f379d8710ee863d0a190070faf0a13526a734a416a7947c5321a4",
@@ -55,6 +55,5 @@
   "provenance.json": "ea89472cab72940280c4dba4e665f4fefea98b1c4d5e8a06c8491fc2fc7ac197",
   "summary.json": "bec747c96d1e7ecc47e8e6a0a686a5da152eff5c6cbeaecb8f51c03af20157ea",
   "test-results.csv": "87cddfc2dfeeaf6a87988b43ecb92334f13d762e271f2699bed7ed5209ec34f6",
-  "validation.json": "590eb394c237d5692875d4467c66169bb83690332d3448a1e030292c873fda2c",
-  "work-path.txt": "2676d13ba019fff1fbc60b839163754189101c0e0fdc2c466ffe73286a24a363"
+  "validation.json": "590eb394c237d5692875d4467c66169bb83690332d3448a1e030292c873fda2c"
 }

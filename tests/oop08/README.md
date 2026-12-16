@@ -30,4 +30,6 @@ Khi tổng hợp lại cùng lần thực thi (cùng run, build, case, biến th
 
 Đợt OOP-14 hiện tại đã hoàn thành trong phạm vi hiện có; ca 06A giữ BLOCKED do gateway/backend chưa sẵn sàng. Không áp dụng bước rà soát nên `Review_Status` để trống. Script giữ ghi chú đã điền cùng thông tin kết thúc trong summary khi tổng hợp lại cùng build; không tự đánh dấu hoàn thành cho lượt mới.
 
-Kế hoạch PDF và cấu hình Kong QA bổ sung nằm trong `docs/testing/oop08/support/`. `summarize.py` dùng các bằng chứng đã lưu tại `<evidence>/prior-evidence/`, không đọc ảnh từ thư mục cá nhân hoặc tự tạo lại log cũ. `capture_visual.mjs` là công cụ chụp bổ sung của môi trường local đã ghi nhận, cần điều chỉnh đường dẫn Playwright, Chromium và X11 trước khi dùng trên máy khác.
+Kế hoạch PDF và cấu hình Kong QA bổ sung nằm trong `docs/testing/oop08/support/`. `summarize.py` dùng các bằng chứng đã lưu tại `<evidence>/prior-evidence/`, không đọc ảnh từ thư mục cá nhân hoặc tự tạo lại log cũ.
+
+Báo cáo chính: `docs/testing/oop08/REPORT.docx`. Bằng chứng được lưu trực tiếp trong `RUN-20261216-01/` và `RUN-20261216-VISUAL/`; không lưu thêm bản ZIP hoặc thư mục giải nén trùng lặp.
