@@ -16,7 +16,8 @@
     },
     "status": "PASSED",
     "evidence": [
-      "02-root-redirect.json"
+      "browser-events.jsonl",
+      "browser-results.json"
     ]
   },
   {
@@ -36,7 +37,8 @@
     },
     "status": "PASSED",
     "evidence": [
-      "02-farmer-direct.json"
+      "browser-events.jsonl",
+      "browser-results.json"
     ]
   },
   {
@@ -56,7 +58,8 @@
     },
     "status": "PASSED",
     "evidence": [
-      "02-farmer-reload.json"
+      "browser-events.jsonl",
+      "browser-results.json"
     ]
   },
   {
@@ -76,7 +79,8 @@
     },
     "status": "PASSED",
     "evidence": [
-      "02-admin-direct.json"
+      "browser-events.jsonl",
+      "browser-results.json"
     ]
   },
   {
@@ -96,7 +100,8 @@
     },
     "status": "PASSED",
     "evidence": [
-      "02-admin-reload.json"
+      "browser-events.jsonl",
+      "browser-results.json"
     ]
   },
   {
@@ -116,7 +121,8 @@
     },
     "status": "PASSED",
     "evidence": [
-      "02-warehouse-direct.json"
+      "browser-events.jsonl",
+      "browser-results.json"
     ]
   },
   {
@@ -136,7 +142,8 @@
     },
     "status": "PASSED",
     "evidence": [
-      "02-warehouse-reload.json"
+      "browser-events.jsonl",
+      "browser-results.json"
     ]
   },
   {
@@ -156,7 +163,8 @@
     },
     "status": "PASSED",
     "evidence": [
-      "02-installation-direct.json"
+      "browser-events.jsonl",
+      "browser-results.json"
     ]
   },
   {
@@ -176,7 +184,8 @@
     },
     "status": "PASSED",
     "evidence": [
-      "02-installation-reload.json"
+      "browser-events.jsonl",
+      "browser-results.json"
     ]
   },
   {
@@ -196,7 +205,8 @@
     },
     "status": "PASSED",
     "evidence": [
-      "02-maintenance-direct.json"
+      "browser-events.jsonl",
+      "browser-results.json"
     ]
   },
   {
@@ -216,7 +226,8 @@
     },
     "status": "PASSED",
     "evidence": [
-      "02-maintenance-reload.json"
+      "browser-events.jsonl",
+      "browser-results.json"
     ]
   },
   {
@@ -236,7 +247,8 @@
     },
     "status": "PASSED",
     "evidence": [
-      "02-support-direct.json"
+      "browser-events.jsonl",
+      "browser-results.json"
     ]
   },
   {
@@ -256,7 +268,8 @@
     },
     "status": "PASSED",
     "evidence": [
-      "02-support-reload.json"
+      "browser-events.jsonl",
+      "browser-results.json"
     ]
   },
   {
@@ -276,7 +289,8 @@
     },
     "status": "PASSED",
     "evidence": [
-      "02-not-found.json"
+      "browser-events.jsonl",
+      "browser-results.json"
     ]
   },
   {
@@ -328,10 +342,8 @@
     ],
     "status": "PASSED",
     "evidence": [
-      "03-installation-closed.json",
-      "03-installation-open.json",
-      "03-support-closed.json",
-      "03-support-open.json"
+      "browser-events.jsonl",
+      "browser-results.json"
     ]
   },
   {
@@ -378,7 +390,8 @@
     },
     "status": "PASSED",
     "evidence": [
-      "04-missing.json",
+      "browser-events.jsonl",
+      "browser-results.json",
       "04-missing-vite.log"
     ]
   },
@@ -398,7 +411,8 @@
     },
     "status": "PASSED",
     "evidence": [
-      "04-invalid.json",
+      "browser-events.jsonl",
+      "browser-results.json",
       "04-invalid-vite.log"
     ]
   },
@@ -419,7 +433,8 @@
     },
     "status": "PASSED",
     "evidence": [
-      "04-restored.json",
+      "browser-events.jsonl",
+      "browser-results.json",
       "04-restored-vite.log"
     ]
   },

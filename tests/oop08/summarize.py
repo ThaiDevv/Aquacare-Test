@@ -46,7 +46,7 @@ def main():
 
     commands = {x['name']: x for x in build['commands']}
     executions = [
-        {'case': '01', 'variant': 'strict-typecheck-build', 'started': commands['01-typecheck']['started'], 'finished': commands['01-build']['finished'], 'status': 'PASSED' if build['strict'] and commands['01-build']['exit_code'] == 0 and commands['01-typecheck']['exit_code'] == 0 else 'FAILED', 'actual': 'strict=true; typecheck exit=0; build exit=0; website khởi động được (xem 02-root-redirect.json)', 'evidence': ['01-typecheck.log', '01-build.log', '02-root-redirect.json']},
+        {'case': '01', 'variant': 'strict-typecheck-build', 'started': commands['01-typecheck']['started'], 'finished': commands['01-build']['finished'], 'status': 'PASSED' if build['strict'] and commands['01-build']['exit_code'] == 0 and commands['01-typecheck']['exit_code'] == 0 else 'FAILED', 'actual': 'strict=true; typecheck exit=0; build exit=0; website khởi động được (xem browser-results.json)', 'evidence': ['01-typecheck.log', '01-build.log', 'browser-results.json', 'browser-events.jsonl']},
         *browser,
         {'case': '05', 'variant': 'contract-mutation', 'started': commands['05-baseline']['started'], 'finished': commands['05-restored-build']['finished'], 'status': 'PASSED' if build['passed'] else 'FAILED', 'actual': '7 API classes; baseline exit=0; đổi riêng PondCreate.pondName sang integer → TS2322 string→number đúng file thử, exit=2; restored exit=0; schema và toàn bộ generated hashes khôi phục chính xác', 'evidence': ['05-baseline.log', '05-gen-integer.log', '05-negative-build.log', '05-gen-restored.log', '05-restored-build.log', 'build-results.json']},
     ]

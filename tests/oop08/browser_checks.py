@@ -52,8 +52,8 @@ def main():
 
     def capture(name):
         measurement = observe()
-        snapshot = action('snapshot')
-        (out / f'{name}.json').write_text(json.dumps({'at': now(), 'measurement': measurement, 'snapshot': snapshot}, indent=2, ensure_ascii=False))
+        # call() records the full snapshot in browser-events.jsonl.
+        action('snapshot')
         if args.no_screenshots:
             return measurement
         panel_text = json.dumps(f"QA | {measurement['url']}\nviewport={measurement['viewport']} | page={measurement['page']} | menu={measurement.get('menu')}\n{now()}")
@@ -64,7 +64,11 @@ def main():
         return measurement
 
     def record(case, variant, started, actual, passed, evidence):
-        evidence = [str(Path(p).with_suffix('.json')) if p.endswith('.png') and not (out / p).exists() else p for p in evidence]
+        evidence = list(dict.fromkeys(
+            'browser-events.jsonl' if p.endswith('.png') and not (out / p).exists() else p
+            for p in evidence))
+        if case in {'02', '03', '04'}:
+            evidence = list(dict.fromkeys([*evidence, 'browser-results.json']))
         row = {'case': case, 'variant': variant, 'started': started, 'finished': now(), 'actual': actual,
                'status': 'PASSED' if passed else 'FAILED', 'evidence': evidence}
         results.append(row)

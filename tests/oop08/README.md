@@ -14,7 +14,7 @@ python3 tests/oop08/build_checks.py --source /path/to/implementation --sha FULL_
 python3 tests/oop08/browser_checks.py --source /path/to/implementation --evidence /path/to/evidence --cli /path/to/orca-cli
 ```
 
-Nếu Orca không chụp được frame, dùng `--no-screenshots` để lưu số đo DOM và accessibility snapshot JSON. Báo cáo phải ghi rõ giới hạn này; JSON không phải ảnh chụp giao diện.
+Nếu Orca không chụp được frame, dùng `--no-screenshots` để lưu số đo DOM trong `browser-results.json` và accessibility snapshot trong `browser-events.jsonl`. Báo cáo phải ghi rõ giới hạn này; JSON không phải ảnh chụp giao diện.
 
 Workflow `.github/workflows/oop08-verification.yml` có thể chạy bằng workflow_dispatch sau khi đưa mã kiểm thử lên repo; chỉ chạy nhóm build/contract, không giả định có Kong/backend và không tự kết luận cho các ca trình duyệt. Workflow chưa được chạy trên GitHub trong đợt local.
 
@@ -33,3 +33,5 @@ Khi tổng hợp lại cùng lần thực thi (cùng run, build, case, biến th
 Kế hoạch PDF và cấu hình Kong QA bổ sung nằm trong `docs/testing/oop08/support/`. `summarize.py` dùng các bằng chứng đã lưu tại `<evidence>/prior-evidence/`, không đọc ảnh từ thư mục cá nhân hoặc tự tạo lại log cũ.
 
 Báo cáo chính: `docs/testing/oop08/REPORT.docx`. Bằng chứng được lưu trực tiếp trong `RUN-20261216-01/` và `RUN-20261216-VISUAL/`; không lưu thêm bản ZIP hoặc thư mục giải nén trùng lặp.
+
+Snapshot của các ca 02–04 được lưu tập trung trong `browser-events.jsonl`; số đo và kết quả theo ca nằm trong `browser-results.json`. CSV dẫn tới hai file này, không tạo thêm các JSON snapshot lẻ trùng nội dung. Các JSON về build, REST/WebSocket, môi trường, nguồn build, tổng hợp, hash và quan sát ảnh/video được giữ để truy vết.
