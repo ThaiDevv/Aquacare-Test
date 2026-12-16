@@ -1,0 +1,129 @@
+{
+  "sha": "0e5d6e90b52ed49371641840f8dabad879845c2dab80d116754ac4e3cbd02627",
+  "source": "/home/thaidevvv/orca/workspaces/Aquacare-Test/Test-OOP-8/.qa-oop14/run.doVkOw",
+  "work": "/tmp/aquacare-oop08-9tsost_s",
+  "started": "2026-12-16T22:53:30.018004+07:00",
+  "commands": [
+    {
+      "name": "00-npm-ci",
+      "started": "2026-12-16T22:53:30.018032+07:00",
+      "finished": "2026-12-16T22:53:32.072186+07:00",
+      "exit_code": 0
+    },
+    {
+      "name": "00-gen-api",
+      "started": "2026-12-16T22:53:32.089291+07:00",
+      "finished": "2026-12-16T22:53:34.333870+07:00",
+      "exit_code": 0
+    },
+    {
+      "name": "01-typecheck",
+      "started": "2026-12-16T22:53:34.335686+07:00",
+      "finished": "2026-12-16T22:53:36.460643+07:00",
+      "exit_code": 0
+    },
+    {
+      "name": "01-build",
+      "started": "2026-12-16T22:53:36.460774+07:00",
+      "finished": "2026-12-16T22:53:38.876716+07:00",
+      "exit_code": 0
+    },
+    {
+      "name": "05-baseline",
+      "started": "2026-12-16T22:53:38.879656+07:00",
+      "finished": "2026-12-16T22:53:41.336020+07:00",
+      "exit_code": 0
+    },
+    {
+      "name": "05-gen-integer",
+      "started": "2026-12-16T22:53:41.336449+07:00",
+      "finished": "2026-12-16T22:53:43.367114+07:00",
+      "exit_code": 0
+    },
+    {
+      "name": "05-negative-build",
+      "started": "2026-12-16T22:53:43.367501+07:00",
+      "finished": "2026-12-16T22:53:45.006041+07:00",
+      "exit_code": 2
+    },
+    {
+      "name": "05-gen-restored",
+      "started": "2026-12-16T22:53:45.006339+07:00",
+      "finished": "2026-12-16T22:53:47.153658+07:00",
+      "exit_code": 0
+    },
+    {
+      "name": "05-restored-build",
+      "started": "2026-12-16T22:53:47.153790+07:00",
+      "finished": "2026-12-16T22:53:49.781389+07:00",
+      "exit_code": 0
+    }
+  ],
+  "strict": true,
+  "api_classes": [
+    "AiRagApi",
+    "CommerceOpsApi",
+    "FeedingVisionApi",
+    "IdentityApi",
+    "IotDeviceApi",
+    "NotificationApi",
+    "PondConfigApi"
+  ],
+  "negative_expected_error": true,
+  "schema_restored": true,
+  "generated_restored": true,
+  "generated_hashes": {
+    ".openapi-generator/FILES": "3e2d28f326a152dfda0f804d6130f8714da1cb9e90e7f0d23cb1315138b859a3",
+    ".openapi-generator/VERSION": "db9b8b1952e1fd1a7aef2488c184bce49c477c89278cbe74bea3b6f28453ac5c",
+    ".openapi-generator-ignore": "a6ed8f4e275eee926d27e0c52f30f2d1c4d8409465ac1fbc4511f7cc62de51db",
+    "apis/AiRagApi.ts": "696a84b745850ed074d9b4fc27ea91827da85f6c09ef7582ad3774a5c6595398",
+    "apis/CommerceOpsApi.ts": "d1a60174e8f7d3e691caa4b0d2b34ac663fe03c9d3dd65711dff21b6d9fcb5fe",
+    "apis/FeedingVisionApi.ts": "44a69a116e8494a3961a96690796ca5205d1a1c7a31704d19541c41438ddd654",
+    "apis/IdentityApi.ts": "85eb8a2db2b304a1964402222ce4df904620e8fa42075b0fa9142d410fab6a60",
+    "apis/IotDeviceApi.ts": "5bd292ff6166f39abab90fac7b3991eceb8f41fe1768836fdead405cc2ed2948",
+    "apis/NotificationApi.ts": "bd242d833508f8b48159475483dd4db83b169a693daac91dda110c07765e461a",
+    "apis/PondConfigApi.ts": "fadc85593c250687cb9537294df3182adc562353ad589b85ade7db889c3afdf3",
+    "apis/index.ts": "a5593d47193552247cc59269520a6731d4a0d0bcee2921a1335ae644a654fe07",
+    "index.ts": "7fa0f2909685ed2bd45a1d4cded16da3f25b2bd3e41149018c2daf4c3f6cf42b",
+    "models/Alert.ts": "867bf72abe5c8a72fd75f7a11dfdbadbe15282bab10b09fcdeb15b0473cecd7d",
+    "models/FeedingProfile.ts": "2499612d673aa93bab0495b09461f4909bff94ebe32c75ef924289f65c8bad5b",
+    "models/FeedingProfileFeederTimersInner.ts": "d08f117fca86c3ca95852ba71c9a8ba3a8b461e9af3c9416166cd823224e0cef",
+    "models/FeedingProfileScheduleWindowsInner.ts": "de429a6fe86632453950ad491d01d344a0479224604ad4169461b7a98c3ce421",
+    "models/FeedingSession.ts": "b455c99df3dcf6611db67353ce1782c49cec06a453bc4ad992fd2113541c67dd",
+    "models/FeedingSessionRef.ts": "a7cbc3446283b31d4a12ab2b77ba10fc40648888ece006f7c177061181bc3678",
+    "models/GateBlocked.ts": "e3005e2712ffebbeb4522ed8e92d8dc4006a3b25a05d4c11a8007fd2b776fe28",
+    "models/ModelError.ts": "eca48b3cc81a764d40f727036d9089d5999c7d5ee0ce8a7c0e4884f911b5f73a",
+    "models/Order.ts": "786c561da6231f65c9c67948632b11f9c1210c07dd9703550fd7cf9c97128910",
+    "models/PatchPondsSensorsRequest.ts": "594a066f56891374c498f5d2935e8d7e690f485f85f322b7d1f64fd97263ab26",
+    "models/Pond.ts": "9a07d4fa2f698655ed47f5242fe0ac452e4e65bd3eb7d0cc001656910a40fe3f",
+    "models/PondCreate.ts": "f1667579bb4de8e7c65e393150a629e854b392a50f5237c22917f587a427e374",
+    "models/PondType.ts": "bafb4b2e00975bb2729a170ef8450960ec5426bf8590266c8a31ede8732d4edb",
+    "models/PostAiChat200Response.ts": "419d656d0e32f21433468462b6116bb197e469ed3e91f77881c56edf8698d8e1",
+    "models/PostAiChat200ResponseCitationsInner.ts": "065d55027a126eaf4ef8d2682d7624fdfebe249b5e4326e1f0cca60eb9999346",
+    "models/PostAiChatRequest.ts": "5c0ee722dead5759f348a6dc4f00e9eb001621bbd4eacd156a4b3a5e46f4fa1d",
+    "models/PostAuthLoginRequest.ts": "b76b8ffbf7f9de4a4d9ea701b5686c664ac032ecb7fabc3c8418b2bce9282956",
+    "models/PostAuthRefreshRequest.ts": "d9d8413443b255376f7611058cd73d634df126287cf6271183f17539f8730ed2",
+    "models/PostAuthStepUp200Response.ts": "3a392312fb1428d20c8f7619918cdbfcefebdf4a14f91ea8d6b273bf181b4129",
+    "models/PostAuthStepUpRequest.ts": "543b472853c2cefa8858e560c6b9dba73ebc86ac8d407a468a4e5570ac54d88e",
+    "models/PostDevicesOtaJobsRequest.ts": "090f40e624488bda2ddd98fea08dedf46f74a71e79d52cb2a31285d20fde80e6",
+    "models/PostOrdersRequest.ts": "a4a663200a694bd0595bffbf8ca1809a51b04f7dcfcc350e317d88f3af172afa",
+    "models/PostOrdersRequestItemsInner.ts": "fbdb32d68b68a3d04a48b87b170d5936965c0bec91e94a76fb73dcb8cc3d8010",
+    "models/PostPondsFeedingEmergencyRequest.ts": "b776700ed0cac12db1f80e7e0cdb1dde78d3c184b8b42e53196fb1c3e9105bf1",
+    "models/PostPondsFeedingManualPulsesRequest.ts": "00922107ed943c6c42217376a083c06e933900fc20e1de57700a56f330dcb7f7",
+    "models/PostPondsRelaysRequest.ts": "7becdc93064d528e295414ad2cc49c74166bec6c58b63b636a7f37214ddd79dd",
+    "models/PostTicketsRequest.ts": "e4af2196576a6a4892dd3921f6c57673855faf13cc5f7847b88734f48595adeb",
+    "models/PostWarehouseOrdersScan200Response.ts": "dcb3bf10a878e17fa00c279706ca35af3a6ad0a7ee4df7046b560cf9b12be7cc",
+    "models/PostWarehouseOrdersScanRequest.ts": "46dfc3851d161af28dfb38ca806856a7a7ff71044e9dc454ec89b81dda4dae68",
+    "models/SensorChannel.ts": "fbd0b5ff1ea17a8bc597d5a0162b1a26b0ce177f8caa89dc258f81625c6ec5ad",
+    "models/SensorChannelConfig.ts": "7d6ceaa8f9069dc904c047cca3a01886e9dd8282176aa45f3a2956a10309b6fb",
+    "models/TelemetryPoint.ts": "ee8cd46f92f523f4cc36cd8ed9980c91a4b4a2e2aa61f61171a48405818cfec5",
+    "models/ThresholdRule.ts": "eed15e5cc387bbd8408233b6c91076520285b4956e5a3cd9d47ba6c4a9517474",
+    "models/TokenPair.ts": "a8116e852d8353a8eccf50b78dbf9ca622abb645f69a8de3cb663dbb157957fe",
+    "models/UserRole.ts": "b302c3ced8f72fabbc7e626a74c5f4472e2594fa7c7fac46b36e39b709f075c5",
+    "models/WidgetCard.ts": "f4d332eb10e8910662336064709b7485d7bff8d92b9977fff11866208109e8fe",
+    "models/index.ts": "eb16500cc839692f98a2de4cbee6d07a544931fb06481ef919117b38dc812989",
+    "runtime.ts": "eaec9566073d9082a5bbaaab2cd37d71c5ffb6acdf0d9813e611d45b3537c6e4"
+  },
+  "finished": "2026-12-16T22:53:49.782630+07:00",
+  "passed": true
+}

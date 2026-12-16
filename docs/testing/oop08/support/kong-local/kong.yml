@@ -1,0 +1,46 @@
+_format_version: "3.0"
+
+# Local QA gateway only. No real notification backend has been configured.
+# An empty upstream should return 503, rather than fabricated alert data.
+upstreams:
+  - name: notification-qa-upstream
+    targets: []
+
+services:
+  - name: notification-qa
+    host: notification-qa-upstream
+    port: 80
+    protocol: http
+    retries: 0
+    routes:
+      - name: alerts-qa
+        paths:
+          - "~/api/v1/alerts$"
+        methods:
+          - GET
+          - OPTIONS
+        strip_path: false
+
+plugins:
+  - name: cors
+    config:
+      origins:
+        - http://localhost:5173
+        - http://127.0.0.1:5173
+      methods:
+        - GET
+        - OPTIONS
+      headers:
+        - Accept
+        - Content-Type
+        - Authorization
+        - X-Correlation-ID
+      exposed_headers:
+        - X-Correlation-ID
+      preflight_continue: false
+  - name: correlation-id
+    config:
+      header_name: X-Correlation-ID
+      generator: uuid
+      echo_downstream: true
+

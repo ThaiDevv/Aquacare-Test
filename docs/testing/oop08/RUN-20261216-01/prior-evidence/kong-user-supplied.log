@@ -1,0 +1,3 @@
+Source: two access-log lines pasted by the user in this conversation; not fetched from a currently running container.
+2026-12-16T15:45:15.987403021Z 172.19.0.1 - - [16/Dec/2026:15:45:15 +0000] "GET /api/v1/alerts HTTP/1.1" 503 113 "-" "curl/8.18.0" kong_request_id: "5646594fde2d6145362fe329d1c7ef13"
+2026-12-16T15:47:18.406014780Z 172.19.0.1 - - [16/Dec/2026:15:47:18 +0000] "GET /api/v1/alerts HTTP/1.1" 503 113 "http://localhost:5173/" "Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36" kong_request_id: "c81a05497987723c170cdc0ae9166544"

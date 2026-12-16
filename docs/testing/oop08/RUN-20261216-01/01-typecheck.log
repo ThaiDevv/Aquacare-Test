@@ -1,0 +1,9 @@
+Started: 2026-12-16T22:53:34.335686+07:00
+Command: ['npm', 'run', 'typecheck']
+
+> web@0.0.0 typecheck
+> tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json
+
+
+Exit code: 0
+Finished: 2026-12-16T22:53:36.460469+07:00

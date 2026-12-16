@@ -1,0 +1,6 @@
+{
+  "node": "v22.23.4",
+  "npm": "10.9.9",
+  "java": "openjdk version \"25.0.5.1\" 2026-11-17\nOpenJDK Runtime Environment (Red_Hat-25.0.5.1.2-1) (build 25.0.5.1+2)\nOpenJDK 64-Bit Server VM (Red_Hat-25.0.5.1.2-1) (build 25.0.5.1+2, mixed mode, sharing)",
+  "os": "Linux 7.3.8-200.fc44.x86_64 x86_64 GNU/Linux"
+}

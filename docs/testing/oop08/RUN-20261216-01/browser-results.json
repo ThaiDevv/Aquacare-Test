@@ -1,0 +1,453 @@
+[
+  {
+    "case": "02",
+    "variant": "root",
+    "started": "2026-12-16T22:56:40.898115+07:00",
+    "finished": "2026-12-16T22:56:41.225361+07:00",
+    "actual": {
+      "url": "http://localhost:5173/farmer",
+      "title": "AquaCare",
+      "h1": "Cổng Người nuôi",
+      "body": "Không gian làm việc\n/\nNgười nuôi\nSprint 1\nAC\nAquaCare\nAQUACULTURE PLATFORM\nAC\nAquaCare Workspace\nKhông gian phát triển\n\nCỔNG CHỨC NĂNG\n\nNgười nuôi\n›\nQuản trị\n›\nKho\n›\nKTV lắp đặt\n›\nKTV bảo trì\n›\nCSKH\n›\nPhiên bản nền tảng · Sprint 1\nTỔNG QUAN KHÔNG GIAN\nCổng Người nuôi\n\nGiám sát và quản lý ao nuôi thủy sản.\n\nAQUACARE / SPRINT 1\nCổng Người nuôi\n\nGiám sát và quản lý ao nuôi thủy sản. Một không gian thống nhất cho các chức năng sẽ được triển khai trong những sprint tiếp theo.\n\nKhung ứng dụng\nCổng chức năng\n\nĐiều hướng đến không gian làm việc khác.\n\n06 cổng\nNgười nuôi\n\nGiám sát và quản lý ao nuôi thủy sản.\n\nĐang mở\n•\nQuản trị\n\nQuản trị và cấu hình hệ thống AquaCare.\n\nMở cổng\n↗\nKho\n\nQuản lý kho và thiết bị.\n\nMở cổng\n↗\nKTV lắp đặt\n\nQuản lý công việc lắp đặt thiết bị.\n\nMở cổng\n↗\nKTV bảo trì\n\nTheo dõi và bảo trì thiết bị.\n\nMở cổng\n↗\nCSKH\n\nHỗ trợ và chăm sóc khách hàng.\n\nMở cổng\n↗\ni\nThông tin phiên bản\n\nHiện tại là khung giao diện Sprint 1. Các chức năng nghiệp vụ và phân quyền chưa được triển khai.\n\n© AquaCare · OOSD\nIoT & Computer Vision Platform",
+      "viewport": 1265,
+      "page": 1265,
+      "menu": "false",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.129 Electron/45.6.1 Safari/537.36"
+    },
+    "status": "PASSED",
+    "evidence": [
+      "browser-events.jsonl",
+      "browser-results.json"
+    ]
+  },
+  {
+    "case": "02",
+    "variant": "farmer-direct",
+    "started": "2026-12-16T22:56:41.225531+07:00",
+    "finished": "2026-12-16T22:56:42.031218+07:00",
+    "actual": {
+      "url": "http://localhost:5173/farmer",
+      "title": "AquaCare",
+      "h1": "Cổng Người nuôi",
+      "body": "Không gian làm việc\n/\nNgười nuôi\nSprint 1\nAC\nAquaCare\nAQUACULTURE PLATFORM\nAC\nAquaCare Workspace\nKhông gian phát triển\n\nCỔNG CHỨC NĂNG\n\nNgười nuôi\n›\nQuản trị\n›\nKho\n›\nKTV lắp đặt\n›\nKTV bảo trì\n›\nCSKH\n›\nPhiên bản nền tảng · Sprint 1\nTỔNG QUAN KHÔNG GIAN\nCổng Người nuôi\n\nGiám sát và quản lý ao nuôi thủy sản.\n\nAQUACARE / SPRINT 1\nCổng Người nuôi\n\nGiám sát và quản lý ao nuôi thủy sản. Một không gian thống nhất cho các chức năng sẽ được triển khai trong những sprint tiếp theo.\n\nKhung ứng dụng\nCổng chức năng\n\nĐiều hướng đến không gian làm việc khác.\n\n06 cổng\nNgười nuôi\n\nGiám sát và quản lý ao nuôi thủy sản.\n\nĐang mở\n•\nQuản trị\n\nQuản trị và cấu hình hệ thống AquaCare.\n\nMở cổng\n↗\nKho\n\nQuản lý kho và thiết bị.\n\nMở cổng\n↗\nKTV lắp đặt\n\nQuản lý công việc lắp đặt thiết bị.\n\nMở cổng\n↗\nKTV bảo trì\n\nTheo dõi và bảo trì thiết bị.\n\nMở cổng\n↗\nCSKH\n\nHỗ trợ và chăm sóc khách hàng.\n\nMở cổng\n↗\ni\nThông tin phiên bản\n\nHiện tại là khung giao diện Sprint 1. Các chức năng nghiệp vụ và phân quyền chưa được triển khai.\n\n© AquaCare · OOSD\nIoT & Computer Vision Platform",
+      "viewport": 1265,
+      "page": 1265,
+      "menu": "false",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.129 Electron/45.6.1 Safari/537.36"
+    },
+    "status": "PASSED",
+    "evidence": [
+      "browser-events.jsonl",
+      "browser-results.json"
+    ]
+  },
+  {
+    "case": "02",
+    "variant": "farmer-reload",
+    "started": "2026-12-16T22:56:42.031366+07:00",
+    "finished": "2026-12-16T22:56:42.804135+07:00",
+    "actual": {
+      "url": "http://localhost:5173/farmer",
+      "title": "AquaCare",
+      "h1": "Cổng Người nuôi",
+      "body": "Không gian làm việc\n/\nNgười nuôi\nSprint 1\nAC\nAquaCare\nAQUACULTURE PLATFORM\nAC\nAquaCare Workspace\nKhông gian phát triển\n\nCỔNG CHỨC NĂNG\n\nNgười nuôi\n›\nQuản trị\n›\nKho\n›\nKTV lắp đặt\n›\nKTV bảo trì\n›\nCSKH\n›\nPhiên bản nền tảng · Sprint 1\nTỔNG QUAN KHÔNG GIAN\nCổng Người nuôi\n\nGiám sát và quản lý ao nuôi thủy sản.\n\nAQUACARE / SPRINT 1\nCổng Người nuôi\n\nGiám sát và quản lý ao nuôi thủy sản. Một không gian thống nhất cho các chức năng sẽ được triển khai trong những sprint tiếp theo.\n\nKhung ứng dụng\nCổng chức năng\n\nĐiều hướng đến không gian làm việc khác.\n\n06 cổng\nNgười nuôi\n\nGiám sát và quản lý ao nuôi thủy sản.\n\nĐang mở\n•\nQuản trị\n\nQuản trị và cấu hình hệ thống AquaCare.\n\nMở cổng\n↗\nKho\n\nQuản lý kho và thiết bị.\n\nMở cổng\n↗\nKTV lắp đặt\n\nQuản lý công việc lắp đặt thiết bị.\n\nMở cổng\n↗\nKTV bảo trì\n\nTheo dõi và bảo trì thiết bị.\n\nMở cổng\n↗\nCSKH\n\nHỗ trợ và chăm sóc khách hàng.\n\nMở cổng\n↗\ni\nThông tin phiên bản\n\nHiện tại là khung giao diện Sprint 1. Các chức năng nghiệp vụ và phân quyền chưa được triển khai.\n\n© AquaCare · OOSD\nIoT & Computer Vision Platform",
+      "viewport": 1265,
+      "page": 1265,
+      "menu": "false",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.129 Electron/45.6.1 Safari/537.36"
+    },
+    "status": "PASSED",
+    "evidence": [
+      "browser-events.jsonl",
+      "browser-results.json"
+    ]
+  },
+  {
+    "case": "02",
+    "variant": "admin-direct",
+    "started": "2026-12-16T22:56:42.804486+07:00",
+    "finished": "2026-12-16T22:56:43.610489+07:00",
+    "actual": {
+      "url": "http://localhost:5173/admin",
+      "title": "AquaCare",
+      "h1": "Cổng Quản trị",
+      "body": "Không gian làm việc\n/\nQuản trị\nSprint 1\nAC\nAquaCare\nAQUACULTURE PLATFORM\nAC\nAquaCare Workspace\nKhông gian phát triển\n\nCỔNG CHỨC NĂNG\n\nNgười nuôi\n›\nQuản trị\n›\nKho\n›\nKTV lắp đặt\n›\nKTV bảo trì\n›\nCSKH\n›\nPhiên bản nền tảng · Sprint 1\nTỔNG QUAN KHÔNG GIAN\nCổng Quản trị\n\nQuản trị và cấu hình hệ thống AquaCare.\n\nAQUACARE / SPRINT 1\nCổng Quản trị\n\nQuản trị và cấu hình hệ thống AquaCare. Một không gian thống nhất cho các chức năng sẽ được triển khai trong những sprint tiếp theo.\n\nKhung ứng dụng\nCổng chức năng\n\nĐiều hướng đến không gian làm việc khác.\n\n06 cổng\nNgười nuôi\n\nGiám sát và quản lý ao nuôi thủy sản.\n\nMở cổng\n↗\nQuản trị\n\nQuản trị và cấu hình hệ thống AquaCare.\n\nĐang mở\n•\nKho\n\nQuản lý kho và thiết bị.\n\nMở cổng\n↗\nKTV lắp đặt\n\nQuản lý công việc lắp đặt thiết bị.\n\nMở cổng\n↗\nKTV bảo trì\n\nTheo dõi và bảo trì thiết bị.\n\nMở cổng\n↗\nCSKH\n\nHỗ trợ và chăm sóc khách hàng.\n\nMở cổng\n↗\ni\nThông tin phiên bản\n\nHiện tại là khung giao diện Sprint 1. Các chức năng nghiệp vụ và phân quyền chưa được triển khai.\n\n© AquaCare · OOSD\nIoT & Computer Vision Platform",
+      "viewport": 1265,
+      "page": 1265,
+      "menu": "false",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.129 Electron/45.6.1 Safari/537.36"
+    },
+    "status": "PASSED",
+    "evidence": [
+      "browser-events.jsonl",
+      "browser-results.json"
+    ]
+  },
+  {
+    "case": "02",
+    "variant": "admin-reload",
+    "started": "2026-12-16T22:56:43.610716+07:00",
+    "finished": "2026-12-16T22:56:44.386627+07:00",
+    "actual": {
+      "url": "http://localhost:5173/admin",
+      "title": "AquaCare",
+      "h1": "Cổng Quản trị",
+      "body": "Không gian làm việc\n/\nQuản trị\nSprint 1\nAC\nAquaCare\nAQUACULTURE PLATFORM\nAC\nAquaCare Workspace\nKhông gian phát triển\n\nCỔNG CHỨC NĂNG\n\nNgười nuôi\n›\nQuản trị\n›\nKho\n›\nKTV lắp đặt\n›\nKTV bảo trì\n›\nCSKH\n›\nPhiên bản nền tảng · Sprint 1\nTỔNG QUAN KHÔNG GIAN\nCổng Quản trị\n\nQuản trị và cấu hình hệ thống AquaCare.\n\nAQUACARE / SPRINT 1\nCổng Quản trị\n\nQuản trị và cấu hình hệ thống AquaCare. Một không gian thống nhất cho các chức năng sẽ được triển khai trong những sprint tiếp theo.\n\nKhung ứng dụng\nCổng chức năng\n\nĐiều hướng đến không gian làm việc khác.\n\n06 cổng\nNgười nuôi\n\nGiám sát và quản lý ao nuôi thủy sản.\n\nMở cổng\n↗\nQuản trị\n\nQuản trị và cấu hình hệ thống AquaCare.\n\nĐang mở\n•\nKho\n\nQuản lý kho và thiết bị.\n\nMở cổng\n↗\nKTV lắp đặt\n\nQuản lý công việc lắp đặt thiết bị.\n\nMở cổng\n↗\nKTV bảo trì\n\nTheo dõi và bảo trì thiết bị.\n\nMở cổng\n↗\nCSKH\n\nHỗ trợ và chăm sóc khách hàng.\n\nMở cổng\n↗\ni\nThông tin phiên bản\n\nHiện tại là khung giao diện Sprint 1. Các chức năng nghiệp vụ và phân quyền chưa được triển khai.\n\n© AquaCare · OOSD\nIoT & Computer Vision Platform",
+      "viewport": 1265,
+      "page": 1265,
+      "menu": "false",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.129 Electron/45.6.1 Safari/537.36"
+    },
+    "status": "PASSED",
+    "evidence": [
+      "browser-events.jsonl",
+      "browser-results.json"
+    ]
+  },
+  {
+    "case": "02",
+    "variant": "warehouse-direct",
+    "started": "2026-12-16T22:56:44.386868+07:00",
+    "finished": "2026-12-16T22:56:45.151667+07:00",
+    "actual": {
+      "url": "http://localhost:5173/warehouse",
+      "title": "AquaCare",
+      "h1": "Cổng Kho",
+      "body": "Không gian làm việc\n/\nKho\nSprint 1\nAC\nAquaCare\nAQUACULTURE PLATFORM\nAC\nAquaCare Workspace\nKhông gian phát triển\n\nCỔNG CHỨC NĂNG\n\nNgười nuôi\n›\nQuản trị\n›\nKho\n›\nKTV lắp đặt\n›\nKTV bảo trì\n›\nCSKH\n›\nPhiên bản nền tảng · Sprint 1\nTỔNG QUAN KHÔNG GIAN\nCổng Kho\n\nQuản lý kho và thiết bị.\n\nAQUACARE / SPRINT 1\nCổng Kho\n\nQuản lý kho và thiết bị. Một không gian thống nhất cho các chức năng sẽ được triển khai trong những sprint tiếp theo.\n\nKhung ứng dụng\nCổng chức năng\n\nĐiều hướng đến không gian làm việc khác.\n\n06 cổng\nNgười nuôi\n\nGiám sát và quản lý ao nuôi thủy sản.\n\nMở cổng\n↗\nQuản trị\n\nQuản trị và cấu hình hệ thống AquaCare.\n\nMở cổng\n↗\nKho\n\nQuản lý kho và thiết bị.\n\nĐang mở\n•\nKTV lắp đặt\n\nQuản lý công việc lắp đặt thiết bị.\n\nMở cổng\n↗\nKTV bảo trì\n\nTheo dõi và bảo trì thiết bị.\n\nMở cổng\n↗\nCSKH\n\nHỗ trợ và chăm sóc khách hàng.\n\nMở cổng\n↗\ni\nThông tin phiên bản\n\nHiện tại là khung giao diện Sprint 1. Các chức năng nghiệp vụ và phân quyền chưa được triển khai.\n\n© AquaCare · OOSD\nIoT & Computer Vision Platform",
+      "viewport": 1265,
+      "page": 1265,
+      "menu": "false",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.129 Electron/45.6.1 Safari/537.36"
+    },
+    "status": "PASSED",
+    "evidence": [
+      "browser-events.jsonl",
+      "browser-results.json"
+    ]
+  },
+  {
+    "case": "02",
+    "variant": "warehouse-reload",
+    "started": "2026-12-16T22:56:45.151968+07:00",
+    "finished": "2026-12-16T22:56:45.924496+07:00",
+    "actual": {
+      "url": "http://localhost:5173/warehouse",
+      "title": "AquaCare",
+      "h1": "Cổng Kho",
+      "body": "Không gian làm việc\n/\nKho\nSprint 1\nAC\nAquaCare\nAQUACULTURE PLATFORM\nAC\nAquaCare Workspace\nKhông gian phát triển\n\nCỔNG CHỨC NĂNG\n\nNgười nuôi\n›\nQuản trị\n›\nKho\n›\nKTV lắp đặt\n›\nKTV bảo trì\n›\nCSKH\n›\nPhiên bản nền tảng · Sprint 1\nTỔNG QUAN KHÔNG GIAN\nCổng Kho\n\nQuản lý kho và thiết bị.\n\nAQUACARE / SPRINT 1\nCổng Kho\n\nQuản lý kho và thiết bị. Một không gian thống nhất cho các chức năng sẽ được triển khai trong những sprint tiếp theo.\n\nKhung ứng dụng\nCổng chức năng\n\nĐiều hướng đến không gian làm việc khác.\n\n06 cổng\nNgười nuôi\n\nGiám sát và quản lý ao nuôi thủy sản.\n\nMở cổng\n↗\nQuản trị\n\nQuản trị và cấu hình hệ thống AquaCare.\n\nMở cổng\n↗\nKho\n\nQuản lý kho và thiết bị.\n\nĐang mở\n•\nKTV lắp đặt\n\nQuản lý công việc lắp đặt thiết bị.\n\nMở cổng\n↗\nKTV bảo trì\n\nTheo dõi và bảo trì thiết bị.\n\nMở cổng\n↗\nCSKH\n\nHỗ trợ và chăm sóc khách hàng.\n\nMở cổng\n↗\ni\nThông tin phiên bản\n\nHiện tại là khung giao diện Sprint 1. Các chức năng nghiệp vụ và phân quyền chưa được triển khai.\n\n© AquaCare · OOSD\nIoT & Computer Vision Platform",
+      "viewport": 1265,
+      "page": 1265,
+      "menu": "false",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.129 Electron/45.6.1 Safari/537.36"
+    },
+    "status": "PASSED",
+    "evidence": [
+      "browser-events.jsonl",
+      "browser-results.json"
+    ]
+  },
+  {
+    "case": "02",
+    "variant": "installation-direct",
+    "started": "2026-12-16T22:56:45.924777+07:00",
+    "finished": "2026-12-16T22:56:46.719538+07:00",
+    "actual": {
+      "url": "http://localhost:5173/installation",
+      "title": "AquaCare",
+      "h1": "Cổng KTV lắp đặt",
+      "body": "Không gian làm việc\n/\nKTV lắp đặt\nSprint 1\nAC\nAquaCare\nAQUACULTURE PLATFORM\nAC\nAquaCare Workspace\nKhông gian phát triển\n\nCỔNG CHỨC NĂNG\n\nNgười nuôi\n›\nQuản trị\n›\nKho\n›\nKTV lắp đặt\n›\nKTV bảo trì\n›\nCSKH\n›\nPhiên bản nền tảng · Sprint 1\nTỔNG QUAN KHÔNG GIAN\nCổng KTV lắp đặt\n\nQuản lý công việc lắp đặt thiết bị.\n\nAQUACARE / SPRINT 1\nCổng KTV lắp đặt\n\nQuản lý công việc lắp đặt thiết bị. Một không gian thống nhất cho các chức năng sẽ được triển khai trong những sprint tiếp theo.\n\nKhung ứng dụng\nCổng chức năng\n\nĐiều hướng đến không gian làm việc khác.\n\n06 cổng\nNgười nuôi\n\nGiám sát và quản lý ao nuôi thủy sản.\n\nMở cổng\n↗\nQuản trị\n\nQuản trị và cấu hình hệ thống AquaCare.\n\nMở cổng\n↗\nKho\n\nQuản lý kho và thiết bị.\n\nMở cổng\n↗\nKTV lắp đặt\n\nQuản lý công việc lắp đặt thiết bị.\n\nĐang mở\n•\nKTV bảo trì\n\nTheo dõi và bảo trì thiết bị.\n\nMở cổng\n↗\nCSKH\n\nHỗ trợ và chăm sóc khách hàng.\n\nMở cổng\n↗\ni\nThông tin phiên bản\n\nHiện tại là khung giao diện Sprint 1. Các chức năng nghiệp vụ và phân quyền chưa được triển khai.\n\n© AquaCare · OOSD\nIoT & Computer Vision Platform",
+      "viewport": 1265,
+      "page": 1265,
+      "menu": "false",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.129 Electron/45.6.1 Safari/537.36"
+    },
+    "status": "PASSED",
+    "evidence": [
+      "browser-events.jsonl",
+      "browser-results.json"
+    ]
+  },
+  {
+    "case": "02",
+    "variant": "installation-reload",
+    "started": "2026-12-16T22:56:46.719885+07:00",
+    "finished": "2026-12-16T22:56:47.483989+07:00",
+    "actual": {
+      "url": "http://localhost:5173/installation",
+      "title": "AquaCare",
+      "h1": "Cổng KTV lắp đặt",
+      "body": "Không gian làm việc\n/\nKTV lắp đặt\nSprint 1\nAC\nAquaCare\nAQUACULTURE PLATFORM\nAC\nAquaCare Workspace\nKhông gian phát triển\n\nCỔNG CHỨC NĂNG\n\nNgười nuôi\n›\nQuản trị\n›\nKho\n›\nKTV lắp đặt\n›\nKTV bảo trì\n›\nCSKH\n›\nPhiên bản nền tảng · Sprint 1\nTỔNG QUAN KHÔNG GIAN\nCổng KTV lắp đặt\n\nQuản lý công việc lắp đặt thiết bị.\n\nAQUACARE / SPRINT 1\nCổng KTV lắp đặt\n\nQuản lý công việc lắp đặt thiết bị. Một không gian thống nhất cho các chức năng sẽ được triển khai trong những sprint tiếp theo.\n\nKhung ứng dụng\nCổng chức năng\n\nĐiều hướng đến không gian làm việc khác.\n\n06 cổng\nNgười nuôi\n\nGiám sát và quản lý ao nuôi thủy sản.\n\nMở cổng\n↗\nQuản trị\n\nQuản trị và cấu hình hệ thống AquaCare.\n\nMở cổng\n↗\nKho\n\nQuản lý kho và thiết bị.\n\nMở cổng\n↗\nKTV lắp đặt\n\nQuản lý công việc lắp đặt thiết bị.\n\nĐang mở\n•\nKTV bảo trì\n\nTheo dõi và bảo trì thiết bị.\n\nMở cổng\n↗\nCSKH\n\nHỗ trợ và chăm sóc khách hàng.\n\nMở cổng\n↗\ni\nThông tin phiên bản\n\nHiện tại là khung giao diện Sprint 1. Các chức năng nghiệp vụ và phân quyền chưa được triển khai.\n\n© AquaCare · OOSD\nIoT & Computer Vision Platform",
+      "viewport": 1265,
+      "page": 1265,
+      "menu": "false",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.129 Electron/45.6.1 Safari/537.36"
+    },
+    "status": "PASSED",
+    "evidence": [
+      "browser-events.jsonl",
+      "browser-results.json"
+    ]
+  },
+  {
+    "case": "02",
+    "variant": "maintenance-direct",
+    "started": "2026-12-16T22:56:47.484407+07:00",
+    "finished": "2026-12-16T22:56:48.245555+07:00",
+    "actual": {
+      "url": "http://localhost:5173/maintenance",
+      "title": "AquaCare",
+      "h1": "Cổng KTV bảo trì",
+      "body": "Không gian làm việc\n/\nKTV bảo trì\nSprint 1\nAC\nAquaCare\nAQUACULTURE PLATFORM\nAC\nAquaCare Workspace\nKhông gian phát triển\n\nCỔNG CHỨC NĂNG\n\nNgười nuôi\n›\nQuản trị\n›\nKho\n›\nKTV lắp đặt\n›\nKTV bảo trì\n›\nCSKH\n›\nPhiên bản nền tảng · Sprint 1\nTỔNG QUAN KHÔNG GIAN\nCổng KTV bảo trì\n\nTheo dõi và bảo trì thiết bị.\n\nAQUACARE / SPRINT 1\nCổng KTV bảo trì\n\nTheo dõi và bảo trì thiết bị. Một không gian thống nhất cho các chức năng sẽ được triển khai trong những sprint tiếp theo.\n\nKhung ứng dụng\nCổng chức năng\n\nĐiều hướng đến không gian làm việc khác.\n\n06 cổng\nNgười nuôi\n\nGiám sát và quản lý ao nuôi thủy sản.\n\nMở cổng\n↗\nQuản trị\n\nQuản trị và cấu hình hệ thống AquaCare.\n\nMở cổng\n↗\nKho\n\nQuản lý kho và thiết bị.\n\nMở cổng\n↗\nKTV lắp đặt\n\nQuản lý công việc lắp đặt thiết bị.\n\nMở cổng\n↗\nKTV bảo trì\n\nTheo dõi và bảo trì thiết bị.\n\nĐang mở\n•\nCSKH\n\nHỗ trợ và chăm sóc khách hàng.\n\nMở cổng\n↗\ni\nThông tin phiên bản\n\nHiện tại là khung giao diện Sprint 1. Các chức năng nghiệp vụ và phân quyền chưa được triển khai.\n\n© AquaCare · OOSD\nIoT & Computer Vision Platform",
+      "viewport": 1265,
+      "page": 1265,
+      "menu": "false",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.129 Electron/45.6.1 Safari/537.36"
+    },
+    "status": "PASSED",
+    "evidence": [
+      "browser-events.jsonl",
+      "browser-results.json"
+    ]
+  },
+  {
+    "case": "02",
+    "variant": "maintenance-reload",
+    "started": "2026-12-16T22:56:48.246070+07:00",
+    "finished": "2026-12-16T22:56:48.995428+07:00",
+    "actual": {
+      "url": "http://localhost:5173/maintenance",
+      "title": "AquaCare",
+      "h1": "Cổng KTV bảo trì",
+      "body": "Không gian làm việc\n/\nKTV bảo trì\nSprint 1\nAC\nAquaCare\nAQUACULTURE PLATFORM\nAC\nAquaCare Workspace\nKhông gian phát triển\n\nCỔNG CHỨC NĂNG\n\nNgười nuôi\n›\nQuản trị\n›\nKho\n›\nKTV lắp đặt\n›\nKTV bảo trì\n›\nCSKH\n›\nPhiên bản nền tảng · Sprint 1\nTỔNG QUAN KHÔNG GIAN\nCổng KTV bảo trì\n\nTheo dõi và bảo trì thiết bị.\n\nAQUACARE / SPRINT 1\nCổng KTV bảo trì\n\nTheo dõi và bảo trì thiết bị. Một không gian thống nhất cho các chức năng sẽ được triển khai trong những sprint tiếp theo.\n\nKhung ứng dụng\nCổng chức năng\n\nĐiều hướng đến không gian làm việc khác.\n\n06 cổng\nNgười nuôi\n\nGiám sát và quản lý ao nuôi thủy sản.\n\nMở cổng\n↗\nQuản trị\n\nQuản trị và cấu hình hệ thống AquaCare.\n\nMở cổng\n↗\nKho\n\nQuản lý kho và thiết bị.\n\nMở cổng\n↗\nKTV lắp đặt\n\nQuản lý công việc lắp đặt thiết bị.\n\nMở cổng\n↗\nKTV bảo trì\n\nTheo dõi và bảo trì thiết bị.\n\nĐang mở\n•\nCSKH\n\nHỗ trợ và chăm sóc khách hàng.\n\nMở cổng\n↗\ni\nThông tin phiên bản\n\nHiện tại là khung giao diện Sprint 1. Các chức năng nghiệp vụ và phân quyền chưa được triển khai.\n\n© AquaCare · OOSD\nIoT & Computer Vision Platform",
+      "viewport": 1265,
+      "page": 1265,
+      "menu": "false",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.129 Electron/45.6.1 Safari/537.36"
+    },
+    "status": "PASSED",
+    "evidence": [
+      "browser-events.jsonl",
+      "browser-results.json"
+    ]
+  },
+  {
+    "case": "02",
+    "variant": "support-direct",
+    "started": "2026-12-16T22:56:48.995991+07:00",
+    "finished": "2026-12-16T22:56:49.721694+07:00",
+    "actual": {
+      "url": "http://localhost:5173/support",
+      "title": "AquaCare",
+      "h1": "Cổng CSKH",
+      "body": "Không gian làm việc\n/\nCSKH\nSprint 1\nAC\nAquaCare\nAQUACULTURE PLATFORM\nAC\nAquaCare Workspace\nKhông gian phát triển\n\nCỔNG CHỨC NĂNG\n\nNgười nuôi\n›\nQuản trị\n›\nKho\n›\nKTV lắp đặt\n›\nKTV bảo trì\n›\nCSKH\n›\nPhiên bản nền tảng · Sprint 1\nTỔNG QUAN KHÔNG GIAN\nCổng CSKH\n\nHỗ trợ và chăm sóc khách hàng.\n\nAQUACARE / SPRINT 1\nCổng CSKH\n\nHỗ trợ và chăm sóc khách hàng. Một không gian thống nhất cho các chức năng sẽ được triển khai trong những sprint tiếp theo.\n\nKhung ứng dụng\nCổng chức năng\n\nĐiều hướng đến không gian làm việc khác.\n\n06 cổng\nNgười nuôi\n\nGiám sát và quản lý ao nuôi thủy sản.\n\nMở cổng\n↗\nQuản trị\n\nQuản trị và cấu hình hệ thống AquaCare.\n\nMở cổng\n↗\nKho\n\nQuản lý kho và thiết bị.\n\nMở cổng\n↗\nKTV lắp đặt\n\nQuản lý công việc lắp đặt thiết bị.\n\nMở cổng\n↗\nKTV bảo trì\n\nTheo dõi và bảo trì thiết bị.\n\nMở cổng\n↗\nCSKH\n\nHỗ trợ và chăm sóc khách hàng.\n\nĐang mở\n•\ni\nThông tin phiên bản\n\nHiện tại là khung giao diện Sprint 1. Các chức năng nghiệp vụ và phân quyền chưa được triển khai.\n\n© AquaCare · OOSD\nIoT & Computer Vision Platform",
+      "viewport": 1265,
+      "page": 1265,
+      "menu": "false",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.129 Electron/45.6.1 Safari/537.36"
+    },
+    "status": "PASSED",
+    "evidence": [
+      "browser-events.jsonl",
+      "browser-results.json"
+    ]
+  },
+  {
+    "case": "02",
+    "variant": "support-reload",
+    "started": "2026-12-16T22:56:49.722161+07:00",
+    "finished": "2026-12-16T22:56:50.496567+07:00",
+    "actual": {
+      "url": "http://localhost:5173/support",
+      "title": "AquaCare",
+      "h1": "Cổng CSKH",
+      "body": "Không gian làm việc\n/\nCSKH\nSprint 1\nAC\nAquaCare\nAQUACULTURE PLATFORM\nAC\nAquaCare Workspace\nKhông gian phát triển\n\nCỔNG CHỨC NĂNG\n\nNgười nuôi\n›\nQuản trị\n›\nKho\n›\nKTV lắp đặt\n›\nKTV bảo trì\n›\nCSKH\n›\nPhiên bản nền tảng · Sprint 1\nTỔNG QUAN KHÔNG GIAN\nCổng CSKH\n\nHỗ trợ và chăm sóc khách hàng.\n\nAQUACARE / SPRINT 1\nCổng CSKH\n\nHỗ trợ và chăm sóc khách hàng. Một không gian thống nhất cho các chức năng sẽ được triển khai trong những sprint tiếp theo.\n\nKhung ứng dụng\nCổng chức năng\n\nĐiều hướng đến không gian làm việc khác.\n\n06 cổng\nNgười nuôi\n\nGiám sát và quản lý ao nuôi thủy sản.\n\nMở cổng\n↗\nQuản trị\n\nQuản trị và cấu hình hệ thống AquaCare.\n\nMở cổng\n↗\nKho\n\nQuản lý kho và thiết bị.\n\nMở cổng\n↗\nKTV lắp đặt\n\nQuản lý công việc lắp đặt thiết bị.\n\nMở cổng\n↗\nKTV bảo trì\n\nTheo dõi và bảo trì thiết bị.\n\nMở cổng\n↗\nCSKH\n\nHỗ trợ và chăm sóc khách hàng.\n\nĐang mở\n•\ni\nThông tin phiên bản\n\nHiện tại là khung giao diện Sprint 1. Các chức năng nghiệp vụ và phân quyền chưa được triển khai.\n\n© AquaCare · OOSD\nIoT & Computer Vision Platform",
+      "viewport": 1265,
+      "page": 1265,
+      "menu": "false",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.129 Electron/45.6.1 Safari/537.36"
+    },
+    "status": "PASSED",
+    "evidence": [
+      "browser-events.jsonl",
+      "browser-results.json"
+    ]
+  },
+  {
+    "case": "02",
+    "variant": "404",
+    "started": "2026-12-16T22:56:50.496901+07:00",
+    "finished": "2026-12-16T22:56:51.249253+07:00",
+    "actual": {
+      "url": "http://localhost:5173/qa-not-found",
+      "title": "AquaCare",
+      "h1": "Không tìm thấy trang",
+      "body": "Không gian làm việc\n/\nKhông tìm thấy trang\nSprint 1\nAC\nAquaCare\nAQUACULTURE PLATFORM\nAC\nAquaCare Workspace\nKhông gian phát triển\n\nCỔNG CHỨC NĂNG\n\nNgười nuôi\n›\nQuản trị\n›\nKho\n›\nKTV lắp đặt\n›\nKTV bảo trì\n›\nCSKH\n›\nPhiên bản nền tảng · Sprint 1\n404\nKhông tìm thấy trang\n\nĐường dẫn bạn truy cập không tồn tại trong hệ thống AquaCare.\n\nVề trang chủ\n© AquaCare · OOSD\nIoT & Computer Vision Platform",
+      "viewport": 1280,
+      "page": 1280,
+      "menu": "false",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.129 Electron/45.6.1 Safari/537.36"
+    },
+    "status": "PASSED",
+    "evidence": [
+      "browser-events.jsonl",
+      "browser-results.json"
+    ]
+  },
+  {
+    "case": "03",
+    "variant": "400px-menu",
+    "started": "2026-12-16T22:56:51.249876+07:00",
+    "finished": "2026-12-16T22:57:11.693542+07:00",
+    "actual": [
+      {
+        "url": "http://localhost:5173/installation",
+        "title": "AquaCare",
+        "h1": "Cổng KTV lắp đặt",
+        "body": "AquaCare\n☰\nTỔNG QUAN KHÔNG GIAN\nCổng KTV lắp đặt\n\nQuản lý công việc lắp đặt thiết bị.\n\nAQUACARE / SPRINT 1\nCổng KTV lắp đặt\n\nQuản lý công việc lắp đặt thiết bị. Một không gian thống nhất cho các chức năng sẽ được triển khai trong những sprint tiếp theo.\n\nKhung ứng dụng\nCổng chức năng\n\nĐiều hướng đến không gian làm việc khác.\n\n06 cổng\nNgười nuôi\n\nGiám sát và quản lý ao nuôi thủy sản.\n\nMở cổng\n↗\nQuản trị\n\nQuản trị và cấu hình hệ thống AquaCare.\n\nMở cổng\n↗\nKho\n\nQuản lý kho và thiết bị.\n\nMở cổng\n↗\nKTV lắp đặt\n\nQuản lý công việc lắp đặt thiết bị.\n\nĐang mở\n•\nKTV bảo trì\n\nTheo dõi và bảo trì thiết bị.\n\nMở cổng\n↗\nCSKH\n\nHỗ trợ và chăm sóc khách hàng.\n\nMở cổng\n↗\ni\nThông tin phiên bản\n\nHiện tại là khung giao diện Sprint 1. Các chức năng nghiệp vụ và phân quyền chưa được triển khai.\n\n© AquaCare · OOSD\nIoT & Computer Vision Platform",
+        "viewport": 400,
+        "page": 400,
+        "menu": "false",
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/156.0.0.0 Mobile/15E148 Safari/604.1"
+      },
+      {
+        "url": "http://localhost:5173/installation",
+        "title": "AquaCare",
+        "h1": "Cổng KTV lắp đặt",
+        "body": "AquaCare\n✕\n\nCỔNG CHỨC NĂNG\n\nNgười nuôi\n›\nQuản trị\n›\nKho\n›\nKTV lắp đặt\n›\nKTV bảo trì\n›\nCSKH\n›\nTỔNG QUAN KHÔNG GIAN\nCổng KTV lắp đặt\n\nQuản lý công việc lắp đặt thiết bị.\n\nAQUACARE / SPRINT 1\nCổng KTV lắp đặt\n\nQuản lý công việc lắp đặt thiết bị. Một không gian thống nhất cho các chức năng sẽ được triển khai trong những sprint tiếp theo.\n\nKhung ứng dụng\nCổng chức năng\n\nĐiều hướng đến không gian làm việc khác.\n\n06 cổng\nNgười nuôi\n\nGiám sát và quản lý ao nuôi thủy sản.\n\nMở cổng\n↗\nQuản trị\n\nQuản trị và cấu hình hệ thống AquaCare.\n\nMở cổng\n↗\nKho\n\nQuản lý kho và thiết bị.\n\nMở cổng\n↗\nKTV lắp đặt\n\nQuản lý công việc lắp đặt thiết bị.\n\nĐang mở\n•\nKTV bảo trì\n\nTheo dõi và bảo trì thiết bị.\n\nMở cổng\n↗\nCSKH\n\nHỗ trợ và chăm sóc khách hàng.\n\nMở cổng\n↗\ni\nThông tin phiên bản\n\nHiện tại là khung giao diện Sprint 1. Các chức năng nghiệp vụ và phân quyền chưa được triển khai.\n\n© AquaCare · OOSD\nIoT & Computer Vision Platform",
+        "viewport": 400,
+        "page": 400,
+        "menu": "true",
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/156.0.0.0 Mobile/15E148 Safari/604.1"
+      },
+      {
+        "url": "http://localhost:5173/support",
+        "title": "AquaCare",
+        "h1": "Cổng CSKH",
+        "body": "AquaCare\n☰\nTỔNG QUAN KHÔNG GIAN\nCổng CSKH\n\nHỗ trợ và chăm sóc khách hàng.\n\nAQUACARE / SPRINT 1\nCổng CSKH\n\nHỗ trợ và chăm sóc khách hàng. Một không gian thống nhất cho các chức năng sẽ được triển khai trong những sprint tiếp theo.\n\nKhung ứng dụng\nCổng chức năng\n\nĐiều hướng đến không gian làm việc khác.\n\n06 cổng\nNgười nuôi\n\nGiám sát và quản lý ao nuôi thủy sản.\n\nMở cổng\n↗\nQuản trị\n\nQuản trị và cấu hình hệ thống AquaCare.\n\nMở cổng\n↗\nKho\n\nQuản lý kho và thiết bị.\n\nMở cổng\n↗\nKTV lắp đặt\n\nQuản lý công việc lắp đặt thiết bị.\n\nMở cổng\n↗\nKTV bảo trì\n\nTheo dõi và bảo trì thiết bị.\n\nMở cổng\n↗\nCSKH\n\nHỗ trợ và chăm sóc khách hàng.\n\nĐang mở\n•\ni\nThông tin phiên bản\n\nHiện tại là khung giao diện Sprint 1. Các chức năng nghiệp vụ và phân quyền chưa được triển khai.\n\n© AquaCare · OOSD\nIoT & Computer Vision Platform",
+        "viewport": 400,
+        "page": 400,
+        "menu": "false",
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/156.0.0.0 Mobile/15E148 Safari/604.1"
+      },
+      {
+        "url": "http://localhost:5173/support",
+        "title": "AquaCare",
+        "h1": "Cổng CSKH",
+        "body": "AquaCare\n✕\n\nCỔNG CHỨC NĂNG\n\nNgười nuôi\n›\nQuản trị\n›\nKho\n›\nKTV lắp đặt\n›\nKTV bảo trì\n›\nCSKH\n›\nTỔNG QUAN KHÔNG GIAN\nCổng CSKH\n\nHỗ trợ và chăm sóc khách hàng.\n\nAQUACARE / SPRINT 1\nCổng CSKH\n\nHỗ trợ và chăm sóc khách hàng. Một không gian thống nhất cho các chức năng sẽ được triển khai trong những sprint tiếp theo.\n\nKhung ứng dụng\nCổng chức năng\n\nĐiều hướng đến không gian làm việc khác.\n\n06 cổng\nNgười nuôi\n\nGiám sát và quản lý ao nuôi thủy sản.\n\nMở cổng\n↗\nQuản trị\n\nQuản trị và cấu hình hệ thống AquaCare.\n\nMở cổng\n↗\nKho\n\nQuản lý kho và thiết bị.\n\nMở cổng\n↗\nKTV lắp đặt\n\nQuản lý công việc lắp đặt thiết bị.\n\nMở cổng\n↗\nKTV bảo trì\n\nTheo dõi và bảo trì thiết bị.\n\nMở cổng\n↗\nCSKH\n\nHỗ trợ và chăm sóc khách hàng.\n\nĐang mở\n•\ni\nThông tin phiên bản\n\nHiện tại là khung giao diện Sprint 1. Các chức năng nghiệp vụ và phân quyền chưa được triển khai.\n\n© AquaCare · OOSD\nIoT & Computer Vision Platform",
+        "viewport": 400,
+        "page": 400,
+        "menu": "true",
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/156.0.0.0 Mobile/15E148 Safari/604.1"
+      }
+    ],
+    "status": "PASSED",
+    "evidence": [
+      "browser-events.jsonl",
+      "browser-results.json"
+    ]
+  },
+  {
+    "case": "06A",
+    "variant": "official-gateway",
+    "started": "2026-12-16T22:57:11.693957+07:00",
+    "finished": "2026-12-16T22:57:12.461798+07:00",
+    "status": "BLOCKED",
+    "actual": {
+      "started": "2026-12-16T15:57:12.001Z",
+      "finished": "2026-12-16T15:57:12.065Z",
+      "success": false,
+      "error": "FetchError: The request failed and the interceptors did not return an alternative response"
+    },
+    "evidence": [
+      "06a-rest-observation.json"
+    ],
+    "reason": "No official Kong/backend deployed. See supplemental user-supplied QA Kong evidence."
+  },
+  {
+    "case": "06B",
+    "variant": "http",
+    "started": "2026-12-16T22:57:12.461815+07:00",
+    "finished": "2026-12-16T22:57:12.612848+07:00",
+    "actual": "ws://localhost:8000/ws/v1/ponds/qa-pond/live",
+    "status": "PASSED",
+    "evidence": [
+      "06b-websocket-http.json"
+    ]
+  },
+  {
+    "case": "04",
+    "variant": "missing",
+    "started": "2026-12-16T22:57:12.613341+07:00",
+    "finished": "2026-12-16T22:57:14.039463+07:00",
+    "actual": {
+      "url": "http://127.0.0.1:5175/",
+      "title": "AquaCare",
+      "h1": "Lỗi khởi động ứng dụng",
+      "body": "!\nAQUACARE / CONFIGURATION\nLỗi khởi động ứng dụng\n\nThiếu biến môi trường VITE_KONG_BASE_URL. Hãy tạo file .env.local từ .env.example.\n\nVui lòng kiểm tra cấu hình môi trường và khởi động lại ứng dụng.\nThử lại",
+      "viewport": 400,
+      "page": 400,
+      "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/156.0.0.0 Mobile/15E148 Safari/604.1"
+    },
+    "status": "PASSED",
+    "evidence": [
+      "browser-events.jsonl",
+      "browser-results.json",
+      "04-missing-vite.log"
+    ]
+  },
+  {
+    "case": "04",
+    "variant": "invalid",
+    "started": "2026-12-16T22:57:14.055409+07:00",
+    "finished": "2026-12-16T22:57:15.427400+07:00",
+    "actual": {
+      "url": "http://127.0.0.1:5175/",
+      "title": "AquaCare",
+      "h1": "Lỗi khởi động ứng dụng",
+      "body": "!\nAQUACARE / CONFIGURATION\nLỗi khởi động ứng dụng\n\nVITE_KONG_BASE_URL không phải địa chỉ URL hợp lệ.\n\nVui lòng kiểm tra cấu hình môi trường và khởi động lại ứng dụng.\nThử lại",
+      "viewport": 400,
+      "page": 400,
+      "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/156.0.0.0 Mobile/15E148 Safari/604.1"
+    },
+    "status": "PASSED",
+    "evidence": [
+      "browser-events.jsonl",
+      "browser-results.json",
+      "04-invalid-vite.log"
+    ]
+  },
+  {
+    "case": "04",
+    "variant": "restored",
+    "started": "2026-12-16T22:57:15.459662+07:00",
+    "finished": "2026-12-16T22:57:17.012689+07:00",
+    "actual": {
+      "url": "http://127.0.0.1:5175/farmer",
+      "title": "AquaCare",
+      "h1": "Cổng Người nuôi",
+      "body": "AquaCare\n☰\nTỔNG QUAN KHÔNG GIAN\nCổng Người nuôi\n\nGiám sát và quản lý ao nuôi thủy sản.\n\nAQUACARE / SPRINT 1\nCổng Người nuôi\n\nGiám sát và quản lý ao nuôi thủy sản. Một không gian thống nhất cho các chức năng sẽ được triển khai trong những sprint tiếp theo.\n\nKhung ứng dụng\nCổng chức năng\n\nĐiều hướng đến không gian làm việc khác.\n\n06 cổng\nNgười nuôi\n\nGiám sát và quản lý ao nuôi thủy sản.\n\nĐang mở\n•\nQuản trị\n\nQuản trị và cấu hình hệ thống AquaCare.\n\nMở cổng\n↗\nKho\n\nQuản lý kho và thiết bị.\n\nMở cổng\n↗\nKTV lắp đặt\n\nQuản lý công việc lắp đặt thiết bị.\n\nMở cổng\n↗\nKTV bảo trì\n\nTheo dõi và bảo trì thiết bị.\n\nMở cổng\n↗\nCSKH\n\nHỗ trợ và chăm sóc khách hàng.\n\nMở cổng\n↗\ni\nThông tin phiên bản\n\nHiện tại là khung giao diện Sprint 1. Các chức năng nghiệp vụ và phân quyền chưa được triển khai.\n\n© AquaCare · OOSD\nIoT & Computer Vision Platform",
+      "viewport": 400,
+      "page": 400,
+      "menu": "false",
+      "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/156.0.0.0 Mobile/15E148 Safari/604.1"
+    },
+    "status": "PASSED",
+    "evidence": [
+      "browser-events.jsonl",
+      "browser-results.json",
+      "04-restored-vite.log"
+    ]
+  },
+  {
+    "case": "06C",
+    "variant": "https",
+    "started": "2026-12-16T22:57:17.045002+07:00",
+    "finished": "2026-12-16T22:57:18.339664+07:00",
+    "actual": "wss://kong.example.test/ws/v1/ponds/qa-pond/live",
+    "status": "PASSED",
+    "evidence": [
+      "06c-websocket-https.json",
+      "06c-https-vite.log"
+    ]
+  }
+]

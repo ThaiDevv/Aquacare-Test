@@ -1,0 +1,836 @@
+{
+  "call": {
+    "started": "2026-12-16T15:57:12.001Z",
+    "finished": "2026-12-16T15:57:12.065Z",
+    "success": false,
+    "error": "FetchError: The request failed and the interceptors did not return an alternative response"
+  },
+  "network": {
+    "entries": [
+      {
+        "url": "http://localhost:5173/node_modules/.vite/deps/chunk-QXLG2TGQ.js?v=1be84bf5",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436609941
+      },
+      {
+        "url": "http://localhost:5173/src/config/env.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436609941
+      },
+      {
+        "url": "http://localhost:5173/src/App.tsx",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436609941
+      },
+      {
+        "url": "http://localhost:5173/src/routes/AppRouter.tsx",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436609941
+      },
+      {
+        "url": "http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=1be84bf5",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436609941
+      },
+      {
+        "url": "http://localhost:5173/src/layouts/PortalLayout.tsx",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436609941
+      },
+      {
+        "url": "http://localhost:5173/src/components/common/PortalPage.tsx",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436609941
+      },
+      {
+        "url": "http://localhost:5173/src/pages/NotFoundPage.tsx",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436609941
+      },
+      {
+        "url": "http://localhost:5173/src/config/portals.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436609941
+      },
+      {
+        "url": "http://localhost:5173/src/components/common/PortalIcon.tsx",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436609941
+      },
+      {
+        "url": "http://localhost:5173/qa-not-found",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/html",
+        "timestamp": 1797436610741
+      },
+      {
+        "url": "http://localhost:5173/@vite/client",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436610741
+      },
+      {
+        "url": "http://localhost:5173/src/main.tsx",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436610741
+      },
+      {
+        "url": "http://localhost:5173/@react-refresh",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436610741
+      },
+      {
+        "url": "http://localhost:5173/node_modules/vite/dist/client/env.mjs",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436610741
+      },
+      {
+        "url": "http://localhost:5173/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=1be84bf5",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436610741
+      },
+      {
+        "url": "http://localhost:5173/node_modules/.vite/deps/react.js?v=1be84bf5",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436610741
+      },
+      {
+        "url": "http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=1be84bf5",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436610741
+      },
+      {
+        "url": "http://localhost:5173/src/styles/global.css",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436610741
+      },
+      {
+        "url": "http://localhost:5173/node_modules/.vite/deps/chunk-I4MZPW7S.js?v=1be84bf5",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436610741
+      },
+      {
+        "url": "http://localhost:5173/node_modules/.vite/deps/chunk-QXLG2TGQ.js?v=1be84bf5",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436610741
+      },
+      {
+        "url": "http://localhost:5173/src/config/env.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436610741
+      },
+      {
+        "url": "http://localhost:5173/src/App.tsx",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436610741
+      },
+      {
+        "url": "http://localhost:5173/src/routes/AppRouter.tsx",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436610741
+      },
+      {
+        "url": "http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=1be84bf5",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436610741
+      },
+      {
+        "url": "http://localhost:5173/src/layouts/PortalLayout.tsx",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436610741
+      },
+      {
+        "url": "http://localhost:5173/src/components/common/PortalPage.tsx",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436610741
+      },
+      {
+        "url": "http://localhost:5173/src/pages/NotFoundPage.tsx",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436610741
+      },
+      {
+        "url": "http://localhost:5173/src/config/portals.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436610741
+      },
+      {
+        "url": "http://localhost:5173/src/components/common/PortalIcon.tsx",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436610741
+      },
+      {
+        "url": "http://localhost:5173/installation",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/html",
+        "timestamp": 1797436611641
+      },
+      {
+        "url": "http://localhost:5173/@vite/client",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436611641
+      },
+      {
+        "url": "http://localhost:5173/src/main.tsx",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436611641
+      },
+      {
+        "url": "http://localhost:5173/@react-refresh",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436611641
+      },
+      {
+        "url": "http://localhost:5173/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=1be84bf5",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436611641
+      },
+      {
+        "url": "http://localhost:5173/node_modules/.vite/deps/react.js?v=1be84bf5",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436611641
+      },
+      {
+        "url": "http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=1be84bf5",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436611641
+      },
+      {
+        "url": "http://localhost:5173/src/styles/global.css",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436611641
+      },
+      {
+        "url": "http://localhost:5173/node_modules/.vite/deps/chunk-I4MZPW7S.js?v=1be84bf5",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436611641
+      },
+      {
+        "url": "http://localhost:5173/node_modules/.vite/deps/chunk-QXLG2TGQ.js?v=1be84bf5",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436611641
+      },
+      {
+        "url": "http://localhost:5173/node_modules/vite/dist/client/env.mjs",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436611641
+      },
+      {
+        "url": "http://localhost:5173/src/config/env.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436611741
+      },
+      {
+        "url": "http://localhost:5173/src/App.tsx",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436611742
+      },
+      {
+        "url": "http://localhost:5173/src/routes/AppRouter.tsx",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436611742
+      },
+      {
+        "url": "http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=1be84bf5",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436611742
+      },
+      {
+        "url": "http://localhost:5173/src/layouts/PortalLayout.tsx",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436611742
+      },
+      {
+        "url": "http://localhost:5173/src/components/common/PortalPage.tsx",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436611742
+      },
+      {
+        "url": "http://localhost:5173/src/pages/NotFoundPage.tsx",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436611742
+      },
+      {
+        "url": "http://localhost:5173/src/config/portals.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436611742
+      },
+      {
+        "url": "http://localhost:5173/src/components/common/PortalIcon.tsx",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436611743
+      },
+      {
+        "url": "http://localhost:5173/src/api/client.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632041
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/index.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632041
+      },
+      {
+        "url": "http://localhost:5173/src/api/gateway.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632041
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/runtime.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632041
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/apis/index.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632041
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/models/index.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632041
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/apis/AiRagApi.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632041
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/apis/CommerceOpsApi.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632041
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/apis/FeedingVisionApi.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632041
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/apis/IdentityApi.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632041
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/apis/IotDeviceApi.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632041
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/apis/NotificationApi.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632041
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/apis/PondConfigApi.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632041
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/models/Alert.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632041
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/models/FeedingProfile.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632041
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/models/FeedingProfileFeederTimersInner.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632041
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/models/FeedingProfileScheduleWindowsInner.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632041
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/models/FeedingSession.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632041
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/models/FeedingSessionRef.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632041
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/models/GateBlocked.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632041
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/models/ModelError.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632042
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/models/Order.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632042
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/models/PatchPondsSensorsRequest.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632042
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/models/Pond.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632042
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/models/PondCreate.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632042
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/models/PondType.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632042
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/models/PostAiChat200Response.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632042
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/models/PostAiChat200ResponseCitationsInner.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632042
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/models/PostAiChatRequest.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632042
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/models/PostAuthLoginRequest.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632042
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/models/PostAuthRefreshRequest.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632042
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/models/PostAuthStepUp200Response.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632042
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/models/PostAuthStepUpRequest.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632042
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/models/PostDevicesOtaJobsRequest.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632042
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/models/PostOrdersRequest.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632042
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/models/PostOrdersRequestItemsInner.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632042
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/models/PostPondsFeedingEmergencyRequest.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632042
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/models/PostPondsFeedingManualPulsesRequest.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632042
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/models/PostPondsRelaysRequest.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632042
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/models/PostTicketsRequest.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632042
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/models/PostWarehouseOrdersScan200Response.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632042
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/models/PostWarehouseOrdersScanRequest.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632042
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/models/SensorChannel.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632042
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/models/SensorChannelConfig.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632042
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/models/TelemetryPoint.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632042
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/models/ThresholdRule.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632042
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/models/TokenPair.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632042
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/models/UserRole.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632042
+      },
+      {
+        "url": "http://localhost:5173/src/api/generated/models/WidgetCard.ts",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797436632042
+      },
+      {
+        "url": "http://localhost:8000/api/v1/alerts",
+        "method": "GET",
+        "timestamp": 1797436632141
+      }
+    ],
+    "truncated": true
+  },
+  "console": {
+    "entries": [
+      {
+        "level": "debug",
+        "text": "[vite] connected."
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connecting..."
+      },
+      {
+        "level": "info",
+        "text": "%cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold"
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connected."
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connecting..."
+      },
+      {
+        "level": "info",
+        "text": "%cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold"
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connected."
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connecting..."
+      },
+      {
+        "level": "info",
+        "text": "%cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold"
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connected."
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connecting..."
+      },
+      {
+        "level": "info",
+        "text": "%cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold"
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connected."
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connecting..."
+      },
+      {
+        "level": "info",
+        "text": "%cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold"
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connected."
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connecting..."
+      },
+      {
+        "level": "info",
+        "text": "%cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold"
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connected."
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connecting..."
+      },
+      {
+        "level": "info",
+        "text": "%cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold"
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connected."
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connecting..."
+      },
+      {
+        "level": "info",
+        "text": "%cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold"
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connected."
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connecting..."
+      },
+      {
+        "level": "info",
+        "text": "%cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold"
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connected."
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connecting..."
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connected."
+      }
+    ],
+    "truncated": true
+  }
+}
