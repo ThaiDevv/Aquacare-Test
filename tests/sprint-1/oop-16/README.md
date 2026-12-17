@@ -21,16 +21,16 @@ Cần Python 3.11+ (`paho-mqtt>=2.1,<3`, `pyyaml`) và Docker Compose (hoặc Po
 Chạy qua `unittest`:
 
 ```bash
-AQUACARE_SRC=/path/to/aquacare-oosd python -m unittest discover -s tests/oop06 -v
+AQUACARE_SRC=/path/to/aquacare-oosd python -m unittest discover -s tests/sprint-1/oop-16 -v
 ```
 
 Chạy và xuất đầy đủ bằng chứng + CSV:
 
 ```bash
-python tests/oop06/run_oop06_verification.py \
+python tests/sprint-1/oop-16/run_oop06_verification.py \
   --source /path/to/aquacare-oosd \
   --sha 24c3c85f2a94a2dadda234cf0f8cc1ab16273abb763f088ddeb2077112c47002 \
-  --evidence docs/testing/oop06/RUN-20261217-01 \
+  --evidence docs/testing/sprint-1/oop-16/RUN-20261217-01 \
   --run-id RUN-20261217-01 \
   --tester "Nguyễn Sun Sin" \
   --environment LOCAL
@@ -38,6 +38,6 @@ python tests/oop06/run_oop06_verification.py \
 
 ## Hồ sơ bằng chứng & CI
 
-- Hồ sơ đợt chạy lưu tại `docs/testing/oop06/RUN-<YYYYMMDD>-01/`: `test-results.csv`, `unittest.log`, `mosquitto-broker.log`, `results.json`, `summary.json`, `environment.json`, `provenance.json`, `SHA256SUMS.json`.
-- Báo cáo kiểm thử chính: `docs/testing/oop06/REPORT.docx`.
+- Hồ sơ đợt chạy lưu tại `docs/testing/sprint-1/oop-16/RUN-<YYYYMMDD>-01/`: `test-results.csv`, `unittest.log`, `mosquitto-broker.log`, `results.json`, `summary.json`, `environment.json`, `provenance.json`, `SHA256SUMS.json`.
+- Báo cáo kiểm thử chính: `docs/testing/sprint-1/oop-16/REPORT.docx`.
 - CI GitHub Actions: `.github/workflows/oop06-verification.yml` (chạy trên `ubuntu-latest` với Docker Compose).

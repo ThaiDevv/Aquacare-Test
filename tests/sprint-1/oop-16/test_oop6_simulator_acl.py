@@ -5,7 +5,7 @@ Mosquitto ACL (`deploy/`) đối chiếu `contracts/asyncapi.yaml` cùng các y�
 SRS: COM-001, COM-002, CON-MICRO-003, NFR-SEC-001 (TC-NFR-05), NFR-MAINT-002 (TC-NFR-15).
 
 Cách chạy:
-    AQUACARE_SRC=/path/to/aquacare-oosd python -m unittest discover -s tests/oop06 -v
+    AQUACARE_SRC=/path/to/aquacare-oosd python -m unittest discover -s tests/sprint-1/oop-16 -v
 """
 
 from __future__ import annotations
@@ -35,7 +35,7 @@ import yaml
 from paho.mqtt.packettypes import PacketTypes
 from paho.mqtt.properties import Properties
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = Path(__file__).resolve().parents[3]
 MQTT_HOST = "127.0.0.1"
 MQTT_PORT = 1883
 

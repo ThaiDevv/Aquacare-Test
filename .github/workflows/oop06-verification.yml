@@ -3,7 +3,7 @@ name: OOP-06 simulator and Mosquitto ACL verification
 on:
   pull_request:
     paths:
-      - 'tests/oop06/**'
+      - 'tests/sprint-1/oop-16/**'
       - '.github/workflows/oop06-verification.yml'
   workflow_dispatch:
     inputs:
@@ -45,7 +45,7 @@ jobs:
         run: |
           source_sha=$(git -C .qa-ci-source rev-parse HEAD)
           run_id="RUN-$(date -u +%Y%m%d)-CI"
-          python tests/oop06/run_oop06_verification.py \
+          python tests/sprint-1/oop-16/run_oop06_verification.py \
             --source .qa-ci-source \
             --sha "$source_sha" \
             --evidence "qa-evidence/oop06/$run_id" \

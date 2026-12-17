@@ -1,10 +1,10 @@
 """Runner tổng hợp thực thi và xuất hồ sơ bằng chứng cho kiểm chứng OOP-6 (OOP-16).
 
 Ví dụ chạy local:
-    python tests/oop06/run_oop06_verification.py \
+    python tests/sprint-1/oop-16/run_oop06_verification.py \
         --source /path/to/oop6-src \
         --sha 24c3c85f2a94a2dadda234cf0f8cc1ab16273abb763f088ddeb2077112c47002 \
-        --evidence docs/testing/oop06/RUN-20261217-01 \
+        --evidence docs/testing/sprint-1/oop-16/RUN-20261217-01 \
         --run-id RUN-20261217-01 \
         --tester "Nguyễn Sun Sin" \
         --environment LOCAL \
@@ -30,7 +30,7 @@ from typing import Any
 
 import paho.mqtt
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import test_oop6_simulator_acl as suite_mod  # noqa: E402
 
@@ -369,7 +369,7 @@ def main():
     parser = argparse.ArgumentParser(description="Chạy bộ kiểm thử tự động OOP-6 và xuất bằng chứng.")
     parser.add_argument("--source", required=True, help="Đường dẫn tới bản nguồn aquacare-oosd chứa deploy/ và tools/node-simulator/")
     parser.add_argument("--sha", required=True, help="Commit SHA đầy đủ của bản triển khai đang kiểm thử")
-    parser.add_argument("--evidence", required=True, help="Thư mục lưu bằng chứng (ví dụ docs/testing/oop06/RUN-20261217-01)")
+    parser.add_argument("--evidence", required=True, help="Thư mục lưu bằng chứng (ví dụ docs/testing/sprint-1/oop-16/RUN-20261217-01)")
     parser.add_argument("--run-id", default=None, help="Mã đợt chạy (mặc định lấy tên thư mục evidence)")
     parser.add_argument("--tester", default="Nguyễn Sun Sin", help="Tên người kiểm thử hoặc job CI")
     parser.add_argument("--environment", default="LOCAL", choices=["LOCAL", "CI"], help="Môi trường chạy (LOCAL hoặc CI)")
@@ -492,10 +492,10 @@ def main():
             details = {}
 
         counts[status] = counts.get(status, 0) + 1
-        exe_id = f"EXE-{date_part}-{idx:04d}"
+        exe_id = f"EXE-OOP-16-{date_part}-{idx:04d}"
         steps = (
-            f"1. AQUACARE_SRC=<bản checkout {args.sha[:12]}> python tests/oop06/run_oop06_verification.py ...; "
-            f"2. Thực thi method {method} trong tests/oop06/test_oop6_simulator_acl.py"
+            f"1. AQUACARE_SRC=<bản checkout {args.sha[:12]}> python tests/sprint-1/oop-16/run_oop06_verification.py ...; "
+            f"2. Thực thi method {method} trong tests/sprint-1/oop-16/test_oop6_simulator_acl.py"
         )
         notes = (
             f"Jira OOP-16 / OOP-6 (label kiem-chung); tham chiếu {meta['srs_ref']}. "
