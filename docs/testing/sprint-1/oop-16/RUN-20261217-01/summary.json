@@ -1,0 +1,35 @@
+{
+  "task_qa": "OOP-16",
+  "task_feature": "OOP-6",
+  "run": "RUN-20261217-01",
+  "sha": "24c3c85f2a94a2dadda234cf0f8cc1ab16273abb763f088ddeb2077112c47002",
+  "environment": "LOCAL",
+  "tester": "Nguyễn Sun Sin",
+  "started_at": "2026-12-17T06:10:06.204653+07:00",
+  "finished_at": "2026-12-17T06:11:30.434098+07:00",
+  "total": 17,
+  "status": {
+    "PASSED": 17,
+    "FAILED": 0,
+    "BLOCKED": 0,
+    "SKIPPED": 0,
+    "NOT_RUN": 0
+  },
+  "pass_rate": 100.0,
+  "conclusion_rate": 100.0,
+  "unittest": {
+    "tests_run": 17,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "was_successful": true
+  },
+  "out_of_scope_not_failed": [
+    "TLS cổng 8883 và gộp ACL vào infra/mosquitto/ (OOP-1)",
+    "Gửi bù ngoại tuyến offline-sync (Sprint 4, FR-DEV-002)",
+    "Thử tải 500 node đồng thời (NFR-PERF-003 / TC-NFR-03)",
+    "Tích hợp thực tế với svc-iot-device (OOP-7)"
+  ],
+  "review": "",
+  "completion_status": "COMPLETED_CURRENT_SCOPE"
+}
