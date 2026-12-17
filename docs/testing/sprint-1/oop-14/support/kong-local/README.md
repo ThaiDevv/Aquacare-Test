@@ -7,8 +7,8 @@ Upstream `notification-qa-upstream` chưa có target vì chưa có backend cản
 Chạy từ thư mục gốc workspace:
 
 ```bash
-docker compose -f docs/testing/oop08/support/kong-local/compose.yaml up -d --wait
-docker compose -f docs/testing/oop08/support/kong-local/compose.yaml ps
+docker compose -f docs/testing/sprint-1/oop-14/support/kong-local/compose.yaml up -d --wait
+docker compose -f docs/testing/sprint-1/oop-14/support/kong-local/compose.yaml ps
 curl -i --max-time 5 http://localhost:8000/api/v1/alerts
 ```
 
@@ -24,7 +24,7 @@ await qaClient6A.api.notification.getAlerts();
 Xem log để đối chiếu với thời điểm request frontend:
 
 ```bash
-docker compose -f docs/testing/oop08/support/kong-local/compose.yaml logs --since 5m --timestamps kong
+docker compose -f docs/testing/sprint-1/oop-14/support/kong-local/compose.yaml logs --since 5m --timestamps kong
 ```
 
 Phân biệt request curl với request frontend bằng thời điểm và Referer. Access log mặc định không nhất thiết chứa X-Correlation-ID; lấy ID từ Response Headers trong Network. Lưu ảnh Headers và log cùng thời điểm. Ghi rõ đây là gateway QA local với upstream chưa cấu hình, không kết luận backend dự án hoạt động.
@@ -34,11 +34,11 @@ Giữ cấu hình web `.env.local`: `VITE_KONG_BASE_URL=http://localhost:8000`. 
 Nếu Kong không khởi động:
 
 ```bash
-docker compose -f docs/testing/oop08/support/kong-local/compose.yaml logs --tail 100 kong
+docker compose -f docs/testing/sprint-1/oop-14/support/kong-local/compose.yaml logs --tail 100 kong
 ```
 
 Sau khi kiểm tra, dừng và xóa riêng container/network QA:
 
 ```bash
-docker compose -f docs/testing/oop08/support/kong-local/compose.yaml down
+docker compose -f docs/testing/sprint-1/oop-14/support/kong-local/compose.yaml down
 ```

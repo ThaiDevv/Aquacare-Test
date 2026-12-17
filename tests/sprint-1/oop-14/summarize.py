@@ -25,7 +25,7 @@ def main():
                         'HYBRID includes manual checks performed outside this script')
     args = parser.parse_args()
     out = Path(args.evidence).resolve()
-    repo = Path(__file__).resolve().parents[2]
+    repo = Path(__file__).resolve().parents[3]
     build = json.loads((out / 'build-results.json').read_text())
     browser = json.loads((out / 'browser-results.json').read_text())
     sha = build['sha']
@@ -90,15 +90,10 @@ def main():
         for f in evidence:
             if not (out / f).is_file():
                 raise RuntimeError(f'Missing evidence {f}')
-        row.update(Execution_ID=f'EXE-20261216-{index:04d}', Test_Run_ID=out.name, Sprint='OOP Sprint 1', Build_Commit=sha, Environment='LOCAL', Platform='Linux x86_64; Orca 1.4.309 browser; desktop viewport 1280x900 / mobile UA CriOS 156.0.0.0, viewport 400x800 (UA emulated)', Requirement_IDs=requirements[case], Test_Case_ID='TC-OOP8-' + case, Test_Case_Version='1.0', Test_Case_Title=titles[case] + ' / ' + result['variant'], Test_Level='INTEGRATION' if case.startswith('06') or case == '05' else 'SYSTEM', Test_Type='CONTRACT;MAINTAINABILITY' if case == '05' else 'USABILITY' if case == '03' else 'FUNCTIONAL', Execution_Mode=args.execution_mode, Priority='P2', Preconditions='Bản PR #12 đúng SHA; Node/npm/Java; Vite cùng build trên localhost:5173; ca cấu hình dùng Vite riêng 127.0.0.1:5175', Test_Data=result['variant'], Test_Steps='Theo kế hoạch PDF và tests/oop08/' + ('build_checks.py' if case in ['01', '05'] else 'browser_checks.py') + '; xem browser-events.jsonl và log lệnh', Expected_Result=expected[case], Actual_Result=actual if isinstance(actual, str) else json.dumps(actual, ensure_ascii=False), Status=result['status'], Evidence_URLs=';'.join(prefix + '/' + f for f in evidence), Tester=args.tester, Started_At=result['started'], Finished_At=result['finished'], Duration_Seconds=str(round((datetime.fromisoformat(result['finished']) - datetime.fromisoformat(result['started'])).total_seconds(), 3)), Review_Status='', Notes='OOP-14 / OOP-8; phạm vi khung frontend, không xác nhận toàn bộ yêu cầu SRS được ánh xạ. TC-05 tham chiếu TC-NFR-15. Không sửa mã sản phẩm. ' + ('Ảnh mới bị chặn do browser captureScreenshot timeout; bằng chứng lần chạy này là DOM/accessibility snapshot JSON. ' if case in ['02', '03', '04'] else '') + result.get('reason', ''))
+        row.update(Execution_ID=f'EXE-20261216-{index:04d}', Test_Run_ID=out.name, Sprint='OOP Sprint 1', Build_Commit=sha, Environment='LOCAL', Platform='Linux x86_64; Orca 1.4.309 browser; desktop viewport 1280x900 / mobile UA CriOS 156.0.0.0, viewport 400x800 (UA emulated)', Requirement_IDs=requirements[case], Test_Case_ID='TC-OOP8-' + case, Test_Case_Version='1.0', Test_Case_Title=titles[case] + ' / ' + result['variant'], Test_Level='INTEGRATION' if case.startswith('06') or case == '05' else 'SYSTEM', Test_Type='CONTRACT;MAINTAINABILITY' if case == '05' else 'USABILITY' if case == '03' else 'FUNCTIONAL', Execution_Mode=args.execution_mode, Priority='P2', Preconditions='Bản PR #12 đúng SHA; Node/npm/Java; Vite cùng build trên localhost:5173; ca cấu hình dùng Vite riêng 127.0.0.1:5175', Test_Data=result['variant'], Test_Steps='Theo kế hoạch PDF và tests/sprint-1/oop-14/' + ('build_checks.py' if case in ['01', '05'] else 'browser_checks.py') + '; xem browser-events.jsonl và log lệnh', Expected_Result=expected[case], Actual_Result=actual if isinstance(actual, str) else json.dumps(actual, ensure_ascii=False), Status=result['status'], Evidence_URLs=';'.join(prefix + '/' + f for f in evidence), Tester=args.tester, Started_At=result['started'], Finished_At=result['finished'], Duration_Seconds=str(round((datetime.fromisoformat(result['finished']) - datetime.fromisoformat(result['started'])).total_seconds(), 3)), Review_Status='', Notes='OOP-14 / OOP-8; phạm vi khung frontend, không xác nhận toàn bộ yêu cầu SRS được ánh xạ. TC-05 tham chiếu TC-NFR-15. Không sửa mã sản phẩm. ' + ('Ảnh mới bị chặn do browser captureScreenshot timeout; bằng chứng lần chạy này là DOM/accessibility snapshot JSON. ' if case in ['02', '03', '04'] else '') + result.get('reason', ''))
         row.update(saved_metadata.get(execution_key(row), {}))
         row = {k: str(v).strip().replace('\r\n', '\n').replace('\n', '\r\n') for k, v in row.items() if k in fields}
         rows.append(row)
-    existing = [r for r in existing if r['Test_Run_ID'] != out.name]
-    with (repo / 'docs/testing/test-results.csv').open('w', encoding='utf-8-sig', newline='') as stream:
-        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator='\r\n')
-        writer.writeheader()
-        writer.writerows(existing + rows)
     with (out / 'test-results.csv').open('w', encoding='utf-8-sig', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=fields, lineterminator='\r\n')
         writer.writeheader()

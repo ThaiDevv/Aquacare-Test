@@ -35,7 +35,7 @@ jobs:
         shell: bash
         run: |
           source_sha=$(git -C .qa-ci-source rev-parse HEAD)
-          python3 tests/oop08/build_checks.py \
+          python3 tests/sprint-1/oop-14/build_checks.py \
             --source .qa-ci-source \
             --sha "$source_sha" \
             --evidence qa-evidence/oop08
