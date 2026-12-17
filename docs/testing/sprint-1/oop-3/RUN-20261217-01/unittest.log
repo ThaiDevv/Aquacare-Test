@@ -1,4 +1,5 @@
 Command: AQUACARE_SRC=<checkout aquacare-oosd> python -m unittest discover -s tests/oop03 -v
+Note: thư mục test lúc chạy là tests/oop03; commit 635c23b đã chuyển nguyên file sang tests/sprint-1/oop-3 (chỉ đổi docstring và parents[2] -> parents[3]). Dòng Command giữ đúng lệnh đã chạy.
 Started: 2026-12-17T00:55:15+07:00
 test_01_seven_business_schemas_and_flyway_admin_exist (test_oop3_database.Oop3DatabaseTest.test_01_seven_business_schemas_and_flyway_admin_exist) ... ok
 test_02_seven_least_privilege_login_roles (test_oop3_database.Oop3DatabaseTest.test_02_seven_least_privilege_login_roles) ... ok
