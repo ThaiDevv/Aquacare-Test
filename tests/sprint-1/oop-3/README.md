@@ -13,12 +13,12 @@
 Cần Python 3 (chỉ dùng thư viện chuẩn) và Docker. Mỗi lần chạy dùng một container mới và tự xóa container khi kết thúc. Mật khẩu trong test là giá trị giả.
 
 ```bash
-AQUACARE_SRC=/path/to/aquacare-oosd python -m unittest discover -s tests/oop03 -v
+AQUACARE_SRC=/path/to/aquacare-oosd python -m unittest discover -s tests/sprint-1/oop-3 -v
 ```
 
 `AQUACARE_SRC` là thư mục chứa `db/init/` và `services/svc-iot-device/`. Nếu không đặt biến này, script dùng thư mục gốc của repo test. Khi code OOP-3 chưa được đồng bộ sang repo test, phải trỏ biến này tới bản checkout của PR. Nếu thiếu Docker hoặc thiếu code, cả lớp test bị skip và không được ghi là PASSED.
 
-Hồ sơ của lượt chạy: `docs/testing/oop03/RUN-<ngày>-<số>/`, gồm:
+Hồ sơ của lượt chạy: `docs/testing/sprint-1/oop-3/RUN-<ngày>-<số>/`, gồm:
 
 - `unittest.log`
 - `test-results.csv`
@@ -28,4 +28,4 @@ Hồ sơ của lượt chạy: `docs/testing/oop03/RUN-<ngày>-<số>/`, gồm:
 - `provenance.json`: hash các file nguồn đã kiểm thử.
 - `SHA256SUMS.json`
 
-Báo cáo chính nằm ở `docs/testing/oop03/REPORT.docx`. Mỗi ca `TC-DB-*` trong CSV ghi tên các method tương ứng ở cột `Test_Steps`.
+Báo cáo chính nằm ở `docs/testing/sprint-1/oop-3/REPORT.docx`. Mỗi ca `TC-DB-*` trong CSV ghi tên các method tương ứng ở cột `Test_Steps`.

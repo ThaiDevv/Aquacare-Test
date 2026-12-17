@@ -5,7 +5,7 @@ Refs: SRS SW-002, SW-ENV-003, NFR-SEC-002 (TC-NFR-06), CON-MICRO-001, §3.5.1, P
 Dựng PostgreSQL 15 + pgvector thật trong Docker, chạy db/init/01-init-schemas-roles.sh và
 Flyway V1 của svc-iot-device, rồi kiểm tra từng tiêu chí. Chỉ cần Python 3 và Docker:
 
-    python -m unittest discover -s tests/oop03 -v
+    python -m unittest discover -s tests/sprint-1/oop-3 -v
 
 AQUACARE_SRC: thư mục gốc chứa db/init và services/ (mặc định: gốc repo này).
 """
@@ -17,7 +17,7 @@ import unittest
 import uuid
 from pathlib import Path
 
-SRC = Path(os.environ.get("AQUACARE_SRC", Path(__file__).resolve().parents[2]))
+SRC = Path(os.environ.get("AQUACARE_SRC", Path(__file__).resolve().parents[3]))
 INIT_DIR = SRC / "db" / "init"
 MIGRATION_DIR = SRC / "services" / "svc-iot-device" / "src" / "main" / "resources" / "db" / "migration"
 PG_IMAGE = "pgvector/pgvector:pg15"
