@@ -1,17 +1,17 @@
 # Ghi nhận kết quả kiểm thử AquaCare
 
-[test-results.csv](./test-results.csv) là mẫu nhật ký thực thi kiểm thử dùng chung cho nhóm. File ban đầu chỉ có tiêu đề, chưa chứa kết quả thực thi. Các trường hỗ trợ truy vết yêu cầu, tái hiện lỗi, đối chiếu build, lưu bằng chứng và rà soát kết quả; đây là quy ước nội bộ, không phải chứng nhận tuân thủ một tiêu chuẩn.
+[test-results.csv](./test-results.csv) lưu kết quả tổng hợp của nhóm và cung cấp hàng tiêu đề dùng chung. Mỗi task ghi kết quả vào CSV trong thư mục lượt chạy. Cập nhật CSV chung khi chốt sprint để các PR task có thể merge độc lập. Đường dẫn bằng chứng trong CSV tính từ `docs/testing/`.
 
 ## Cách sử dụng
 
 ### Báo cáo riêng của từng task
 
-Báo cáo kết quả kiểm thử của mỗi task được soạn và bàn giao bằng **Word (.docx)**. Dùng [mẫu báo cáo chung](templates/TEST-REPORT-TEMPLATE.docx), sao chép vào thư mục của task và đặt tên `REPORT.docx`, ví dụ [báo cáo OOP-08](oop08/REPORT.docx). Không duy trì thêm `REPORT.md` có cùng nội dung để tránh hai bản kết luận khác nhau. Các README hướng dẫn kỹ thuật vẫn có thể dùng Markdown.
+Báo cáo kết quả kiểm thử của mỗi task được soạn và bàn giao bằng **Word (.docx)**. Dùng [mẫu báo cáo chung](templates/TEST-REPORT-TEMPLATE.docx), sao chép vào thư mục của task và đặt tên `REPORT.docx`, ví dụ [báo cáo OOP-14 kiểm chứng OOP-8](sprint-1/oop-14/REPORT.docx). Các README hướng dẫn kỹ thuật vẫn có thể dùng Markdown.
 
 Mỗi task có cấu trúc hồ sơ:
 
 ```text
-docs/testing/<task>/
+docs/testing/sprint-<số>/<mã-task-jira>/
   REPORT.docx
   <Test_Run_ID>/
     test-results.csv
@@ -28,7 +28,7 @@ Trước bàn giao, mở hoặc xuất bản DOCX để kiểm tra tất cả c�
 
 1. Mở CSV bằng Excel, LibreOffice hoặc nhập vào Google Sheets. Chọn UTF-8 và dấu phẩy nếu ứng dụng yêu cầu. File có UTF-8 BOM để hỗ trợ tiếng Việt trong Excel.
 2. Mỗi dòng ghi **một test case trong một lần thực thi trên một build, môi trường và bộ dữ liệu cụ thể**. Một case chạy trên nhiều trình duyệt hoặc hồ sơ phần cứng cần nhiều dòng riêng.
-3. Gán `Test_Run_ID` cho đợt chạy và `Execution_ID` duy nhất cho từng dòng. Ví dụ định dạng: `RUN-20261215-001`, `EXE-20261215-0001`; đây chỉ là ví dụ mã, không phải kết quả đã chạy.
+3. Gán `Test_Run_ID` cho đợt chạy trong task. Dùng mã task trong `Execution_ID` cho các lượt mới để tránh trùng khi tổng hợp, ví dụ `EXE-OOP-14-20261215-0001`.
 4. Dùng mã `TC-*` và `FR-*` / `NFR-*` trong [SRS, Phụ lục C.2](../SRS.md#c2-truy-vết-từ-yêu-cầu-tới-kịch-bản-kiểm-thử-requirement-to-test-case-tracing). Với case chi tiết mới, ghi mã riêng và liên kết về case SRS ở `Notes`.
 5. Trước khi chạy, điền thông tin nhận diện, môi trường, điều kiện, dữ liệu, bước thực hiện và kết quả mong đợi; đặt `Status=NOT_RUN`. Sau khi chạy, ghi kết quả quan sát và bằng chứng rồi cập nhật trạng thái.
 6. Kiểm thử lại tạo dòng mới, giữ kết quả cũ và ghi mã Execution_ID của lượt cũ trong `Notes`. Khi cần sửa thông tin cũ, ghi lý do trong `Notes` và lưu thay đổi qua Git.
@@ -78,7 +78,7 @@ Trước bàn giao, mở hoặc xuất bản DOCX để kiểm tra tất cả c�
 | `BLOCKED` | Không thể tiếp tục do thiếu điều kiện hoặc phụ thuộc; ghi rõ nguyên nhân. |
 | `SKIPPED` | Chủ động không chạy trong đợt này; ghi lý do và người quyết định trong `Notes`. |
 
-Rà soát là tùy chọn, trừ khi nhóm hoặc giảng viên có quy định riêng. Trạng thái thực thi và trạng thái rà soát độc lập: một kết quả `FAILED` vẫn có thể được `APPROVED` nếu bản ghi đầy đủ, chính xác.
+Mỗi PR task cần được một thành viên khác rà soát trước khi merge vào nhánh sprint. Một kết quả `FAILED` vẫn có thể được `APPROVED` nếu bản ghi đầy đủ, chính xác. Xem [quy trình chốt sprint](../../README-TEST.md#review-và-merge-theo-sprint).
 
 ## Quy tắc CSV và báo cáo
 

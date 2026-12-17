@@ -8,6 +8,10 @@ name: Only test files
 
 on:
   pull_request:
+    types: [opened, reopened, synchronize, edited]
+
+permissions:
+  contents: read
 
 jobs:
   guard:
@@ -16,15 +20,34 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Kiểm tra các file bị sửa
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          HEAD_REF: ${{ github.head_ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
         run: |
-          git diff --name-only "origin/${{ github.base_ref }}...HEAD" > changed.txt
+          sprint_pattern='^sprint-[1-9][0-9]*$'
+          if [[ "$HEAD_REPO" == "$GITHUB_REPOSITORY" && "$HEAD_REF" == main && "$BASE_REF" =~ $sprint_pattern ]]; then
+            echo "Cập nhật ảnh chụp code từ main sang nhánh sprint."
+            exit 0
+          fi
+
+          changed=$(git diff --no-renames --name-only "origin/$BASE_REF...HEAD")
           allowed='(^|/)tests/|(^|/)src/test/|^docs/testing/|^\.github/|^README-TEST\.md$'
-          bad=$(grep -vE "$allowed" changed.txt || true)
+          bad=$(grep -vE "$allowed" <<< "$changed" || true)
           if [ -n "$bad" ]; then
             echo "::error::PR này sửa file ngoài thư mục test. Hãy sửa code tính năng ở repo aquacare-oosd:"
             echo "$bad"
             exit 1
+          fi
+
+          task_files='(^|/)tests/|(^|/)src/test/|^docs/testing/(sprint-[0-9]+|oop-?[0-9]+)/'
+          if [[ "$BASE_REF" == main ]] && grep -qE "$task_files" <<< "$changed"; then
+            if [[ "$HEAD_REPO" != "$GITHUB_REPOSITORY" || ! "$HEAD_REF" =~ $sprint_pattern ]]; then
+              echo "::error::PR của task kiểm thử cần nhắm vào nhánh sprint. Dùng PR từ nhánh sprint để chốt kết quả vào main."
+              exit 1
+            fi
           fi
           echo "OK: chỉ có file test bị sửa."

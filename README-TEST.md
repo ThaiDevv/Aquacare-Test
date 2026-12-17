@@ -15,8 +15,9 @@ Repo này chứa **cùng code** với repo môn OOSD [`ngnsusinn/aquacare-oosd`]
 | Unit test Java (Spring Boot) | `services/<tên-service>/src/test/java/...` |
 | Unit test Python (FastAPI) | `services/<tên-service>/tests/...` |
 | Unit test firmware (C, chạy trên máy tính) | `firmware/<mcu>/tests/...` |
-| Test tích hợp, contract, E2E | `tests/...` |
-| Kế hoạch, ca kiểm thử, báo cáo tuần | `docs/testing/...` |
+| Test tích hợp, contract, E2E | `tests/sprint-<số>/<mã-task-jira>/` |
+| Kế hoạch, báo cáo Word và bằng chứng từng task | `docs/testing/sprint-<số>/<mã-task-jira>/` |
+| Mẫu dùng chung và kết quả tổng hợp | [`docs/testing/`](docs/testing/README.md) |
 
 Mã ca kiểm thử (`TC-*`) lấy từ SRS Phụ lục C.2 trong repo OOSD.
 
@@ -24,6 +25,13 @@ Mã ca kiểm thử (`TC-*`) lấy từ SRS Phụ lục C.2 trong repo OOSD.
 
 Trần Văn Thái, Trần Văn Ngọc Thắng, Trần Hồng Sơn, Trần Duy Tân, Nguyễn Sun Sin.
 
-## Quy trình
+## Review và merge theo sprint
 
-Lịch tuần, quy ước Jira (label `kiem-chung`) và cách xử lý bug: xem `docs/workflow.md` trong repo OOSD. File này sẽ có ở đây sau khi pull request [#1](https://github.com/ngnsusinn/aquacare-oosd/pull/1) được merge vào `main` của repo OOSD và đồng bộ sang.
+Xem [danh sách task Sprint 1](tests/sprint-1/README.md). Mỗi sprint kéo dài một tuần theo [lịch của nhóm](docs/workflow.md#3-lịch-một-tuần-một-sprint--thứ-7-đến-thứ-6).
+
+1. **Đầu tuần:** tạo nhánh sprint từ `main`, ví dụ `sprint-1`. Tạo nhánh riêng cho mỗi task Jira từ nhánh sprint, ví dụ `test/OOP-14-web-shell` từ `sprint-1`.
+2. **Trong tuần:** mở PR từ nhánh task vào `sprint-1`. Một thành viên khác review ca kiểm thử, kết quả, bằng chứng và CI nếu có. Merge task vào `sprint-1` khi đã được duyệt và các kiểm tra đã đạt.
+3. **Sau khi đồng bộ code OOSD:** nếu sprint cần bản mới từ repo test, mở PR `main` → `sprint-1` để cập nhật ảnh chụp code rồi chạy lại các ca liên quan.
+4. **Cuối tuần:** trong buổi chốt sprint tối thứ 6, cả nhóm review kết quả trên `sprint-1`, đối chiếu các task đã duyệt, các ca lỗi hoặc bị chặn và việc cần chuyển sprint sau. Cập nhật tổng hợp trong `docs/testing/` rồi mở một PR `sprint-1` → `main`. Chỉ merge PR tổng hợp sau khi cả nhóm chốt kết quả.
+
+Lịch chi tiết, nhãn Jira `kiem-chung` và cách xử lý bug được ghi trong [quy trình hai repo](docs/workflow.md).
