@@ -9,7 +9,7 @@
 | Backlog (Jira) | <https://tranvanthai20062-1779090911683.atlassian.net/jira/software/projects/OOP/boards/106/backlog> |
 | Đề cương (Google Docs) | <https://docs.google.com/document/d/1w3sSAutff7mGfXCK_CrDvworwzztXZgx3fW0ok0iFQU/edit?usp=sharing> |
 | Repo môn Kiểm chứng phần mềm | <https://github.com/ThaiDevv/Aquacare-Test> (cùng code, thêm phần test; xem [`docs/workflow.md`](./docs/workflow.md)) |
-| Thành viên nhóm | [Mục 7](#7-thành-viên-nhóm) |
+| Thành viên nhóm | [Mục 6](#6-thành-viên-nhóm) |
 
 ---
 
@@ -151,38 +151,7 @@ aquacare-oosd/
 
 ---
 
-## 6. Đội Ngũ 6 Thành Viên & Lộ Trình 8 Sprint (1 Tuần/Sprint)
-
-### 6.1 Phân Vai Chuyên Môn Nhóm 6 Người (`1.200 Giờ Công`)
-
-> Đề cương đã nộp ghi 14 tuần (7 gói × 2 tuần). Học phần thực tế có **8 tuần**, nên lộ trình được nén thành 8 Sprint × 1 tuần, tương đương khoảng `25 giờ/tuần/người`. Thứ tự cắt giảm nếu trễ tiến độ nằm ở [`docs/WBS.md`](./docs/WBS.md) Mục 7.
-
-
-| Mã | Vai trò chuyên môn | Phạm vi phụ trách chính | Quỹ giờ |
-|----|--------------------|-------------------------|--------:|
-| **`M1`** | **PM & Microservices Architect** | Điều phối 8 Sprint, `api-gateway`, `event-bus`, hợp đồng OpenAPI/AsyncAPI, bảng chân trị **Decoder + OR**, bài báo KH. | 200h |
-| **`M2`** | **Hardware & STM32 Engineer** | Thiết kế/lắp ráp PCB chuẩn hóa & đầu cắm phân cực, firmware STM32 (4 ADC, mặt nạ `Disable`, 3 rơ-le), hiệu chuẩn cảm biến. | 200h |
-| **`M3`** | **ESP32, OTA & `svc-iot-device`** | Firmware ESP32 (MQTTS, đệm Flash `>= 72h`, Dual-bank OTA Rollback), `mqtt-broker`, `svc-iot-device` & Media Gateway WebRTC. | 200h |
-| **`M4`** | **AI, CV & RAG Services Engineer** | Container `svc-feeding-vision` (CV cá/cám, *Micro-bait* 4 bước) và container `svc-ai-rag` (Time-series ML & RAG Chatbot). | 200h |
-| **`M5`** | **Core Microservices & Farmer SPA** | Container `svc-identity`, `svc-pond-config`, `svc-notification` (cô lập Schema & Outbox) và giao diện SPA Người nuôi. | 200h |
-| **`M6`** | **Commerce Service & QA Lead** | Container `svc-commerce-ops` (Saga), Storefront + Admin + 4 Cổng Nhân sự, chủ trì Contract/Fault/E2E Testing & 2 bể mẫu. | 200h |
-
-### 6.2 Các Cột Mốc Bàn Giao Hàng Tuần (`8 Sprint × 1 Tuần`)
-
-| Sprint | Tuần | Cột mốc | Sản phẩm bàn giao trọng tâm cuối mỗi tuần |
-|:------:|:----:|:-------:|-------------------------------------------|
-| **Sprint 1** | W1 | `MS-01` | Khóa SRS v1.3, 7 Schema PostgreSQL cô lập, hợp đồng OpenAPI/AsyncAPI, bản vẽ PCB đầu cắm phân cực; đặt mua linh kiện, camera, bể và cá thí nghiệm. |
-| **Sprint 2** | W2 | `MS-02` | Hàn lắp PCB mẫu; khởi chạy Docker `api-gateway`, `svc-identity` (JWT/RBAC 6 vai trò), đa ao gắn MAC & thu dữ liệu AI. |
-| **Sprint 3** | W3 | `MS-03` | Hoàn tất Firmware STM32/ESP32 cốt lõi, đồng bộ bù Flash `>= 72h` trên `svc-iot-device`, `svc-pond-config` & Card UI `Hide/Disable`. |
-| **Sprint 4** | W4 | `MS-04` | Hoàn tất Secure OTA có Rollback, phát Live Camera WebRTC `<= 2s`, `svc-notification` đa kênh có DLQ & Storefront khách hàng. |
-| **Sprint 5** | W5 | `MS-05` | Đạt `128/128` dòng test bảng chân trị **Decoder + OR gate** (4 hồ sơ an toàn × 32 tổ hợp) trên cả cloud và STM32, mô hình CV v1, cùng `svc-commerce-ops` cho Cổng Admin & Kho quét mã vạch. |
-| **Sprint 6** | W6 | `MS-06` | Hoàn tất toàn bộ 7 Microservices (`svc-feeding-vision` *Micro-bait*, `svc-ai-rag` ML + RAG) và đủ 6 cổng giao diện vai trò. |
-| **Sprint 7** | W7 | `MS-07` | Vượt qua kiểm thử cô lập lỗi phân tán (`NFR-REL-004`) và vận hành thực nghiệm song song **Ao tuần hoàn RAS** & **Bể ươm giống** (`0` sửa code). |
-| **Sprint 8** | W8 | `MS-08` | Hoàn thiện Healthcheck/OpenTelemetry, đóng gói bộ dữ liệu thực nghiệm, bản thảo bài báo nghiên cứu khoa học & hồ sơ bảo vệ đồ án. |
-
----
-
-## 7. Thành Viên Nhóm
+## 6. Thành Viên Nhóm
 
 | # | Họ và tên | MSSV | Vai trò |
 |---|-----------|------|---------|
@@ -191,6 +160,6 @@ aquacare-oosd/
 | 3 | Trần Hồng Sơn | 060206012202 | Thành viên |
 | 4 | Trần Duy Tân | 083206003584 | Thành viên |
 | 5 | Nguyễn Sun Sin | 054206005638 | Thành viên |
-| 6 | Nguyễn Phúc Cẩm Tú | 070306003130 | Thành viên (chỉ học môn OOSD, không học môn Kiểm chứng phần mềm) |
+| 6 | Nguyễn Phúc Cẩm Tú | 070306003130 | Thành viên |
 
-Việc gán vai trò `M2`–`M6` ở Mục 6.1 cho từng người sẽ được chốt ở buổi Sprint Planning đầu tiên và cập nhật đồng thời vào bảng này và [`docs/RACI-matrix.md`](./docs/RACI-matrix.md).
+Việc gán vai trò `M2`–`M6` cho từng người sẽ được chốt ở buổi Sprint Planning đầu tiên và cập nhật đồng thời vào bảng này và [`docs/RACI-matrix.md`](./docs/RACI-matrix.md).
