@@ -1,0 +1,1036 @@
+{
+  "run_id": "RUN-20261217-01",
+  "cases": [
+    {
+      "execution_id": "EXE-OOP-17-20261217-0001",
+      "test_case_id": "TC-OOP1-01",
+      "method": "test_01_clean_startup_and_restart_recovery",
+      "title": "Khởi chạy sạch Docker Compose và phục hồi sau restart",
+      "requirements": [
+        "SW-ENV-004",
+        "NFR-MAINT-003"
+      ],
+      "srs_ref": "TC-MICRO-03",
+      "status": "PASSED",
+      "started_at": "2026-12-17T17:41:03.919715+07:00",
+      "finished_at": "2026-12-17T17:41:43.742406+07:00",
+      "duration_seconds": 39.812,
+      "actual_result": "Quy trình 2 lệnh (cp .env.example .env + mật khẩu giả lập -> docker compose up -d): cả 3 container đạt running|healthy sau 24.187s (chờ healthcheck 19.281s <= 120s). Sau docker compose restart: cả 3 container phục hồi running|healthy sau 15.453s (chờ healthcheck 13.64s <= 120s).",
+      "details": {
+        "commands_count": 2,
+        "total_up_seconds": 24.187,
+        "health_wait_seconds": 19.281,
+        "startup_states": {
+          "aquacare-api-gateway": "running|healthy",
+          "aquacare-event-bus": "running|healthy",
+          "aquacare-mqtt-broker": "running|healthy"
+        },
+        "total_restart_seconds": 15.453,
+        "restart_health_wait_seconds": 13.64,
+        "restart_states": {
+          "aquacare-api-gateway": "running|healthy",
+          "aquacare-event-bus": "running|healthy",
+          "aquacare-mqtt-broker": "running|healthy"
+        }
+      }
+    },
+    {
+      "execution_id": "EXE-OOP-17-20261217-0002",
+      "test_case_id": "TC-OOP1-02",
+      "method": "test_02_host_port_isolation_and_internal_network",
+      "title": "Cô lập cổng host và mạng nội bộ aquacare-net",
+      "requirements": [
+        "CON-MICRO-002",
+        "NFR-SEC-003"
+      ],
+      "srs_ref": "TC-NFR-07",
+      "status": "PASSED",
+      "started_at": "2026-12-17T17:41:43.742406+07:00",
+      "finished_at": "2026-12-17T17:41:48.991671+07:00",
+      "duration_seconds": 5.25,
+      "actual_result": "docker inspect xác nhận: Kong chỉ bind 127.0.0.1:8000 (loopback) và 8443, KONG_ADMIN_LISTEN=off, KONG_DATABASE=off, không expose 8001/8100 trên host; RabbitMQ không mở cổng host (5672/15672 chỉ nội bộ); Mosquitto chỉ mở 8883 (1883 chỉ nội bộ); kiểm tra TCP loopback các cổng 8001/8100/5672/15672/1883 đều đóng; cả 3 container cùng thuộc mạng bridge aquacare-net.",
+      "details": {
+        "kong_bindings": {
+          "8000/tcp": [
+            {
+              "HostIp": "127.0.0.1",
+              "HostPort": "8000"
+            }
+          ],
+          "8443/tcp": [
+            {
+              "HostIp": "",
+              "HostPort": "8443"
+            }
+          ]
+        },
+        "kong_admin_listen": "off",
+        "rabbitmq_bindings": {},
+        "mosquitto_bindings": {
+          "8883/tcp": [
+            {
+              "HostIp": "",
+              "HostPort": "8883"
+            }
+          ]
+        },
+        "host_internal_ports_closed": {
+          "8001": true,
+          "8100": true,
+          "5672": true,
+          "15672": true,
+          "1883": true
+        },
+        "network_driver": "bridge",
+        "network_containers": [
+          "aquacare-api-gateway",
+          "aquacare-event-bus",
+          "aquacare-mqtt-broker"
+        ]
+      }
+    },
+    {
+      "execution_id": "EXE-OOP-17-20261217-0003",
+      "test_case_id": "TC-OOP1-03",
+      "method": "test_03_env_fail_fast_and_git_secret_hygiene",
+      "title": "Xác thực fail-fast biến môi trường bắt buộc và kiểm tra không lộ bí mật trong Git",
+      "requirements": [
+        "NFR-SEC-001",
+        "NFR-MAINT-002"
+      ],
+      "srs_ref": "TC-NFR-05",
+      "status": "PASSED",
+      "started_at": "2026-12-17T17:41:48.991671+07:00",
+      "finished_at": "2026-12-17T17:41:50.636038+07:00",
+      "duration_seconds": 1.657,
+      "actual_result": "docker compose config thất bại fail-fast (exit!=0) khi thiếu .env và cho cả 4/4 biến bắt buộc (RABBITMQ_DEFAULT_USER, RABBITMQ_DEFAULT_PASS, MQTT_USERNAME, MQTT_PASSWORD) ở cả 2 trường hợp bỏ trống và bỏ hẳn, đều nêu đích danh tên biến thiếu. .gitignore chặn đủ .env, infra/.env, *.key, *.pem (xác nhận qua git check-ignore); git ls-files (121 tệp) có 0 tệp .env/*.key/*.pem bị commit.",
+      "details": {
+        "fail_fast": {
+          "missing_dotenv": {
+            "exit_code": 1,
+            "message": "error while interpolating services.event-bus.environment.RABBITMQ_DEFAULT_USER: required variable RABBITMQ_DEFAULT_USER is missing a value: Missing RABBITMQ_DEFAULT_USER in .env (copy from .env.example)"
+          },
+          "empty_RABBITMQ_DEFAULT_USER": {
+            "exit_code": 1,
+            "message": "error while interpolating services.event-bus.environment.RABBITMQ_DEFAULT_USER: required variable RABBITMQ_DEFAULT_USER is missing a value: Missing RABBITMQ_DEFAULT_USER in .env (copy from .env.example)"
+          },
+          "unset_RABBITMQ_DEFAULT_USER": {
+            "exit_code": 1,
+            "message": "error while interpolating services.event-bus.environment.RABBITMQ_DEFAULT_USER: required variable RABBITMQ_DEFAULT_USER is missing a value: Missing RABBITMQ_DEFAULT_USER in .env (copy from .env.example)"
+          },
+          "empty_RABBITMQ_DEFAULT_PASS": {
+            "exit_code": 1,
+            "message": "error while interpolating services.event-bus.environment.RABBITMQ_DEFAULT_PASS: required variable RABBITMQ_DEFAULT_PASS is missing a value: Missing RABBITMQ_DEFAULT_PASS in .env (copy from .env.example)"
+          },
+          "unset_RABBITMQ_DEFAULT_PASS": {
+            "exit_code": 1,
+            "message": "error while interpolating services.event-bus.environment.RABBITMQ_DEFAULT_PASS: required variable RABBITMQ_DEFAULT_PASS is missing a value: Missing RABBITMQ_DEFAULT_PASS in .env (copy from .env.example)"
+          },
+          "empty_MQTT_USERNAME": {
+            "exit_code": 1,
+            "message": "error while interpolating services.mqtt-broker.environment.MQTT_USERNAME: required variable MQTT_USERNAME is missing a value: Missing MQTT_USERNAME in .env (copy from .env.example)"
+          },
+          "unset_MQTT_USERNAME": {
+            "exit_code": 1,
+            "message": "error while interpolating services.mqtt-broker.environment.MQTT_USERNAME: required variable MQTT_USERNAME is missing a value: Missing MQTT_USERNAME in .env (copy from .env.example)"
+          },
+          "empty_MQTT_PASSWORD": {
+            "exit_code": 1,
+            "message": "error while interpolating services.mqtt-broker.environment.MQTT_PASSWORD: required variable MQTT_PASSWORD is missing a value: Missing MQTT_PASSWORD in .env (copy from .env.example)"
+          },
+          "unset_MQTT_PASSWORD": {
+            "exit_code": 1,
+            "message": "error while interpolating services.mqtt-broker.environment.MQTT_PASSWORD: required variable MQTT_PASSWORD is missing a value: Missing MQTT_PASSWORD in .env (copy from .env.example)"
+          }
+        },
+        "git_check_ignore": {
+          ".env": true,
+          "infra/.env": true,
+          "server.key": true,
+          "ca.pem": true,
+          "infra/mosquitto/certs/ca.key": true
+        },
+        "tracked_files_count": 121,
+        "leaked_secret_files": []
+      }
+    },
+    {
+      "execution_id": "EXE-OOP-17-20261217-0004",
+      "test_case_id": "TC-OOP1-04",
+      "method": "test_04_static_openapi_kong_contract_alignment",
+      "title": "Đối chiếu tĩnh 100% hợp đồng OpenAPI 3.1 (x-service) với cấu hình Kong",
+      "requirements": [
+        "SW-001",
+        "CON-MICRO-002",
+        "NFR-MAINT-002"
+      ],
+      "srs_ref": "TC-NFR-15",
+      "status": "PASSED",
+      "started_at": "2026-12-17T17:41:50.636038+07:00",
+      "finished_at": "2026-12-17T17:41:51.587907+07:00",
+      "duration_seconds": 0.937,
+      "actual_result": "Đối chiếu tĩnh khớp 100%: 20 đường dẫn / 23 operation trong contracts/openapi.yaml khớp 1-1 với x-service trên infra/kong/kong.yml; kênh WebSocket /ws/v1/ponds/{pondId}/live khớp svc-iot-device-ws (http://svc-iot-device:8083); 3 route đặc thù (/telemetry, /relays, /feeding) đều có regex_priority=200 > /ponds/* (100); 12/12 route đặt strip_path=false; kong config parse trả exit=0.",
+      "details": {
+        "openapi_paths_count": 20,
+        "openapi_operations_count": 23,
+        "kong_routes_count": 12,
+        "priority_by_route": {
+          "identity-auth": 100,
+          "pond-config-ponds": 100,
+          "iot-device-pond-telemetry": 200,
+          "iot-device-pond-relays": 200,
+          "iot-device-devices": 100,
+          "iot-device-ws-live": 200,
+          "feeding-vision-pond-feeding": 200,
+          "ai-rag-ai": 100,
+          "commerce-ops-orders": 100,
+          "commerce-ops-warehouse": 100,
+          "commerce-ops-tickets": 100,
+          "notification-alerts": 100
+        },
+        "ws_match": {
+          "service_name": "svc-iot-device-ws",
+          "service_url": "http://svc-iot-device:8083",
+          "route_name": "iot-device-ws-live",
+          "regex_priority": 200,
+          "pattern": "/ws/v1/ponds/[^/]+/live$"
+        },
+        "matched_operations": [
+          {
+            "operation": "POST /auth/login",
+            "x_service": "svc-identity",
+            "kong_route": "identity-auth",
+            "kong_url": "http://svc-identity:8081"
+          },
+          {
+            "operation": "POST /auth/refresh",
+            "x_service": "svc-identity",
+            "kong_route": "identity-auth",
+            "kong_url": "http://svc-identity:8081"
+          },
+          {
+            "operation": "POST /auth/step-up",
+            "x_service": "svc-identity",
+            "kong_route": "identity-auth",
+            "kong_url": "http://svc-identity:8081"
+          },
+          {
+            "operation": "GET /ponds",
+            "x_service": "svc-pond-config",
+            "kong_route": "pond-config-ponds",
+            "kong_url": "http://svc-pond-config:8082"
+          },
+          {
+            "operation": "POST /ponds",
+            "x_service": "svc-pond-config",
+            "kong_route": "pond-config-ponds",
+            "kong_url": "http://svc-pond-config:8082"
+          },
+          {
+            "operation": "GET /ponds/{pondId}",
+            "x_service": "svc-pond-config",
+            "kong_route": "pond-config-ponds",
+            "kong_url": "http://svc-pond-config:8082"
+          },
+          {
+            "operation": "PUT /ponds/{pondId}/layout",
+            "x_service": "svc-pond-config",
+            "kong_route": "pond-config-ponds",
+            "kong_url": "http://svc-pond-config:8082"
+          },
+          {
+            "operation": "PATCH /ponds/{pondId}/sensors/{channel}",
+            "x_service": "svc-pond-config",
+            "kong_route": "pond-config-ponds",
+            "kong_url": "http://svc-pond-config:8082"
+          },
+          {
+            "operation": "GET /ponds/{pondId}/telemetry",
+            "x_service": "svc-iot-device",
+            "kong_route": "iot-device-pond-telemetry",
+            "kong_url": "http://svc-iot-device:8083"
+          },
+          {
+            "operation": "POST /ponds/{pondId}/relays/{relay}",
+            "x_service": "svc-iot-device",
+            "kong_route": "iot-device-pond-relays",
+            "kong_url": "http://svc-iot-device:8083"
+          },
+          {
+            "operation": "POST /devices/{mac}/ota-jobs",
+            "x_service": "svc-iot-device",
+            "kong_route": "iot-device-devices",
+            "kong_url": "http://svc-iot-device:8083"
+          },
+          {
+            "operation": "GET /ponds/{pondId}/feeding/profile",
+            "x_service": "svc-feeding-vision",
+            "kong_route": "feeding-vision-pond-feeding",
+            "kong_url": "http://svc-feeding-vision:8084"
+          },
+          {
+            "operation": "PUT /ponds/{pondId}/feeding/profile",
+            "x_service": "svc-feeding-vision",
+            "kong_route": "feeding-vision-pond-feeding",
+            "kong_url": "http://svc-feeding-vision:8084"
+          },
+          {
+            "operation": "POST /ponds/{pondId}/feeding/manual-pulses",
+            "x_service": "svc-feeding-vision",
+            "kong_route": "feeding-vision-pond-feeding",
+            "kong_url": "http://svc-feeding-vision:8084"
+          },
+          {
+            "operation": "POST /ponds/{pondId}/feeding/emergency",
+            "x_service": "svc-feeding-vision",
+            "kong_route": "feeding-vision-pond-feeding",
+            "kong_url": "http://svc-feeding-vision:8084"
+          },
+          {
+            "operation": "GET /ponds/{pondId}/feeding/sessions",
+            "x_service": "svc-feeding-vision",
+            "kong_route": "feeding-vision-pond-feeding",
+            "kong_url": "http://svc-feeding-vision:8084"
+          },
+          {
+            "operation": "POST /ai/chat",
+            "x_service": "svc-ai-rag",
+            "kong_route": "ai-rag-ai",
+            "kong_url": "http://svc-ai-rag:8085"
+          },
+          {
+            "operation": "GET /orders",
+            "x_service": "svc-commerce-ops",
+            "kong_route": "commerce-ops-orders",
+            "kong_url": "http://svc-commerce-ops:8086"
+          },
+          {
+            "operation": "POST /orders",
+            "x_service": "svc-commerce-ops",
+            "kong_route": "commerce-ops-orders",
+            "kong_url": "http://svc-commerce-ops:8086"
+          },
+          {
+            "operation": "POST /orders/{orderId}/approve",
+            "x_service": "svc-commerce-ops",
+            "kong_route": "commerce-ops-orders",
+            "kong_url": "http://svc-commerce-ops:8086"
+          },
+          {
+            "operation": "POST /warehouse/orders/{orderId}/scan",
+            "x_service": "svc-commerce-ops",
+            "kong_route": "commerce-ops-warehouse",
+            "kong_url": "http://svc-commerce-ops:8086"
+          },
+          {
+            "operation": "POST /tickets",
+            "x_service": "svc-commerce-ops",
+            "kong_route": "commerce-ops-tickets",
+            "kong_url": "http://svc-commerce-ops:8086"
+          },
+          {
+            "operation": "GET /alerts",
+            "x_service": "svc-notification",
+            "kong_route": "notification-alerts",
+            "kong_url": "http://svc-notification:8087"
+          }
+        ],
+        "kong_config_parse_exit": 0
+      }
+    },
+    {
+      "execution_id": "EXE-OOP-17-20261217-0005",
+      "test_case_id": "TC-OOP1-05A",
+      "method": "test_05a_live_rest_routing_23_operations",
+      "title": "Định tuyến thực tế 23 REST operation (HTTP 8000 và HTTPS 8443) qua Kong",
+      "requirements": [
+        "SW-001",
+        "COM-004",
+        "CON-MICRO-002"
+      ],
+      "srs_ref": "TC-NFR-15",
+      "status": "PASSED",
+      "started_at": "2026-12-17T17:41:51.587907+07:00",
+      "finished_at": "2026-12-17T17:42:00.818532+07:00",
+      "duration_seconds": 9.235,
+      "actual_result": "Dựng đủ 7 mock upstream (svc-identity:8081 .. svc-notification:8087) trên aquacare-net: 46/46 yêu cầu thực tế (23 operation x HTTP 8000 và HTTPS 8443) trả HTTP 200 từ đúng dịch vụ và cổng đích theo x-service và giữ nguyên 100% đường dẫn /api/v1/... (strip_path=false).",
+      "details": {
+        "total_requests": 46,
+        "requests": [
+          {
+            "scheme": "http",
+            "gateway_port": 8000,
+            "method": "POST",
+            "path": "/api/v1/auth/login",
+            "status": 200,
+            "upstream_service": "svc-identity",
+            "upstream_port": 8081
+          },
+          {
+            "scheme": "https",
+            "gateway_port": 8443,
+            "method": "POST",
+            "path": "/api/v1/auth/login",
+            "status": 200,
+            "upstream_service": "svc-identity",
+            "upstream_port": 8081
+          },
+          {
+            "scheme": "http",
+            "gateway_port": 8000,
+            "method": "POST",
+            "path": "/api/v1/auth/refresh",
+            "status": 200,
+            "upstream_service": "svc-identity",
+            "upstream_port": 8081
+          },
+          {
+            "scheme": "https",
+            "gateway_port": 8443,
+            "method": "POST",
+            "path": "/api/v1/auth/refresh",
+            "status": 200,
+            "upstream_service": "svc-identity",
+            "upstream_port": 8081
+          },
+          {
+            "scheme": "http",
+            "gateway_port": 8000,
+            "method": "POST",
+            "path": "/api/v1/auth/step-up",
+            "status": 200,
+            "upstream_service": "svc-identity",
+            "upstream_port": 8081
+          },
+          {
+            "scheme": "https",
+            "gateway_port": 8443,
+            "method": "POST",
+            "path": "/api/v1/auth/step-up",
+            "status": 200,
+            "upstream_service": "svc-identity",
+            "upstream_port": 8081
+          },
+          {
+            "scheme": "http",
+            "gateway_port": 8000,
+            "method": "GET",
+            "path": "/api/v1/ponds",
+            "status": 200,
+            "upstream_service": "svc-pond-config",
+            "upstream_port": 8082
+          },
+          {
+            "scheme": "https",
+            "gateway_port": 8443,
+            "method": "GET",
+            "path": "/api/v1/ponds",
+            "status": 200,
+            "upstream_service": "svc-pond-config",
+            "upstream_port": 8082
+          },
+          {
+            "scheme": "http",
+            "gateway_port": 8000,
+            "method": "POST",
+            "path": "/api/v1/ponds",
+            "status": 200,
+            "upstream_service": "svc-pond-config",
+            "upstream_port": 8082
+          },
+          {
+            "scheme": "https",
+            "gateway_port": 8443,
+            "method": "POST",
+            "path": "/api/v1/ponds",
+            "status": 200,
+            "upstream_service": "svc-pond-config",
+            "upstream_port": 8082
+          },
+          {
+            "scheme": "http",
+            "gateway_port": 8000,
+            "method": "GET",
+            "path": "/api/v1/ponds/11111111-1111-4111-8111-111111111111",
+            "status": 200,
+            "upstream_service": "svc-pond-config",
+            "upstream_port": 8082
+          },
+          {
+            "scheme": "https",
+            "gateway_port": 8443,
+            "method": "GET",
+            "path": "/api/v1/ponds/11111111-1111-4111-8111-111111111111",
+            "status": 200,
+            "upstream_service": "svc-pond-config",
+            "upstream_port": 8082
+          },
+          {
+            "scheme": "http",
+            "gateway_port": 8000,
+            "method": "PUT",
+            "path": "/api/v1/ponds/11111111-1111-4111-8111-111111111111/layout",
+            "status": 200,
+            "upstream_service": "svc-pond-config",
+            "upstream_port": 8082
+          },
+          {
+            "scheme": "https",
+            "gateway_port": 8443,
+            "method": "PUT",
+            "path": "/api/v1/ponds/11111111-1111-4111-8111-111111111111/layout",
+            "status": 200,
+            "upstream_service": "svc-pond-config",
+            "upstream_port": 8082
+          },
+          {
+            "scheme": "http",
+            "gateway_port": 8000,
+            "method": "PATCH",
+            "path": "/api/v1/ponds/11111111-1111-4111-8111-111111111111/sensors/PH",
+            "status": 200,
+            "upstream_service": "svc-pond-config",
+            "upstream_port": 8082
+          },
+          {
+            "scheme": "https",
+            "gateway_port": 8443,
+            "method": "PATCH",
+            "path": "/api/v1/ponds/11111111-1111-4111-8111-111111111111/sensors/PH",
+            "status": 200,
+            "upstream_service": "svc-pond-config",
+            "upstream_port": 8082
+          },
+          {
+            "scheme": "http",
+            "gateway_port": 8000,
+            "method": "GET",
+            "path": "/api/v1/ponds/11111111-1111-4111-8111-111111111111/telemetry",
+            "status": 200,
+            "upstream_service": "svc-iot-device",
+            "upstream_port": 8083
+          },
+          {
+            "scheme": "https",
+            "gateway_port": 8443,
+            "method": "GET",
+            "path": "/api/v1/ponds/11111111-1111-4111-8111-111111111111/telemetry",
+            "status": 200,
+            "upstream_service": "svc-iot-device",
+            "upstream_port": 8083
+          },
+          {
+            "scheme": "http",
+            "gateway_port": 8000,
+            "method": "POST",
+            "path": "/api/v1/ponds/11111111-1111-4111-8111-111111111111/relays/PUMP",
+            "status": 200,
+            "upstream_service": "svc-iot-device",
+            "upstream_port": 8083
+          },
+          {
+            "scheme": "https",
+            "gateway_port": 8443,
+            "method": "POST",
+            "path": "/api/v1/ponds/11111111-1111-4111-8111-111111111111/relays/PUMP",
+            "status": 200,
+            "upstream_service": "svc-iot-device",
+            "upstream_port": 8083
+          },
+          {
+            "scheme": "http",
+            "gateway_port": 8000,
+            "method": "POST",
+            "path": "/api/v1/devices/A1:B2:C3:D4:E5:F6/ota-jobs",
+            "status": 200,
+            "upstream_service": "svc-iot-device",
+            "upstream_port": 8083
+          },
+          {
+            "scheme": "https",
+            "gateway_port": 8443,
+            "method": "POST",
+            "path": "/api/v1/devices/A1:B2:C3:D4:E5:F6/ota-jobs",
+            "status": 200,
+            "upstream_service": "svc-iot-device",
+            "upstream_port": 8083
+          },
+          {
+            "scheme": "http",
+            "gateway_port": 8000,
+            "method": "GET",
+            "path": "/api/v1/ponds/11111111-1111-4111-8111-111111111111/feeding/profile",
+            "status": 200,
+            "upstream_service": "svc-feeding-vision",
+            "upstream_port": 8084
+          },
+          {
+            "scheme": "https",
+            "gateway_port": 8443,
+            "method": "GET",
+            "path": "/api/v1/ponds/11111111-1111-4111-8111-111111111111/feeding/profile",
+            "status": 200,
+            "upstream_service": "svc-feeding-vision",
+            "upstream_port": 8084
+          },
+          {
+            "scheme": "http",
+            "gateway_port": 8000,
+            "method": "PUT",
+            "path": "/api/v1/ponds/11111111-1111-4111-8111-111111111111/feeding/profile",
+            "status": 200,
+            "upstream_service": "svc-feeding-vision",
+            "upstream_port": 8084
+          },
+          {
+            "scheme": "https",
+            "gateway_port": 8443,
+            "method": "PUT",
+            "path": "/api/v1/ponds/11111111-1111-4111-8111-111111111111/feeding/profile",
+            "status": 200,
+            "upstream_service": "svc-feeding-vision",
+            "upstream_port": 8084
+          },
+          {
+            "scheme": "http",
+            "gateway_port": 8000,
+            "method": "POST",
+            "path": "/api/v1/ponds/11111111-1111-4111-8111-111111111111/feeding/manual-pulses",
+            "status": 200,
+            "upstream_service": "svc-feeding-vision",
+            "upstream_port": 8084
+          },
+          {
+            "scheme": "https",
+            "gateway_port": 8443,
+            "method": "POST",
+            "path": "/api/v1/ponds/11111111-1111-4111-8111-111111111111/feeding/manual-pulses",
+            "status": 200,
+            "upstream_service": "svc-feeding-vision",
+            "upstream_port": 8084
+          },
+          {
+            "scheme": "http",
+            "gateway_port": 8000,
+            "method": "POST",
+            "path": "/api/v1/ponds/11111111-1111-4111-8111-111111111111/feeding/emergency",
+            "status": 200,
+            "upstream_service": "svc-feeding-vision",
+            "upstream_port": 8084
+          },
+          {
+            "scheme": "https",
+            "gateway_port": 8443,
+            "method": "POST",
+            "path": "/api/v1/ponds/11111111-1111-4111-8111-111111111111/feeding/emergency",
+            "status": 200,
+            "upstream_service": "svc-feeding-vision",
+            "upstream_port": 8084
+          },
+          {
+            "scheme": "http",
+            "gateway_port": 8000,
+            "method": "GET",
+            "path": "/api/v1/ponds/11111111-1111-4111-8111-111111111111/feeding/sessions",
+            "status": 200,
+            "upstream_service": "svc-feeding-vision",
+            "upstream_port": 8084
+          },
+          {
+            "scheme": "https",
+            "gateway_port": 8443,
+            "method": "GET",
+            "path": "/api/v1/ponds/11111111-1111-4111-8111-111111111111/feeding/sessions",
+            "status": 200,
+            "upstream_service": "svc-feeding-vision",
+            "upstream_port": 8084
+          },
+          {
+            "scheme": "http",
+            "gateway_port": 8000,
+            "method": "POST",
+            "path": "/api/v1/ai/chat",
+            "status": 200,
+            "upstream_service": "svc-ai-rag",
+            "upstream_port": 8085
+          },
+          {
+            "scheme": "https",
+            "gateway_port": 8443,
+            "method": "POST",
+            "path": "/api/v1/ai/chat",
+            "status": 200,
+            "upstream_service": "svc-ai-rag",
+            "upstream_port": 8085
+          },
+          {
+            "scheme": "http",
+            "gateway_port": 8000,
+            "method": "GET",
+            "path": "/api/v1/orders",
+            "status": 200,
+            "upstream_service": "svc-commerce-ops",
+            "upstream_port": 8086
+          },
+          {
+            "scheme": "https",
+            "gateway_port": 8443,
+            "method": "GET",
+            "path": "/api/v1/orders",
+            "status": 200,
+            "upstream_service": "svc-commerce-ops",
+            "upstream_port": 8086
+          },
+          {
+            "scheme": "http",
+            "gateway_port": 8000,
+            "method": "POST",
+            "path": "/api/v1/orders",
+            "status": 200,
+            "upstream_service": "svc-commerce-ops",
+            "upstream_port": 8086
+          },
+          {
+            "scheme": "https",
+            "gateway_port": 8443,
+            "method": "POST",
+            "path": "/api/v1/orders",
+            "status": 200,
+            "upstream_service": "svc-commerce-ops",
+            "upstream_port": 8086
+          },
+          {
+            "scheme": "http",
+            "gateway_port": 8000,
+            "method": "POST",
+            "path": "/api/v1/orders/22222222-2222-4222-8222-222222222222/approve",
+            "status": 200,
+            "upstream_service": "svc-commerce-ops",
+            "upstream_port": 8086
+          },
+          {
+            "scheme": "https",
+            "gateway_port": 8443,
+            "method": "POST",
+            "path": "/api/v1/orders/22222222-2222-4222-8222-222222222222/approve",
+            "status": 200,
+            "upstream_service": "svc-commerce-ops",
+            "upstream_port": 8086
+          },
+          {
+            "scheme": "http",
+            "gateway_port": 8000,
+            "method": "POST",
+            "path": "/api/v1/warehouse/orders/22222222-2222-4222-8222-222222222222/scan",
+            "status": 200,
+            "upstream_service": "svc-commerce-ops",
+            "upstream_port": 8086
+          },
+          {
+            "scheme": "https",
+            "gateway_port": 8443,
+            "method": "POST",
+            "path": "/api/v1/warehouse/orders/22222222-2222-4222-8222-222222222222/scan",
+            "status": 200,
+            "upstream_service": "svc-commerce-ops",
+            "upstream_port": 8086
+          },
+          {
+            "scheme": "http",
+            "gateway_port": 8000,
+            "method": "POST",
+            "path": "/api/v1/tickets",
+            "status": 200,
+            "upstream_service": "svc-commerce-ops",
+            "upstream_port": 8086
+          },
+          {
+            "scheme": "https",
+            "gateway_port": 8443,
+            "method": "POST",
+            "path": "/api/v1/tickets",
+            "status": 200,
+            "upstream_service": "svc-commerce-ops",
+            "upstream_port": 8086
+          },
+          {
+            "scheme": "http",
+            "gateway_port": 8000,
+            "method": "GET",
+            "path": "/api/v1/alerts",
+            "status": 200,
+            "upstream_service": "svc-notification",
+            "upstream_port": 8087
+          },
+          {
+            "scheme": "https",
+            "gateway_port": 8443,
+            "method": "GET",
+            "path": "/api/v1/alerts",
+            "status": 200,
+            "upstream_service": "svc-notification",
+            "upstream_port": 8087
+          }
+        ]
+      }
+    },
+    {
+      "execution_id": "EXE-OOP-17-20261217-0006",
+      "test_case_id": "TC-OOP1-05B",
+      "method": "test_05b_live_websocket_routing_ws_and_wss",
+      "title": "Định tuyến thực tế WebSocket (WS 8000 và WSS 8443) qua Kong",
+      "requirements": [
+        "SW-001",
+        "COM-004",
+        "CON-MICRO-002"
+      ],
+      "srs_ref": "TC-NFR-15",
+      "status": "PASSED",
+      "started_at": "2026-12-17T17:42:00.818532+07:00",
+      "finished_at": "2026-12-17T17:42:01.167914+07:00",
+      "duration_seconds": 0.359,
+      "actual_result": "WS (127.0.0.1:8000) và WSS (127.0.0.1:8443) tới /ws/v1/ponds/11111111-1111-4111-8111-111111111111/live đều trả 101 Switching Protocols, Sec-WebSocket-Accept hợp lệ, echo hai chiều chính xác từ svc-iot-device:8083 giữ nguyên đường dẫn và đồng nhất X-Correlation-ID giữa upstream/downstream (WS=79eec22e-7a8e-4d9c-9b2c-a53623bea568, WSS=f669d7c5-1a74-424d-933d-b484796f9f6d).",
+      "details": {
+        "ws": {
+          "status_code": 101,
+          "downstream_correlation_id": "79eec22e-7a8e-4d9c-9b2c-a53623bea568",
+          "upstream_correlation_id": "79eec22e-7a8e-4d9c-9b2c-a53623bea568",
+          "upstream_service": "svc-iot-device",
+          "upstream_port": 8083,
+          "path": "/ws/v1/ponds/11111111-1111-4111-8111-111111111111/live",
+          "echo_matched": true
+        },
+        "wss": {
+          "status_code": 101,
+          "downstream_correlation_id": "f669d7c5-1a74-424d-933d-b484796f9f6d",
+          "upstream_correlation_id": "f669d7c5-1a74-424d-933d-b484796f9f6d",
+          "upstream_service": "svc-iot-device",
+          "upstream_port": 8083,
+          "path": "/ws/v1/ponds/11111111-1111-4111-8111-111111111111/live",
+          "echo_matched": true
+        }
+      }
+    },
+    {
+      "execution_id": "EXE-OOP-17-20261217-0007",
+      "test_case_id": "TC-OOP1-06",
+      "method": "test_06_correlation_id_and_cors_for_react_spa",
+      "title": "Plugin X-Correlation-ID và CORS cho React SPA",
+      "requirements": [
+        "SW-001",
+        "COM-005",
+        "NFR-MAINT-003"
+      ],
+      "srs_ref": "TC-MICRO-04",
+      "status": "PASSED",
+      "started_at": "2026-12-17T17:42:01.168435+07:00",
+      "finished_at": "2026-12-17T17:42:01.542116+07:00",
+      "duration_seconds": 0.359,
+      "actual_result": "Không kèm X-Correlation-ID: Kong tự sinh UUID hợp lệ 6b9ad34c-e422-4511-ba9c-119c988bd483 đồng nhất upstream=downstream; kèm header tùy chỉnh 'qa-oop17-custom-corr-20261217': Kong giữ nguyên upstream=downstream. Preflight OPTIONS (Origin: http://localhost:5173) trên cả HTTP 8000 và HTTPS 8443 trả Access-Control-Allow-Origin: *, đủ 5 header SPA (Authorization, Content-Type, Idempotency-Key, X-Correlation-ID, X-Step-Up-Token) và expose X-Correlation-ID.",
+      "details": {
+        "auto_uuid": "6b9ad34c-e422-4511-ba9c-119c988bd483",
+        "custom_correlation_id": "qa-oop17-custom-corr-20261217",
+        "cors": {
+          "http": {
+            "preflight_status": 200,
+            "allow_origin": "*",
+            "allow_headers": "Authorization,Content-Type,Idempotency-Key,X-Correlation-ID,X-Step-Up-Token",
+            "allow_methods": "GET,POST,PUT,PATCH,DELETE,OPTIONS",
+            "expose_headers": "X-Correlation-ID"
+          },
+          "https": {
+            "preflight_status": 200,
+            "allow_origin": "*",
+            "allow_headers": "Authorization,Content-Type,Idempotency-Key,X-Correlation-ID,X-Step-Up-Token",
+            "allow_methods": "GET,POST,PUT,PATCH,DELETE,OPTIONS",
+            "expose_headers": "X-Correlation-ID"
+          }
+        }
+      }
+    },
+    {
+      "execution_id": "EXE-OOP-17-20261217-0008",
+      "test_case_id": "TC-OOP1-07",
+      "method": "test_07_kong_error_handling_and_dns_refresh",
+      "title": "Xử lý lỗi Kong (404 route lạ, 502/503 upstream tắt và tự phân giải DNS)",
+      "requirements": [
+        "SW-001",
+        "CON-MICRO-002",
+        "NFR-MAINT-003"
+      ],
+      "srs_ref": "TC-MICRO-03",
+      "status": "PASSED",
+      "started_at": "2026-12-17T17:42:01.542116+07:00",
+      "finished_at": "2026-12-17T17:42:15.479596+07:00",
+      "duration_seconds": 13.938,
+      "actual_result": "Route lạ /api/v1/not-found trả HTTP 404 (8000) và 404 (8443). Khi dịch vụ đích svc-notification chưa chạy, /api/v1/alerts trả 503 (8000) và 503 (8443) trong 2.532s (không treo). Sau khi bật mock svc-notification:8087 mà không restart Kong (StartedAt giữ nguyên 2026-12-17T10:42:03.129075194Z), Kong tự phân giải lại DNS (KONG_DNS_NOT_FOUND_TTL=1) và trả HTTP 200 sau 2.547s.",
+      "details": {
+        "not_found_http": 404,
+        "not_found_https": 404,
+        "upstream_down_http": 503,
+        "upstream_down_https": 503,
+        "upstream_down_elapsed_sec": 2.532,
+        "dns_recovery_seconds": 2.547,
+        "kong_started_at_unchanged": true
+      }
+    },
+    {
+      "execution_id": "EXE-OOP-17-20261217-0009",
+      "test_case_id": "TC-OOP1-08A",
+      "method": "test_08a_rabbitmq_exchange_and_telemetry_routing",
+      "title": "RabbitMQ Event Bus: exchange aquacare.events và định tuyến device.telemetry.ingested",
+      "requirements": [
+        "SW-003",
+        "SW-ENV-004"
+      ],
+      "srs_ref": "SW-003",
+      "status": "PASSED",
+      "started_at": "2026-12-17T17:42:15.479596+07:00",
+      "finished_at": "2026-12-17T17:42:16.711885+07:00",
+      "duration_seconds": 1.234,
+      "actual_result": "Exchange aquacare.events tồn tại tự động với type=topic, durable=true, auto_delete=false; publish sự kiện mẫu device.telemetry.ingested (eventId=923eb5e0-739b-4b65-8bc9-330a5df546f4) trả routed=true và consumer nhận nguyên vẹn 1/1 bản tin JSON khớp schema TelemetryIngested.",
+      "details": {
+        "exchange": {
+          "name": "aquacare.events",
+          "type": "topic",
+          "durable": true,
+          "auto_delete": false
+        },
+        "routed": true,
+        "received_event_id": "923eb5e0-739b-4b65-8bc9-330a5df546f4"
+      }
+    },
+    {
+      "execution_id": "EXE-OOP-17-20261217-0010",
+      "test_case_id": "TC-OOP1-08B",
+      "method": "test_08b_rabbitmq_auth_no_guest_and_definitions_security",
+      "title": "RabbitMQ xác thực, loại bỏ guest và bảo mật definitions.generated.json",
+      "requirements": [
+        "SW-003",
+        "NFR-SEC-001"
+      ],
+      "srs_ref": "TC-NFR-05",
+      "status": "PASSED",
+      "started_at": "2026-12-17T17:42:16.711885+07:00",
+      "finished_at": "2026-12-17T17:42:18.318181+07:00",
+      "duration_seconds": 1.61,
+      "actual_result": "Tài khoản .env (qa_aquacare_rabbit) xác thực HTTP 200; guest:guest trả 401; sai mật khẩu trả 401; rabbitmqctl list_users chỉ có ['qa_aquacare_rabbit'] (không có guest); /var/lib/rabbitmq/definitions.generated.json có quyền 600 rabbitmq:rabbitmq (0600), dùng băm rabbit_password_hashing_sha256 và không chứa mật khẩu plaintext.",
+      "details": {
+        "valid_auth_status": 200,
+        "guest_auth_status": 401,
+        "wrong_pass_status": 401,
+        "list_users": [
+          "qa_aquacare_rabbit"
+        ],
+        "definitions_perm": "600 rabbitmq:rabbitmq",
+        "hashing_algorithm": "rabbit_password_hashing_sha256"
+      }
+    },
+    {
+      "execution_id": "EXE-OOP-17-20261217-0011",
+      "test_case_id": "TC-OOP1-08C",
+      "method": "test_08c_rabbitmq_durable_persistence_across_down_up",
+      "title": "RabbitMQ bền vững queue durable và message persistent sau docker compose down && up -d",
+      "requirements": [
+        "SW-003",
+        "SW-ENV-004",
+        "NFR-MAINT-003"
+      ],
+      "srs_ref": "TC-MICRO-03",
+      "status": "PASSED",
+      "started_at": "2026-12-17T17:42:18.318181+07:00",
+      "finished_at": "2026-12-17T17:42:41.489113+07:00",
+      "duration_seconds": 23.171,
+      "actual_result": "Node cố định rabbit@event-bus; queue durable 'qa.oop17.persist.durable' và thông điệp persistent (delivery_mode=2, marker=persist-42d56724-15d3-4c40-8612-293dbf4bfff6) còn nguyên vẹn 100% sau docker compose down && docker compose up -d (phục hồi healthy trong 15.829s).",
+      "details": {
+        "node_names": [
+          "rabbit@event-bus"
+        ],
+        "queue": "qa.oop17.persist.durable",
+        "marker": "persist-42d56724-15d3-4c40-8612-293dbf4bfff6",
+        "recovery_seconds": 15.829,
+        "survived_delivery_mode": 2
+      }
+    },
+    {
+      "execution_id": "EXE-OOP-17-20261217-0012",
+      "test_case_id": "TC-OOP1-09A",
+      "method": "test_09a_mosquitto_tls_8883_auth_qos1_and_passwd",
+      "title": "Mosquitto TLS 1.2+ cổng 8883, xác minh CA/SAN, xác thực, QoS 1 và passwd 0600",
+      "requirements": [
+        "SW-ENV-004",
+        "COM-001",
+        "NFR-SEC-001",
+        "NFR-SEC-003"
+      ],
+      "srs_ref": "TC-NFR-05;TC-NFR-07",
+      "status": "PASSED",
+      "started_at": "2026-12-17T17:42:41.489647+07:00",
+      "finished_at": "2026-12-17T17:42:43.502335+07:00",
+      "duration_seconds": 2.016,
+      "actual_result": "Cổng 8883 bắt tay thành công TLSv1.3 với ca.crt (thất bại SSLCertVerificationError khi thiếu CA); SAN chứa đủ DNS:localhost, DNS:mqtt-broker, IP Address:127.0.0.1; chặn anonymous (exit=5) và sai mật khẩu (exit=5); pub/sub QoS 1 hợp lệ trên 'aquacare/nodes/A1B2C3D4E5F6/telemetry' nhận nguyên vẹn payload; /mosquitto/data/passwd có quyền 600 mosquitto:mosquitto (0600) và mật khẩu băm PBKDF2 ($7$).",
+      "details": {
+        "negotiated_tls": "TLSv1.3",
+        "no_ca_error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1000)",
+        "san": "X509v3 Subject Alternative Name: \n    DNS:localhost, DNS:mqtt-broker, IP Address:127.0.0.1",
+        "anon_exit": 5,
+        "wrong_pass_exit": 5,
+        "qos1_pubsub_matched": true,
+        "passwd_perm": "600 mosquitto:mosquitto",
+        "passwd_hash_prefix": "$7$101$S"
+      }
+    },
+    {
+      "execution_id": "EXE-OOP-17-20261217-0013",
+      "test_case_id": "TC-OOP1-09B",
+      "method": "test_09b_mosquitto_internal_1883_and_extra_san",
+      "title": "Mosquitto cổng nội bộ 1883 trong aquacare-net và mở rộng MQTT_TLS_EXTRA_SAN",
+      "requirements": [
+        "SW-ENV-004",
+        "NFR-SEC-001",
+        "NFR-SEC-003"
+      ],
+      "srs_ref": "TC-NFR-05;TC-NFR-07",
+      "status": "PASSED",
+      "started_at": "2026-12-17T17:42:43.502848+07:00",
+      "finished_at": "2026-12-17T17:43:01.383579+07:00",
+      "duration_seconds": 17.875,
+      "actual_result": "Cổng nội bộ 1883 trong aquacare-net chặn anonymous (exit=5) và nhận user hợp lệ (exit=0). Thêm MQTT_TLS_EXTRA_SAN='DNS:mqtt.aquacare.local,IP:192.168.1.50': Dev CA giữ nguyên (True), server.crt cấp lại (serial=3A7183CE13D6E06F4119742D9A3920E9A02B2D38 -> serial=4089FE976D13D035FECF112019426E110F1BC7AB) đủ 5 mục SAN và xác minh CA đạt exit=0. Giá trị SAN sai định dạng 'BAD_PREFIX_NO_TYPE' thoát fail-fast (exit=1) với thông báo lỗi rõ ràng.",
+      "details": {
+        "internal_1883_anon_exit": 5,
+        "internal_1883_valid_exit": 0,
+        "ca_fp_before": "sha256 Fingerprint=FA:DF:EE:2C:65:0A:F0:B5:F2:3F:40:4E:D9:BC:9A:85:05:65:74:C7:23:FA:53:AB:DA:0A:EE:AE:B1:C2:6B:9A",
+        "ca_fp_after": "sha256 Fingerprint=FA:DF:EE:2C:65:0A:F0:B5:F2:3F:40:4E:D9:BC:9A:85:05:65:74:C7:23:FA:53:AB:DA:0A:EE:AE:B1:C2:6B:9A",
+        "srv_serial_before": "serial=3A7183CE13D6E06F4119742D9A3920E9A02B2D38",
+        "srv_serial_after": "serial=4089FE976D13D035FECF112019426E110F1BC7AB",
+        "san_after": "X509v3 Subject Alternative Name: \n    DNS:localhost, DNS:mqtt-broker, IP Address:127.0.0.1, DNS:mqtt.aquacare.local, IP Address:192.168.1.50",
+        "invalid_san_exit": 1,
+        "invalid_san_message": "ERROR: Invalid MQTT_TLS_EXTRA_SAN entry 'BAD_PREFIX_NO_TYPE'. Expected comma-separated DNS:<host> or IP:<addr> (e.g. DNS:mqtt.example.com,IP:192.168.1.50)."
+      }
+    },
+    {
+      "execution_id": "EXE-OOP-17-20261217-0014",
+      "test_case_id": "TC-OOP1-10",
+      "method": "test_10_mosquitto_external_ro_certs_dns_only_healthcheck",
+      "title": "Mosquitto chứng chỉ CA gắn ngoài chỉ đọc (DNS-only SAN) và healthcheck",
+      "requirements": [
+        "NFR-SEC-003",
+        "NFR-MAINT-003"
+      ],
+      "srs_ref": "TC-NFR-07",
+      "status": "PASSED",
+      "started_at": "2026-12-17T17:43:01.383579+07:00",
+      "finished_at": "2026-12-17T17:43:04.790596+07:00",
+      "duration_seconds": 3.406,
+      "actual_result": "Mount /mosquitto/certs:ro chỉ gồm ca.crt, server.crt (DNS-only SAN: DNS:mqtt.ext.aquacare.test, không có 127.0.0.1), server.key (không có ca.key) kèm MQTT_TLS_HEALTHCHECK_HOST=mqtt.ext.aquacare.test và MQTT_TLS_EXTRA_SAN=DNS:should-be-ignored.local: entrypoint giữ nguyên 100% SHA-256 3 tệp chứng chỉ, ghi log bỏ qua MQTT_TLS_EXTRA_SAN, healthcheck.sh đạt exit=0 (cả khi đặt MQTT_TLS_HEALTHCHECK_HOST lẫn auto-detect DNS SAN).",
+      "details": {
+        "dns_host": "mqtt.ext.aquacare.test",
+        "hashes_unchanged": true,
+        "healthcheck_explicit_exit": 0,
+        "healthcheck_autodetect_exit": 0,
+        "san": "X509v3 Subject Alternative Name: \n    DNS:mqtt.ext.aquacare.test",
+        "ignored_extra_san_logged": true
+      }
+    }
+  ]
+}
