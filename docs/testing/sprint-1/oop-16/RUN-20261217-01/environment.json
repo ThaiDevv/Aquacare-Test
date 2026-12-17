@@ -1,0 +1,12 @@
+{
+  "os": "Fedora Linux 45 (Budgie) / 7.3.8-300.fc45.x86_64 (x86_64)",
+  "uname": "Linux fedora 7.3.8-300.fc45.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Dec  6 18:01:07 UTC 2026 x86_64 ",
+  "selinux": "Enforcing",
+  "container_runtime": "podman",
+  "container_runtime_version": "podman version 6.2.1",
+  "compose_tool": "podman-compose",
+  "compose_version": "podman-compose version 1.6.0",
+  "mosquitto_image": "eclipse-mosquitto:2.0.20",
+  "python": "3.15.2",
+  "paho_mqtt": "2.2.0"
+}
