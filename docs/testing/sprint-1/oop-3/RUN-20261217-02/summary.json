@@ -1,0 +1,23 @@
+{
+  "run": "RUN-20261217-02",
+  "task": "OOP-15 / OOP-3",
+  "sha": "3ad5d030888e6b7faaeb7962e672d8e649e43f598e52fec3cc10f8368948fb32",
+  "retest_of": "RUN-20261217-01",
+  "total": 10,
+  "status": {
+    "PASSED": 10,
+    "FAILED": 0,
+    "BLOCKED": 0,
+    "SKIPPED": 0,
+    "NOT_RUN": 0
+  },
+  "pass_rate": 100.0,
+  "conclusion_rate": 100.0,
+  "methods": {
+    "total": 20,
+    "passed": 20
+  },
+  "ci": ".github/workflows/oop03-verification.yml (ubuntu-latest); lượt này chạy LOCAL",
+  "review": "PENDING",
+  "completion_status": "COMPLETED_CURRENT_SCOPE"
+}
