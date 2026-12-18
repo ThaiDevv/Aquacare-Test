@@ -1,0 +1,36 @@
+{
+  "task_qa": "OOP-17",
+  "task_feature": "OOP-1",
+  "run": "RUN-20261217-01",
+  "branch": "sprint-1",
+  "sha": "287d14f9d94ae6042ce52c6d410905dc272fbeac3783766421b621e86c6071e9",
+  "environment": "LOCAL",
+  "tester": "Trần Duy Tân",
+  "started_at": "2026-12-17T17:41:03.417163+07:00",
+  "finished_at": "2026-12-17T17:43:07.861035+07:00",
+  "total": 14,
+  "status": {
+    "PASSED": 14,
+    "FAILED": 0,
+    "BLOCKED": 0,
+    "SKIPPED": 0,
+    "NOT_RUN": 0
+  },
+  "pass_rate": 100.0,
+  "conclusion_rate": 100.0,
+  "unittest": {
+    "tests_run": 14,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "was_successful": true
+  },
+  "out_of_scope_not_failed": [
+    "ACL Mosquitto theo địa chỉ MAC thiết bị (OOP-6 / OOP-16)",
+    "Plugin xác thực chữ ký JWT trên Kong (Sprint 2 cùng svc-identity)",
+    "MediaMTX streaming gateway (Sprint 4)",
+    "Tích hợp thực tế với 7 microservice sản phẩm"
+  ],
+  "review": "",
+  "completion_status": "COMPLETED_CURRENT_SCOPE"
+}

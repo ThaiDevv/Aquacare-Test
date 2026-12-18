@@ -1,0 +1,15 @@
+{
+  "os": "Windows 11 (10.0.26300, AMD64)",
+  "selinux": "N/A (Windows)",
+  "docker_client_version": "28.3.0",
+  "docker_server_version": "28.3.0",
+  "compose_version": "Docker Compose version v2.38.1-desktop.1",
+  "openssl": "OpenSSL 4.1.0 23 Oct 2026 (Library: OpenSSL 4.1.0 23 Oct 2026)",
+  "python": "3.12.6",
+  "pyyaml": "6.0.3",
+  "images": {
+    "kong": "kong:3.8",
+    "rabbitmq": "rabbitmq:3.13-management-alpine",
+    "mosquitto": "aquacare-mosquitto:2.0 (FROM eclipse-mosquitto:2.0)"
+  }
+}

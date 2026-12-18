@@ -1,0 +1,64 @@
+{
+  "repository": "ngnsusinn/aquacare-oosd",
+  "branch": "sprint-1",
+  "pr_origin": "#4 (OOP-1, merged into sprint-1)",
+  "commit_sha": "287d14f9d94ae6042ce52c6d410905dc272fbeac3783766421b621e86c6071e9",
+  "files": {
+    "docker-compose.yml": {
+      "sha256": "64b8cdba5ef4fcd21cba7946d805d3f2ac7031f2c2e740c5a15e3af755a3bff6",
+      "bytes": 54
+    },
+    ".env.example": {
+      "sha256": "129f638da96f800a425eca8431c8f0d2fe343e05bf98e7417a9976cb5db7371f",
+      "bytes": 1443
+    },
+    ".gitignore": {
+      "sha256": "42c91bee2fa3372be7fb614c071f171750d04cec8518297a08ad92392e542f07",
+      "bytes": 410
+    },
+    "infra/docker-compose.yml": {
+      "sha256": "236b42a6f7f6db10b34737d37691f380b400bb035cd1788a9a3bb09969672623",
+      "bytes": 3713
+    },
+    "infra/kong/kong.yml": {
+      "sha256": "b1456222db248e6a78930210c792043b9e20c3e02f563b083f2247877b820456",
+      "bytes": 5039
+    },
+    "infra/rabbitmq/rabbitmq.conf": {
+      "sha256": "afb733b380adfafd858afc0343155ecd626e4e05852204ddecb669e414c7d557",
+      "bytes": 365
+    },
+    "infra/rabbitmq/docker-entrypoint.sh": {
+      "sha256": "2fe1bf6417cb93e2d932d4b32aa1b5806ba6b51cdf78ae0cdbe6c901b44ca56f",
+      "bytes": 1950
+    },
+    "infra/rabbitmq/definitions.json": {
+      "sha256": "0b7c410265715351c0450e4609ebbde53e67dc470be23d7633d660a86bc2c826",
+      "bytes": 235
+    },
+    "infra/mosquitto/Dockerfile": {
+      "sha256": "ef09295312ea37e86a82916a2b49ec325dfb3a2c69fb3e0c9656641e468b6751",
+      "bytes": 356
+    },
+    "infra/mosquitto/mosquitto.conf": {
+      "sha256": "05010f23edd87464c2c0e856fff9b5237a55d68597f61b54b0ae52e94b8cf7f0",
+      "bytes": 709
+    },
+    "infra/mosquitto/docker-entrypoint.sh": {
+      "sha256": "527809a6e032587736491517bc1d202c4adc38e635fc3fcb7ab7cef723afb86d",
+      "bytes": 5745
+    },
+    "infra/mosquitto/healthcheck.sh": {
+      "sha256": "224778a75c2bfe47b69cd2e8d4e4284cf7e9c855e13bd80aa183724066c22be1",
+      "bytes": 2646
+    },
+    "contracts/openapi.yaml": {
+      "sha256": "6bb1ea1132b918b9a8eb4eb135702da40444d6a0494423cc2a21b6c32d976f09",
+      "bytes": 25653
+    },
+    "contracts/asyncapi.yaml": {
+      "sha256": "8961160a1faa7cd6cc699d6f87cc500d9c3ae44668f492f80203429f503d6f98",
+      "bytes": 19982
+    }
+  }
+}
