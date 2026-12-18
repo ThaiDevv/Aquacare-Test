@@ -1,0 +1,517 @@
+=== thiếu .env (exit=1) ===
+error while interpolating services.event-bus.environment.RABBITMQ_DEFAULT_USER: required variable RABBITMQ_DEFAULT_USER is missing a value: Missing RABBITMQ_DEFAULT_USER in .env (copy from .env.example)
+
+=== docker compose --profile local-db up -d --build (exit=0) ===
+#1 [internal] load local bake definitions
+#1 reading from stdin 3.51kB done
+#1 DONE 0.0s
+
+#2 [svc-identity internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.47kB done
+#2 DONE 0.0s
+
+#3 [mqtt-broker internal] load build definition from Dockerfile
+#3 transferring dockerfile: 405B done
+#3 DONE 0.0s
+
+#4 [svc-notification internal] load build definition from Dockerfile
+#4 transferring dockerfile: 1.49kB done
+#4 DONE 0.0s
+
+#5 [svc-iot-device internal] load build definition from Dockerfile
+#5 transferring dockerfile: 1.48kB done
+#5 DONE 0.1s
+
+#6 [svc-pond-config internal] load build definition from Dockerfile
+#6 transferring dockerfile: 1.48kB done
+#6 DONE 0.1s
+
+#7 [svc-commerce-ops internal] load build definition from Dockerfile
+#7 transferring dockerfile: 1.49kB done
+#7 DONE 0.1s
+
+#8 [auth] docker/dockerfile:pull token for registry-1.docker.io
+#8 DONE 0.0s
+
+#9 [auth] library/eclipse-mosquitto:pull token for registry-1.docker.io
+#9 DONE 0.0s
+
+#10 [svc-commerce-ops] resolve image config for docker-image://docker.io/docker/dockerfile:1
+#10 ...
+
+#11 [mqtt-broker internal] load metadata for docker.io/library/eclipse-mosquitto:2.0
+#11 DONE 1.5s
+
+#12 [mqtt-broker internal] load .dockerignore
+#12 transferring context: 2B done
+#12 DONE 0.0s
+
+#10 [svc-iot-device] resolve image config for docker-image://docker.io/docker/dockerfile:1
+#10 DONE 1.6s
+
+#13 [svc-commerce-ops] docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#13 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#13 CACHED
+
+#14 [mqtt-broker 1/6] FROM docker.io/library/eclipse-mosquitto:2.0@sha256:6a332cc7a8dbe011cbc076180cbb76b37c6f0f55809682ea08e7980ef0112ad9
+#14 resolve docker.io/library/eclipse-mosquitto:2.0@sha256:6a332cc7a8dbe011cbc076180cbb76b37c6f0f55809682ea08e7980ef0112ad9 0.0s done
+#14 DONE 0.0s
+
+#15 [mqtt-broker internal] load build context
+#15 transferring context: 9.24kB 0.0s done
+#15 DONE 0.0s
+
+#16 [mqtt-broker 4/6] COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+#16 CACHED
+
+#17 [mqtt-broker 5/6] COPY healthcheck.sh /usr/local/bin/healthcheck.sh
+#17 CACHED
+
+#18 [mqtt-broker 2/6] RUN apk add --no-cache openssl
+#18 CACHED
+
+#19 [mqtt-broker 3/6] COPY mosquitto.conf /mosquitto/config/mosquitto.conf
+#19 CACHED
+
+#20 [mqtt-broker 6/6] RUN chmod +x /usr/local/bin/docker-entrypoint.sh /usr/local/bin/healthcheck.sh
+#20 CACHED
+
+#21 [svc-iot-device internal] load metadata for docker.io/library/maven:3.9.9-eclipse-temurin-21-alpine
+#21 ...
+
+#22 [auth] library/eclipse-temurin:pull token for registry-1.docker.io
+#22 DONE 0.0s
+
+#23 [auth] library/maven:pull token for registry-1.docker.io
+#23 DONE 0.0s
+
+#24 [mqtt-broker] exporting to image
+#24 exporting layers done
+#24 exporting manifest sha256:e4b10480ddf4c627dd63a9e2dc6765c1e389ce49925d4cbf781dbb49de288841 done
+#24 exporting config sha256:0ffc1d72c932aedab1d833d215cf93881aa0e770f4447112db1753bf55d87733 done
+#24 exporting attestation manifest sha256:5724f2ad6de20ba9b0300e9747c9e07d69849404d73c827df452b757cd7a8b22 0.1s done
+#24 exporting manifest list sha256:e9422c15ab1f503c55f8f45d51c4cb0e41e2384955552e0110a4425bb8945bd4 0.0s done
+#24 naming to docker.io/library/aquacare-mosquitto:2.0 done
+#24 unpacking to docker.io/library/aquacare-mosquitto:2.0 0.0s done
+#24 DONE 0.2s
+
+#21 [svc-notification internal] load metadata for docker.io/library/maven:3.9.9-eclipse-temurin-21-alpine
+#21 ...
+
+#25 [mqtt-broker] resolving provenance for metadata file
+#25 DONE 0.0s
+
+#26 [svc-notification internal] load metadata for docker.io/library/eclipse-temurin:21-jre-alpine
+#26 DONE 1.2s
+
+#21 [svc-identity internal] load metadata for docker.io/library/maven:3.9.9-eclipse-temurin-21-alpine
+#21 DONE 1.2s
+
+#27 [svc-iot-device internal] load .dockerignore
+#27 transferring context: 166B 0.0s done
+#27 DONE 0.0s
+
+#28 [svc-iot-device internal] load build context
+#28 DONE 0.0s
+
+#29 [svc-identity internal] load build context
+#29 DONE 0.0s
+
+#30 [svc-pond-config internal] load build context
+#30 DONE 0.0s
+
+#31 [svc-commerce-ops runtime 1/5] FROM docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
+#31 resolve docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
+#31 resolve docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70 0.0s done
+#31 DONE 0.1s
+
+#32 [svc-notification builder  1/14] FROM docker.io/library/maven:3.9.9-eclipse-temurin-21-alpine@sha256:5a8b906c4faa11d33f6c74758f67db8eac25441e14b0729f6d50ff78992be58a
+#32 resolve docker.io/library/maven:3.9.9-eclipse-temurin-21-alpine@sha256:5a8b906c4faa11d33f6c74758f67db8eac25441e14b0729f6d50ff78992be58a 0.0s done
+#32 DONE 0.1s
+
+#29 [svc-identity internal] load build context
+#29 transferring context: 3.47kB 0.0s done
+#29 DONE 0.0s
+
+#28 [svc-iot-device internal] load build context
+#28 transferring context: 8.01kB 0.0s done
+#28 DONE 0.0s
+
+#30 [svc-pond-config internal] load build context
+#30 transferring context: 5.47kB 0.0s done
+#30 DONE 0.1s
+
+#33 [svc-notification internal] load build context
+#33 transferring context: 3.59kB 0.0s done
+#33 DONE 0.1s
+
+#34 [svc-commerce-ops internal] load build context
+#34 transferring context: 5.58kB 0.0s done
+#34 DONE 0.1s
+
+#35 [svc-identity builder 14/14] RUN --mount=type=cache,target=/root/.m2   mvn -B -q -pl svc-identity -am package   && cp svc-identity/target/svc-identity.jar /workspace/app.jar
+#35 CACHED
+
+#36 [svc-identity runtime 3/5] WORKDIR /app
+#36 CACHED
+
+#37 [svc-identity builder  9/14] COPY svc-iot-device/pom.xml ./svc-iot-device/pom.xml
+#37 CACHED
+
+#38 [svc-identity builder 13/14] COPY svc-identity/src ./svc-identity/src
+#38 CACHED
+
+#39 [svc-identity builder  2/14] WORKDIR /workspace
+#39 CACHED
+
+#40 [svc-identity builder  7/14] COPY svc-identity/pom.xml ./svc-identity/pom.xml
+#40 CACHED
+
+#41 [svc-identity builder  3/14] COPY .mvn ./.mvn
+#41 CACHED
+
+#42 [svc-identity builder  8/14] COPY svc-pond-config/pom.xml ./svc-pond-config/pom.xml
+#42 CACHED
+
+#43 [svc-identity builder  4/14] COPY pom.xml ./
+#43 CACHED
+
+#44 [svc-identity builder  6/14] COPY svc-common/pom.xml ./svc-common/pom.xml
+#44 CACHED
+
+#45 [svc-identity runtime 4/5] COPY --from=builder /workspace/app.jar /app/app.jar
+#45 CACHED
+
+#46 [svc-identity builder 10/14] COPY svc-commerce-ops/pom.xml ./svc-commerce-ops/pom.xml
+#46 CACHED
+
+#47 [svc-identity builder  5/14] COPY checkstyle/google_checks.xml ./checkstyle/google_checks.xml
+#47 CACHED
+
+#48 [svc-identity builder 11/14] COPY svc-notification/pom.xml ./svc-notification/pom.xml
+#48 CACHED
+
+#49 [svc-identity builder 12/14] COPY svc-common/src ./svc-common/src
+#49 CACHED
+
+#50 [svc-identity runtime 2/5] RUN apk add --no-cache curl   && addgroup -S -g 10001 aquacare   && adduser -S -u 10001 -G aquacare aquacare
+#50 CACHED
+
+#51 [svc-identity runtime 5/5] RUN chmod 0444 /app/app.jar
+#51 CACHED
+
+#52 [svc-pond-config builder 11/14] COPY svc-notification/pom.xml ./svc-notification/pom.xml
+#52 CACHED
+
+#53 [svc-pond-config builder  4/14] COPY pom.xml ./
+#53 CACHED
+
+#54 [svc-pond-config builder  8/14] COPY svc-pond-config/pom.xml ./svc-pond-config/pom.xml
+#54 CACHED
+
+#55 [svc-pond-config builder 13/14] COPY svc-pond-config/src ./svc-pond-config/src
+#55 CACHED
+
+#56 [svc-pond-config builder 10/14] COPY svc-commerce-ops/pom.xml ./svc-commerce-ops/pom.xml
+#56 CACHED
+
+#57 [svc-pond-config runtime 4/5] COPY --from=builder /workspace/app.jar /app/app.jar
+#57 CACHED
+
+#58 [svc-pond-config builder  7/14] COPY svc-identity/pom.xml ./svc-identity/pom.xml
+#58 CACHED
+
+#59 [svc-pond-config builder 14/14] RUN --mount=type=cache,target=/root/.m2   mvn -B -q -pl svc-pond-config -am package   && cp svc-pond-config/target/svc-pond-config.jar /workspace/app.jar
+#59 CACHED
+
+#60 [svc-pond-config builder 12/14] COPY svc-common/src ./svc-common/src
+#60 CACHED
+
+#61 [svc-pond-config builder  5/14] COPY checkstyle/google_checks.xml ./checkstyle/google_checks.xml
+#61 CACHED
+
+#62 [svc-pond-config builder  9/14] COPY svc-iot-device/pom.xml ./svc-iot-device/pom.xml
+#62 CACHED
+
+#63 [svc-pond-config builder  3/14] COPY .mvn ./.mvn
+#63 CACHED
+
+#64 [svc-pond-config builder  6/14] COPY svc-common/pom.xml ./svc-common/pom.xml
+#64 CACHED
+
+#65 [svc-commerce-ops builder 13/14] COPY svc-commerce-ops/src ./svc-commerce-ops/src
+#65 CACHED
+
+#66 [svc-commerce-ops builder 14/14] RUN --mount=type=cache,target=/root/.m2   mvn -B -q -pl svc-commerce-ops -am package   && cp svc-commerce-ops/target/svc-commerce-ops.jar /workspace/app.jar
+#66 CACHED
+
+#67 [svc-commerce-ops builder  8/14] COPY svc-pond-config/pom.xml ./svc-pond-config/pom.xml
+#67 CACHED
+
+#68 [svc-commerce-ops builder  6/14] COPY svc-common/pom.xml ./svc-common/pom.xml
+#68 CACHED
+
+#69 [svc-commerce-ops runtime 4/5] COPY --from=builder /workspace/app.jar /app/app.jar
+#69 CACHED
+
+#70 [svc-commerce-ops builder  5/14] COPY checkstyle/google_checks.xml ./checkstyle/google_checks.xml
+#70 CACHED
+
+#71 [svc-commerce-ops builder 11/14] COPY svc-notification/pom.xml ./svc-notification/pom.xml
+#71 CACHED
+
+#72 [svc-commerce-ops builder  3/14] COPY .mvn ./.mvn
+#72 CACHED
+
+#73 [svc-commerce-ops builder 10/14] COPY svc-commerce-ops/pom.xml ./svc-commerce-ops/pom.xml
+#73 CACHED
+
+#74 [svc-commerce-ops builder 12/14] COPY svc-common/src ./svc-common/src
+#74 CACHED
+
+#75 [svc-commerce-ops builder  4/14] COPY pom.xml ./
+#75 CACHED
+
+#76 [svc-commerce-ops builder  9/14] COPY svc-iot-device/pom.xml ./svc-iot-device/pom.xml
+#76 CACHED
+
+#77 [svc-commerce-ops builder  7/14] COPY svc-identity/pom.xml ./svc-identity/pom.xml
+#77 CACHED
+
+#78 [svc-pond-config runtime 5/5] RUN chmod 0444 /app/app.jar
+#78 CACHED
+
+#79 [svc-notification builder  3/14] COPY .mvn ./.mvn
+#79 CACHED
+
+#80 [svc-notification builder 12/14] COPY svc-common/src ./svc-common/src
+#80 CACHED
+
+#81 [svc-notification builder  7/14] COPY svc-identity/pom.xml ./svc-identity/pom.xml
+#81 CACHED
+
+#82 [svc-notification builder  9/14] COPY svc-iot-device/pom.xml ./svc-iot-device/pom.xml
+#82 CACHED
+
+#83 [svc-notification builder  6/14] COPY svc-common/pom.xml ./svc-common/pom.xml
+#83 CACHED
+
+#84 [svc-notification builder  5/14] COPY checkstyle/google_checks.xml ./checkstyle/google_checks.xml
+#84 CACHED
+
+#85 [svc-notification builder 14/14] RUN --mount=type=cache,target=/root/.m2   mvn -B -q -pl svc-notification -am package   && cp svc-notification/target/svc-notification.jar /workspace/app.jar
+#85 CACHED
+
+#86 [svc-notification builder 11/14] COPY svc-notification/pom.xml ./svc-notification/pom.xml
+#86 CACHED
+
+#87 [svc-notification runtime 4/5] COPY --from=builder /workspace/app.jar /app/app.jar
+#87 CACHED
+
+#88 [svc-notification builder  8/14] COPY svc-pond-config/pom.xml ./svc-pond-config/pom.xml
+#88 CACHED
+
+#89 [svc-notification builder  4/14] COPY pom.xml ./
+#89 CACHED
+
+#90 [svc-notification builder 10/14] COPY svc-commerce-ops/pom.xml ./svc-commerce-ops/pom.xml
+#90 CACHED
+
+#91 [svc-notification builder 13/14] COPY svc-notification/src ./svc-notification/src
+#91 CACHED
+
+#92 [svc-notification runtime 5/5] RUN chmod 0444 /app/app.jar
+#92 CACHED
+
+#93 [svc-commerce-ops runtime 5/5] RUN chmod 0444 /app/app.jar
+#93 CACHED
+
+#94 [svc-iot-device runtime 4/5] COPY --from=builder /workspace/app.jar /app/app.jar
+#94 CACHED
+
+#36 [svc-iot-device runtime 3/5] WORKDIR /app
+#36 CACHED
+
+#95 [svc-iot-device builder  4/14] COPY pom.xml ./
+#95 CACHED
+
+#96 [svc-iot-device builder 12/14] COPY svc-common/src ./svc-common/src
+#96 CACHED
+
+#97 [svc-iot-device builder  6/14] COPY svc-common/pom.xml ./svc-common/pom.xml
+#97 CACHED
+
+#98 [svc-iot-device builder 14/14] RUN --mount=type=cache,target=/root/.m2   mvn -B -q -pl svc-iot-device -am package   && cp svc-iot-device/target/svc-iot-device.jar /workspace/app.jar
+#98 CACHED
+
+#99 [svc-iot-device builder  5/14] COPY checkstyle/google_checks.xml ./checkstyle/google_checks.xml
+#99 CACHED
+
+#100 [svc-iot-device builder 13/14] COPY svc-iot-device/src ./svc-iot-device/src
+#100 CACHED
+
+#39 [svc-iot-device builder  2/14] WORKDIR /workspace
+#39 CACHED
+
+#101 [svc-iot-device builder  9/14] COPY svc-iot-device/pom.xml ./svc-iot-device/pom.xml
+#101 CACHED
+
+#102 [svc-iot-device builder 11/14] COPY svc-notification/pom.xml ./svc-notification/pom.xml
+#102 CACHED
+
+#103 [svc-iot-device builder  8/14] COPY svc-pond-config/pom.xml ./svc-pond-config/pom.xml
+#103 CACHED
+
+#104 [svc-iot-device builder  7/14] COPY svc-identity/pom.xml ./svc-identity/pom.xml
+#104 CACHED
+
+#50 [svc-iot-device runtime 2/5] RUN apk add --no-cache curl   && addgroup -S -g 10001 aquacare   && adduser -S -u 10001 -G aquacare aquacare
+#50 CACHED
+
+#105 [svc-iot-device builder  3/14] COPY .mvn ./.mvn
+#105 CACHED
+
+#106 [svc-iot-device builder 10/14] COPY svc-commerce-ops/pom.xml ./svc-commerce-ops/pom.xml
+#106 CACHED
+
+#107 [svc-iot-device runtime 5/5] RUN chmod 0444 /app/app.jar
+#107 CACHED
+
+#108 [svc-iot-device] exporting to image
+#108 exporting layers done
+#108 exporting manifest sha256:f7b63530fb42ac421cf625db4021588d790987b3c4a2c11039840035d83b6a3a done
+#108 exporting config sha256:01fe209a02f720aa6063ba54d8e97dfa79fc37a231bc02b8c6311459b44b2e0c 0.0s done
+#108 exporting attestation manifest sha256:11fae73b0e34911401f9df4b5f757789686d29feafdaee441bf0dc04f22dbbf5
+#108 exporting attestation manifest sha256:11fae73b0e34911401f9df4b5f757789686d29feafdaee441bf0dc04f22dbbf5 0.2s done
+#108 exporting manifest list sha256:8beebb8dcafd546079e8185f3eb31e645d5a299512cb90111e5deda2b82acccd
+#108 ...
+
+#109 [svc-pond-config] exporting to image
+#109 exporting layers done
+#109 exporting manifest sha256:946e5a991c2937a86a3b4d9dea7a7a29ba063ad61e706378acc25864a79adfd7 0.0s done
+#109 exporting config sha256:5da5d79909fabbcd1c7c35bc9601b0140ba337a4bdffe2d8a196f121eefa1575 done
+#109 exporting attestation manifest sha256:eda3645ca98a2d4f93a3bd412655a3e59833beeb85a790c15ded4dd62276382c 0.2s done
+#109 exporting manifest list sha256:9b0da91c2de1109590849354f119b2375f95284898bf84c60c3e4138a43bbccb 0.1s done
+#109 naming to docker.io/library/aquacare-svc-pond-config:0.1.0 0.0s done
+#109 unpacking to docker.io/library/aquacare-svc-pond-config:0.1.0 0.0s done
+#109 DONE 0.5s
+
+#108 [svc-iot-device] exporting to image
+#108 exporting manifest list sha256:8beebb8dcafd546079e8185f3eb31e645d5a299512cb90111e5deda2b82acccd 0.1s done
+#108 naming to docker.io/library/aquacare-svc-iot-device:0.1.0 0.0s done
+#108 unpacking to docker.io/library/aquacare-svc-iot-device:0.1.0 0.0s done
+#108 DONE 0.5s
+
+#110 [svc-identity] exporting to image
+#110 exporting layers done
+#110 exporting manifest sha256:00f6c61829d3a3c0d72dec75632e7d9a7b535b5afaba947b898706eae09c43b0 0.0s done
+#110 exporting config sha256:e02ab0964d8c54b978dddc78a020e7579249247caf5ca46a29e6f1321ead0547 done
+#110 exporting attestation manifest sha256:a4b1ad1b52d4b695f5799b5c7478e1247911f3beb2a84ebf06c60d8595318793 0.2s done
+#110 exporting manifest list sha256:a6cf8288f3dd8fe2f787344a79fadd84bf91db7f009b621b3ea14f39fae01b1d 0.1s done
+#110 naming to docker.io/library/aquacare-svc-identity:0.1.0 0.0s done
+#110 unpacking to docker.io/library/aquacare-svc-identity:0.1.0 0.0s done
+#110 DONE 0.5s
+
+#111 [svc-commerce-ops] exporting to image
+#111 exporting layers done
+#111 exporting manifest sha256:bcaa1209c5db608e9d5c172243c0ad496d2f19c1a54f4e7a029fb9942593257d done
+#111 exporting config sha256:6f58c33086837d6d273452800e4272e65e044b0a04a02b4de2c27b621ebe90e9 0.0s done
+#111 exporting attestation manifest sha256:ac0a51958ca0618bc0ccb80fce2fda6e5bd261cf8a2a094029b3ed7840004a2a 0.2s done
+#111 exporting manifest list sha256:950b4b5ef5120d8433a8a5c0133b31879068e193a5d1ee5958d67aa393b5bab8 0.1s done
+#111 naming to docker.io/library/aquacare-svc-commerce-ops:0.1.0 0.0s done
+#111 unpacking to docker.io/library/aquacare-svc-commerce-ops:0.1.0 0.0s done
+#111 DONE 0.5s
+
+#112 [svc-notification] exporting to image
+#112 exporting layers done
+#112 exporting manifest sha256:2fc9f10df185fafe1756bdbdcba80913fb6a2dd2bd6c06cec14b04a8df3c78f7 done
+#112 exporting config sha256:5fa76d0d82dd121e6b2802054641058d864bbefe7c51eaf41966fe913af2b24f 0.0s done
+#112 exporting attestation manifest sha256:e190887f4a7b2b70b259b49b660254bbcf19bf9eefb8d47a245920c9b4c31b3b 0.2s done
+#112 exporting manifest list sha256:bc8b1abe94a912d5744b25710e53a5d010429fc7423a40c6296ac932a6df2881 0.1s done
+#112 naming to docker.io/library/aquacare-svc-notification:0.1.0 0.0s done
+#112 unpacking to docker.io/library/aquacare-svc-notification:0.1.0 0.0s done
+#112 DONE 0.5s
+
+#113 [svc-pond-config] resolving provenance for metadata file
+#113 DONE 0.1s
+
+#114 [svc-commerce-ops] resolving provenance for metadata file
+#114 DONE 0.2s
+
+#115 [svc-notification] resolving provenance for metadata file
+#115 DONE 0.1s
+
+#116 [svc-identity] resolving provenance for metadata file
+#116 DONE 0.2s
+
+#117 [svc-iot-device] resolving provenance for metadata file
+#117 DONE 0.0s
+
+ Image aquacare-svc-identity:0.1.0 Building 
+ Image aquacare-svc-iot-device:0.1.0 Building 
+ Image aquacare-svc-commerce-ops:0.1.0 Building 
+ Image aquacare-svc-notification:0.1.0 Building 
+ Image aquacare-svc-pond-config:0.1.0 Building 
+ Image aquacare-mosquitto:2.0 Building 
+ Image aquacare-svc-commerce-ops:0.1.0 Built 
+ Image aquacare-svc-identity:0.1.0 Built 
+ Image aquacare-svc-iot-device:0.1.0 Built 
+ Image aquacare-mosquitto:2.0 Built 
+ Image aquacare-svc-pond-config:0.1.0 Built 
+ Image aquacare-svc-notification:0.1.0 Built 
+ Network aquacare-net Creating 
+ Network aquacare-net Created 
+ Volume aquacare_mosquitto-certs Creating 
+ Volume aquacare_mosquitto-certs Created 
+ Volume aquacare_postgres-data Creating 
+ Volume aquacare_postgres-data Created 
+ Volume aquacare_rabbitmq-data Creating 
+ Volume aquacare_rabbitmq-data Created 
+ Volume aquacare_mosquitto-data Creating 
+ Volume aquacare_mosquitto-data Created 
+ Container aquacare-api-gateway Creating 
+ Container aquacare-event-bus Creating 
+ Container aquacare-mqtt-broker Creating 
+ Container aquacare-postgres Creating 
+ Container aquacare-api-gateway Created 
+ Container aquacare-event-bus Created 
+ Container aquacare-postgres Created 
+ Container aquacare-svc-pond-config Creating 
+ Container aquacare-svc-iot-device Creating 
+ Container aquacare-svc-identity Creating 
+ Container aquacare-svc-commerce-ops Creating 
+ Container aquacare-svc-notification Creating 
+ Container aquacare-svc-identity Created 
+ Container aquacare-svc-notification Created 
+ Container aquacare-mqtt-broker Created 
+ Container aquacare-svc-commerce-ops Created 
+ Container aquacare-svc-pond-config Created 
+ Container aquacare-svc-iot-device Created 
+ Container aquacare-event-bus Starting 
+ Container aquacare-mqtt-broker Starting 
+ Container aquacare-api-gateway Starting 
+ Container aquacare-postgres Starting 
+ Container aquacare-postgres Started 
+ Container aquacare-postgres Waiting 
+ Container aquacare-postgres Waiting 
+ Container aquacare-postgres Waiting 
+ Container aquacare-postgres Waiting 
+ Container aquacare-postgres Waiting 
+ Container aquacare-mqtt-broker Started 
+ Container aquacare-api-gateway Started 
+ Container aquacare-event-bus Started 
+ Container aquacare-postgres Healthy 
+ Container aquacare-postgres Healthy 
+ Container aquacare-svc-notification Starting 
+ Container aquacare-svc-pond-config Starting 
+ Container aquacare-postgres Healthy 
+ Container aquacare-svc-identity Starting 
+ Container aquacare-postgres Healthy 
+ Container aquacare-svc-iot-device Starting 
+ Container aquacare-postgres Healthy 
+ Container aquacare-svc-commerce-ops Starting 
+ Container aquacare-svc-iot-device Started 
+ Container aquacare-svc-pond-config Started 
+ Container aquacare-svc-identity Started 
+ Container aquacare-svc-notification Started 
+ Container aquacare-svc-commerce-ops Started 

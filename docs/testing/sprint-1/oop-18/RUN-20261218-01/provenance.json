@@ -1,0 +1,182 @@
+{
+  "repository": "ngnsusinn/aquacare-oosd",
+  "branch": "sprint-1",
+  "pr_origin": "#15 (OOP-4, merged into sprint-1)",
+  "commit_sha": "9a9bc347982384e206ab3200fc2aa97513c567d02a24add2079ca4ea2bbe714b",
+  "files": {
+    "docker-compose.yml": {
+      "sha256": "e65ac8328b1c9203ba161238ef95502a0e9457e82a58b788db2557915a0db073",
+      "lf_normalized_sha256": "ef58c1c7b453c07bf10ffe84e73686f8cbf7eb664e3a00208cc29586554914f6",
+      "bytes": 96,
+      "line_endings": "CRLF"
+    },
+    ".env.example": {
+      "sha256": "1c63da4b3e78cfdad86e23717de999702e55ab1256b9ad99ce4022257c551228",
+      "lf_normalized_sha256": "dd85488d9a9f2e250a51f06abb15981c0e8b200082c330da0a8f2e29e354175c",
+      "bytes": 3427,
+      "line_endings": "CRLF"
+    },
+    ".gitignore": {
+      "sha256": "30305c54c65aa3a7353348d5fadc20d47aa6a307af36a201bb6296af9809afba",
+      "lf_normalized_sha256": "42c91bee2fa3372be7fb614c071f171750d04cec8518297a08ad92392e542f07",
+      "bytes": 445,
+      "line_endings": "CRLF"
+    },
+    "services/pom.xml": {
+      "sha256": "37542c0f449aac85de054921065a8f903ba40caea5eb8c97237708dc1bc53d90",
+      "lf_normalized_sha256": "2e94aa8e44f237ccde9b402892221310bda0c4b5f102463ad9deada52d2842c8",
+      "bytes": 3380,
+      "line_endings": "CRLF"
+    },
+    "services/docker-compose.java.yml": {
+      "sha256": "c99025a62905ab76bb4600b3d6f534a6f98e8ac5fba6eb2bddecd6a49208391e",
+      "lf_normalized_sha256": "0c4f5465af2756b47ade672d63664051dc0ac5b5c53deff94214ba392f7f1c85",
+      "bytes": 6137,
+      "line_endings": "CRLF"
+    },
+    "services/checkstyle/google_checks.xml": {
+      "sha256": "f34b2f3e5092a588b3251aa21841faa83433f4842f72837e5081cb0daef43051",
+      "lf_normalized_sha256": "d86bcd0cf3d06567048cc1e9903aa45856d8dcb31a185d3f2a9e5cdbf432ba44",
+      "bytes": 2624,
+      "line_endings": "CRLF"
+    },
+    "services/svc-common/pom.xml": {
+      "sha256": "85d6232fde535ee5d3f9b0a9dbf8e4dc252e657481b232292d3ad4e6a62570db",
+      "lf_normalized_sha256": "448f2f7fdaecb0b7dce12989a98f39f20b9479c4ddb1c2ac13930497cb243d90",
+      "bytes": 1648,
+      "line_endings": "CRLF"
+    },
+    "services/svc-common/src/main/resources/application-common.yml": {
+      "sha256": "defefdbdfeb141ee7e73c0449deb299966076f1f6667a0458d4186400e75130d",
+      "lf_normalized_sha256": "ed7cc60ee7a72cc2106a535443ff0065519dfb2b9927909bf4f1bb5d9bdebc4d",
+      "bytes": 1466,
+      "line_endings": "CRLF"
+    },
+    "services/svc-common/src/main/java/com/aquacare/common/web/CorrelationIdFilter.java": {
+      "sha256": "2ed7db5b5859784052dd39ceb4ce865d6ac64564c1db885d51db9bb0ff6554f5",
+      "lf_normalized_sha256": "6db7594e4395048fdf3fbd65053668c06062c019b3fd0d4d6e2f167c36410aa6",
+      "bytes": 3723,
+      "line_endings": "CRLF"
+    },
+    "services/svc-common/src/main/java/com/aquacare/common/web/CorrelationIdContext.java": {
+      "sha256": "c49d4b7ba630eb81302ad5fd945ec83a153af28cada968e47876778193371237",
+      "lf_normalized_sha256": "194a070d5372abb04296b2c01648092fcaff36a2223ac298fab7f88eea72b801",
+      "bytes": 604,
+      "line_endings": "CRLF"
+    },
+    "services/svc-common/src/main/java/com/aquacare/common/health/DatabaseReadinessHealthIndicator.java": {
+      "sha256": "a0f1603d27382fc866983f381c4237b79d03b2f5c199bfaaa148be21a579295f",
+      "lf_normalized_sha256": "b7ff53f5a41d0c98979bae35bfd968b97396b8f3d038217ece48ed8c2d6206b6",
+      "bytes": 2746,
+      "line_endings": "CRLF"
+    },
+    "services/svc-common/src/main/java/com/aquacare/common/config/FlywayEnvEnvironmentPostProcessor.java": {
+      "sha256": "1304aa0a018c646863102451fdac6a79d6702c6ce9572f19d07cb73ab5d0ff0b",
+      "lf_normalized_sha256": "795610a9495e0ee115ac12007d8a1c4abf3df128995c81dd02039a59c8d0b856",
+      "bytes": 2435,
+      "line_endings": "CRLF"
+    },
+    "services/svc-common/src/main/java/com/aquacare/common/config/AquaCareCommonAutoConfiguration.java": {
+      "sha256": "6ad81ecc50ea482cee27a6f86ff671e9f0985133a84572411a4bdd829fe6607b",
+      "lf_normalized_sha256": "2da44d98bf2faaf2078bc0ec997b48e9ab9c0c19f51685234ed234648c3b4175",
+      "bytes": 2512,
+      "line_endings": "CRLF"
+    },
+    "services/svc-identity/Dockerfile": {
+      "sha256": "7f52567bb19d5f243420537769f98f30ec188b44f65ed40b841308943c887b0c",
+      "lf_normalized_sha256": "f26b0776c8920078be7485e473fca1c64791e3f1599d1ad7741750e19ebf114b",
+      "bytes": 1427,
+      "line_endings": "CRLF"
+    },
+    "services/svc-identity/pom.xml": {
+      "sha256": "75438dba0bc8d705c021fc9b5f5d7caef169674800cb787d68315594272a398d",
+      "lf_normalized_sha256": "0dcbd6c18fcffa331460124bb20160d6bb0a7d386b8114e44d459c5cb6f0ebc6",
+      "bytes": 1101,
+      "line_endings": "CRLF"
+    },
+    "services/svc-identity/src/main/resources/application.yml": {
+      "sha256": "635ee0109b5cb7198b252da2fd348f69783b796c4ce3e2459642b9dbdc422e35",
+      "lf_normalized_sha256": "8fc52d303105e9cfea5185407d89b55a7abe5519949509250c0a84d798d35bad",
+      "bytes": 666,
+      "line_endings": "CRLF"
+    },
+    "services/svc-pond-config/Dockerfile": {
+      "sha256": "14b15ec10047fca13650c4f4083d6fb8f63376cc98ec76288d0c479d2b23b5b8",
+      "lf_normalized_sha256": "9032fe465e2fd44c431331946430fe07e3b329c1222818bddbf298329da219a8",
+      "bytes": 1445,
+      "line_endings": "CRLF"
+    },
+    "services/svc-pond-config/pom.xml": {
+      "sha256": "345a1c6f2e40340a908292bd8a98433b513d88bbaf344642c12e9d14388dd365",
+      "lf_normalized_sha256": "dd1c43b8a5f1456e83760018324fab548f5560778e25cc837f471f87602031db",
+      "bytes": 1133,
+      "line_endings": "CRLF"
+    },
+    "services/svc-pond-config/src/main/resources/application.yml": {
+      "sha256": "8a96b9e61d375764c2c7539368debad5e2f04a04e5f146976324c00b89bd34d0",
+      "lf_normalized_sha256": "75d740c0677a3e92e387b1643756a97f6f02424cac90d28806a3b047bcea7e77",
+      "bytes": 684,
+      "line_endings": "CRLF"
+    },
+    "services/svc-iot-device/Dockerfile": {
+      "sha256": "cc67ce7138e487757cf80e722125a25967168b8eda9d8602dc887c46d36260f4",
+      "lf_normalized_sha256": "78b6e6d0fe86eb817180ad4e5b18fde26274dde8ed2161db4f679f61cc3eaa26",
+      "bytes": 1439,
+      "line_endings": "CRLF"
+    },
+    "services/svc-iot-device/pom.xml": {
+      "sha256": "ba8095b687e8abb261c92f4e8d841615eadbf762de42b013ec4e0b2269d6682f",
+      "lf_normalized_sha256": "af50377672227dc2aa19d95b576f85ae88b3147d7ba72da6d20249b9706f9b2c",
+      "bytes": 1128,
+      "line_endings": "CRLF"
+    },
+    "services/svc-iot-device/src/main/resources/application.yml": {
+      "sha256": "de6df722674a5197e5cb8ca1acdccbbadebf53264a5066a5f982c0bdb9c41aa6",
+      "lf_normalized_sha256": "17132e8b2167fb0d0bd9f2d0ea7e31760a48703dc108a96fc586efcfe5508e80",
+      "bytes": 678,
+      "line_endings": "CRLF"
+    },
+    "services/svc-iot-device/src/main/resources/db/migration/V1__create_telemetry_logs.sql": {
+      "sha256": "b04d01b8a34bfe664796298b2ab9977b0b1e9e2c79e7ef63475a3156b25eb738",
+      "lf_normalized_sha256": "226ae59d55ad27153e1c08e95514d304c0f2cdb408bfd306bc4103d147a00281",
+      "bytes": 2523,
+      "line_endings": "CRLF"
+    },
+    "services/svc-commerce-ops/Dockerfile": {
+      "sha256": "1dd45fafdaa813737fb090f12ab72095b888400713ba2a44b150ff99d8ff3967",
+      "lf_normalized_sha256": "a423eb09ae7edb6119fe9ef9211ec7fe03957f26fb557d17f0db487513caf267",
+      "bytes": 1451,
+      "line_endings": "CRLF"
+    },
+    "services/svc-commerce-ops/pom.xml": {
+      "sha256": "8c82a9b9aac049dbaee36bac4dfa0d5e961e4554c1fe26c40a7321e92afa9155",
+      "lf_normalized_sha256": "0785b9678250d390ac7a63c552448c04001d2cac3dfd8a06bb3e9ce3eb6b0d62",
+      "bytes": 1139,
+      "line_endings": "CRLF"
+    },
+    "services/svc-commerce-ops/src/main/resources/application.yml": {
+      "sha256": "21c7c2d4f469904951301eadde8adc7fc81619b4f2f6ea652ebc90208f0acca7",
+      "lf_normalized_sha256": "8fc0fc2b6b2691d434cc2da2ba459c9c8b703f3905797a60f15eef1122dbdd42",
+      "bytes": 690,
+      "line_endings": "CRLF"
+    },
+    "services/svc-notification/Dockerfile": {
+      "sha256": "87859a32ff588c06464d638d4042943876816b9eebacbb201c958e00989db87b",
+      "lf_normalized_sha256": "d2917433d4ee98c6dc4b0ca614c1dcb22d81f7abb0f1b69e7513a270541ab276",
+      "bytes": 1451,
+      "line_endings": "CRLF"
+    },
+    "services/svc-notification/pom.xml": {
+      "sha256": "0b27245661f3b6d6945db13d92dc6658e3b8d6232aa70b79547cd249c830ed69",
+      "lf_normalized_sha256": "e3cda423f58ac3625159a3d5d1d38c510f4af4dc6d73741e5181e59da4c0db33",
+      "bytes": 1114,
+      "line_endings": "CRLF"
+    },
+    "services/svc-notification/src/main/resources/application.yml": {
+      "sha256": "24d33026948ab6e86e69089b28f0dd7632e8fbedb2eb43ca0906316a91362752",
+      "lf_normalized_sha256": "d22cca9d38d652960c473f2ccd8904adb54672b959ee11f86bfb3d8a87742b29",
+      "bytes": 690,
+      "line_endings": "CRLF"
+    }
+  }
+}

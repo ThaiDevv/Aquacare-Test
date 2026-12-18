@@ -1,0 +1,15 @@
+{
+  "checkstyle-negative.log": "343054b11b04113e7f2fac1f02b36007114745e8d82edb355c38468dd4a14f2e",
+  "compose-build.log": "f92a812f967ce8d8b1e8658f05ba22fdbadde7586e2df80cac495d6dfb31f1f2",
+  "containers.log": "42741d70808708c2eb4839fdaf00625d885cee66674910236477c4e74e97d038",
+  "environment.json": "d82650f97e4232897830a3857de2b0477befed96ad76f8e2bafbc3069e106184",
+  "inspect-snapshots.json": "a18fcaf9845acb16cb49886ab0bdb92c5eff313aeebfe5b6c1d7718a883bcdea",
+  "json-logs-sample.jsonl": "c647a81e403e38af5803f9de4889c8233c2535dc1e3bc435796deea9dd792c7d",
+  "junit-svc-common.log": "b9938f7752579425ec561ed0148f37c5fb6c767e28c6006075a3236e9e764507",
+  "maven-build.log": "4522b45fb0099de9fa1df8757b5afdcd349dd3c619e743c6c72a52136308e6b8",
+  "provenance.json": "ef3100ebd48c41854be5d550509f0a693c79f0c511bdb5ada3409652884f7381",
+  "results.json": "a627bea6c5f8defa412a0a2415ab39aa48f3e826c7df7538dc30c3a250e8fe07",
+  "summary.json": "941970cfc9fd05f63a83b4e0782eff14d649c982cc2e98ab7afbc5b7bcd211e9",
+  "test-results.csv": "10b0fe436e67e227766d3910cbafb5b9fde4eb63c94def55e2e045f713993b71",
+  "unittest.log": "b82521adc7def3bc99c30ef50666cf07e32e2016ec02ad2050348f3b11c14aee"
+}

@@ -1,0 +1,63 @@
+name: OOP-04 Java services verification (OOP-18)
+
+on:
+  pull_request:
+    paths:
+      - 'tests/sprint-1/oop-18/**'
+      - 'services/svc-common/src/test/**'
+      - '.github/workflows/oop04-verification.yml'
+  workflow_dispatch:
+    inputs:
+      implementation_ref:
+        description: Ref in ngnsusinn/aquacare-oosd to verify (branch, tag or PR ref; recorded as full SHA-256 commit ID)
+        required: true
+        default: sprint-1
+
+permissions:
+  contents: read
+
+jobs:
+  oop04-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Checkout ngnsusinn/aquacare-oosd (SHA-256 repo)
+        shell: bash
+        run: |
+          target_ref="${{ inputs.implementation_ref || 'sprint-1' }}"
+          git init --object-format=sha256 .qa-ci-source
+          git -C .qa-ci-source remote add origin https://github.com/ngnsusinn/aquacare-oosd.git
+          git -C .qa-ci-source fetch --depth 1 origin "$target_ref"
+          git -C .qa-ci-source checkout FETCH_HEAD
+          echo "Verifying aquacare-oosd $(git -C .qa-ci-source rev-parse HEAD)"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run OOP-04 automated verification suite
+        shell: bash
+        run: |
+          source_sha=$(git -C .qa-ci-source rev-parse HEAD)
+          run_id="RUN-$(date -u +%Y%m%d)-CI"
+          python tests/sprint-1/oop-18/run_oop04_verification.py \
+            --source "$PWD/.qa-ci-source" \
+            --sha "$source_sha" \
+            --branch "${{ inputs.implementation_ref || 'sprint-1' }}" \
+            --evidence "qa-evidence/oop-18/$run_id" \
+            --run-id "$run_id" \
+            --tester "GitHub Actions (oop04-verify)" \
+            --environment CI
+          if grep -q 'skipped' "qa-evidence/oop-18/$run_id/unittest.log"; then
+            echo "::error::Test bị skip"
+            exit 1
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oop04-verification-evidence
+          path: qa-evidence/oop-18
