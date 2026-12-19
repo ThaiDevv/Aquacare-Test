@@ -1,0 +1,128 @@
+=== mvn -version ===
+Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)
+Maven home: /usr/share/maven
+Java version: 21.0.7, vendor: Eclipse Adoptium, runtime: /opt/java/openjdk
+Default locale: en_US, platform encoding: UTF-8
+OS name: "linux", version: "6.18.33.2-microsoft-standard-wsl2", arch: "amd64", family: "unix"
+
+=== mvn -B -q package ===
+
+
+=== cd svc-common && mvn -B checkstyle:check (exit=0) ===
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< com.aquacare:svc-common >-----------------------
+[INFO] Building AquaCare Common Platform Module 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- checkstyle:3.6.0:check (default-cli) @ svc-common ---
+[INFO] Starting audit...
+Audit done.
+[INFO] You have 0 Checkstyle violations.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.683 s
+[INFO] Finished at: 2026-12-18T10:36:26Z
+[INFO] ------------------------------------------------------------------------
+
+
+=== cd svc-identity && mvn -B checkstyle:check (exit=0) ===
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< com.aquacare:svc-identity >----------------------
+[INFO] Building AquaCare Identity Service 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- checkstyle:3.6.0:check (default-cli) @ svc-identity ---
+[INFO] Starting audit...
+Audit done.
+[INFO] You have 0 Checkstyle violations.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.719 s
+[INFO] Finished at: 2026-12-18T10:36:30Z
+[INFO] ------------------------------------------------------------------------
+
+
+=== cd svc-pond-config && mvn -B checkstyle:check (exit=0) ===
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------< com.aquacare:svc-pond-config >--------------------
+[INFO] Building AquaCare Pond Config Service 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- checkstyle:3.6.0:check (default-cli) @ svc-pond-config ---
+[INFO] Starting audit...
+Audit done.
+[INFO] You have 0 Checkstyle violations.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.774 s
+[INFO] Finished at: 2026-12-18T10:36:34Z
+[INFO] ------------------------------------------------------------------------
+
+
+=== cd svc-iot-device && mvn -B checkstyle:check (exit=0) ===
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------< com.aquacare:svc-iot-device >---------------------
+[INFO] Building AquaCare IoT Device Service 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- checkstyle:3.6.0:check (default-cli) @ svc-iot-device ---
+[INFO] Starting audit...
+Audit done.
+[INFO] You have 0 Checkstyle violations.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.787 s
+[INFO] Finished at: 2026-12-18T10:36:37Z
+[INFO] ------------------------------------------------------------------------
+
+
+=== cd svc-commerce-ops && mvn -B checkstyle:check (exit=0) ===
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< com.aquacare:svc-commerce-ops >--------------------
+[INFO] Building AquaCare Commerce and Ops Service 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- checkstyle:3.6.0:check (default-cli) @ svc-commerce-ops ---
+[INFO] Starting audit...
+Audit done.
+[INFO] You have 0 Checkstyle violations.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.756 s
+[INFO] Finished at: 2026-12-18T10:36:41Z
+[INFO] ------------------------------------------------------------------------
+
+
+=== cd svc-notification && mvn -B checkstyle:check (exit=0) ===
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< com.aquacare:svc-notification >--------------------
+[INFO] Building AquaCare Notification Service 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- checkstyle:3.6.0:check (default-cli) @ svc-notification ---
+[INFO] Starting audit...
+Audit done.
+[INFO] You have 0 Checkstyle violations.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.712 s
+[INFO] Finished at: 2026-12-18T10:36:44Z
+[INFO] ------------------------------------------------------------------------

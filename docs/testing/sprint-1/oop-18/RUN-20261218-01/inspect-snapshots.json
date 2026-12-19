@@ -1,0 +1,210 @@
+{
+  "java_services_hardening": {
+    "aquacare-svc-identity": {
+      "image": "aquacare-svc-identity:0.1.0",
+      "id": "uid=10001(aquacare) gid=10001(aquacare) groups=10001(aquacare)",
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "app_jar_stat": "root:root 444",
+      "app_jar_write_blocked": true,
+      "pid1_cmdline": "java -Xmx256m -XX:+ExitOnOutOfMemoryError -jar /app/app.jar",
+      "mvn_absent_in_runtime": true,
+      "port_bindings": {
+        "8081/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "8081"
+          }
+        ]
+      },
+      "env_keys": [
+        "DB_PORT",
+        "FLYWAY_PASSWORD",
+        "DB_SSLMODE",
+        "DB_NAME",
+        "LOG_LEVEL",
+        "FLYWAY_USER",
+        "DB_USER",
+        "SERVER_PORT",
+        "FLYWAY_ENABLED",
+        "DB_PASSWORD",
+        "APP_LOG_LEVEL",
+        "FLYWAY_URL",
+        "FLYWAY_HISTORY_SCHEMA",
+        "DB_HOST",
+        "PATH",
+        "JAVA_HOME",
+        "LANG",
+        "LANGUAGE",
+        "LC_ALL",
+        "JAVA_VERSION"
+      ]
+    },
+    "aquacare-svc-pond-config": {
+      "image": "aquacare-svc-pond-config:0.1.0",
+      "id": "uid=10001(aquacare) gid=10001(aquacare) groups=10001(aquacare)",
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "app_jar_stat": "root:root 444",
+      "app_jar_write_blocked": true,
+      "pid1_cmdline": "java -Xmx256m -XX:+ExitOnOutOfMemoryError -jar /app/app.jar",
+      "mvn_absent_in_runtime": true,
+      "port_bindings": {
+        "8082/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "8082"
+          }
+        ]
+      },
+      "env_keys": [
+        "DB_NAME",
+        "DB_PASSWORD",
+        "SERVER_PORT",
+        "FLYWAY_URL",
+        "DB_SSLMODE",
+        "FLYWAY_USER",
+        "FLYWAY_ENABLED",
+        "DB_PORT",
+        "FLYWAY_PASSWORD",
+        "LOG_LEVEL",
+        "DB_HOST",
+        "DB_USER",
+        "FLYWAY_HISTORY_SCHEMA",
+        "APP_LOG_LEVEL",
+        "PATH",
+        "JAVA_HOME",
+        "LANG",
+        "LANGUAGE",
+        "LC_ALL",
+        "JAVA_VERSION"
+      ]
+    },
+    "aquacare-svc-iot-device": {
+      "image": "aquacare-svc-iot-device:0.1.0",
+      "id": "uid=10001(aquacare) gid=10001(aquacare) groups=10001(aquacare)",
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "app_jar_stat": "root:root 444",
+      "app_jar_write_blocked": true,
+      "pid1_cmdline": "java -Xmx256m -XX:+ExitOnOutOfMemoryError -jar /app/app.jar",
+      "mvn_absent_in_runtime": true,
+      "port_bindings": {
+        "8083/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "8083"
+          }
+        ]
+      },
+      "env_keys": [
+        "DB_HOST",
+        "DB_SSLMODE",
+        "DB_NAME",
+        "FLYWAY_ENABLED",
+        "DB_PASSWORD",
+        "LOG_LEVEL",
+        "FLYWAY_PASSWORD",
+        "DB_USER",
+        "FLYWAY_URL",
+        "FLYWAY_HISTORY_SCHEMA",
+        "DB_PORT",
+        "APP_LOG_LEVEL",
+        "SERVER_PORT",
+        "FLYWAY_USER",
+        "PATH",
+        "JAVA_HOME",
+        "LANG",
+        "LANGUAGE",
+        "LC_ALL",
+        "JAVA_VERSION"
+      ]
+    },
+    "aquacare-svc-commerce-ops": {
+      "image": "aquacare-svc-commerce-ops:0.1.0",
+      "id": "uid=10001(aquacare) gid=10001(aquacare) groups=10001(aquacare)",
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "app_jar_stat": "root:root 444",
+      "app_jar_write_blocked": true,
+      "pid1_cmdline": "java -Xmx256m -XX:+ExitOnOutOfMemoryError -jar /app/app.jar",
+      "mvn_absent_in_runtime": true,
+      "port_bindings": {
+        "8086/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "8086"
+          }
+        ]
+      },
+      "env_keys": [
+        "DB_SSLMODE",
+        "SERVER_PORT",
+        "DB_HOST",
+        "DB_PASSWORD",
+        "FLYWAY_URL",
+        "DB_PORT",
+        "DB_USER",
+        "FLYWAY_HISTORY_SCHEMA",
+        "FLYWAY_USER",
+        "LOG_LEVEL",
+        "DB_NAME",
+        "FLYWAY_ENABLED",
+        "FLYWAY_PASSWORD",
+        "APP_LOG_LEVEL",
+        "PATH",
+        "JAVA_HOME",
+        "LANG",
+        "LANGUAGE",
+        "LC_ALL",
+        "JAVA_VERSION"
+      ]
+    },
+    "aquacare-svc-notification": {
+      "image": "aquacare-svc-notification:0.1.0",
+      "id": "uid=10001(aquacare) gid=10001(aquacare) groups=10001(aquacare)",
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "app_jar_stat": "root:root 444",
+      "app_jar_write_blocked": true,
+      "pid1_cmdline": "java -Xmx256m -XX:+ExitOnOutOfMemoryError -jar /app/app.jar",
+      "mvn_absent_in_runtime": true,
+      "port_bindings": {
+        "8087/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "8087"
+          }
+        ]
+      },
+      "env_keys": [
+        "FLYWAY_PASSWORD",
+        "SERVER_PORT",
+        "FLYWAY_URL",
+        "LOG_LEVEL",
+        "DB_PASSWORD",
+        "DB_HOST",
+        "DB_SSLMODE",
+        "APP_LOG_LEVEL",
+        "FLYWAY_USER",
+        "DB_USER",
+        "FLYWAY_HISTORY_SCHEMA",
+        "DB_PORT",
+        "DB_NAME",
+        "FLYWAY_ENABLED",
+        "PATH",
+        "JAVA_HOME",
+        "LANG",
+        "LANGUAGE",
+        "LC_ALL",
+        "JAVA_VERSION"
+      ]
+    }
+  },
+  "compose_ps_final": "NAME                        IMAGE                             COMMAND                  SERVICE            CREATED          STATUS                        PORTS\naquacare-api-gateway        kong:3.8                          \"/docker-entrypoint.…\"   api-gateway        2 minutes ago    Up 2 minutes (healthy)        127.0.0.1:8000->8000/tcp, 0.0.0.0:8443->8443/tcp, [::]:8443->8443/tcp\naquacare-event-bus          rabbitmq:3.13-management-alpine   \"sh /usr/local/bin/a…\"   event-bus          2 minutes ago    Up 2 minutes (healthy)        4369/tcp, 5671-5672/tcp, 15671-15672/tcp, 15691-15692/tcp, 25672/tcp\naquacare-mqtt-broker        aquacare-mosquitto:2.0            \"/usr/local/bin/dock…\"   mqtt-broker        2 minutes ago    Up 2 minutes (healthy)        0.0.0.0:8883->8883/tcp, [::]:8883->8883/tcp\naquacare-postgres           pgvector/pgvector:pg15            \"docker-entrypoint.s…\"   postgres           2 minutes ago    Up About a minute (healthy)   5432/tcp\naquacare-svc-commerce-ops   aquacare-svc-commerce-ops:0.1.0   \"java -Xmx256m -XX:+…\"   svc-commerce-ops   42 seconds ago   Up 41 seconds (healthy)       127.0.0.1:8086->8086/tcp\naquacare-svc-identity       aquacare-svc-identity:0.1.0       \"java -Xmx256m -XX:+…\"   svc-identity       12 seconds ago   Up 12 seconds (healthy)       127.0.0.1:8081->8081/tcp\naquacare-svc-iot-device     aquacare-svc-iot-device:0.1.0     \"java -Xmx256m -XX:+…\"   svc-iot-device     42 seconds ago   Up 41 seconds (healthy)       127.0.0.1:8083->8083/tcp\naquacare-svc-notification   aquacare-svc-notification:0.1.0   \"java -Xmx256m -XX:+…\"   svc-notification   42 seconds ago   Up 41 seconds (healthy)       127.0.0.1:8087->8087/tcp\naquacare-svc-pond-config    aquacare-svc-pond-config:0.1.0    \"java -Xmx256m -XX:+…\"   svc-pond-config    42 seconds ago   Up 41 seconds (healthy)       127.0.0.1:8082->8082/tcp"
+}

@@ -1,0 +1,26 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< com.aquacare:svc-identity >----------------------
+[INFO] Building AquaCare Identity Service 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- checkstyle:3.6.0:check (validate-google-style) @ svc-identity ---
+[INFO] Starting audit...
+[WARN] /workspace/svc-identity/src/main/java/com/aquacare/identity/IdentityApplication.java:3:17: Using the '.*' form of import should be avoided - java.util.*. [AvoidStarImport]
+Audit done.
+[WARNING] src/main/java/com/aquacare/identity/IdentityApplication.java:[3,17] (imports) AvoidStarImport: Using the '.*' form of import should be avoided - java.util.*.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.293 s
+[INFO] Finished at: 2026-12-18T10:36:49Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-checkstyle-plugin:3.6.0:check (validate-google-style) on project svc-identity: You have 1 Checkstyle violation. -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+
