@@ -1,6 +1,6 @@
 # Kiểm thử thủ công OOP-19
 
-Kiểm chứng OOP-5 trên nhánh PR [ngnsusinn/aquacare-oosd#16](https://github.com/ngnsusinn/aquacare-oosd/pull/16). Đối chiếu SHA với cột `Build_Commit` trong [hồ sơ OOP-19](../../../docs/testing/sprint-1/oop-19/). Lượt kiểm thử dùng cửa sổ terminal riêng cho từng ca qua phiên chia sẻ màn hình. Đọc kết quả rồi lưu ảnh đã cắt và log trước khi chuyển bước.
+Kiểm chứng OOP-5 trên nhánh PR [ngnsusinn/aquacare-oosd#16](https://github.com/ngnsusinn/aquacare-oosd/pull/16). Đối chiếu SHA với cột `Build_Commit` trong [hồ sơ OOP-19](../../../docs/testing/sprint-1/oop-19/). Trần Văn Thái tự thao tác kiểm thử thủ công từng bước trong cửa sổ terminal riêng của từng ca (không dùng script kiểm thử), đọc kết quả rồi lưu ảnh đã cắt và log trước khi chuyển bước.
 
 ## Chuẩn bị
 
