@@ -1,0 +1,68 @@
+=== TC-OOP5-06A ===
+
+[2026-12-19 12:24:23 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:24:23 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ curl -siS --max-time 8 http://127.0.0.1:8084/health/live; printf '\n'
+HTTP/1.1 200 OK
+date: Sat, 19 Dec 2026 05:24:33 GMT
+server: uvicorn
+content-length: 15
+content-type: application/json
+x-correlation-id: 1a222832-f489-4ba5-bd61-84416c28a93f
+
+{"status":"UP"}
+
+[2026-12-19 12:24:34 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:24:34 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ curl -siS --max-time 8 http://127.0.0.1:8084/health/ready; printf '\n'
+HTTP/1.1 200 OK
+date: Sat, 19 Dec 2026 05:24:43 GMT
+server: uvicorn
+content-length: 15
+content-type: application/json
+x-correlation-id: 4348e96b-5bad-41bd-b5ec-74db6889477c
+
+{"status":"UP"}
+
+[2026-12-19 12:24:43 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:24:43 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ curl -siS --max-time 8 http://127.0.0.1:8084/docs; printf '\n'
+HTTP/1.1 404 Not Found
+date: Sat, 19 Dec 2026 05:24:50 GMT
+server: uvicorn
+content-length: 22
+content-type: application/json
+x-correlation-id: 1fe3fd76-81d5-4751-a0fe-25ed17419251
+
+{"detail":"Not Found"}
+
+[2026-12-19 12:24:51 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:24:51 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ curl -siS --max-time 8 http://127.0.0.1:8084/redoc; printf '\n'
+HTTP/1.1 404 Not Found
+date: Sat, 19 Dec 2026 05:24:58 GMT
+server: uvicorn
+content-length: 22
+content-type: application/json
+x-correlation-id: 96d912af-c935-4938-8456-5e73bd7041b9
+
+{"detail":"Not Found"}
+
+[2026-12-19 12:24:59 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:24:59 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ curl -siS --max-time 8 http://127.0.0.1:8084/openapi.json; printf '\n'
+HTTP/1.1 404 Not Found
+date: Sat, 19 Dec 2026 05:25:06 GMT
+server: uvicorn
+content-length: 22
+content-type: application/json
+x-correlation-id: b4ca28af-261f-4ad6-9b06-e365b3fc5230
+
+{"detail":"Not Found"}
+
+[2026-12-19 12:25:07 exit=0 ~/.cache/aquacare-test/2096adc02d4c]

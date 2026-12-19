@@ -1,0 +1,12 @@
+=== TC-OOP5-10-recreate ===
+
+[2026-12-19 12:40:19 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ date +"RECREATE_START %s.%N" && docker compose -p aquacare-qa --profile local-db --progress plain up -d --no-deps --force-recreate svc-feeding-vision && date +"RECREATE_END %s.%N"
+RECREATE_START 1797658829.092688154
+ Container aquacare-svc-feeding-vision Recreate 
+ Container aquacare-svc-feeding-vision Recreated 
+ Container aquacare-svc-feeding-vision Starting 
+ Container aquacare-svc-feeding-vision Started 
+RECREATE_END 1797658830.642567117
+
+[2026-12-19 12:40:30 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
