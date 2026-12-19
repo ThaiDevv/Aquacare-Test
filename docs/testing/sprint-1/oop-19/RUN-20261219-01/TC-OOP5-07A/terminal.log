@@ -1,0 +1,130 @@
+=== TC-OOP5-07A ===
+
+[2026-12-19 12:27:58 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:27:58 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ docker inspect --format '{{.Name}} {{.Id}} {{.State.StartedAt}} restarts={{.RestartCount}}' aquacare-svc-{feeding-vision,ai-rag}
+/aquacare-svc-feeding-vision 11f6efd3cea615ccac53fab912e0036708b58394367a3b94483f0b3d7a34cec4 2026-12-19T05:09:03.221124721Z restarts=0
+/aquacare-svc-ai-rag 52fea48076fffd5a234ed5bcc4dd2cf845cb0b04d49f1f8b6a90abb04261eb40 2026-12-19T05:09:02.91094501Z restarts=0
+
+[2026-12-19 12:28:13 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:28:13 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ docker compose -p aquacare-qa --profile local-db stop postgres
+[+] stop 0/1
+ ⠋ Container aquacare-postgres Stopping                                     0.0s
+
+ ⠙ Container aquacare-postgres Stopping                                     0.1s
+
+ ⠹ Container aquacare-postgres Stopping                                     0.2s
+[+] stop 1/1
+ ✔ Container aquacare-postgres Stopped                                      0.3s
+
+[2026-12-19 12:28:25 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:28:25 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ curl -siS --max-time 8 -H 'X-Correlation-ID: qa-db-down-8084' http://127.0.0.1:8084/health/ready; printf '\n'
+HTTP/1.1 503 Service Unavailable
+date: Sat, 19 Dec 2026 05:28:32 GMT
+server: uvicorn
+content-length: 17
+content-type: application/json
+x-correlation-id: qa-db-down-8084
+
+{"status":"DOWN"}
+
+[2026-12-19 12:28:36 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:28:36 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ curl -siS --max-time 8 -H 'X-Correlation-ID: qa-db-down-8085' http://127.0.0.1:8085/health/ready; printf '\n'
+HTTP/1.1 503 Service Unavailable
+date: Sat, 19 Dec 2026 05:28:57 GMT
+server: uvicorn
+content-length: 17
+content-type: application/json
+x-correlation-id: qa-db-down-8085
+
+{"status":"DOWN"}
+
+[2026-12-19 12:29:01 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:29:01 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ curl -siS --max-time 8 http://127.0.0.1:8084/health/live; printf '\n'
+HTTP/1.1 200 OK
+date: Sat, 19 Dec 2026 05:29:11 GMT
+server: uvicorn
+content-length: 15
+content-type: application/json
+x-correlation-id: 5f2ffeab-e540-4518-8198-ec6d43461908
+
+{"status":"UP"}
+
+[2026-12-19 12:29:12 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:29:12 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ curl -siS --max-time 8 http://127.0.0.1:8085/health/live; printf '\n'
+HTTP/1.1 200 OK
+date: Sat, 19 Dec 2026 05:29:19 GMT
+server: uvicorn
+content-length: 15
+content-type: application/json
+x-correlation-id: ac2bb157-6210-4ac9-a66d-51896fd70a95
+
+{"status":"UP"}
+
+[2026-12-19 12:29:20 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:29:20 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ docker compose -p aquacare-qa --profile local-db logs --no-color svc-feeding-vision svc-ai-rag | rg 'qa-db-down-808[45]'
+aquacare-svc-ai-rag          | {"@timestamp": "2026-12-19T05:29:01.506711Z", "level": "ERROR", "logger_name": "app.core.database", "service": "svc-ai-rag", "message": "Database readiness check failed: TimeoutError", "correlationId": "qa-db-down-8085"}
+aquacare-svc-ai-rag          | {"@timestamp": "2026-12-19T05:29:01.507612Z", "level": "INFO", "logger_name": "app.core.correlation", "service": "svc-ai-rag", "message": "HTTP GET /health/ready -> 503 (3001 ms)", "correlationId": "qa-db-down-8085"}
+aquacare-svc-feeding-vision  | {"@timestamp": "2026-12-19T05:28:36.603669Z", "level": "ERROR", "logger_name": "app.core.database", "service": "svc-feeding-vision", "message": "Database readiness check failed: TimeoutError", "correlationId": "qa-db-down-8084"}
+aquacare-svc-feeding-vision  | {"@timestamp": "2026-12-19T05:28:36.604661Z", "level": "INFO", "logger_name": "app.core.correlation", "service": "svc-feeding-vision", "message": "HTTP GET /health/ready -> 503 (3002 ms)", "correlationId": "qa-db-down-8084"}
+
+[2026-12-19 12:29:30 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:29:30 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ docker compose -p aquacare-qa --profile local-db start postgres
+[+] start 0/1
+ ⠋ Container aquacare-postgres Starting                                     0.0s
+
+ ⠙ Container aquacare-postgres Starting                                     0.1s
+
+ ⠹ Container aquacare-postgres Starting                                     0.2s
+[+] start 1/1
+ ✔ Container aquacare-postgres Started                                      0.3s
+
+[2026-12-19 12:29:40 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:29:40 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ curl -siS --max-time 8 http://127.0.0.1:8084/health/ready; printf '\n'
+HTTP/1.1 200 OK
+date: Sat, 19 Dec 2026 05:29:46 GMT
+server: uvicorn
+content-length: 15
+content-type: application/json
+x-correlation-id: 29d80c48-3270-41d0-a06d-92fe88eedc38
+
+{"status":"UP"}
+
+[2026-12-19 12:29:46 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:29:46 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ curl -siS --max-time 8 http://127.0.0.1:8085/health/ready; printf '\n'
+HTTP/1.1 200 OK
+date: Sat, 19 Dec 2026 05:29:54 GMT
+server: uvicorn
+content-length: 15
+content-type: application/json
+x-correlation-id: 75b57afb-023f-4793-ac23-8e1abaabcbac
+
+{"status":"UP"}
+
+[2026-12-19 12:29:55 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:29:55 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ docker inspect --format '{{.Name}} {{.Id}} {{.State.StartedAt}} restarts={{.RestartCount}}' aquacare-svc-{feeding-vision,ai-rag}
+/aquacare-svc-feeding-vision 11f6efd3cea615ccac53fab912e0036708b58394367a3b94483f0b3d7a34cec4 2026-12-19T05:09:03.221124721Z restarts=0
+/aquacare-svc-ai-rag 52fea48076fffd5a234ed5bcc4dd2cf845cb0b04d49f1f8b6a90abb04261eb40 2026-12-19T05:09:02.91094501Z restarts=0
+
+[2026-12-19 12:30:05 exit=0 ~/.cache/aquacare-test/2096adc02d4c]

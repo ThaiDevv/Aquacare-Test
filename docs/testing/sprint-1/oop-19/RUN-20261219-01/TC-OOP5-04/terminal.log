@@ -1,0 +1,254 @@
+=== TC-OOP5-04 ===
+
+[2026-12-19 12:09:53 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ docker build --progress=plain -t qa-oop19-feeding services/svc-feeding-vision
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.36kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 2.6s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 172B done
+#3 DONE 0.1s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [builder 1/5] FROM docker.io/library/python:3.11-slim@sha256:aa5ab83cf9518ddccd2f1c3d793c87867c7e1981d6166ada95efdda67eef52f6
+#5 resolve docker.io/library/python:3.11-slim@sha256:aa5ab83cf9518ddccd2f1c3d793c87867c7e1981d6166ada95efdda67eef52f6 0.1s done
+#5 ...
+
+#4 [internal] load build context
+#4 transferring context: 1.83kB done
+#4 DONE 0.1s
+
+#5 [builder 1/5] FROM docker.io/library/python:3.11-slim@sha256:aa5ab83cf9518ddccd2f1c3d793c87867c7e1981d6166ada95efdda67eef52f6
+#5 DONE 0.6s
+
+#5 [builder 1/5] FROM docker.io/library/python:3.11-slim@sha256:aa5ab83cf9518ddccd2f1c3d793c87867c7e1981d6166ada95efdda67eef52f6
+#5 sha256:7a9bf31d92e4e884b31aaca3ee393a5834749402763a21e6ed0c800942078362 0B / 249B 0.2s
+#5 sha256:7185a4d195e361e7f1d5acf50b3d8d71fb67acae068306c9451bcf83bf0070b9 0B / 14.47MB 0.3s
+#5 sha256:86423b4976c1c001619261c55b7618b3d35c8b12f45c03e758396a8621a20c9a 0B / 1.25MB 0.2s
+#5 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 0B / 29.93MB 0.2s
+#5 sha256:7a9bf31d92e4e884b31aaca3ee393a5834749402763a21e6ed0c800942078362 249B / 249B 0.3s done
+#5 sha256:7185a4d195e361e7f1d5acf50b3d8d71fb67acae068306c9451bcf83bf0070b9 1.05MB / 14.47MB 0.6s
+#5 sha256:7185a4d195e361e7f1d5acf50b3d8d71fb67acae068306c9451bcf83bf0070b9 9.44MB / 14.47MB 0.8s
+#5 sha256:7185a4d195e361e7f1d5acf50b3d8d71fb67acae068306c9451bcf83bf0070b9 14.47MB / 14.47MB 0.9s done
+#5 sha256:86423b4976c1c001619261c55b7618b3d35c8b12f45c03e758396a8621a20c9a 1.25MB / 1.25MB 0.9s done
+#5 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 5.24MB / 29.93MB 0.9s
+#5 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 12.58MB / 29.93MB 1.1s
+#5 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 20.97MB / 29.93MB 1.2s
+#5 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 25.17MB / 29.93MB 1.4s
+#5 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 29.93MB / 29.93MB 1.5s
+#5 sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 29.93MB / 29.93MB 1.5s done
+#5 extracting sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b
+#5 extracting sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b 0.6s done
+#5 DONE 2.8s
+
+#5 [builder 1/5] FROM docker.io/library/python:3.11-slim@sha256:aa5ab83cf9518ddccd2f1c3d793c87867c7e1981d6166ada95efdda67eef52f6
+#5 extracting sha256:86423b4976c1c001619261c55b7618b3d35c8b12f45c03e758396a8621a20c9a 0.1s done
+#5 DONE 3.0s
+
+#5 [builder 1/5] FROM docker.io/library/python:3.11-slim@sha256:aa5ab83cf9518ddccd2f1c3d793c87867c7e1981d6166ada95efdda67eef52f6
+#5 extracting sha256:7185a4d195e361e7f1d5acf50b3d8d71fb67acae068306c9451bcf83bf0070b9
+#5 extracting sha256:7185a4d195e361e7f1d5acf50b3d8d71fb67acae068306c9451bcf83bf0070b9 0.4s done
+#5 DONE 3.4s
+
+#5 [builder 1/5] FROM docker.io/library/python:3.11-slim@sha256:aa5ab83cf9518ddccd2f1c3d793c87867c7e1981d6166ada95efdda67eef52f6
+#5 extracting sha256:7a9bf31d92e4e884b31aaca3ee393a5834749402763a21e6ed0c800942078362 0.1s done
+#5 DONE 3.5s
+
+#6 [builder 2/5] WORKDIR /build
+#6 DONE 0.3s
+
+#7 [runtime 2/6] RUN groupadd --gid 10001 aquacare   && useradd --uid 10001 --gid aquacare --no-create-home --shell /usr/sbin/nologin aquacare
+#7 DONE 0.7s
+
+#8 [builder 3/5] RUN python -m venv /opt/venv
+#8 ...
+
+#9 [runtime 3/6] WORKDIR /app
+#9 DONE 0.3s
+
+#8 [builder 3/5] RUN python -m venv /opt/venv
+#8 DONE 3.8s
+
+#10 [builder 4/5] COPY requirements.txt ./
+#10 DONE 0.3s
+
+#11 [builder 5/5] RUN pip install --no-cache-dir -r requirements.txt
+#11 1.398 Collecting fastapi==0.115.12 (from -r requirements.txt (line 1))
+#11 1.503   Downloading fastapi-0.115.12-py3-none-any.whl.metadata (27 kB)
+#11 1.571 Collecting uvicorn==0.34.2 (from -r requirements.txt (line 2))
+#11 1.604   Downloading uvicorn-0.34.2-py3-none-any.whl.metadata (6.5 kB)
+#11 1.682 Collecting asyncpg==0.30.0 (from -r requirements.txt (line 3))
+#11 1.715   Downloading asyncpg-0.30.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (5.0 kB)
+#11 1.763 Collecting httpx==0.28.1 (from -r requirements.txt (line 4))
+#11 1.797   Downloading httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+#11 1.875 Collecting starlette<0.47.0,>=0.40.0 (from fastapi==0.115.12->-r requirements.txt (line 1))
+#11 1.908   Downloading starlette-0.46.2-py3-none-any.whl.metadata (6.2 kB)
+#11 2.109 Collecting pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4 (from fastapi==0.115.12->-r requirements.txt (line 1))
+#11 2.141   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#11 2.199      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 144.0/144.0 kB 2.5 MB/s eta 0:00:00
+#11 2.247 Collecting typing-extensions>=4.8.0 (from fastapi==0.115.12->-r requirements.txt (line 1))
+#11 2.279   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#11 2.331 Collecting click>=7.0 (from uvicorn==0.34.2->-r requirements.txt (line 2))
+#11 2.364   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#11 2.398 Collecting h11>=0.8 (from uvicorn==0.34.2->-r requirements.txt (line 2))
+#11 2.430   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#11 2.508 Collecting anyio (from httpx==0.28.1->-r requirements.txt (line 4))
+#11 2.539   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#11 2.585 Collecting certifi (from httpx==0.28.1->-r requirements.txt (line 4))
+#11 2.615   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#11 2.662 Collecting httpcore==1.* (from httpx==0.28.1->-r requirements.txt (line 4))
+#11 2.694   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#11 2.741 Collecting idna (from httpx==0.28.1->-r requirements.txt (line 4))
+#11 2.771   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+#11 2.819 Collecting annotated-types>=0.6.0 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.12->-r requirements.txt (line 1))
+#11 2.850   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#11 3.530 Collecting pydantic-core==2.50.5 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.12->-r requirements.txt (line 1))
+#11 3.563   Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+#11 3.604 Collecting typing-inspection>=0.4.4 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.12->-r requirements.txt (line 1))
+#11 3.636   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#11 3.701 Downloading fastapi-0.115.12-py3-none-any.whl (95 kB)
+#11 3.708    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 95.2/95.2 kB 22.8 MB/s eta 0:00:00
+#11 3.743 Downloading uvicorn-0.34.2-py3-none-any.whl (62 kB)
+#11 3.748    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.5/62.5 kB 126.9 MB/s eta 0:00:00
+#11 3.783 Downloading asyncpg-0.30.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.1 MB)
+#11 3.904    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 26.3 MB/s eta 0:00:00
+#11 3.937 Downloading httpx-0.28.1-py3-none-any.whl (73 kB)
+#11 3.940    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.5/73.5 kB 158.6 MB/s eta 0:00:00
+#11 3.974 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#11 3.977    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.8/78.8 kB 198.2 MB/s eta 0:00:00
+#11 4.011 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#11 4.016    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 153.5 MB/s eta 0:00:00
+#11 4.050 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#11 4.085 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#11 4.091    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 494.9/494.9 kB 188.9 MB/s eta 0:00:00
+#11 4.125 Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#11 4.146    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 129.2 MB/s eta 0:00:00
+#11 4.178 Downloading starlette-0.46.2-py3-none-any.whl (72 kB)
+#11 4.179    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 72.0/72.0 kB 425.6 MB/s eta 0:00:00
+#11 4.213 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#11 4.216    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 263.2 MB/s eta 0:00:00
+#11 4.250 Downloading idna-3.22-py3-none-any.whl (70 kB)
+#11 4.254    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 70.7/70.7 kB 146.7 MB/s eta 0:00:00
+#11 4.287 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#11 4.291    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 135.7 MB/s eta 0:00:00
+#11 4.325 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#11 4.329    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 168.5 MB/s eta 0:00:00
+#11 4.363 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#11 4.398 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#11 4.481 Installing collected packages: typing-extensions, idna, h11, click, certifi, asyncpg, annotated-types, uvicorn, typing-inspection, pydantic-core, httpcore, anyio, starlette, pydantic, httpx, fastapi
+#11 5.381 Successfully installed annotated-types-0.8.0 anyio-4.16.0 asyncpg-0.30.0 certifi-2026.11.20 click-8.5.1 fastapi-0.115.12 h11-0.16.0 httpcore-1.0.9 httpx-0.28.1 idna-3.22 pydantic-2.14.4 pydantic-core-2.50.5 starlette-0.46.2 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.34.2
+#11 DONE 5.8s
+
+#12 [runtime 4/6] COPY --from=builder /opt/venv /opt/venv
+#12 DONE 0.5s
+
+#13 [runtime 5/6] COPY app ./app
+#13 DONE 0.3s
+
+#14 [runtime 6/6] RUN chmod -R a+rX /opt/venv /app/app
+#14 DONE 0.6s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 4.3s done
+#15 exporting manifest sha256:9711df8da783e6c5a38281aae82c29e4e32a85f5ef73e7b783f05fc18d4f1d40 0.1s done
+#15 exporting config sha256:5f3e0497fbcf03fd389bee12a46e772fa548d91c910ffbcf05ff534c0cddcc91 0.0s done
+#15 exporting attestation manifest sha256:decab247b91463ff641a8ab645e60683fb1ad160b85435f70f02f8e9a8fa96c4 0.1s done
+#15 exporting manifest list sha256:a64219b4ff6c058567031086b15666653fe0e346b7a5a69bb389d54fdc62a571 0.1s done
+#15 naming to docker.io/library/qa-oop19-feeding:latest 0.0s done
+#15 unpacking to docker.io/library/qa-oop19-feeding:latest
+#15 unpacking to docker.io/library/qa-oop19-feeding:latest 0.9s done
+#15 DONE 5.5s
+
+[2026-12-19 12:10:25 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ docker build --progress=plain -t qa-oop19-ai services/svc-ai-rag
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.35kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 1.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 172B done
+#3 DONE 0.1s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [builder 1/5] FROM docker.io/library/python:3.11-slim@sha256:aa5ab83cf9518ddccd2f1c3d793c87867c7e1981d6166ada95efdda67eef52f6
+#5 resolve docker.io/library/python:3.11-slim@sha256:aa5ab83cf9518ddccd2f1c3d793c87867c7e1981d6166ada95efdda67eef52f6 0.1s done
+#5 CACHED
+
+#4 [internal] load build context
+#4 transferring context: 1.83kB done
+#4 DONE 0.1s
+
+#6 [builder 2/5] WORKDIR /build
+#6 CACHED
+
+#7 [builder 3/5] RUN python -m venv /opt/venv
+#7 CACHED
+
+#8 [builder 4/5] COPY requirements.txt ./
+#8 CACHED
+
+#9 [builder 5/5] RUN pip install --no-cache-dir -r requirements.txt
+#9 CACHED
+
+#10 [runtime 2/6] RUN groupadd --gid 10001 aquacare   && useradd --uid 10001 --gid aquacare --no-create-home --shell /usr/sbin/nologin aquacare
+#10 DONE 0.6s
+
+#11 [runtime 3/6] WORKDIR /app
+#11 DONE 0.3s
+
+#12 [runtime 4/6] COPY --from=builder /opt/venv /opt/venv
+#12 DONE 0.4s
+
+#13 [runtime 5/6] COPY app ./app
+#13 DONE 0.3s
+
+#14 [runtime 6/6] RUN chmod -R a+rX /opt/venv /app/app
+#14 DONE 0.6s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 4.3s done
+#15 exporting manifest sha256:1e20c7b1c0b15cca078d984f06948e85a7656b4a16ff2e465f153728e87a835d 0.1s done
+#15 exporting config sha256:f1190a5cba020aa92b8035359199df2852b84df4cd2df2f9c6d89238f816f994 0.1s done
+#15 exporting attestation manifest sha256:ac0e26348d1071e0f0c5409610d5f99ffa74c28369a383a87f6e9f5be385b228 0.1s done
+#15 exporting manifest list sha256:a7cee3970a41e6986b38ecded253c3c27ef7aecb1897cc05d4a38ee06dafe2b7
+#15 exporting manifest list sha256:a7cee3970a41e6986b38ecded253c3c27ef7aecb1897cc05d4a38ee06dafe2b7 0.0s done
+#15 naming to docker.io/library/qa-oop19-ai:latest 0.0s done
+#15 unpacking to docker.io/library/qa-oop19-ai:latest
+#15 unpacking to docker.io/library/qa-oop19-ai:latest 0.9s done
+#15 DONE 5.5s
+
+[2026-12-19 12:10:58 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ docker run --rm --entrypoint sh qa-oop19-feeding -c 'id; stat -c "%u:%g %a %n" /opt/venv /app/app; test ! -w /opt/venv && test ! -w /app/app'
+uid=10001(aquacare) gid=10001(aquacare) groups=10001(aquacare)
+0:0 755 /opt/venv
+0:0 755 /app/app
+
+[2026-12-19 12:11:11 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ docker run --rm --entrypoint sh qa-oop19-ai -c 'id; stat -c "%u:%g %a %n" /opt/venv /app/app; test ! -w /opt/venv && test ! -w /app/app'
+uid=10001(aquacare) gid=10001(aquacare) groups=10001(aquacare)
+0:0 755 /opt/venv
+0:0 755 /app/app
+
+[2026-12-19 12:11:19 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ docker inspect --format '{{.Name}} {{.Config.User}} {{json .HostConfig.SecurityOpt}} {{json .HostConfig.PortBindings}}' aquacare-svc-{feeding-vision,ai-rag}
+/aquacare-svc-feeding-vision 10001:10001 ["no-new-privileges:true"] {"8084/tcp":[{"HostIp":"127.0.0.1","HostPort":"8084"}]}
+/aquacare-svc-ai-rag 10001:10001 ["no-new-privileges:true"] {"8085/tcp":[{"HostIp":"127.0.0.1","HostPort":"8085"}]}
+
+[2026-12-19 12:11:27 exit=0 ~/.cache/aquacare-test/2096adc02d4c]

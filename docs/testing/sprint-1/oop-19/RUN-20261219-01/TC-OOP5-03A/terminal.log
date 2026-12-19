@@ -1,0 +1,88 @@
+=== TC-OOP5-03A ===
+
+[2026-12-19 12:14:24 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:14:24 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ docker run --rm -it --entrypoint python qa-oop19-feeding
+Python 3.11.18 (main, Dec 19 2026, 03:02:06) [GCC 14.2.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> >>> import asyncio, uuid; from app.core.correlation import CorrelationIdMiddleware as MW; from app.core.logging import configure_logging; configure_logging('svc-feeding-vision'); import sys; sys.tracebacklimit=3
+>>> >>> exec("async def send(m): sent.append(m)\nasync def ok(s,r,w): await w(dict(type='http.response.start',status=200))\nasync def boom(s,r,w): raise RuntimeError('qa-error')"); sent=[]; c=b'x-correlation-id'
+>>> >>> sent.clear(); asyncio.run(MW(ok)(dict(type='http',method='GET',path='/qa',headers=[(c,b'a')]),None,send)); print(sent[0])
+{"@timestamp": "2026-12-19T05:15:07.428988Z", "level": "INFO", "logger_name": "app.core.correlation", "service": "svc-feeding-vision", "message": "HTTP GET /qa -> 200 (0 ms)", "correlationId": "a"}
+{'type': 'http.response.start', 'status': 200, 'headers': [(b'x-correlation-id', b'a')]}
+>>> >>> sent.clear(); asyncio.run(MW(ok)(dict(type='http',method='GET',path='/qa',headers=[(c,b'A'*128)]),None,send)); print(sent[0]); print(len(dict(sent[0]['headers'])[c]))
+{"@timestamp": "2026-12-19T05:15:16.180580Z", "level": "INFO", "logger_name": "app.core.correlation", "service": "svc-feeding-vision", "message": "HTTP GET /qa -> 200 (0 ms)", "correlationId": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"}
+{'type': 'http.response.start', 'status': 200, 'headers': [(b'x-correlation-id', b'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')]}
+128
+>>> >>> sent.clear(); asyncio.run(MW(ok)(dict(type='http',method='GET',path='/qa',headers=[]),None,send)); print(sent[0]); print(uuid.UUID(dict(sent[0]['headers'])[c].decode()).version)
+{"@timestamp": "2026-12-19T05:15:21.918026Z", "level": "INFO", "logger_name": "app.core.correlation", "service": "svc-feeding-vision", "message": "HTTP GET /qa -> 200 (0 ms)", "correlationId": "6f2258f5-ef57-4879-951c-0d897b803a54"}
+{'type': 'http.response.start', 'status': 200, 'headers': [(b'x-correlation-id', b'6f2258f5-ef57-4879-951c-0d897b803a54')]}
+4
+>>> >>> sent.clear(); asyncio.run(MW(ok)(dict(type='http',method='GET',path='/qa',headers=[(c,b'')]),None,send)); print(sent[0]); print(uuid.UUID(dict(sent[0]['headers'])[c].decode()).version)
+{"@timestamp": "2026-12-19T05:15:29.465494Z", "level": "INFO", "logger_name": "app.core.correlation", "service": "svc-feeding-vision", "message": "HTTP GET /qa -> 200 (0 ms)", "correlationId": "cc1b0aab-ad1a-4a55-a1b5-002a127c6252"}
+{'type': 'http.response.start', 'status': 200, 'headers': [(b'x-correlation-id', b'cc1b0aab-ad1a-4a55-a1b5-002a127c6252')]}
+4
+>>> >>> sent.clear(); asyncio.run(MW(ok)(dict(type='http',method='GET',path='/qa',headers=[(c,b'A'*129)]),None,send)); print(sent[0]); print(uuid.UUID(dict(sent[0]['headers'])[c].decode()).version)
+{"@timestamp": "2026-12-19T05:15:37.212079Z", "level": "INFO", "logger_name": "app.core.correlation", "service": "svc-feeding-vision", "message": "HTTP GET /qa -> 200 (0 ms)", "correlationId": "8911726d-ec48-4a77-a65b-3ae25318df2c"}
+{'type': 'http.response.start', 'status': 200, 'headers': [(b'x-correlation-id', b'8911726d-ec48-4a77-a65b-3ae25318df2c')]}
+4
+>>> >>> sent.clear(); asyncio.run(MW(ok)(dict(type='http',method='GET',path='/qa',headers=[(c,b'\xff')]),None,send)); print(sent[0]); print(uuid.UUID(dict(sent[0]['headers'])[c].decode()).version)
+{"@timestamp": "2026-12-19T05:15:44.036291Z", "level": "INFO", "logger_name": "app.core.correlation", "service": "svc-feeding-vision", "message": "HTTP GET /qa -> 200 (0 ms)", "correlationId": "c86583a0-e0ab-4261-bb6e-b6688c47c33d"}
+{'type': 'http.response.start', 'status': 200, 'headers': [(b'x-correlation-id', b'c86583a0-e0ab-4261-bb6e-b6688c47c33d')]}
+4
+>>> >>> sent.clear(); asyncio.run(MW(ok)(dict(type='http',method='GET',path='/qa',headers=[(c,b'a\r\nb')]),None,send)); print(sent[0]); print(uuid.UUID(dict(sent[0]['headers'])[c].decode()).version)
+{"@timestamp": "2026-12-19T05:15:57.754301Z", "level": "INFO", "logger_name": "app.core.correlation", "service": "svc-feeding-vision", "message": "HTTP GET /qa -> 200 (0 ms)", "correlationId": "647012ec-86e9-4393-9223-62bd303469d8"}
+{'type': 'http.response.start', 'status': 200, 'headers': [(b'x-correlation-id', b'647012ec-86e9-4393-9223-62bd303469d8')]}
+4
+>>> >>> sent.clear(); asyncio.run(MW(boom)(dict(type='http',method='GET',path='/qa',headers=[(c,b'qa-error')]),None,send)); print(sent[0]); print(sent[-1]['body'])
+{"@timestamp": "2026-12-19T05:16:05.825120Z", "level": "ERROR", "logger_name": "app.core.correlation", "service": "svc-feeding-vision", "message": "Unhandled exception during HTTP GET /qa", "correlationId": "qa-error", "exception": "Traceback (most recent call last):\n  File \"/app/app/core/correlation.py\", line 134, in __call__\n    await self.app(scope, receive, send_with_correlation_id)\n  File \"<string>\", line 3, in boom\nRuntimeError: qa-error"}
+{"@timestamp": "2026-12-19T05:16:05.825765Z", "level": "INFO", "logger_name": "app.core.correlation", "service": "svc-feeding-vision", "message": "HTTP GET /qa -> 500 (0 ms)", "correlationId": "qa-error"}
+{'type': 'http.response.start', 'status': 500, 'headers': [(b'content-type', b'application/json'), (b'content-length', b'91'), (b'x-correlation-id', b'qa-error')]}
+b'{"code": "INTERNAL_ERROR", "message": "Internal server error", "correlationId": "qa-error"}'
+>>> >>> exit()
+
+[2026-12-19 12:16:15 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:16:15 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ docker run --rm -it --entrypoint python qa-oop19-ai
+Python 3.11.18 (main, Dec 19 2026, 03:02:06) [GCC 14.2.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> >>> import asyncio, uuid; from app.core.correlation import CorrelationIdMiddleware as MW; from app.core.logging import configure_logging; configure_logging('svc-ai-rag'); import sys; sys.tracebacklimit=3
+>>> >>> exec("async def send(m): sent.append(m)\nasync def ok(s,r,w): await w(dict(type='http.response.start',status=200))\nasync def boom(s,r,w): raise RuntimeError('qa-error')"); sent=[]; c=b'x-correlation-id'; print('svc-ai-rag')
+svc-ai-rag
+>>> >>> sent.clear(); asyncio.run(MW(ok)(dict(type='http',method='GET',path='/qa',headers=[(c,b'a')]),None,send)); print(sent[0])
+{"@timestamp": "2026-12-19T05:16:43.586807Z", "level": "INFO", "logger_name": "app.core.correlation", "service": "svc-ai-rag", "message": "HTTP GET /qa -> 200 (0 ms)", "correlationId": "a"}
+{'type': 'http.response.start', 'status': 200, 'headers': [(b'x-correlation-id', b'a')]}
+>>> >>> sent.clear(); asyncio.run(MW(ok)(dict(type='http',method='GET',path='/qa',headers=[(c,b'A'*128)]),None,send)); print(sent[0]); print(len(dict(sent[0]['headers'])[c]))
+{"@timestamp": "2026-12-19T05:16:49.644013Z", "level": "INFO", "logger_name": "app.core.correlation", "service": "svc-ai-rag", "message": "HTTP GET /qa -> 200 (0 ms)", "correlationId": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"}
+{'type': 'http.response.start', 'status': 200, 'headers': [(b'x-correlation-id', b'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')]}
+128
+>>> >>> sent.clear(); asyncio.run(MW(ok)(dict(type='http',method='GET',path='/qa',headers=[]),None,send)); print(sent[0]); print(uuid.UUID(dict(sent[0]['headers'])[c].decode()).version)
+{"@timestamp": "2026-12-19T05:19:39.940561Z", "level": "INFO", "logger_name": "app.core.correlation", "service": "svc-ai-rag", "message": "HTTP GET /qa -> 200 (0 ms)", "correlationId": "2914b19a-1ed1-415d-be0f-34bd73841078"}
+{'type': 'http.response.start', 'status': 200, 'headers': [(b'x-correlation-id', b'2914b19a-1ed1-415d-be0f-34bd73841078')]}
+4
+>>> >>> sent.clear(); asyncio.run(MW(ok)(dict(type='http',method='GET',path='/qa',headers=[(c,b'')]),None,send)); print(sent[0]); print(uuid.UUID(dict(sent[0]['headers'])[c].decode()).version)
+{"@timestamp": "2026-12-19T05:19:54.285401Z", "level": "INFO", "logger_name": "app.core.correlation", "service": "svc-ai-rag", "message": "HTTP GET /qa -> 200 (0 ms)", "correlationId": "55dceafb-9017-4355-bfda-1beee7772ad6"}
+{'type': 'http.response.start', 'status': 200, 'headers': [(b'x-correlation-id', b'55dceafb-9017-4355-bfda-1beee7772ad6')]}
+4
+>>> >>> sent.clear(); asyncio.run(MW(ok)(dict(type='http',method='GET',path='/qa',headers=[(c,b'A'*129)]),None,send)); print(sent[0]); print(uuid.UUID(dict(sent[0]['headers'])[c].decode()).version)
+{"@timestamp": "2026-12-19T05:20:10.047809Z", "level": "INFO", "logger_name": "app.core.correlation", "service": "svc-ai-rag", "message": "HTTP GET /qa -> 200 (0 ms)", "correlationId": "e2f9b23c-631e-43c5-b045-e6eee0e3a4db"}
+{'type': 'http.response.start', 'status': 200, 'headers': [(b'x-correlation-id', b'e2f9b23c-631e-43c5-b045-e6eee0e3a4db')]}
+4
+>>> >>> sent.clear(); asyncio.run(MW(ok)(dict(type='http',method='GET',path='/qa',headers=[(c,b'\xff')]),None,send)); print(sent[0]); print(uuid.UUID(dict(sent[0]['headers'])[c].decode()).version)
+{"@timestamp": "2026-12-19T05:20:16.797277Z", "level": "INFO", "logger_name": "app.core.correlation", "service": "svc-ai-rag", "message": "HTTP GET /qa -> 200 (0 ms)", "correlationId": "cb5b4abb-7292-4fe0-bb1e-f1d708354fe7"}
+{'type': 'http.response.start', 'status': 200, 'headers': [(b'x-correlation-id', b'cb5b4abb-7292-4fe0-bb1e-f1d708354fe7')]}
+4
+>>> >>> sent.clear(); asyncio.run(MW(ok)(dict(type='http',method='GET',path='/qa',headers=[(c,b'a\r\nb')]),None,send)); print(sent[0]); print(uuid.UUID(dict(sent[0]['headers'])[c].decode()).version)
+{"@timestamp": "2026-12-19T05:20:23.645134Z", "level": "INFO", "logger_name": "app.core.correlation", "service": "svc-ai-rag", "message": "HTTP GET /qa -> 200 (0 ms)", "correlationId": "b9519193-ab20-4739-9b9e-9329b2cb1e0b"}
+{'type': 'http.response.start', 'status': 200, 'headers': [(b'x-correlation-id', b'b9519193-ab20-4739-9b9e-9329b2cb1e0b')]}
+4
+>>> >>> sent.clear(); asyncio.run(MW(boom)(dict(type='http',method='GET',path='/qa',headers=[(c,b'qa-error')]),None,send)); print(sent[0]); print(sent[-1]['body'])
+{"@timestamp": "2026-12-19T05:20:31.557542Z", "level": "ERROR", "logger_name": "app.core.correlation", "service": "svc-ai-rag", "message": "Unhandled exception during HTTP GET /qa", "correlationId": "qa-error", "exception": "Traceback (most recent call last):\n  File \"/app/app/core/correlation.py\", line 134, in __call__\n    await self.app(scope, receive, send_with_correlation_id)\n  File \"<string>\", line 3, in boom\nRuntimeError: qa-error"}
+{"@timestamp": "2026-12-19T05:20:31.568567Z", "level": "INFO", "logger_name": "app.core.correlation", "service": "svc-ai-rag", "message": "HTTP GET /qa -> 500 (11 ms)", "correlationId": "qa-error"}
+{'type': 'http.response.start', 'status': 500, 'headers': [(b'content-type', b'application/json'), (b'content-length', b'91'), (b'x-correlation-id', b'qa-error')]}
+b'{"code": "INTERNAL_ERROR", "message": "Internal server error", "correlationId": "qa-error"}'
+>>> >>> exit()
+
+[2026-12-19 12:20:41 exit=0 ~/.cache/aquacare-test/2096adc02d4c]

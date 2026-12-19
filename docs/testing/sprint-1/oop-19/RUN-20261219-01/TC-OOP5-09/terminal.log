@@ -1,0 +1,101 @@
+=== TC-OOP5-09 ===
+
+[2026-12-19 12:37:27 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:37:27 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ docker compose -p aquacare-qa --profile local-db exec -T postgres psql -X -U postgres -v ON_ERROR_STOP=1 -c 'CREATE TABLE feeding_vision_schema.qa_oop19_probe (id int); CREATE TABLE ai_rag_schema.qa_oop19_probe (id int); CREATE TABLE identity_schema.qa_oop19_probe (id int)'
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+
+[2026-12-19 12:37:38 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:37:38 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ docker compose -p aquacare-qa --profile local-db exec postgres sh -c 'PGPASSWORD="$DB_PASSWORD_FEEDING_VISION" psql -X -h 127.0.0.1 -U svc_feeding_vision -d postgres -P pager=off'
+psql (15.20 (Debian 15.20-1.pgdg13+1))
+Type "help" for help.
+
+postgres=> SELECT current_user, current_setting('search_path');rch_path');
+    current_user    |    current_setting    
+--------------------+-----------------------
+ svc_feeding_vision | feeding_vision_schema
+(1 row)
+
+postgres=> SELECT nspname, has_schema_privilege(current_user,nspname,'USAGE') AS usage FROM pg_namespace WHERE nspname LIKE '%_schema' ORDER BY 1;ORDER BY 1;
+        nspname        | usage 
+-----------------------+-------
+ ai_rag_schema         | f
+ commerce_ops_schema   | f
+ feeding_vision_schema | t
+ identity_schema       | f
+ information_schema    | t
+ iot_device_schema     | f
+ notification_schema   | f
+ pond_config_schema    | f
+(8 rows)
+
+postgres=> SELECT * FROM feeding_vision_schema.qa_oop19_probe;op19_probe;
+ id 
+----
+(0 rows)
+
+postgres=> SELECT * FROM ai_rag_schema.qa_oop19_probe;op19_probe;
+ERROR:  permission denied for schema ai_rag_schema
+LINE 1: SELECT * FROM ai_rag_schema.qa_oop19_probe;
+                      ^
+postgres=> SELECT * FROM identity_schema.qa_oop19_probe;op19_probe;
+ERROR:  permission denied for schema identity_schema
+LINE 1: SELECT * FROM identity_schema.qa_oop19_probe;
+                      ^
+postgres=> postgres=> \q
+
+[2026-12-19 12:38:33 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:38:33 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ docker compose -p aquacare-qa --profile local-db exec postgres sh -c 'PGPASSWORD="$DB_PASSWORD_AI_RAG" psql -X -h 127.0.0.1 -U svc_ai_rag -d postgres -P pager=off'
+psql (15.20 (Debian 15.20-1.pgdg13+1))
+Type "help" for help.
+
+postgres=> SELECT current_user, current_setting('search_path');rch_path');
+ current_user |      current_setting      
+--------------+---------------------------
+ svc_ai_rag   | ai_rag_schema, extensions
+(1 row)
+
+postgres=> SELECT nspname, has_schema_privilege(current_user,nspname,'USAGE') AS usage FROM pg_namespace WHERE nspname LIKE '%_schema' ORDER BY 1;ORDER BY 1;
+        nspname        | usage 
+-----------------------+-------
+ ai_rag_schema         | t
+ commerce_ops_schema   | f
+ feeding_vision_schema | f
+ identity_schema       | f
+ information_schema    | t
+ iot_device_schema     | f
+ notification_schema   | f
+ pond_config_schema    | f
+(8 rows)
+
+postgres=> SELECT * FROM ai_rag_schema.qa_oop19_probe;op19_probe;
+ id 
+----
+(0 rows)
+
+postgres=> SELECT * FROM feeding_vision_schema.qa_oop19_probe;op19_probe;
+ERROR:  permission denied for schema feeding_vision_schema
+LINE 1: SELECT * FROM feeding_vision_schema.qa_oop19_probe;
+                      ^
+postgres=> SELECT '[1,2]'::vector <-> '[1,2]'::vector AS distance;S distance;
+ distance 
+----------
+        0
+(1 row)
+
+postgres=> postgres=> \q
+
+[2026-12-19 12:39:25 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:39:25 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ docker compose -p aquacare-qa --profile local-db exec -T postgres psql -X -U postgres -v ON_ERROR_STOP=1 -c 'DROP TABLE feeding_vision_schema.qa_oop19_probe, ai_rag_schema.qa_oop19_probe, identity_schema.qa_oop19_probe'
+DROP TABLE
+
+[2026-12-19 12:39:33 exit=0 ~/.cache/aquacare-test/2096adc02d4c]

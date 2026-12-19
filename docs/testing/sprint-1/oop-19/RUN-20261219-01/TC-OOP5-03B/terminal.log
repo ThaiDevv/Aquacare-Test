@@ -1,0 +1,81 @@
+=== TC-OOP5-03B ===
+
+[2026-12-19 12:20:50 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:20:50 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ docker run --rm -it --entrypoint python qa-oop19-feeding
+Python 3.11.18 (main, Dec 19 2026, 03:02:06) [GCC 14.2.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> >>> import asyncio, httpx, uuid, sys; from app.core import correlation as co; sys.tracebacklimit=1; tok=co._correlation_id_ctx.set('qa-context'); print('feeding', co.inject_correlation_headers({}))
+feeding {'X-Correlation-ID': 'qa-context'}
+>>> >>> m=httpx.MockTransport(lambda r: httpx.Response(200,json=r.headers['X-Correlation-ID'])); cl=co.create_traced_http_client(transport=m); print('feeding',asyncio.run(cl.get('http://qa.local/')).json())
+feeding qa-context
+>>> >>> from datetime import datetime; e=co.build_event_envelope('ThresholdUpdated',{'pondId':'qa-pond'}); print(e); print(uuid.UUID(e['eventId']).version, datetime.fromisoformat(e['occurredAt']).utcoffset())
+{'pondId': 'qa-pond', 'eventId': '47d406a6-7f1b-4428-8647-6cfa5aa3fd4e', 'eventType': 'ThresholdUpdated', 'occurredAt': '2026-12-19T05:21:31.791901Z', 'correlationId': 'qa-context'}
+4 0:00:00
+>>> >>> print('feeding'); co.build_event_envelope('ThresholdUpdated', {'eventId':'qa-reserved'})
+feeding
+Traceback (most recent call last):
+  File "/app/app/core/correlation.py", line 85, in build_event_envelope
+    raise ValueError(
+ValueError: Event payload must not contain reserved EventEnvelope keys: eventId
+>>> >>> print('feeding'); co.build_event_envelope('ThresholdUpdated', {'eventType':'qa-reserved'})
+feeding
+Traceback (most recent call last):
+  File "/app/app/core/correlation.py", line 85, in build_event_envelope
+    raise ValueError(
+ValueError: Event payload must not contain reserved EventEnvelope keys: eventType
+>>> >>> print('feeding'); co.build_event_envelope('ThresholdUpdated', {'occurredAt':'qa-reserved'})
+feeding
+Traceback (most recent call last):
+  File "/app/app/core/correlation.py", line 85, in build_event_envelope
+    raise ValueError(
+ValueError: Event payload must not contain reserved EventEnvelope keys: occurredAt
+>>> >>> print('feeding'); co.build_event_envelope('ThresholdUpdated', {'correlationId':'qa-reserved'})
+feeding
+Traceback (most recent call last):
+  File "/app/app/core/correlation.py", line 85, in build_event_envelope
+    raise ValueError(
+ValueError: Event payload must not contain reserved EventEnvelope keys: correlationId
+>>> >>> asyncio.run(cl.aclose()); co._correlation_id_ctx.reset(tok); exit()
+
+[2026-12-19 12:22:07 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:22:07 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ docker run --rm -it --entrypoint python qa-oop19-ai
+Python 3.11.18 (main, Dec 19 2026, 03:02:06) [GCC 14.2.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> >>> import asyncio, httpx, uuid, sys; from app.core import correlation as co; sys.tracebacklimit=1; tok=co._correlation_id_ctx.set('qa-context'); print('ai-rag', co.inject_correlation_headers({}))
+ai-rag {'X-Correlation-ID': 'qa-context'}
+>>> >>> m=httpx.MockTransport(lambda r: httpx.Response(200,json=r.headers['X-Correlation-ID'])); cl=co.create_traced_http_client(transport=m); print('ai-rag',asyncio.run(cl.get('http://qa.local/')).json())
+ai-rag qa-context
+>>> >>> from datetime import datetime; e=co.build_event_envelope('ThresholdUpdated',{'pondId':'qa-pond'}); print(e); print(uuid.UUID(e['eventId']).version, datetime.fromisoformat(e['occurredAt']).utcoffset())
+{'pondId': 'qa-pond', 'eventId': 'c41030d2-1650-43bc-8ce9-f1b9b5170f56', 'eventType': 'ThresholdUpdated', 'occurredAt': '2026-12-19T05:22:35.043113Z', 'correlationId': 'qa-context'}
+4 0:00:00
+>>> >>> print('ai-rag'); co.build_event_envelope('ThresholdUpdated', {'eventId':'qa-reserved'})
+ai-rag
+Traceback (most recent call last):
+  File "/app/app/core/correlation.py", line 85, in build_event_envelope
+    raise ValueError(
+ValueError: Event payload must not contain reserved EventEnvelope keys: eventId
+>>> >>> print('ai-rag'); co.build_event_envelope('ThresholdUpdated', {'eventType':'qa-reserved'})
+ai-rag
+Traceback (most recent call last):
+  File "/app/app/core/correlation.py", line 85, in build_event_envelope
+    raise ValueError(
+ValueError: Event payload must not contain reserved EventEnvelope keys: eventType
+>>> >>> print('ai-rag'); co.build_event_envelope('ThresholdUpdated', {'occurredAt':'qa-reserved'})
+ai-rag
+Traceback (most recent call last):
+  File "/app/app/core/correlation.py", line 85, in build_event_envelope
+    raise ValueError(
+ValueError: Event payload must not contain reserved EventEnvelope keys: occurredAt
+>>> >>> print('ai-rag'); co.build_event_envelope('ThresholdUpdated', {'correlationId':'qa-reserved'})
+ai-rag
+Traceback (most recent call last):
+  File "/app/app/core/correlation.py", line 85, in build_event_envelope
+    raise ValueError(
+ValueError: Event payload must not contain reserved EventEnvelope keys: correlationId
+>>> >>> asyncio.run(cl.aclose()); co._correlation_id_ctx.reset(tok); exit()
+
+[2026-12-19 12:23:12 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
