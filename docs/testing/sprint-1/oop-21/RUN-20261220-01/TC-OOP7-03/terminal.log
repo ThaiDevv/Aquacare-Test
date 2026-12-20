@@ -1,0 +1,18 @@
+=== TC-OOP7-03 ===
+
+[2026-12-20 09:02:56 exit=0 ~/.cache/aquacare-test/6619d2b915ba]
+$ export QA_STAGE=/tmp/aquacare-oop21-Ue1zKd; source /tmp/aquacare-oop21-Ue1zKd/clients.sh; qa_sim --count 50 --interval 0.1 --seq-start 210100 > "$QA_STAGE/sim50.log" 2>&1; qa_rc=$?; tail -7 "$QA_STAGE/sim50.log"; (exit "$qa_rc")
+2026-12-20 02:03:02,133 INFO telemetry seq=210144 {'PH': 7.18, 'TDS': 345.0, 'TEMP': 28.4, 'LEVEL': 80.0}
+2026-12-20 02:03:02,233 INFO telemetry seq=210145 {'PH': 7.18, 'TDS': 348.0, 'TEMP': 28.3, 'LEVEL': 80.3}
+2026-12-20 02:03:02,333 INFO telemetry seq=210146 {'PH': 7.16, 'TDS': 345.0, 'TEMP': 28.2, 'LEVEL': 79.8}
+2026-12-20 02:03:02,433 INFO telemetry seq=210147 {'PH': 7.12, 'TDS': 347.0, 'TEMP': 28.2, 'LEVEL': 80.3}
+2026-12-20 02:03:02,532 INFO telemetry seq=210148 {'PH': 7.15, 'TDS': 346.0, 'TEMP': 28.1, 'LEVEL': 80.4}
+2026-12-20 02:03:02,633 INFO telemetry seq=210149 {'PH': 7.2, 'TDS': 349.0, 'TEMP': 28.2, 'LEVEL': 80.3}
+2026-12-20 02:03:02,685 INFO Telemetry: sinh 50, bỏ do giả mất mạng 0, publish 50, broker xác nhận 50, broker từ chối 0
+
+[2026-12-20 09:03:02 exit=0 ~/.cache/aquacare-test/6619d2b915ba]
+$ python3 -c 'import sys, json; from datetime import datetime; rows=[(recv, body) for recv,body in map(json.loads,sys.stdin) if body.get('\''deviceMac'\'')=='\''A1B2C3D4E5F6'\'' and 210100<=body.get('\''seq'\'',0)<=210149]; delays=sorted((recv-datetime.fromisoformat(b['\''recordedAt'\'']).timestamp())*1000 for recv,b in rows); print('\''frames=%d seq_distinct=%d expected=50'\''%(len(rows),len({b['\''seq'\''] for _,b in rows}))); print('\''min=%.3f ms p95=%.3f ms max=%.3f ms'\''%(delays[0],delays[47],delays[-1]) if len(rows)==50 else '\''Insufficient frames'\'')' < "$QA_STAGE/ws1.jsonl"
+frames=50 seq_distinct=50 expected=50
+min=10.440 ms p95=20.128 ms max=21.710 ms
+
+[2026-12-20 09:03:12 exit=0 ~/.cache/aquacare-test/6619d2b915ba]

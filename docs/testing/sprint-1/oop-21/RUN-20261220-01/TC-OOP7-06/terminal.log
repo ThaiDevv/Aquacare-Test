@@ -1,0 +1,61 @@
+=== TC-OOP7-06 ===
+
+[2026-12-20 09:05:14 exit=0 ~/.cache/aquacare-test/6619d2b915ba]
+$ export QA_STAGE=/tmp/aquacare-oop21-Ue1zKd; source /tmp/aquacare-oop21-Ue1zKd/clients.sh; qa_mqtt '{"seq":210060,"recordedAt":"2026-12-20T02:00:00Z","readings":{"PH":7.2,"TDS":350,"TEMP":28,"LEVEL":80}}'
+
+[2026-12-20 09:05:14 exit=0 ~/.cache/aquacare-test/6619d2b915ba]
+$ { printf 'db_rows='; qa_psql -Atc 'SELECT count(*) FROM iot_device_schema.telemetry_logs'; printf 'ws_frames='; wc -l < /tmp/aquacare-oop21-Ue1zKd/ws1.jsonl; printf 'queue_drained='; qa_rabbit  -X POST -H 'content-type: application/json' -d '{"count":100,"ackmode":"ack_requeue_false","encoding":"auto"}'  'http://127.0.0.1:15672/api/queues/%2F/oop21-telemetry/get' | jq length; }; jq -rc 'select(.[1].seq==210060) | {received_unix:.[0],seq:.[1].seq,device:.[1].deviceMac}' /tmp/aquacare-oop21-Ue1zKd/ws1.jsonl; pgrep -af '^/home/thaidevvv/.cache/aquacare-test/jdk21/bin/java -jar services/svc-iot-device/target/svc-iot-device.jar$'
+db_rows=232
+ws_frames=58
+queue_drained=1
+{"received_unix":1797732314.599862,"seq":210060,"device":"A1B2C3D4E5F6"}
+32701 /home/thaidevvv/.cache/aquacare-test/jdk21/bin/java -jar services/svc-iot-device/target/svc-iot-device.jar
+
+[2026-12-20 09:05:18 exit=0 ~/.cache/aquacare-test/6619d2b915ba]
+$ qa_compose stop mqtt-broker
+[+] stop 0/1
+ ⠋ Container aquacare-qa-mqtt-broker-1 Stopping                             0.1s
+
+ ⠙ Container aquacare-qa-mqtt-broker-1 Stopping                             0.2s
+
+ ⠹ Container aquacare-qa-mqtt-broker-1 Stopping                             0.3s
+[+] stop 1/1
+ ✔ Container aquacare-qa-mqtt-broker-1 Stopped                              0.4s
+
+[2026-12-20 09:05:23 exit=0 ~/.cache/aquacare-test/6619d2b915ba]
+$ qa_compose start mqtt-broker
+[+] start 0/1
+ ⠋ Container aquacare-qa-mqtt-broker-1 Starting                             0.1s
+
+ ⠙ Container aquacare-qa-mqtt-broker-1 Starting                             0.2s
+
+ ⠹ Container aquacare-qa-mqtt-broker-1 Starting                             0.3s
+[+] start 1/1
+ ✔ Container aquacare-qa-mqtt-broker-1 Started                              0.3s
+
+[2026-12-20 09:05:30 exit=0 ~/.cache/aquacare-test/6619d2b915ba]
+$ qa_compose logs --timestamps --tail 20 mqtt-broker | rg 'running|New client connected|Received SUBSCRIBE' | tail -8
+mqtt-broker-1  | 2026-12-20T02:05:30.315939639Z 2026-12-20T02:05:30: mosquitto version 2.0.20 running
+mqtt-broker-1  | 2026-12-20T02:05:30.654509342Z 2026-12-20T02:05:30: New client connected from 172.19.0.1:47322 as svc-iot-device (p2, c0, k60, u'svc-iot-device').
+mqtt-broker-1  | 2026-12-20T02:05:30.655626980Z 2026-12-20T02:05:30: Received SUBSCRIBE from svc-iot-device
+
+[2026-12-20 09:05:34 exit=0 ~/.cache/aquacare-test/6619d2b915ba]
+$ qa_sim --count 1 --seq-start 210061
+2026-12-20 02:05:40,916 INFO Giả lập MAC A1B2C3D4E5F6: telemetry mỗi 5.0s, heartbeat mỗi 20.0s, ép không
+2026-12-20 02:05:40,917 INFO telemetry seq=210061 {'PH': 7.18, 'TDS': 347.0, 'TEMP': 28.1, 'LEVEL': 79.9}
+2026-12-20 02:05:40,920 INFO Đã kết nối localhost:1883 với username A1B2C3D4E5F6
+2026-12-20 02:05:40,968 INFO Telemetry: sinh 1, bỏ do giả mất mạng 0, publish 1, broker xác nhận 1, broker từ chối 0
+
+[2026-12-20 09:05:41 exit=0 ~/.cache/aquacare-test/6619d2b915ba]
+$ qa_psql -Atc 'SELECT idempotency_key FROM iot_device_schema.telemetry_logs WHERE idempotency_key LIKE '\''%:210061:%'\'' ORDER BY 1'; jq -rc 'select(.[1].seq==210061) | {received_unix:.[0],seq:.[1].seq,device:.[1].deviceMac}' /tmp/aquacare-oop21-Ue1zKd/ws1.jsonl; pgrep -af '^/home/thaidevvv/.cache/aquacare-test/jdk21/bin/java -jar services/svc-iot-device/target/svc-iot-device.jar$'; { printf 'db_rows='; qa_psql -Atc 'SELECT count(*) FROM iot_device_schema.telemetry_logs'; printf 'ws_frames='; wc -l < /tmp/aquacare-oop21-Ue1zKd/ws1.jsonl; printf 'queue_drained='; qa_rabbit  -X POST -H 'content-type: application/json' -d '{"count":100,"ackmode":"ack_requeue_false","encoding":"auto"}'  'http://127.0.0.1:15672/api/queues/%2F/oop21-telemetry/get' | jq length; }
+A1B2C3D4E5F6:210061:LEVEL
+A1B2C3D4E5F6:210061:PH
+A1B2C3D4E5F6:210061:TDS
+A1B2C3D4E5F6:210061:TEMP
+{"received_unix":1797732340.930251,"seq":210061,"device":"A1B2C3D4E5F6"}
+32701 /home/thaidevvv/.cache/aquacare-test/jdk21/bin/java -jar services/svc-iot-device/target/svc-iot-device.jar
+db_rows=236
+ws_frames=59
+queue_drained=1
+
+[2026-12-20 09:05:49 exit=0 ~/.cache/aquacare-test/6619d2b915ba]

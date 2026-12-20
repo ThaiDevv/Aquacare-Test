@@ -1,0 +1,54 @@
+2026-12-20 02:02:57,731 INFO Giả lập MAC A1B2C3D4E5F6: telemetry mỗi 0.1s, heartbeat mỗi 20.0s, ép không
+2026-12-20 02:02:57,733 INFO telemetry seq=210100 {'PH': 7.23, 'TDS': 350.0, 'TEMP': 27.9, 'LEVEL': 80.1}
+2026-12-20 02:02:57,733 INFO heartbeat
+2026-12-20 02:02:57,735 INFO Đã kết nối localhost:1883 với username A1B2C3D4E5F6
+2026-12-20 02:02:57,833 INFO telemetry seq=210101 {'PH': 7.24, 'TDS': 346.0, 'TEMP': 27.9, 'LEVEL': 80.2}
+2026-12-20 02:02:57,933 INFO telemetry seq=210102 {'PH': 7.22, 'TDS': 345.0, 'TEMP': 27.9, 'LEVEL': 80.5}
+2026-12-20 02:02:58,033 INFO telemetry seq=210103 {'PH': 7.25, 'TDS': 347.0, 'TEMP': 28.0, 'LEVEL': 80.3}
+2026-12-20 02:02:58,133 INFO telemetry seq=210104 {'PH': 7.21, 'TDS': 346.0, 'TEMP': 28.0, 'LEVEL': 79.9}
+2026-12-20 02:02:58,233 INFO telemetry seq=210105 {'PH': 7.16, 'TDS': 350.0, 'TEMP': 28.1, 'LEVEL': 80.0}
+2026-12-20 02:02:58,333 INFO telemetry seq=210106 {'PH': 7.15, 'TDS': 351.0, 'TEMP': 28.0, 'LEVEL': 79.6}
+2026-12-20 02:02:58,432 INFO telemetry seq=210107 {'PH': 7.18, 'TDS': 348.0, 'TEMP': 28.0, 'LEVEL': 79.3}
+2026-12-20 02:02:58,533 INFO telemetry seq=210108 {'PH': 7.13, 'TDS': 350.0, 'TEMP': 28.1, 'LEVEL': 79.5}
+2026-12-20 02:02:58,633 INFO telemetry seq=210109 {'PH': 7.09, 'TDS': 345.0, 'TEMP': 28.2, 'LEVEL': 79.1}
+2026-12-20 02:02:58,733 INFO telemetry seq=210110 {'PH': 7.13, 'TDS': 350.0, 'TEMP': 28.1, 'LEVEL': 78.8}
+2026-12-20 02:02:58,833 INFO telemetry seq=210111 {'PH': 7.18, 'TDS': 353.0, 'TEMP': 28.2, 'LEVEL': 79.2}
+2026-12-20 02:02:58,933 INFO telemetry seq=210112 {'PH': 7.22, 'TDS': 349.0, 'TEMP': 28.2, 'LEVEL': 79.0}
+2026-12-20 02:02:59,033 INFO telemetry seq=210113 {'PH': 7.18, 'TDS': 348.0, 'TEMP': 28.2, 'LEVEL': 79.5}
+2026-12-20 02:02:59,133 INFO telemetry seq=210114 {'PH': 7.16, 'TDS': 348.0, 'TEMP': 28.0, 'LEVEL': 79.8}
+2026-12-20 02:02:59,233 INFO telemetry seq=210115 {'PH': 7.15, 'TDS': 348.0, 'TEMP': 28.1, 'LEVEL': 79.9}
+2026-12-20 02:02:59,333 INFO telemetry seq=210116 {'PH': 7.17, 'TDS': 351.0, 'TEMP': 28.0, 'LEVEL': 79.5}
+2026-12-20 02:02:59,432 INFO telemetry seq=210117 {'PH': 7.19, 'TDS': 349.0, 'TEMP': 28.0, 'LEVEL': 79.3}
+2026-12-20 02:02:59,533 INFO telemetry seq=210118 {'PH': 7.23, 'TDS': 345.0, 'TEMP': 28.1, 'LEVEL': 79.7}
+2026-12-20 02:02:59,632 INFO telemetry seq=210119 {'PH': 7.18, 'TDS': 342.0, 'TEMP': 28.0, 'LEVEL': 79.7}
+2026-12-20 02:02:59,732 INFO telemetry seq=210120 {'PH': 7.2, 'TDS': 343.0, 'TEMP': 28.0, 'LEVEL': 80.0}
+2026-12-20 02:02:59,833 INFO telemetry seq=210121 {'PH': 7.16, 'TDS': 349.0, 'TEMP': 28.0, 'LEVEL': 79.9}
+2026-12-20 02:02:59,933 INFO telemetry seq=210122 {'PH': 7.16, 'TDS': 344.0, 'TEMP': 28.0, 'LEVEL': 80.3}
+2026-12-20 02:03:00,033 INFO telemetry seq=210123 {'PH': 7.17, 'TDS': 340.0, 'TEMP': 28.1, 'LEVEL': 80.5}
+2026-12-20 02:03:00,133 INFO telemetry seq=210124 {'PH': 7.17, 'TDS': 346.0, 'TEMP': 28.0, 'LEVEL': 80.9}
+2026-12-20 02:03:00,233 INFO telemetry seq=210125 {'PH': 7.16, 'TDS': 342.0, 'TEMP': 27.9, 'LEVEL': 80.7}
+2026-12-20 02:03:00,333 INFO telemetry seq=210126 {'PH': 7.2, 'TDS': 341.0, 'TEMP': 27.9, 'LEVEL': 81.0}
+2026-12-20 02:03:00,433 INFO telemetry seq=210127 {'PH': 7.16, 'TDS': 344.0, 'TEMP': 28.0, 'LEVEL': 80.4}
+2026-12-20 02:03:00,532 INFO telemetry seq=210128 {'PH': 7.21, 'TDS': 342.0, 'TEMP': 27.9, 'LEVEL': 80.2}
+2026-12-20 02:03:00,632 INFO telemetry seq=210129 {'PH': 7.24, 'TDS': 348.0, 'TEMP': 28.0, 'LEVEL': 80.0}
+2026-12-20 02:03:00,733 INFO telemetry seq=210130 {'PH': 7.22, 'TDS': 350.0, 'TEMP': 28.0, 'LEVEL': 80.4}
+2026-12-20 02:03:00,833 INFO telemetry seq=210131 {'PH': 7.26, 'TDS': 354.0, 'TEMP': 28.0, 'LEVEL': 80.8}
+2026-12-20 02:03:00,933 INFO telemetry seq=210132 {'PH': 7.23, 'TDS': 350.0, 'TEMP': 28.1, 'LEVEL': 80.3}
+2026-12-20 02:03:01,033 INFO telemetry seq=210133 {'PH': 7.21, 'TDS': 349.0, 'TEMP': 28.0, 'LEVEL': 80.6}
+2026-12-20 02:03:01,133 INFO telemetry seq=210134 {'PH': 7.19, 'TDS': 346.0, 'TEMP': 28.0, 'LEVEL': 80.8}
+2026-12-20 02:03:01,233 INFO telemetry seq=210135 {'PH': 7.22, 'TDS': 341.0, 'TEMP': 28.1, 'LEVEL': 81.2}
+2026-12-20 02:03:01,333 INFO telemetry seq=210136 {'PH': 7.25, 'TDS': 346.0, 'TEMP': 28.2, 'LEVEL': 80.6}
+2026-12-20 02:03:01,433 INFO telemetry seq=210137 {'PH': 7.28, 'TDS': 344.0, 'TEMP': 28.2, 'LEVEL': 80.0}
+2026-12-20 02:03:01,533 INFO telemetry seq=210138 {'PH': 7.23, 'TDS': 343.0, 'TEMP': 28.2, 'LEVEL': 80.5}
+2026-12-20 02:03:01,633 INFO telemetry seq=210139 {'PH': 7.18, 'TDS': 344.0, 'TEMP': 28.3, 'LEVEL': 80.8}
+2026-12-20 02:03:01,733 INFO telemetry seq=210140 {'PH': 7.17, 'TDS': 350.0, 'TEMP': 28.3, 'LEVEL': 80.3}
+2026-12-20 02:03:01,833 INFO telemetry seq=210141 {'PH': 7.19, 'TDS': 352.0, 'TEMP': 28.4, 'LEVEL': 80.4}
+2026-12-20 02:03:01,933 INFO telemetry seq=210142 {'PH': 7.18, 'TDS': 347.0, 'TEMP': 28.3, 'LEVEL': 80.7}
+2026-12-20 02:03:02,033 INFO telemetry seq=210143 {'PH': 7.2, 'TDS': 342.0, 'TEMP': 28.3, 'LEVEL': 80.4}
+2026-12-20 02:03:02,133 INFO telemetry seq=210144 {'PH': 7.18, 'TDS': 345.0, 'TEMP': 28.4, 'LEVEL': 80.0}
+2026-12-20 02:03:02,233 INFO telemetry seq=210145 {'PH': 7.18, 'TDS': 348.0, 'TEMP': 28.3, 'LEVEL': 80.3}
+2026-12-20 02:03:02,333 INFO telemetry seq=210146 {'PH': 7.16, 'TDS': 345.0, 'TEMP': 28.2, 'LEVEL': 79.8}
+2026-12-20 02:03:02,433 INFO telemetry seq=210147 {'PH': 7.12, 'TDS': 347.0, 'TEMP': 28.2, 'LEVEL': 80.3}
+2026-12-20 02:03:02,532 INFO telemetry seq=210148 {'PH': 7.15, 'TDS': 346.0, 'TEMP': 28.1, 'LEVEL': 80.4}
+2026-12-20 02:03:02,633 INFO telemetry seq=210149 {'PH': 7.2, 'TDS': 349.0, 'TEMP': 28.2, 'LEVEL': 80.3}
+2026-12-20 02:03:02,685 INFO Telemetry: sinh 50, bỏ do giả mất mạng 0, publish 50, broker xác nhận 50, broker từ chối 0
