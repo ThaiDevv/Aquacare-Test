@@ -1,0 +1,11 @@
+{
+  "os": "Windows 11 (10.0.26300, AMD64)",
+  "python": "3.12.6",
+  "pyyaml": "6.0.3",
+  "node": "v24.15.0",
+  "npm": "11.12.1",
+  "git": "git version 2.56.1.windows.2",
+  "docker": "Client 28.3.0 / Server 28.3.0",
+  "docker_buildx": "github.com/docker/buildx v0.25.0-desktop.1 2cf9a0c0277eb26cabe7b3f77e2069437c4e33e0",
+  "gh_cli": "N/A"
+}

@@ -1,0 +1,60 @@
+{
+  "repository": "ngnsusinn/aquacare-oosd",
+  "pr": "#18",
+  "target_branch": "sprint-1",
+  "commit_sha": "1b25e3c48d980f976638bc9a306c22f58a7f9ccc8cd27e99389d6dd8226ec38a",
+  "files": {
+    ".github/workflows/build.yml": {
+      "sha256": "0170512ee2495fa4f97ff5ed4b9c52165e76ea6c8e9f1f8c590d134b96fac120",
+      "bytes": 9498
+    },
+    "contracts/openapi.yaml": {
+      "sha256": "6bb1ea1132b918b9a8eb4eb135702da40444d6a0494423cc2a21b6c32d976f09",
+      "bytes": 25653
+    },
+    "contracts/asyncapi.yaml": {
+      "sha256": "8961160a1faa7cd6cc699d6f87cc500d9c3ae44668f492f80203429f503d6f98",
+      "bytes": 19982
+    },
+    "services/pom.xml": {
+      "sha256": "2e94aa8e44f237ccde9b402892221310bda0c4b5f102463ad9deada52d2842c8",
+      "bytes": 3285
+    },
+    "services/svc-identity/Dockerfile": {
+      "sha256": "f26b0776c8920078be7485e473fca1c64791e3f1599d1ad7741750e19ebf114b",
+      "bytes": 1384
+    },
+    "services/svc-pond-config/Dockerfile": {
+      "sha256": "9032fe465e2fd44c431331946430fe07e3b329c1222818bddbf298329da219a8",
+      "bytes": 1402
+    },
+    "services/svc-iot-device/Dockerfile": {
+      "sha256": "78b6e6d0fe86eb817180ad4e5b18fde26274dde8ed2161db4f679f61cc3eaa26",
+      "bytes": 1396
+    },
+    "services/svc-commerce-ops/Dockerfile": {
+      "sha256": "a423eb09ae7edb6119fe9ef9211ec7fe03957f26fb557d17f0db487513caf267",
+      "bytes": 1408
+    },
+    "services/svc-notification/Dockerfile": {
+      "sha256": "d2917433d4ee98c6dc4b0ca614c1dcb22d81f7abb0f1b69e7513a270541ab276",
+      "bytes": 1408
+    },
+    "services/svc-feeding-vision/Dockerfile": {
+      "sha256": "bb0a34ff23261c996942956aa4b987cfbb702e3b5bd25f0ddbc7d97fe18d0bef",
+      "bytes": 1264
+    },
+    "services/svc-ai-rag/Dockerfile": {
+      "sha256": "03cce3fc102f8e601a806d79a1e66bf7cea14603a2d52adc47cd2f29bbb35830",
+      "bytes": 1256
+    },
+    "web/package.json": {
+      "sha256": "6a5b0db422406bb11fa61b55884229e435e1a4412c524ae84d653ff0d05ef07b",
+      "bytes": 1067
+    },
+    "web/package-lock.json": {
+      "sha256": "cb65aba4666bfa2c5425516e48a069bcb58a5005c5e1cf50fc9028eca6ef58e6",
+      "bytes": 180947
+    }
+  }
+}
