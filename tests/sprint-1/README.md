@@ -10,5 +10,6 @@ Nhánh tích hợp là `sprint-1`. Mỗi task có PR riêng vào nhánh này. Cu
 | OOP-18 | Kiểm chứng khuôn Spring Boot 3 và 5 dịch vụ Java của OOP-4 | [Cách chạy](oop-18/README.md) · [Báo cáo và bằng chứng](../../docs/testing/sprint-1/oop-18/) |
 | OOP-19 | Kiểm chứng OOP-5, khuôn FastAPI và hai dịch vụ Python | [Cách chạy](oop-19/README.md) · [Hồ sơ](../../docs/testing/sprint-1/oop-19/) |
 | OOP-20 | Kiểm chứng pipeline CI trên GitHub Actions và bảo vệ nhánh `main` của OOP-2 | [Cách chạy](oop-20/README.md) · [Báo cáo và bằng chứng](../../docs/testing/sprint-1/oop-20/) |
+| OOP-21 | Kiểm chứng luồng telemetry của svc-iot-device (OOP-7) | [Cách chạy](oop-21/README.md) · [Báo cáo và bằng chứng](../../docs/testing/sprint-1/oop-21/) |
 
 Đặt mã kiểm thử trong `tests/sprint-1/<mã-task-jira>/` và hồ sơ tương ứng trong `docs/testing/sprint-1/<mã-task-jira>/`. Dùng chữ thường cho tên thư mục, ví dụ `oop-14`.
