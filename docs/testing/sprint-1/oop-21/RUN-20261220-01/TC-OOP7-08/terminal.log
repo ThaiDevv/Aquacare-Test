@@ -1,0 +1,13 @@
+=== TC-OOP7-08 ===
+
+[2026-12-20 09:06:49 exit=0 ~/.cache/aquacare-test/6619d2b915ba]
+$ export QA_STAGE=/tmp/aquacare-oop21-Ue1zKd; source /tmp/aquacare-oop21-Ue1zKd/clients.sh; qa_mqtt '{"seq":210008,"recordedAt":"2026-12-20T02:00:10Z","readings":{"PH":7.2,"DO":8.4}}'
+
+[2026-12-20 09:06:49 exit=0 ~/.cache/aquacare-test/6619d2b915ba]
+$ qa_psql -Atc 'SELECT idempotency_key FROM iot_device_schema.telemetry_logs WHERE idempotency_key LIKE '\''%:210008:%'\'' ORDER BY 1'; jq -c '.[1] | select(.seq==210008)' /tmp/aquacare-oop21-Ue1zKd/ws1.jsonl; qa_rabbit  -X POST -H 'content-type: application/json' -d '{"count":100,"ackmode":"ack_requeue_false","encoding":"auto"}'  'http://127.0.0.1:15672/api/queues/%2F/oop21-telemetry/get' | jq -c 'map(.payload|fromjson|{eventType,recordedAt,readings})'; jq -r '.message // empty' /tmp/aquacare-oop21-Ue1zKd/app.log | rg '210008' | tail -3
+A1B2C3D4E5F6:210008:PH
+{"type":"telemetry","pondId":"11111111-1111-4111-8111-111111111111","deviceMac":"A1B2C3D4E5F6","seq":210008,"recordedAt":"2026-12-20T02:00:10Z","readings":{"PH":7.2}}
+[{"eventType":"TelemetryIngested","recordedAt":"2026-12-20T02:00:10Z","readings":{"PH":7.2}}]
+MAC A1B2C3D4E5F6 seq=210008: bỏ 1 kênh không thuộc PH, TDS, TEMP, LEVEL
+
+[2026-12-20 09:06:55 exit=0 ~/.cache/aquacare-test/6619d2b915ba]
