@@ -1,0 +1,20 @@
+{
+  "testCaseId": "TC-OOP9-UNIT-TELEMETRY",
+  "title": "Unit test bộ phân tích readPh trong web/src/features/pond/telemetry.ts",
+  "requirementIds": "FR-MON-001",
+  "testLevel": "UNIT",
+  "testType": "FUNCTIONAL;CONTRACT",
+  "executionMode": "AUTOMATED",
+  "priority": "P1",
+  "preconditions": "Đọc trực tiếp mã nguồn telemetry.ts từ bản checkout PR #24",
+  "testData": "Biên 0/14, ngoài dải -1/15/NaN/string, faults.PH, isOfflineSynced=true, kênh chỉ có TEMP, sai pondId/MAC/seq/recordedAt",
+  "testSteps": "1. Chạy npx playwright test --project=unit trên tests/sprint-1/oop-22/tests/unit/telemetry.unit.spec.ts.",
+  "expectedResult": "Toàn bộ 9 nhóm unit assertion đạt 100%, khớp đặc tả telemetry.ts và TC-MON-02.",
+  "actualResult": "Đạt 9/9 unit test cases trên readPh().",
+  "status": "PASSED",
+  "evidenceFiles": [],
+  "startedAt": "2026-12-21T10:27:08.829+07:00",
+  "finishedAt": "2026-12-21T10:27:08.948+07:00",
+  "durationSeconds": 0.119,
+  "notes": "Unit test bổ trợ trực tiếp cho TC-OOP9-05 và TC-OOP9-08A (chạy được trong CI không cần backend)."
+}

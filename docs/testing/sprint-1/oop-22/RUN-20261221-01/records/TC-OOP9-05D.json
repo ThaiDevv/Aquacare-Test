@@ -1,0 +1,23 @@
+{
+  "testCaseId": "TC-OOP9-05D",
+  "title": "Ưu tiên mã lỗi faults.PH = PROBE_FAULT dù readings.PH = 7.42 và phục hồi",
+  "requirementIds": "FR-MON-001",
+  "testLevel": "SYSTEM",
+  "testType": "FUNCTIONAL",
+  "executionMode": "AUTOMATED",
+  "priority": "P1",
+  "preconditions": "Thẻ pH đang hoạt động bình thường trên dev:mock.",
+  "testData": "Lệnh fault (faults.PH=PROBE_FAULT, readings.PH=7.42) -> lệnh auto",
+  "testSteps": "1. Gửi lệnh fault; 2. Xác nhận hiển thị Lỗi đầu dò và \"Mã lỗi pH · PROBE_FAULT\", không hiện 7.42, ẩn dấu chỉ mức; 3. Gửi auto xác nhận phục hồi.",
+  "expectedResult": "Ưu tiên Lỗi đầu dò + \"Mã lỗi pH · PROBE_FAULT\", không hiển thị 7.42; phục hồi số bình thường khi gửi auto.",
+  "actualResult": "Hiển thị Lỗi đầu dò + \"Mã lỗi pH · PROBE_FAULT\", ẩn hoàn toàn 7.42 và dấu chỉ mức; lệnh auto khôi phục hiển thị số pH bình thường.",
+  "status": "PASSED",
+  "evidenceFiles": [
+    "TC-OOP9-05D/01-probe-fault.png",
+    "TC-OOP9-05D/02-auto-recovered.png"
+  ],
+  "startedAt": "2026-12-21T10:27:12.828+07:00",
+  "finishedAt": "2026-12-21T10:27:13.136+07:00",
+  "durationSeconds": 0.308,
+  "notes": "OOP-22 / OOP-9. Truy vết FR-MON-001 / TC-MON-02."
+}

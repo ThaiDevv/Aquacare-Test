@@ -1,0 +1,27 @@
+{
+  "testCaseId": "TC-OOP9-07C",
+  "title": "Chế độ Kong thật chuyển Chưa có mẫu mới sau > 12 giây im lặng và phục hồi ngay khi có mẫu mới",
+  "requirementIds": "FR-MON-001",
+  "testLevel": "SYSTEM",
+  "testType": "RELIABILITY;FUNCTIONAL",
+  "executionMode": "AUTOMATED",
+  "priority": "P1",
+  "preconditions": "Chế độ kết nối Kong thật, giữ svc-iot-device chạy ổn định và thẻ Ao 01 đang Đã kết nối.",
+  "testData": "Mẫu nền 7.55 -> ngừng phát > 12 giây -> mẫu phục hồi 7.68",
+  "testSteps": "1. Phát mẫu 7.55 và ghi nhận mốc GMT+7; 2. Ngừng phát mẫu từ giả lập trong khi giữ svc-iot-device chạy, chờ vượt mốc 12 giây; 3. Xác nhận trạng thái Chưa có mẫu mới, ẩn số và giữ Mẫu hợp lệ gần nhất; 4. Phát mẫu mới 7.68 và kiểm tra phục hồi.",
+  "expectedResult": "Sau ~12 giây không có pH mới, thẻ chuyển \"Chưa có mẫu mới\", ẩn số & dấu chỉ mức, giữ \"Mẫu hợp lệ gần nhất (GMT+7)\" và hiển thị lại ngay khi có mẫu mới.",
+  "actualResult": "Sau 12078ms ngừng phát, thẻ chuyển \"Chưa có mẫu mới\" (gợi ý \"Chưa nhận được pH trong 12 giây qua.\"), ẩn số/dấu chỉ mức và giữ nguyên mốc \"10:24:33 21/12/2026\". Khi gửi 7.68, thẻ phục hồi Đã kết nối + 7.68 pH (tổng thời gian gọi simulator + cập nhật DOM 319ms).",
+  "status": "PASSED",
+  "evidenceFiles": [
+    "TC-OOP9-07C/01-stale-after-12s.png",
+    "TC-OOP9-07C/02-stale-recovered.png"
+  ],
+  "startedAt": "2026-12-21T10:24:32.974+07:00",
+  "finishedAt": "2026-12-21T10:24:46.617+07:00",
+  "durationSeconds": 13.643,
+  "notes": "OOP-22 / OOP-9. Đối chiếu usePondPh.ts (PH_TIMEOUT_MS = 12000) và web/README.md.",
+  "metrics": {
+    "staleElapsedMs": 12078,
+    "recoverElapsedMs": 319
+  }
+}

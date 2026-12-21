@@ -1,0 +1,11 @@
+$ npm run lint
+cwd: C:\Users\ngnsusinn\.gemini\antigravity\brain\4936aef0-21f8-4283-afa1-aba9d3d9b272\scratch\pr24-src\web
+exit_code: 0
+duration_ms: 2187
+--- STDOUT ---
+
+> web@0.0.0 lint
+> eslint .
+
+
+--- STDERR ---

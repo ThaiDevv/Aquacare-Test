@@ -1,0 +1,31 @@
+{
+  "testCaseId": "TC-OOP9-04",
+  "title": "Phát hiện mất kết nối trong <= 5 giây khi dừng svc-iot-device và tự kết nối lại khi phục hồi",
+  "requirementIds": "FR-MON-001",
+  "testLevel": "SYSTEM",
+  "testType": "RELIABILITY;FUNCTIONAL",
+  "executionMode": "AUTOMATED",
+  "priority": "P1",
+  "preconditions": "Thẻ Ao 01 đang Đã kết nối qua Kong với mẫu nền 7.30 pH; container oop22-svc-iot-device đang chạy.",
+  "testData": "Mẫu nền 7.30 -> docker stop oop22-svc-iot-device -> docker start -> mẫu phục hồi 7.77",
+  "testSteps": "1. Xác nhận Đã kết nối với 7.30 pH; 2. Dừng container svc-iot-device giữ nguyên tab, đo thời gian chuyển Mất kết nối (từ lệnh dừng và từ mốc container thoát) và kiểm tra ẩn số/dấu chỉ mức + gợi ý Đang tự kết nối lại…; 3. Khởi động lại svc-iot-device, chờ tự nối lại không tải lại trang và gửi mẫu 7.77.",
+  "expectedResult": "Chuyển Mất kết nối trong ≤ 5.000 ms kể từ lúc dịch vụ dừng, ẩn số pH & dấu chỉ mức, hiện \"Đang tự kết nối lại…\"; tự kết nối lại theo backoff 0,5/1/2/4s không reload và hiển thị 7.77 pH.",
+  "actualResult": "Thẻ chuyển Mất kết nối sau 0ms kể từ lúc container dừng hoàn toàn (212ms kể từ lệnh docker stop; riêng quá trình graceful shutdown của container tốn 5852ms, <= 5.000ms sau khi dịch vụ dừng), ẩn số/dấu chỉ mức và hiện \"Đang tự kết nối lại…\". Sau khi dịch vụ lên lại (khởi động 11028ms), thẻ tự nối lại và gửi auth sau 1885ms (không reload), hiển thị 7.77 pH.",
+  "status": "PASSED",
+  "evidenceFiles": [
+    "TC-OOP9-04/01-service-stopped-lost.png",
+    "TC-OOP9-04/02-auto-reconnected.png"
+  ],
+  "startedAt": "2026-12-21T10:24:08.883+07:00",
+  "finishedAt": "2026-12-21T10:24:30.181+07:00",
+  "durationSeconds": 21.298,
+  "notes": "OOP-22 / OOP-9. Truy vết AC #3, Yêu cầu #3, FR-MON-001.",
+  "metrics": {
+    "fromStopIssuedMs": 212,
+    "fromContainerExitedMs": 0,
+    "dockerStopDurationMs": 5852,
+    "serviceRestartMs": 11028,
+    "reconnectAuthMs": 1885,
+    "totalAuthFramesSent": 2
+  }
+}
