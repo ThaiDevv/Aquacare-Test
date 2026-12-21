@@ -1,0 +1,35 @@
+{
+  "task_qa": "OOP-20",
+  "task_feature": "OOP-2",
+  "mode": "full",
+  "run": "RUN-20261220-01",
+  "pr_source": "ngnsusinn/aquacare-oosd#18",
+  "sha": "1b25e3c48d980f976638bc9a306c22f58a7f9ccc8cd27e99389d6dd8226ec38a",
+  "environment": "LOCAL",
+  "tester": "Trần Duy Tân",
+  "started_at": "2026-12-20T18:02:22.965772+07:00",
+  "finished_at": "2026-12-20T18:04:02.163596+07:00",
+  "total": 12,
+  "status": {
+    "PASSED": 12,
+    "FAILED": 0,
+    "BLOCKED": 0,
+    "SKIPPED": 0,
+    "NOT_RUN": 0
+  },
+  "pass_rate": 100.0,
+  "conclusion_rate": 100.0,
+  "unittest": {
+    "tests_run": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "was_successful": true
+  },
+  "out_of_scope_not_failed": [
+    "Chạy bộ kiểm thử đơn vị/tích hợp/hợp đồng ứng dụng (nằm ở repo ThaiDevv/Aquacare-Test)",
+    "Triển khai tự động (CD)"
+  ],
+  "review": "",
+  "completion_status": "COMPLETED_CURRENT_SCOPE"
+}

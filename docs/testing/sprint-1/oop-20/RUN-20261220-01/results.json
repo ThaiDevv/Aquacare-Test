@@ -1,0 +1,523 @@
+{
+  "run_id": "RUN-20261220-01",
+  "cases": [
+    {
+      "execution_id": "EXE-OOP-20-20261220-0001",
+      "test_case_id": "TC-OOP2-01",
+      "method": "test_01_static_workflow_scope_and_security",
+      "title": "Rà soát tĩnh cấu hình workflow build.yml, phạm vi repo và bảo mật",
+      "requirements": [
+        "CON-MICRO-002",
+        "CON-TECH-001",
+        "NFR-MAINT-002"
+      ],
+      "srs_ref": "AC #1;AC #3;TC-NFR-15",
+      "status": "PASSED",
+      "started_at": "2026-12-20T18:02:22.965772+07:00",
+      "finished_at": "2026-12-20T18:02:23.516461+07:00",
+      "duration_seconds": 0.547,
+      "actual_result": "build.yml hợp lệ 100%: trigger pull_request & push vào main/sprint-* kèm workflow_dispatch; permissions={contents: read}; concurrency chỉ cancel-in-progress khi event_name=='pull_request'; đủ 10 job (2 validate + 7 matrix fail-fast:false + 1 build-web) với timeout-minutes={'validate-openapi': 5, 'validate-asyncapi': 5, 'build-services': 9, 'build-web': 8} (tất cả <= 9 phút); cấu hình cache actions/cache@v6 (3 bước) và Docker Buildx type=gha,mode=max; không chạy unit/integration test, không deploy (push: false), không hardcode secret; PR #18 chỉ gồm 1 tệp ['.github/workflows/build.yml'] (0 tệp kiểm thử).",
+      "details": {
+        "triggers": [
+          "pull_request",
+          "push",
+          "workflow_dispatch"
+        ],
+        "permissions": {
+          "contents": "read"
+        },
+        "concurrency": {
+          "group": "ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}",
+          "cancel-in-progress": "${{ github.event_name == 'pull_request' }}"
+        },
+        "timeouts": {
+          "validate-openapi": 5,
+          "validate-asyncapi": 5,
+          "build-services": 9,
+          "build-web": 8
+        },
+        "matrix_services": [
+          "svc-identity",
+          "svc-pond-config",
+          "svc-iot-device",
+          "svc-feeding-vision",
+          "svc-ai-rag",
+          "svc-commerce-ops",
+          "svc-notification"
+        ],
+        "total_jobs": 10,
+        "pr18_files": [
+          ".github/workflows/build.yml"
+        ]
+      }
+    },
+    {
+      "execution_id": "EXE-OOP-20-20261220-0002",
+      "test_case_id": "TC-OOP2-02",
+      "method": "test_02_branch_protection_and_required_status_checks",
+      "title": "Kiểm tra cấu hình bảo vệ nhánh và 10 required status checks trên nhánh main",
+      "requirements": [
+        "CON-MICRO-002",
+        "NFR-MAINT-003"
+      ],
+      "srs_ref": "AC #2;TC-MICRO-03",
+      "status": "PASSED",
+      "started_at": "2026-12-20T18:02:23.516461+07:00",
+      "finished_at": "2026-12-20T18:02:25.064700+07:00",
+      "duration_seconds": 1.547,
+      "actual_result": "Ruleset 29450365 ('CI Required Status Checks (main)') đang active cho refs/heads/main, bắt buộc đủ 10/10 required status checks khớp chính xác tên job với integration_id=15368; Ruleset 29441851 ('Protect main and sprint branches') đang active cho refs/heads/main và refs/heads/sprint-*, bật đủ luật ['creation', 'deletion', 'non_fast_forward', 'pull_request'] (chặn xóa và chặn force-push).",
+      "details": {
+        "ruleset_checks_id": 29450365,
+        "ruleset_checks_enforcement": "active",
+        "required_status_checks": [
+          "Validate OpenAPI",
+          "Validate AsyncAPI",
+          "Build Service (svc-identity)",
+          "Build Service (svc-pond-config)",
+          "Build Service (svc-iot-device)",
+          "Build Service (svc-feeding-vision)",
+          "Build Service (svc-ai-rag)",
+          "Build Service (svc-commerce-ops)",
+          "Build Service (svc-notification)",
+          "Build Web"
+        ],
+        "integration_ids": [
+          15368
+        ],
+        "ruleset_protect_id": 29441851,
+        "ruleset_protect_enforcement": "active",
+        "protect_rule_types": [
+          "creation",
+          "deletion",
+          "non_fast_forward",
+          "pull_request"
+        ]
+      }
+    },
+    {
+      "execution_id": "EXE-OOP-20-20261220-0003",
+      "test_case_id": "TC-OOP2-03",
+      "method": "github_actions_pr",
+      "title": "Tự động kích hoạt pipeline khi mở PR hợp lệ vào nhánh main và hoàn tất dưới 10 phút",
+      "requirements": [
+        "CON-MICRO-002",
+        "NFR-MAINT-002",
+        "NFR-MAINT-003"
+      ],
+      "srs_ref": "AC #1;AC #3;TC-NFR-15;TC-MICRO-03",
+      "status": "PASSED",
+      "started_at": "2026-12-20T17:52:12+07:00",
+      "finished_at": "2026-12-20T17:54:26+07:00",
+      "duration_seconds": 127.0,
+      "actual_result": "PR #27 (test/oop20-dzytan-valid-main -> main) tự động kích hoạt workflow CI Build & Contract Validation (run 50615712233): toàn bộ 10/10 job đạt SUCCESS (0 treo, 0 bị bỏ qua) trong 127.0s <= 600s (Validate OpenAPI 14.0s, Validate AsyncAPI 35.0s, 5 Java 57–126s, 2 Python 48s, Build Web 16.0s). Đã đóng PR #27 và xóa sạch nhánh tạm sau khi thu bằng chứng.",
+      "details": {
+        "pr_number": 27,
+        "pr_url": "https://github.com/ngnsusinn/aquacare-oosd/pull/27",
+        "run_id": 50615712233,
+        "run_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50615712233",
+        "duration_seconds": 127.0,
+        "jobs": {
+          "Validate OpenAPI": {
+            "conclusion": "success",
+            "duration_seconds": 14.0
+          },
+          "Build Service (svc-pond-config)": {
+            "conclusion": "success",
+            "duration_seconds": 113.0
+          },
+          "Build Web": {
+            "conclusion": "success",
+            "duration_seconds": 16.0
+          },
+          "Build Service (svc-identity)": {
+            "conclusion": "success",
+            "duration_seconds": 118.0
+          },
+          "Build Service (svc-iot-device)": {
+            "conclusion": "success",
+            "duration_seconds": 126.0
+          },
+          "Validate AsyncAPI": {
+            "conclusion": "success",
+            "duration_seconds": 35.0
+          },
+          "Build Service (svc-feeding-vision)": {
+            "conclusion": "success",
+            "duration_seconds": 48.0
+          },
+          "Build Service (svc-notification)": {
+            "conclusion": "success",
+            "duration_seconds": 60.0
+          },
+          "Build Service (svc-ai-rag)": {
+            "conclusion": "success",
+            "duration_seconds": 48.0
+          },
+          "Build Service (svc-commerce-ops)": {
+            "conclusion": "success",
+            "duration_seconds": 57.0
+          }
+        }
+      }
+    },
+    {
+      "execution_id": "EXE-OOP-20-20261220-0004",
+      "test_case_id": "TC-OOP2-04A",
+      "method": "test_04a_local_contract_validation_valid",
+      "title": "Xác thực hợp đồng OpenAPI 3.1 và AsyncAPI 2.6 ở trạng thái hợp lệ",
+      "requirements": [
+        "NFR-MAINT-002"
+      ],
+      "srs_ref": "AC #2;AC #4;TC-NFR-15",
+      "status": "PASSED",
+      "started_at": "2026-12-20T18:02:25.064700+07:00",
+      "finished_at": "2026-12-20T17:54:26+07:00",
+      "duration_seconds": 30.593,
+      "actual_result": "Xác thực cục bộ hợp đồng hợp lệ đạt exit=0: @redocly/cli@1.25.0 lint contracts/openapi.yaml (exit=0) và @asyncapi/cli@6.3.1 validate contracts/asyncapi.yaml (exit=0). | GitHub Actions: PR #27 (run 50615712233): Validate OpenAPI=success (14.0s) và Validate AsyncAPI=success (35.0s).",
+      "details": {
+        "local": {
+          "redocly_exit": 0,
+          "redocly_summary": [
+            "\u001b[39m\u001b[32mWoohoo! Your API description is valid. 🎉",
+            "\u001b[39m\u001b[33mYou have 19 warnings.",
+            "\u001b[39m"
+          ],
+          "asyncapi_exit": 0,
+          "asyncapi_summary": [
+            " 1:11  information  asyncapi-latest-version  The latest version of AsyncAPi is not used. It is recommended update to the \"3.1.0\" version.  asyncapi",
+            "",
+            "✖ 1 problem (0 errors, 0 warnings, 1 info, 0 hints)"
+          ]
+        },
+        "github_actions": {
+          "run_id": 50615712233,
+          "validate_openapi": "success",
+          "validate_asyncapi": "success"
+        }
+      }
+    },
+    {
+      "execution_id": "EXE-OOP-20-20261220-0005",
+      "test_case_id": "TC-OOP2-04B",
+      "method": "github_actions_pr",
+      "title": "Phát hiện lỗi cú pháp OpenAPI 3.1 và AsyncAPI 2.6 trên PR vào main và khóa Merge",
+      "requirements": [
+        "NFR-MAINT-002"
+      ],
+      "srs_ref": "AC #2;AC #4;TC-NFR-15",
+      "status": "PASSED",
+      "started_at": "2026-12-20T17:52:16+07:00",
+      "finished_at": "2026-12-20T17:54:14+07:00",
+      "duration_seconds": 112.0,
+      "actual_result": "PR #28 (run 50615718117, 112.0s): 2 job Validate OpenAPI (lỗi tại bước 'Lint contracts/openapi.yaml') và Validate AsyncAPI (lỗi tại bước 'Validate contracts/asyncapi.yaml') báo FAILURE; 8/8 job build còn lại vẫn hoàn tất SUCCESS nhờ fail-fast: false; PR bị khóa Merge (mergeable_state=unstable, Ruleset 29450365 chặn merge). Đã đóng PR và xóa sạch nhánh tạm.",
+      "details": {
+        "pr_number": 28,
+        "pr_url": "https://github.com/ngnsusinn/aquacare-oosd/pull/28",
+        "run_id": 50615718117,
+        "run_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50615718117",
+        "mergeable_state": "unstable",
+        "failed_jobs": [
+          "Validate AsyncAPI",
+          "Validate OpenAPI"
+        ],
+        "passed_jobs_count": 8
+      }
+    },
+    {
+      "execution_id": "EXE-OOP-20-20261220-0006",
+      "test_case_id": "TC-OOP2-05A",
+      "method": "test_05a_java_docker_buildx",
+      "title": "Build Docker image 5 dịch vụ Java bằng Docker Buildx (context ./services)",
+      "requirements": [
+        "SW-ENV-008",
+        "CON-TECH-001",
+        "NFR-MAINT-003"
+      ],
+      "srs_ref": "AC #2;TC-MICRO-03",
+      "status": "PASSED",
+      "started_at": "2026-12-20T18:02:55.662555+07:00",
+      "finished_at": "2026-12-20T17:54:26+07:00",
+      "duration_seconds": 13.313,
+      "actual_result": "Cả 5 dịch vụ Java (svc-identity, svc-pond-config, svc-iot-device, svc-commerce-ops, svc-notification) khai báo đúng context=./services, build-contexts: contracts=./contracts, push: false, outputs: type=cacheonly và build Docker Buildx cục bộ đều đạt exit=0 (svc-identity:5.16s, svc-pond-config:2.03s, svc-iot-device:2.31s, svc-commerce-ops:1.88s, svc-notification:1.91s). | GitHub Actions: PR #27 (run 50615712233): cả 5 job Java Build Service đạt SUCCESS (svc-identity 118.0s, svc-pond-config 113.0s, svc-iot-device 126.0s, svc-commerce-ops 57.0s, svc-notification 60.0s).",
+      "details": {
+        "local": {
+          "java_services": [
+            "svc-identity",
+            "svc-pond-config",
+            "svc-iot-device",
+            "svc-commerce-ops",
+            "svc-notification"
+          ],
+          "build_step_with": {
+            "context": "${{ matrix.context }}",
+            "file": "${{ matrix.dockerfile }}",
+            "build-contexts": "contracts=./contracts\n",
+            "push": false,
+            "load": false,
+            "outputs": "type=cacheonly",
+            "cache-from": "type=gha,scope=service-${{ matrix.service }}",
+            "cache-to": "type=gha,mode=max,scope=service-${{ matrix.service }}"
+          },
+          "local_docker_builds": {
+            "svc-identity": {
+              "exit_code": 0,
+              "seconds": 5.16
+            },
+            "svc-pond-config": {
+              "exit_code": 0,
+              "seconds": 2.03
+            },
+            "svc-iot-device": {
+              "exit_code": 0,
+              "seconds": 2.31
+            },
+            "svc-commerce-ops": {
+              "exit_code": 0,
+              "seconds": 1.88
+            },
+            "svc-notification": {
+              "exit_code": 0,
+              "seconds": 1.91
+            }
+          }
+        },
+        "github_actions": {
+          "run_id": 50615712233,
+          "java_jobs": {
+            "svc-identity": "success",
+            "svc-pond-config": "success",
+            "svc-iot-device": "success",
+            "svc-commerce-ops": "success",
+            "svc-notification": "success"
+          }
+        }
+      }
+    },
+    {
+      "execution_id": "EXE-OOP-20-20261220-0007",
+      "test_case_id": "TC-OOP2-05B",
+      "method": "github_actions_pr",
+      "title": "Phát hiện lỗi build dịch vụ Java (svc-identity) trên PR vào main và khóa Merge",
+      "requirements": [
+        "SW-ENV-008",
+        "CON-TECH-001",
+        "NFR-MAINT-003"
+      ],
+      "srs_ref": "AC #2;AC #4;TC-MICRO-03",
+      "status": "PASSED",
+      "started_at": "2026-12-20T18:02:49+07:00",
+      "finished_at": "2026-12-20T18:04:31+07:00",
+      "duration_seconds": 96.0,
+      "actual_result": "PR #29 (run 50616734655, 96.0s): duy nhất job Build Service (svc-identity) báo FAILURE tại bước 'Build Docker image (svc-identity)' (55.0s); 9/9 job còn lại đạt SUCCESS; Ruleset 29450365 khóa Merge trên PR. Đã đóng PR và xóa sạch nhánh tạm.",
+      "details": {
+        "pr_number": 29,
+        "pr_url": "https://github.com/ngnsusinn/aquacare-oosd/pull/29",
+        "run_id": 50616734655,
+        "run_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50616734655",
+        "failed_jobs": [
+          "Build Service (svc-identity)"
+        ],
+        "passed_jobs_count": 9
+      }
+    },
+    {
+      "execution_id": "EXE-OOP-20-20261220-0008",
+      "test_case_id": "TC-OOP2-06A",
+      "method": "test_06a_python_docker_and_web_build",
+      "title": "Build Docker image 2 dịch vụ Python và build/lint ứng dụng Web (web/)",
+      "requirements": [
+        "SW-ENV-001",
+        "SW-ENV-006",
+        "CON-TECH-001",
+        "NFR-MAINT-002"
+      ],
+      "srs_ref": "AC #2",
+      "status": "PASSED",
+      "started_at": "2026-12-20T18:03:08.970429+07:00",
+      "finished_at": "2026-12-20T17:54:26+07:00",
+      "duration_seconds": 52.578,
+      "actual_result": "2 dịch vụ Python (svc-feeding-vision, svc-ai-rag) khai báo đúng context ./services/<svc>, build Docker Buildx cục bộ đạt exit=0 (svc-feeding-vision:2.3s, svc-ai-rag:1.16s); Build Web trên web/ (không có web/Dockerfile) chạy npm ci (36.61s), npm run lint (4.36s) và npm run build (4.78s) đều đạt exit=0 và sinh dist/index.html. | GitHub Actions: PR #27 (run 50615712233): Build Service (svc-feeding-vision)=success (48.0s), Build Service (svc-ai-rag)=success (48.0s), Build Web=success (16.0s).",
+      "details": {
+        "local": {
+          "python_services": [
+            "svc-feeding-vision",
+            "svc-ai-rag"
+          ],
+          "local_python_builds": {
+            "svc-feeding-vision": {
+              "exit_code": 0,
+              "seconds": 2.3
+            },
+            "svc-ai-rag": {
+              "exit_code": 0,
+              "seconds": 1.16
+            }
+          },
+          "web_has_dockerfile": false,
+          "web_build_metrics": {
+            "npm_ci": {
+              "exit_code": 0,
+              "seconds": 36.61
+            },
+            "npm_lint": {
+              "exit_code": 0,
+              "seconds": 4.36
+            },
+            "npm_build": {
+              "exit_code": 0,
+              "seconds": 4.78
+            }
+          }
+        },
+        "github_actions": {
+          "run_id": 50615712233,
+          "svc_feeding_vision": "success",
+          "svc_ai_rag": "success",
+          "build_web": "success"
+        }
+      }
+    },
+    {
+      "execution_id": "EXE-OOP-20-20261220-0009",
+      "test_case_id": "TC-OOP2-06B",
+      "method": "github_actions_pr",
+      "title": "Phát hiện lỗi build dịch vụ Python (svc-feeding-vision) và lỗi lint/build Web, khóa Merge",
+      "requirements": [
+        "SW-ENV-001",
+        "SW-ENV-006",
+        "CON-TECH-001",
+        "NFR-MAINT-002"
+      ],
+      "srs_ref": "AC #2;AC #4",
+      "status": "PASSED",
+      "started_at": "2026-12-20T17:52:06+07:00",
+      "finished_at": "2026-12-20T17:54:16+07:00",
+      "duration_seconds": 124.0,
+      "actual_result": "PR #26 (run 50615702874, 124.0s): 2 job Build Service (svc-feeding-vision) (lỗi tại 'Build Docker image (svc-feeding-vision)', 35.0s) và Build Web (lỗi tại 'Install dependencies, lint, and build web', 15.0s) báo FAILURE; 8/8 job còn lại đạt SUCCESS; giao diện GitHub hiển thị 'Merging is blocked' và khóa nút Merge (mergeable_state=unstable, Ruleset 29450365 chặn merge). Đã đóng PR và xóa sạch nhánh tạm.",
+      "details": {
+        "pr_number": 26,
+        "pr_url": "https://github.com/ngnsusinn/aquacare-oosd/pull/26",
+        "run_id": 50615702874,
+        "run_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50615702874",
+        "mergeable_state": "unstable",
+        "failed_jobs": [
+          "Build Service (svc-feeding-vision)",
+          "Build Web"
+        ],
+        "passed_jobs_count": 8
+      }
+    },
+    {
+      "execution_id": "EXE-OOP-20-20261220-0010",
+      "test_case_id": "TC-OOP2-07",
+      "method": "test_07_fail_fast_missing_required_files",
+      "title": "Cơ chế fail-fast khi thiếu tệp bắt buộc (exit code 1 kèm ::error::)",
+      "requirements": [
+        "NFR-MAINT-002"
+      ],
+      "srs_ref": "AC #2;AC #4",
+      "status": "PASSED",
+      "started_at": "2026-12-20T18:04:01.542890+07:00",
+      "finished_at": "2026-12-20T18:04:02.162594+07:00",
+      "duration_seconds": 0.609,
+      "actual_result": "Thực thi trực tiếp đúng 11 kịch bản fail-fast trích xuất từ .github/workflows/build.yml (thiếu contracts/openapi.yaml, contracts/asyncapi.yaml, 7/7 Dockerfile dịch vụ, thiếu thư mục web/web-app, và có web/ nhưng thiếu package.json): 11/11 đều thoát đúng exit=1 kèm thông báo ::error:: (không bỏ qua âm thầm).",
+      "details": {
+        "checks_count": 11,
+        "checks": {
+          "missing_openapi": {
+            "exit": 1,
+            "output": "::error::Missing required contract file: contracts/openapi.yaml"
+          },
+          "missing_asyncapi": {
+            "exit": 1,
+            "output": "::error::Missing required contract file: contracts/asyncapi.yaml"
+          },
+          "missing_dockerfile_svc-identity": {
+            "exit": 1,
+            "output": "::error::Missing required Dockerfile: ./services/svc-identity/Dockerfile"
+          },
+          "missing_dockerfile_svc-pond-config": {
+            "exit": 1,
+            "output": "::error::Missing required Dockerfile: ./services/svc-pond-config/Dockerfile"
+          },
+          "missing_dockerfile_svc-iot-device": {
+            "exit": 1,
+            "output": "::error::Missing required Dockerfile: ./services/svc-iot-device/Dockerfile"
+          },
+          "missing_dockerfile_svc-feeding-vision": {
+            "exit": 1,
+            "output": "::error::Missing required Dockerfile: ./services/svc-feeding-vision/Dockerfile"
+          },
+          "missing_dockerfile_svc-ai-rag": {
+            "exit": 1,
+            "output": "::error::Missing required Dockerfile: ./services/svc-ai-rag/Dockerfile"
+          },
+          "missing_dockerfile_svc-commerce-ops": {
+            "exit": 1,
+            "output": "::error::Missing required Dockerfile: ./services/svc-commerce-ops/Dockerfile"
+          },
+          "missing_dockerfile_svc-notification": {
+            "exit": 1,
+            "output": "::error::Missing required Dockerfile: ./services/svc-notification/Dockerfile"
+          },
+          "missing_web_dir": {
+            "exit": 1,
+            "output": "::error::Missing web application directory (expected web/ or web-app/)."
+          },
+          "missing_package_json": {
+            "exit": 1,
+            "output": "::error::Missing web/package.json."
+          }
+        }
+      }
+    },
+    {
+      "execution_id": "EXE-OOP-20-20261220-0011",
+      "test_case_id": "TC-OOP2-08A",
+      "method": "github_actions_pr",
+      "title": "Hiệu quả cache khi chạy lặp lại (Redocly, AsyncAPI, npm, Docker Buildx GHA)",
+      "requirements": [
+        "CON-MICRO-002"
+      ],
+      "srs_ref": "AC #3",
+      "status": "PASSED",
+      "started_at": "2026-12-20T17:55:18+07:00",
+      "finished_at": "2026-12-20T17:55:58+07:00",
+      "duration_seconds": 32.0,
+      "actual_result": "So sánh 2 lượt chạy liên tiếp trên PR #27 cùng mã nguồn/lockfile: tổng thời lượng giảm mạnh từ 127.0s (run 50615712233) xuống 32.0s (run 50616006337, nhanh hơn ~4 lần, <= 600s). Xác nhận cache hit trực tiếp: bước 'Install Redocly CLI' và 'Install AsyncAPI CLI' đều bị bỏ qua (conclusion=skipped do cache-hit=='true'), Validate OpenAPI giảm 14s->8s, Validate AsyncAPI giảm 35s->10s, 7 job Docker Buildx giảm từ 48–126s xuống 14–27s nhờ cache-from/cache-to type=gha, Build Web ổn định 18.0s với cache ~/.npm.",
+      "details": {
+        "first_run_id": 50615712233,
+        "first_run_seconds": 127.0,
+        "repeat_run_id": 50616006337,
+        "repeat_run_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50616006337",
+        "repeat_run_seconds": 32.0,
+        "install_redocly_skipped_cache_hit": true,
+        "install_asyncapi_skipped_cache_hit": true
+      }
+    },
+    {
+      "execution_id": "EXE-OOP-20-20261220-0012",
+      "test_case_id": "TC-OOP2-08B",
+      "method": "github_actions_pr",
+      "title": "Cơ chế concurrency tự động hủy run cũ (CANCELLED) khi push commit mới lên cùng PR",
+      "requirements": [
+        "CON-MICRO-002"
+      ],
+      "srs_ref": "AC #3",
+      "status": "PASSED",
+      "started_at": "2026-12-20T17:56:42+07:00",
+      "finished_at": "2026-12-20T17:57:56+07:00",
+      "duration_seconds": 42.0,
+      "actual_result": "Khi push commit mới lên PR #27 trong lúc run 50616135204 chưa xong: run cũ 50616135204 bị hủy tự động (status=completed, conclusion=cancelled) đúng theo cấu hình concurrency (cancel-in-progress: github.event_name == 'pull_request'); chỉ run mới nhất 50616165744 chạy hoàn tất 10/10 job SUCCESS trong 42.0s và cập nhật trạng thái check cho PR.",
+      "details": {
+        "cancelled_run_id": 50616135204,
+        "cancelled_run_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50616135204",
+        "cancelled_conclusion": "cancelled",
+        "latest_run_id": 50616165744,
+        "latest_run_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50616165744",
+        "latest_conclusion": "success",
+        "latest_duration_seconds": 42.0
+      }
+    }
+  ]
+}
