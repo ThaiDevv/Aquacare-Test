@@ -1,0 +1,134 @@
+{
+  "stats": {
+    "count": 12,
+    "minMs": 18,
+    "medianMs": 29.5,
+    "p95Ms": 63,
+    "maxMs": 63,
+    "meanMs": 31,
+    "samplesMs": [
+      18,
+      38,
+      20,
+      21,
+      33,
+      26,
+      23,
+      40,
+      35,
+      63,
+      35,
+      20
+    ]
+  },
+  "detailedSamples": [
+    {
+      "ph": 6.1,
+      "recordedAt": "2026-12-21T03:24:04.167Z",
+      "recordedAtMs": 1797823444167,
+      "wsReceivedMs": 1797823444282,
+      "domUpdatedMs": 1797823444185,
+      "e2eLatencyMs": 18,
+      "renderLatencyMs": 0
+    },
+    {
+      "ph": 6.45,
+      "recordedAt": "2026-12-21T03:24:04.614Z",
+      "recordedAtMs": 1797823444614,
+      "wsReceivedMs": 1797823444712,
+      "domUpdatedMs": 1797823444652,
+      "e2eLatencyMs": 38,
+      "renderLatencyMs": 0
+    },
+    {
+      "ph": 6.8,
+      "recordedAt": "2026-12-21T03:24:05.017Z",
+      "recordedAtMs": 1797823445017,
+      "wsReceivedMs": 1797823445121,
+      "domUpdatedMs": 1797823445037,
+      "e2eLatencyMs": 20,
+      "renderLatencyMs": 0
+    },
+    {
+      "ph": 7.15,
+      "recordedAt": "2026-12-21T03:24:05.443Z",
+      "recordedAtMs": 1797823445443,
+      "wsReceivedMs": 1797823445554,
+      "domUpdatedMs": 1797823445464,
+      "e2eLatencyMs": 21,
+      "renderLatencyMs": 0
+    },
+    {
+      "ph": 7.5,
+      "recordedAt": "2026-12-21T03:24:05.868Z",
+      "recordedAtMs": 1797823445868,
+      "wsReceivedMs": 1797823445957,
+      "domUpdatedMs": 1797823445901,
+      "e2eLatencyMs": 33,
+      "renderLatencyMs": 0
+    },
+    {
+      "ph": 7.85,
+      "recordedAt": "2026-12-21T03:24:06.210Z",
+      "recordedAtMs": 1797823446210,
+      "wsReceivedMs": 1797823446302,
+      "domUpdatedMs": 1797823446236,
+      "e2eLatencyMs": 26,
+      "renderLatencyMs": 0
+    },
+    {
+      "ph": 8.2,
+      "recordedAt": "2026-12-21T03:24:06.553Z",
+      "recordedAtMs": 1797823446553,
+      "wsReceivedMs": 1797823446642,
+      "domUpdatedMs": 1797823446576,
+      "e2eLatencyMs": 23,
+      "renderLatencyMs": 0
+    },
+    {
+      "ph": 8.55,
+      "recordedAt": "2026-12-21T03:24:06.894Z",
+      "recordedAtMs": 1797823446894,
+      "wsReceivedMs": 1797823446984,
+      "domUpdatedMs": 1797823446934,
+      "e2eLatencyMs": 40,
+      "renderLatencyMs": 0
+    },
+    {
+      "ph": 8.9,
+      "recordedAt": "2026-12-21T03:24:07.210Z",
+      "recordedAtMs": 1797823447210,
+      "wsReceivedMs": 1797823447301,
+      "domUpdatedMs": 1797823447245,
+      "e2eLatencyMs": 35,
+      "renderLatencyMs": 0
+    },
+    {
+      "ph": 7.35,
+      "recordedAt": "2026-12-21T03:24:07.547Z",
+      "recordedAtMs": 1797823447547,
+      "wsReceivedMs": 1797823447701,
+      "domUpdatedMs": 1797823447610,
+      "e2eLatencyMs": 63,
+      "renderLatencyMs": 0
+    },
+    {
+      "ph": 6.95,
+      "recordedAt": "2026-12-21T03:24:07.967Z",
+      "recordedAtMs": 1797823447967,
+      "wsReceivedMs": 1797823448060,
+      "domUpdatedMs": 1797823448002,
+      "e2eLatencyMs": 35,
+      "renderLatencyMs": 0
+    },
+    {
+      "ph": 7.6,
+      "recordedAt": "2026-12-21T03:24:08.317Z",
+      "recordedAtMs": 1797823448317,
+      "wsReceivedMs": 1797823448410,
+      "domUpdatedMs": 1797823448337,
+      "e2eLatencyMs": 20,
+      "renderLatencyMs": 0
+    }
+  ]
+}

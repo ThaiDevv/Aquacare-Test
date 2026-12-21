@@ -1,0 +1,365 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\ngnsusinn\\coding\\Aquacare-Test\\tests\\sprint-1\\oop-22\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--headed",
+      "--project=kong-integration"
+    ],
+    "configFile": "C:\\Users\\ngnsusinn\\coding\\Aquacare-Test\\tests\\sprint-1\\oop-22\\playwright.config.ts",
+    "rootDir": "C:/Users/ngnsusinn/coding/Aquacare-Test/tests/sprint-1/oop-22/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/ngnsusinn/coding/Aquacare-Test/tests/sprint-1/oop-22/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "unit",
+        "name": "unit",
+        "testDir": "C:/Users/ngnsusinn/coding/Aquacare-Test/tests/sprint-1/oop-22/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/unit\\/.*\\.spec\\.ts/"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "C:/Users/ngnsusinn/coding/Aquacare-Test/tests/sprint-1/oop-22/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mock-ui",
+        "name": "mock-ui",
+        "testDir": "C:/Users/ngnsusinn/coding/Aquacare-Test/tests/sprint-1/oop-22/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/e2e\\/mock-and-ui\\.spec\\.ts/"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "C:/Users/ngnsusinn/coding/Aquacare-Test/tests/sprint-1/oop-22/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "kong-integration",
+        "name": "kong-integration",
+        "testDir": "C:/Users/ngnsusinn/coding/Aquacare-Test/tests/sprint-1/oop-22/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/e2e\\/kong-integration\\.spec\\.ts/"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\ngnsusinn\\coding\\Aquacare-Test\\tests\\sprint-1\\oop-22\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "kong-integration",
+        "testDir": "C:\\Users\\ngnsusinn\\coding\\Aquacare-Test\\tests\\sprint-1\\oop-22\\tests",
+        "snapshotDir": "C:\\Users\\ngnsusinn\\coding\\Aquacare-Test\\tests\\sprint-1\\oop-22\\tests",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 90000,
+        "use": {
+          "viewport": {
+            "width": 1920,
+            "height": 1080
+          },
+          "headless": false,
+          "channel": "chrome",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "actionTimeout": 15000
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "kong-integration"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "c:\\Users\\ngnsusinn\\coding\\Aquacare-Test\\docs\\testing\\sprint-1\\oop-22\\RUN-20261221-01\\playwright-kong.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "e2e\\kong-integration.spec.ts",
+      "file": "e2e/kong-integration.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "OOP-9 Real Kong + svc-iot-device + Simulator Integration Verification",
+          "file": "e2e/kong-integration.spec.ts",
+          "line": 28,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-OOP9-01: Build checks and WebSocket handshake routed strictly through Kong without token in URL",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "kong-integration",
+                  "projectName": "kong-integration",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2187,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T03:23:56.995Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d69b175a937df3e80671-85eeda8fd2470eac16d2",
+              "file": "e2e/kong-integration.spec.ts",
+              "line": 44,
+              "column": 3
+            },
+            {
+              "title": "TC-OOP9-02: Realtime pH updates from simulator without page reload and pond isolation (Pond 01 vs Pond 02)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "kong-integration",
+                  "projectName": "kong-integration",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2815,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T03:24:00.108Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d69b175a937df3e80671-98018b0997ebf6b61afc",
+              "file": "e2e/kong-integration.spec.ts",
+              "line": 132,
+              "column": 3
+            },
+            {
+              "title": "TC-OOP9-03: End-to-end UI update latency < 1000 ms across 12 distinct pH changes",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "kong-integration",
+                  "projectName": "kong-integration",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5765,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T03:24:02.928Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d69b175a937df3e80671-42770dcad9217acae4fd",
+              "file": "e2e/kong-integration.spec.ts",
+              "line": 244,
+              "column": 3
+            },
+            {
+              "title": "TC-OOP9-04: Detects svc-iot-device disconnect in <= 5s and auto-reconnects after recovery without reload",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "kong-integration",
+                  "projectName": "kong-integration",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 21767,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T03:24:08.698Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d69b175a937df3e80671-6e77b2f00804dc1cd4da",
+              "file": "e2e/kong-integration.spec.ts",
+              "line": 383,
+              "column": 3
+            },
+            {
+              "title": "TC-OOP9-05B-KONG: Real Kong + simulator.py confirmation for out-of-range pH (-1 and 15)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "kong-integration",
+                  "projectName": "kong-integration",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2322,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T03:24:30.471Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d69b175a937df3e80671-aa245863d2bf8aee81b2",
+              "file": "e2e/kong-integration.spec.ts",
+              "line": 514,
+              "column": 3
+            },
+            {
+              "title": "TC-OOP9-07C: Real Kong mode transitions to Chưa có mẫu mới after > 12s silence and recovers immediately",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "kong-integration",
+                  "projectName": "kong-integration",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 13949,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T03:24:32.799Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d69b175a937df3e80671-fe8addf3edb6dbe03754",
+              "file": "e2e/kong-integration.spec.ts",
+              "line": 570,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-21T03:23:56.285Z",
+    "duration": 51267.769,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

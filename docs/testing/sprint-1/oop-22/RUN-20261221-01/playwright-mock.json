@@ -1,0 +1,730 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\ngnsusinn\\coding\\Aquacare-Test\\tests\\sprint-1\\oop-22\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--headed",
+      "--project=unit",
+      "--project=mock-ui"
+    ],
+    "configFile": "C:\\Users\\ngnsusinn\\coding\\Aquacare-Test\\tests\\sprint-1\\oop-22\\playwright.config.ts",
+    "rootDir": "C:/Users/ngnsusinn/coding/Aquacare-Test/tests/sprint-1/oop-22/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/ngnsusinn/coding/Aquacare-Test/tests/sprint-1/oop-22/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "unit",
+        "name": "unit",
+        "testDir": "C:/Users/ngnsusinn/coding/Aquacare-Test/tests/sprint-1/oop-22/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/unit\\/.*\\.spec\\.ts/"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "C:/Users/ngnsusinn/coding/Aquacare-Test/tests/sprint-1/oop-22/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mock-ui",
+        "name": "mock-ui",
+        "testDir": "C:/Users/ngnsusinn/coding/Aquacare-Test/tests/sprint-1/oop-22/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/e2e\\/mock-and-ui\\.spec\\.ts/"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "C:/Users/ngnsusinn/coding/Aquacare-Test/tests/sprint-1/oop-22/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "kong-integration",
+        "name": "kong-integration",
+        "testDir": "C:/Users/ngnsusinn/coding/Aquacare-Test/tests/sprint-1/oop-22/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/e2e\\/kong-integration\\.spec\\.ts/"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\ngnsusinn\\coding\\Aquacare-Test\\tests\\sprint-1\\oop-22\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "unit",
+        "testDir": "C:\\Users\\ngnsusinn\\coding\\Aquacare-Test\\tests\\sprint-1\\oop-22\\tests",
+        "snapshotDir": "C:\\Users\\ngnsusinn\\coding\\Aquacare-Test\\tests\\sprint-1\\oop-22\\tests",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 90000,
+        "use": {
+          "viewport": {
+            "width": 1920,
+            "height": 1080
+          },
+          "headless": false,
+          "channel": "chrome",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "actionTimeout": 15000
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "unit"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\ngnsusinn\\coding\\Aquacare-Test\\tests\\sprint-1\\oop-22\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "mock-ui",
+        "testDir": "C:\\Users\\ngnsusinn\\coding\\Aquacare-Test\\tests\\sprint-1\\oop-22\\tests",
+        "snapshotDir": "C:\\Users\\ngnsusinn\\coding\\Aquacare-Test\\tests\\sprint-1\\oop-22\\tests",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 90000,
+        "use": {
+          "viewport": {
+            "width": 1920,
+            "height": 1080
+          },
+          "headless": false,
+          "channel": "chrome",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "actionTimeout": 15000
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "mock-ui"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "c:\\Users\\ngnsusinn\\coding\\Aquacare-Test\\docs\\testing\\sprint-1\\oop-22\\RUN-20261221-01\\playwright-mock.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "unit\\telemetry.unit.spec.ts",
+      "file": "unit/telemetry.unit.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Unit: web/src/features/pond/telemetry.ts (readPh)",
+          "file": "unit/telemetry.unit.spec.ts",
+          "line": 46,
+          "column": 6,
+          "specs": [
+            {
+              "title": "accepts standard and boundary pH values (0, 7.42, 14)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "unit",
+                  "projectName": "unit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T03:27:08.839Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e6322813dbd1c78ceeda-c239779929ed3a2564b8",
+              "file": "unit/telemetry.unit.spec.ts",
+              "line": 82,
+              "column": 3
+            },
+            {
+              "title": "marks out-of-range pH (-1, -0.01, 14.01, 15) as ph=null without faultCode",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "unit",
+                  "projectName": "unit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T03:27:08.915Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e6322813dbd1c78ceeda-3ca8e0622d7eb836f7e8",
+              "file": "unit/telemetry.unit.spec.ts",
+              "line": 101,
+              "column": 3
+            },
+            {
+              "title": "marks non-numeric pH values (abc, null, bool, object) as ph=null",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "unit",
+                  "projectName": "unit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T03:27:08.919Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e6322813dbd1c78ceeda-173bdf41190e7c044e5e",
+              "file": "unit/telemetry.unit.spec.ts",
+              "line": 112,
+              "column": 3
+            },
+            {
+              "title": "prioritizes faults.PH over valid numeric readings.PH",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "unit",
+                  "projectName": "unit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T03:27:08.925Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e6322813dbd1c78ceeda-e044096648dde4fc936a",
+              "file": "unit/telemetry.unit.spec.ts",
+              "line": 123,
+              "column": 3
+            },
+            {
+              "title": "ignores blank faults.PH and falls back to readings.PH",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "unit",
+                  "projectName": "unit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T03:27:08.928Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e6322813dbd1c78ceeda-8c75604e2ca36bb76808",
+              "file": "unit/telemetry.unit.spec.ts",
+              "line": 151,
+              "column": 3
+            },
+            {
+              "title": "filters out isOfflineSynced=true frames while accepting isOfflineSynced=false",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "unit",
+                  "projectName": "unit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T03:27:08.931Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e6322813dbd1c78ceeda-f279f3bd1664d99ad82a",
+              "file": "unit/telemetry.unit.spec.ts",
+              "line": 167,
+              "column": 3
+            },
+            {
+              "title": "filters out frames containing only non-PH channels (e.g. TEMP/TDS)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "unit",
+                  "projectName": "unit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T03:27:08.934Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e6322813dbd1c78ceeda-d921f08ba69f6fd73100",
+              "file": "unit/telemetry.unit.spec.ts",
+              "line": 177,
+              "column": 3
+            },
+            {
+              "title": "filters out mismatched pondId, non-telemetry type, invalid MAC, or non-integer seq",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "unit",
+                  "projectName": "unit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T03:27:08.937Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e6322813dbd1c78ceeda-8a302b74eac853034a96",
+              "file": "unit/telemetry.unit.spec.ts",
+              "line": 182,
+              "column": 3
+            },
+            {
+              "title": "filters out invalid recordedAt formats, non-string input, and malformed JSON",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "unit",
+                  "projectName": "unit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T03:27:08.941Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e6322813dbd1c78ceeda-93f39e8c4ceeb34e38d8",
+              "file": "unit/telemetry.unit.spec.ts",
+              "line": 192,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "e2e\\mock-and-ui.spec.ts",
+      "file": "e2e/mock-and-ui.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "OOP-9 Mock & UI Automated Verification (CI-safe)",
+          "file": "e2e/mock-and-ui.spec.ts",
+          "line": 20,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-OOP9-05 (05A-05D): Boundary pH, out-of-range, non-numeric, probe fault and recovery",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mock-ui",
+                  "projectName": "mock-ui",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4161,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T03:27:09.396Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "15994d9e8de17bfc4ff6-6c36fa2dc8d08247bd20",
+              "file": "e2e/mock-and-ui.spec.ts",
+              "line": 21,
+              "column": 3
+            },
+            {
+              "title": "TC-OOP9-06: Standalone dev:mock mode, manual override, off/on reconnect, silent timeout and mock latency benchmark",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mock-ui",
+                  "projectName": "mock-ui",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9415,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T03:27:13.765Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "15994d9e8de17bfc4ff6-da87df74b0fea51677bc",
+              "file": "e2e/mock-and-ui.spec.ts",
+              "line": 188,
+              "column": 3
+            }
+          ],
+          "suites": [
+            {
+              "title": "Controlled WS Gateway suites (TC-OOP9-07A, 07B, 08A, 08B)",
+              "file": "e2e/mock-and-ui.spec.ts",
+              "line": 334,
+              "column": 8,
+              "specs": [
+                {
+                  "title": "TC-OOP9-07A: Form blocks invalid UUID and empty/whitespace token without opening WebSocket",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 90000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "mock-ui",
+                      "projectName": "mock-ui",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 3160,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-21T03:27:23.186Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "15994d9e8de17bfc4ff6-b1acbf0086c75a3cf370",
+                  "file": "e2e/mock-and-ui.spec.ts",
+                  "line": 359,
+                  "column": 5
+                },
+                {
+                  "title": "TC-OOP9-07B: Close codes 1007, 1008, 4401, 4403 show exact labels and stop auto-reconnect",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 90000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "mock-ui",
+                      "projectName": "mock-ui",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 12228,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-21T03:27:26.885Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "15994d9e8de17bfc4ff6-38bec4b7c59d18c0fbee",
+                  "file": "e2e/mock-and-ui.spec.ts",
+                  "line": 414,
+                  "column": 5
+                },
+                {
+                  "title": "TC-OOP9-08A: UI filters offlineSynced, older recordedAt, non-PH channels and wrong pondId",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 90000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "mock-ui",
+                      "projectName": "mock-ui",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 971,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-21T03:27:39.119Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "15994d9e8de17bfc4ff6-1631964c66bc735b0403",
+                  "file": "e2e/mock-and-ui.spec.ts",
+                  "line": 504,
+                  "column": 5
+                },
+                {
+                  "title": "TC-OOP9-08B: Responsive layout on desktop (1280px) and mobile (390px, 400px) without horizontal overflow",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 90000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "mock-ui",
+                      "projectName": "mock-ui",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1098,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-21T03:27:40.097Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "15994d9e8de17bfc4ff6-3caa55f5e7623b65cecd",
+                  "file": "e2e/mock-and-ui.spec.ts",
+                  "line": 634,
+                  "column": 5
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-21T03:27:07.964Z",
+    "duration": 33856.931,
+    "expected": 15,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

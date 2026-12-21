@@ -1,0 +1,28 @@
+{
+  "testCaseId": "TC-OOP9-08A",
+  "title": "Lọc bản tin isOfflineSynced=true, recordedAt cũ hơn, kênh ngoài PH và sai pondId",
+  "requirementIds": "FR-MON-001",
+  "testLevel": "SYSTEM",
+  "testType": "FUNCTIONAL;CONTRACT",
+  "executionMode": "AUTOMATED",
+  "priority": "P1",
+  "preconditions": "Thẻ pH Ao 01 đang Đã kết nối với mẫu nền 7.42 pH tại T1.",
+  "testData": "Baseline 7.42 (T1) -> isOfflineSynced:true (9.99) -> older T0 (6.11) -> TEMP only -> Pond 02 (5.10) -> control 7.88 (T5)",
+  "testSteps": "1. Gửi mẫu nền 7.42 (T1); 2. Gửi liên tiếp 4 bản tin không áp dụng (isOfflineSynced=true, recordedAt cũ hơn, chỉ có TEMP/TDS, sai pondId); 3. Gửi mẫu đối chứng 7.88 (T5) và kiểm tra lịch sử DOM qua MutationObserver.",
+  "expectedResult": "Thẻ bỏ qua toàn bộ 4 bản tin không áp dụng, giữ nguyên 7.42 pH và thời điểm T1, sau đó chuyển thẳng sang 7.88 pH khi mẫu đối chứng tới.",
+  "actualResult": "MutationObserver ghi nhận đúng chuỗi hiển thị [\"7.42 pH\",\"7.88 pH\"]; toàn bộ 4 bản tin không áp dụng bị bỏ qua, mốc GMT+7 T1 (\"10:30:00 21/12/2026\") giữ nguyên trước mẫu đối chứng.",
+  "status": "PASSED",
+  "evidenceFiles": [
+    "TC-OOP9-08A/01-filtered-preserved.png"
+  ],
+  "startedAt": "2026-12-21T10:27:39.270+07:00",
+  "finishedAt": "2026-12-21T10:27:39.968+07:00",
+  "durationSeconds": 0.698,
+  "notes": "OOP-22 / OOP-9. Đối chiếu web/src/features/pond/telemetry.ts và usePondPh.ts.",
+  "metrics": {
+    "seenPh": [
+      "7.42 pH",
+      "7.88 pH"
+    ]
+  }
+}

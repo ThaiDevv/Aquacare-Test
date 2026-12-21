@@ -1,0 +1,27 @@
+{
+  "testCaseId": "TC-OOP9-01",
+  "title": "Kiểm tra build, chất lượng mã và kết nối WebSocket đi qua Kong",
+  "requirementIds": "COM-004;SW-003",
+  "testLevel": "SYSTEM",
+  "testType": "FUNCTIONAL;CONTRACT;SECURITY",
+  "executionMode": "AUTOMATED",
+  "priority": "P1",
+  "preconditions": "Bản PR #24 trong web/ với VITE_KONG_BASE_URL=http://localhost:8000; Kong (:8000), Mosquitto (:1883), PostgreSQL, RabbitMQ và svc-iot-device (:8083) đang hoạt động.",
+  "testData": "Pond 01 UUID=11111111-1111-4111-8111-111111111111, MAC=A1B2C3D4E5F6, token thử=demo-oop9",
+  "testSteps": "1. Chạy npm ci, typecheck, lint, build trong web/; 2. Chạy Vite dev cổng 5173 với VITE_KONG_BASE_URL=http://localhost:8000; 3. Mở /farmer/ponds, nhập UUID Ao 01 và token demo-oop9, bấm Kết nối với ao; 4. Xác minh URL WebSocket và frame đầu tiên qua Playwright WS listener.",
+  "expectedResult": "Tất cả lệnh build/typecheck/lint trả mã thoát 0; WS mở tới ws://localhost:8000/ws/v1/ponds/11111111-1111-4111-8111-111111111111/live (không gọi cổng 8083), URL không chứa token, frame gửi đầu tiên là {\"type\":\"auth\",\"token\":\"demo-oop9\"}.",
+  "actualResult": "Build checks: 01-npm-ci=0 (12289ms), 02-typecheck=0 (5663ms), 03-lint=0 (2187ms), 04-build=0 (3995ms). WS URL=\"ws://localhost:8000/ws/v1/ponds/11111111-1111-4111-8111-111111111111/live\" (không chứa 8083 hay token); frame đầu tiên='{\"type\":\"auth\",\"token\":\"demo-oop9\"}'; nhận mẫu 7.35 pH qua Kong thành công.",
+  "status": "PASSED",
+  "evidenceFiles": [
+    "01-npm-ci.log",
+    "02-typecheck.log",
+    "03-lint.log",
+    "04-build.log",
+    "TC-OOP9-01/ws-trace.json",
+    "TC-OOP9-01/01-kong-ws-connected.png"
+  ],
+  "startedAt": "2026-12-21T10:23:58.201+07:00",
+  "finishedAt": "2026-12-21T10:23:59.984+07:00",
+  "durationSeconds": 1.783,
+  "notes": "OOP-22 / OOP-9. Đối chiếu Yêu cầu #1, #2, contracts/openapi.yaml, COM-004 và SW-003."
+}

@@ -1,0 +1,81 @@
+{
+  "repository": "ngnsusinn/aquacare-oosd",
+  "pr_number": 24,
+  "web_commit_sha": "89bbb654dc93587039a1b2434c09630aa590db6a8099a6c23382d4abfb6baf49",
+  "backend_branch": "sprint-1",
+  "backend_commit_sha": "841046e6b818852850a28b9dd6f33de1026e8e6b760be95213f138050726b1af",
+  "files": [
+    {
+      "path": "web/package.json",
+      "sha256": "c1ca03d6328b6d44bb8dfdeb888d74eb54b00c59ca94667190564ef3e94ec7f3",
+      "sha256_lf": "d2cc0d7e061cbdc46718d47b196dbfc20c2280080a9d149a6361786510512cca",
+      "bytes": 1168
+    },
+    {
+      "path": "web/.env.example",
+      "sha256": "27a1b4a1ae4cfc1b3ae2ea0aaca44ca87ea3435a8ceef44a1a7a926636bde072",
+      "sha256_lf": "5d68d27bcb7408a94fe9ba380847031201442703c88176cf2fcb1b25de204aad",
+      "bytes": 64
+    },
+    {
+      "path": "web/README.md",
+      "sha256": "b328f1798be80c372572f9321c2db6ed322e31d12bcba7762457a3dea0e1ad6b",
+      "sha256_lf": "454f18d0791c71f62e58c9e373c1d2c01910dae068df13aa3a80a4e9f2b38fda",
+      "bytes": 8656
+    },
+    {
+      "path": "web/scripts/pond-demo.mjs",
+      "sha256": "3b553323a81f53f58b0d0c0ba9e720c44bffc9d6e0d6fef8f6acb0beb04ae841",
+      "sha256_lf": "9c5e9b5cbbaa6e19b52a2154c3e1e2f44ad778c8dc73feb9311e2a3d946b249f",
+      "bytes": 3031
+    },
+    {
+      "path": "web/src/api/gateway.ts",
+      "sha256": "e2a5445c9ef018979d9a9145e73729713479e9a535494f57d7ee5c277162ffaa",
+      "sha256_lf": "2930eb457fb1dd3c5ab8ab5fe9de22e9c16fca5bc5d9b6c8deed0b113fe2c633",
+      "bytes": 1071
+    },
+    {
+      "path": "web/src/config/env.ts",
+      "sha256": "5ce2389a6ffbe53074c9643822fce481226599a8c91d8ae84d8a5c11cc05cee1",
+      "sha256_lf": "b6b0f27c30d6fb3da141889c49d8b3efbad928553c4e77f810398e521ab5a87e",
+      "bytes": 952
+    },
+    {
+      "path": "web/src/routes/AppRouter.tsx",
+      "sha256": "7f8d1e126aeb8e6c9c9ba2a24f3935ab32dbd800382aabaa15a0c394109c9cb0",
+      "sha256_lf": "45aaa27a9b8732da82559cf91ec0a72cae09885602a2b8d5354d28608962c297",
+      "bytes": 1198
+    },
+    {
+      "path": "web/src/features/pond/telemetry.ts",
+      "sha256": "e705c8e3104747f4c2f67a54158e555328dc30b2353b8a05875f590025e108ff",
+      "sha256_lf": "f23bf9dd862e62de494e2f6dab6a022902af4ce3170c44d4c32b9a55efea8cfa",
+      "bytes": 1562
+    },
+    {
+      "path": "web/src/features/pond/usePondPh.ts",
+      "sha256": "5e8944f2d27f2257feae385da794dbb74ca5c37c701d323ed31028b2d5882e50",
+      "sha256_lf": "94d749b25b7c45c6f06bf7de7d6f16e19d9d355f636626573567af415443058b",
+      "bytes": 3600
+    },
+    {
+      "path": "web/src/features/pond/PhCard.tsx",
+      "sha256": "a1725ec6b39e51544128de21586bc5b817645e1db8eedce7fc217c87cada6615",
+      "sha256_lf": "a7365944268aab4146492803f9e497be9335aad736a14b9c3b90e8355d60d56f",
+      "bytes": 3719
+    },
+    {
+      "path": "web/src/features/pond/PondPage.tsx",
+      "sha256": "5c3925813587b4357c1e4b21bd19ec86cdd11b74c5cf32513de96089cf6e25bf",
+      "sha256_lf": "571dcb60413e49e7ed33b578964f132ca08c5bae9374fbc857cab264b2832869",
+      "bytes": 3190
+    },
+    {
+      "path": "web/src/features/pond/pond.css",
+      "sha256": "b70619abebb0601c358f9e9d8016130b176cddc9f8e67203a9c7fc6fbb67423d",
+      "sha256_lf": "d36f49bb2a06950b6b396e6cbe4090912bc1480ddd31ce06e3ebb4932e85d055",
+      "bytes": 7882
+    }
+  ]
+}
