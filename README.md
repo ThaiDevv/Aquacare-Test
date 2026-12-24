@@ -9,7 +9,7 @@
 | Backlog (Jira) | <https://tranvanthai20062-1779090911683.atlassian.net/jira/software/projects/OOP/boards/106/backlog> |
 | Đề cương (Google Docs) | <https://docs.google.com/document/d/1w3sSAutff7mGfXCK_CrDvworwzztXZgx3fW0ok0iFQU/edit?usp=sharing> |
 | Repo môn Kiểm chứng phần mềm | <https://github.com/ThaiDevv/Aquacare-Test> (cùng code, thêm phần test; xem [`docs/workflow.md`](./docs/workflow.md)) |
-| Thành viên nhóm | [Mục 6](#6-thành-viên-nhóm) |
+| Thành viên nhóm | [Mục 7](#7-thành-viên-nhóm) |
 
 ---
 
@@ -118,10 +118,34 @@ flowchart TB
 
 ---
 
-## 5. Định Hướng Cấu Trúc Kho Mã Nguồn (Repository Layout)
+## 5. Khởi Chạy Hạ Tầng Dùng Chung (Quickstart ≤ 5 Lệnh)
+
+Yêu cầu: **Docker Engine 28+** và **Docker Compose v2** (`docker compose version`).
+
+```bash
+git clone https://github.com/ngnsusinn/aquacare-oosd.git
+cd aquacare-oosd
+cp .env.example .env
+docker compose up -d
+docker compose ps
+```
+
+Sau tối đa 2 phút, cả 3 container (`aquacare-api-gateway`, `aquacare-event-bus`, `aquacare-mqtt-broker`) sẽ ở trạng thái `(healthy)`. Xem chi tiết bảng route Kong, cấu hình RabbitMQ (`aquacare.events`), Mosquitto TLS và cách kiểm tra tại [`infra/README.md`](./infra/README.md).
+
+---
+
+## 6. Định Hướng Cấu Trúc Kho Mã Nguồn (Repository Layout)
 
 ```text
 aquacare-oosd/
+├── .env.example                    # Mẫu biến môi trường (copy thành .env, không commit .env)
+├── docker-compose.yml              # Điểm khởi chạy gốc (include infra/docker-compose.yml)
+├── infra/                          # Hạ tầng Docker Compose dùng chung (Kong, RabbitMQ, Mosquitto)
+│   ├── docker-compose.yml          # Định nghĩa 3 container lõi, mạng aquacare-net & healthcheck
+│   ├── kong/kong.yml               # Cấu hình DB-less Kong 3.x (REST /api/v1/* & WS /ws/v1/*)
+│   ├── rabbitmq/                   # Cấu hình RabbitMQ 3.13 & definitions.json (exchange aquacare.events)
+│   ├── mosquitto/                  # Cấu hình Mosquitto 2.x (TLS 8883, xác thực user/pass)
+│   └── README.md                   # Hướng dẫn vận hành & kiểm tra hạ tầng
 ├── docs/                           # Hồ sơ Phân tích, SRS, WBS, RACI & Kiểm định chất lượng
 │   ├── diagrams/                   # Use case UML & Activity (PlantUML .puml + .svg)
 │   ├── test-repo-setup/            # 2 file GitHub Actions để chép sang repo test
@@ -132,7 +156,6 @@ aquacare-oosd/
 │   ├── RACI-matrix.md              # Ma trận phân quyền trách nhiệm cho nhóm 6 thành viên
 │   └── validation-report.md        # Checklist rà soát: đạt / chưa đạt
 ├── contracts/                      # (Đã có bản khung) openapi.yaml & asyncapi.yaml
-├── gateway/                        # (Sprint 2) Cấu hình API Gateway, Auth Middleware & Routing
 ├── services/                       # (Sprint 2–6) Cụm 7 Container Microservices độc lập
 │   ├── svc-identity/               # Xác thực JWT, RBAC 6 vai trò & Audit Logs
 │   ├── svc-pond-config/            # Hồ sơ đa ao gắn MAC, Widget Layout, Hide vs Disable
@@ -145,21 +168,20 @@ aquacare-oosd/
 ├── firmware/                       # (Sprint 2–4) Mã nguồn nhúng C/C++ cho Dual-MCU
 │   ├── stm32-core/                 # Đọc 4 kênh ADC, mặt nạ Disable, 3 Rơ-le, Pulse Timeout & Khóa cho ăn cục bộ
 │   └── esp32-iot/                  # WiFi/MQTTS, Heartbeat, Bộ đệm vòng Flash 72h & Dual-bank OTA
-├── deploy/                         # Docker Compose, Migration 7 Schemas & Cấu hình Observability
 └── README.md                       # Tài liệu tổng quan dự án
 ```
 
 ---
 
-## 6. Thành Viên Nhóm
+## 7. Thành Viên Nhóm
 
 | # | Họ và tên | MSSV | Vai trò |
 |---|-----------|------|---------|
-| 1 | **Trần Văn Thái** | 051206002315 | Trưởng nhóm (`M1`) |
-| 2 | Trần Văn Ngọc Thắng | 046206001461 | Thành viên |
-| 3 | Trần Hồng Sơn | 060206012202 | Thành viên |
-| 4 | Trần Duy Tân | 083206003584 | Thành viên |
-| 5 | Nguyễn Sun Sin | 054206005638 | Thành viên |
-| 6 | Nguyễn Phúc Cẩm Tú | 070306003130 | Thành viên |
+| 1 | **Trần Văn Thái** | Trưởng nhóm (`M1`) | |
+| 2 | Trần Văn Ngọc Thắng | Thành viên | |
+| 3 | Trần Hồng Sơn | Thành viên | |
+| 4 | Trần Duy Tân | Thành viên | |
+| 5 | Nguyễn Sun Sin | Thành viên | |
+| 6 | Nguyễn Phúc Cẩm Tú | Thành viên | |
 
 Việc gán vai trò `M2`–`M6` cho từng người sẽ được chốt ở buổi Sprint Planning đầu tiên và cập nhật đồng thời vào bảng này và [`docs/RACI-matrix.md`](./docs/RACI-matrix.md).

@@ -1,0 +1,282 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="288.75mm" viewBox="0 0 1600 1100" font-family="Inter, sans-serif">
+ <defs>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="#dff8fc"/><stop offset="1" stop-color="#a7dfe3"/></linearGradient>
+ <linearGradient id="plastic"><stop stop-color="#d0dee6"/><stop offset=".36" stop-color="#ffffff"/><stop offset="1" stop-color="#d4e4eb"/></linearGradient>
+ <linearGradient id="metal"><stop stop-color="#7796a7"/><stop offset=".4" stop-color="#f6fdff"/><stop offset=".8" stop-color="#99b1bd"/><stop offset="1" stop-color="#64889b"/></linearGradient>
+ <pattern id="holes" width="12" height="12" patternUnits="userSpaceOnUse"><circle fill="#b6d4c6" cx="6" cy="6" r="1.75"/></pattern>
+ <pattern id="foam" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#2c4857"/><circle fill="#59717a" cx="3" cy="4" r="1.5"/></pattern>
+ </defs>
+<rect x="0" y="0" width="1600" height="1100" fill="#ffffff" stroke="none" stroke-width="1.5" rx="0"/>
+<rect x="0" y="0" width="1600" height="9" fill="#007e7b" stroke="none" stroke-width="1.5" rx="0"/>
+<text x="46" y="53" font-size="28" font-weight="800" fill="#007e7b" text-anchor="start" letter-spacing="0">AquaCare</text>
+<text x="240" y="51" font-size="16" font-weight="650" fill="#557181" text-anchor="start" letter-spacing="1.6">PHẦN CỨNG  /  OOP-10</text>
+<text x="1554" y="51" font-size="17" font-weight="700" fill="#b3261e" text-anchor="end" letter-spacing="1">BẢN NHÁP 01/03. SỐ LIỆU ĐÚNG NẰM Ở SƠ ĐỒ KICAD</text>
+<text x="46" y="110" font-size="43" font-weight="740" fill="#10354a" text-anchor="start" letter-spacing="0">Bố trí thiết bị quanh bể cá</text>
+<text x="47" y="147" font-size="21" font-weight="440" fill="#426175" text-anchor="start" letter-spacing="0">Nhìn từ phía trước. Vùng rải cám nằm trong khung hình của camera, tách khỏi bọt khí và các đầu dò.</text>
+<path d="M46 171L1554 171" fill="none" stroke="#bed3d9" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<rect x="42" y="197" width="1008" height="804" fill="#f7fbfc" stroke="none" stroke-width="0" rx="18"/>
+<rect x="66" y="919" width="956" height="18" fill="#c0d3d9" stroke="#10354a" stroke-width="2" rx="4"/>
+<rect x="317" y="244" width="14" height="674" fill="url(#metal)" stroke="#426175" stroke-width="2" rx="0"/>
+<rect x="992" y="244" width="14" height="674" fill="url(#metal)" stroke="#426175" stroke-width="2" rx="0"/>
+<rect x="306" y="232" width="710" height="17" fill="url(#metal)" stroke="#426175" stroke-width="2" rx="4"/>
+<ellipse cx="323" cy="240" rx="4" ry="4" fill="#426175" stroke="none" stroke-width="1.5"/>
+<ellipse cx="998" cy="240" rx="4" ry="4" fill="#426175" stroke="none" stroke-width="1.5"/>
+<rect x="347" y="509" width="626" height="410" fill="#f1fcfc" stroke="#48869a" stroke-width="4" rx="5"/>
+<rect x="354" y="563" width="612" height="347" fill="url(#water)" stroke="none" stroke-width="1.5" rx="0"/>
+<path d="M354 563L966 563" fill="none" stroke="#47a9bf" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M355 518L355 902" fill="none" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M965 518L965 902" fill="none" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<rect x="340" y="501" width="640" height="12" fill="#a5ccd7" stroke="#426175" stroke-width="2" rx="3"/>
+<rect x="340" y="907" width="640" height="12" fill="#a5ccd7" stroke="#426175" stroke-width="2" rx="3"/>
+<text x="73" y="242" font-size="16" font-weight="740" fill="#007e7b" text-anchor="start" letter-spacing="1.1">VÙNG KHÔ</text>
+<rect x="74" y="273" width="205" height="236" fill="#cfdee2" stroke="#10354a" stroke-width="2" rx="14"/>
+<rect x="83" y="282" width="187" height="218" fill="#f5fafb" stroke="#426175" stroke-width="1.8" rx="9"/>
+<ellipse cx="96" cy="295" rx="4" ry="4" fill="#557181" stroke="none" stroke-width="1.5"/>
+<ellipse cx="96" cy="485" rx="4" ry="4" fill="#557181" stroke="none" stroke-width="1.5"/>
+<ellipse cx="257" cy="295" rx="4" ry="4" fill="#557181" stroke="none" stroke-width="1.5"/>
+<ellipse cx="257" cy="485" rx="4" ry="4" fill="#557181" stroke="none" stroke-width="1.5"/>
+<rect x="101" y="314" width="65" height="72" fill="#162e3d" stroke="none" stroke-width="0" rx="4"/>
+<rect x="118" y="322" width="31" height="29" fill="#6a8792" stroke="none" stroke-width="1.5" rx="0"/>
+<text x="133" y="372" font-size="13" font-weight="650" fill="#ffffff" text-anchor="middle" letter-spacing="0">STM32</text>
+<rect x="174" y="314" width="65" height="72" fill="#007e7b" stroke="none" stroke-width="0" rx="4"/>
+<rect x="191" y="322" width="31" height="29" fill="#6a8792" stroke="none" stroke-width="1.5" rx="0"/>
+<text x="206" y="372" font-size="13" font-weight="650" fill="#ffffff" text-anchor="middle" letter-spacing="0">ESP32</text>
+<rect x="102" y="401" width="40" height="53" fill="#227bc0" stroke="#10354a" stroke-width="1.5" rx="3"/>
+<text x="122" y="432" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0">K1</text>
+<rect x="151" y="401" width="40" height="53" fill="#227bc0" stroke="#10354a" stroke-width="1.5" rx="3"/>
+<text x="171" y="432" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0">K2</text>
+<rect x="200" y="401" width="40" height="53" fill="#227bc0" stroke="#10354a" stroke-width="1.5" rx="3"/>
+<text x="220" y="432" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0">K3</text>
+<ellipse cx="76" cy="279" rx="17" ry="17" fill="#007e7b" stroke="#ffffff" stroke-width="3"/>
+<text x="76" y="285" font-size="17" font-weight="750" fill="#ffffff" text-anchor="middle" letter-spacing="0">1</text>
+<text x="173" y="536" font-size="18" font-weight="650" fill="#10354a" text-anchor="middle" letter-spacing="0">Hộp điều khiển</text>
+<path d="M279 318H290V264H384V690" fill="none" stroke="#007e7b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<rect x="374" y="612" width="20" height="80" fill="#235d8d" stroke="#10354a" stroke-width="1.5" rx="5"/>
+<rect x="372" y="610" width="24" height="13" fill="#162e3d" stroke="none" stroke-width="0" rx="2"/>
+<ellipse cx="384" cy="690" rx="7" ry="7" fill="#a9d8ea" stroke="#10354a" stroke-width="1.5"/>
+<text x="384" y="596" font-size="15" font-weight="700" fill="#10354a" text-anchor="middle" letter-spacing="0">pH</text>
+<path d="M279 328H297V273H426V734" fill="none" stroke="#007e7b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<rect x="416" y="656" width="20" height="80" fill="#4e6d78" stroke="#10354a" stroke-width="1.5" rx="5"/>
+<rect x="414" y="654" width="24" height="13" fill="#162e3d" stroke="none" stroke-width="0" rx="2"/>
+<rect x="419" y="730" width="4" height="15" fill="#10354a" stroke="none" stroke-width="1.5" rx="0"/>
+<rect x="429" y="730" width="4" height="15" fill="#10354a" stroke="none" stroke-width="1.5" rx="0"/>
+<text x="426" y="640" font-size="15" font-weight="700" fill="#10354a" text-anchor="middle" letter-spacing="0">TDS</text>
+<path d="M279 338H304V282H468V683" fill="none" stroke="#007e7b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<rect x="458" y="605" width="20" height="80" fill="url(#metal)" stroke="#10354a" stroke-width="1.5" rx="5"/>
+<rect x="456" y="603" width="24" height="13" fill="#162e3d" stroke="none" stroke-width="0" rx="2"/>
+<text x="468" y="589" font-size="15" font-weight="700" fill="#10354a" text-anchor="middle" letter-spacing="0">T°</text>
+<ellipse cx="382" cy="768" rx="17" ry="17" fill="#007e7b" stroke="#ffffff" stroke-width="3"/>
+<text x="382" y="774" font-size="17" font-weight="750" fill="#ffffff" text-anchor="middle" letter-spacing="0">5</text>
+<path d="M520 248L520 294" fill="none" stroke="#10354a" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<rect x="497" y="292" width="46" height="26" fill="url(#metal)" stroke="#10354a" stroke-width="2" rx="5"/>
+<rect x="501" y="316" width="38" height="6" fill="#162e3d" stroke="none" stroke-width="1.5" rx="0"/>
+<path d="M507 337q13 7.280000000000001 26 0" fill="none" stroke="#007e7b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M495 349q25 14.000000000000002 50 0" fill="none" stroke="#007e7b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M482 362q38 21.28 76 0" fill="none" stroke="#007e7b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M487 330L487 556" fill="none" stroke="#007e7b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/>
+<path d="M487 556L481.4440615569602 544.2470621537782L492.51847360328657 544.2294244367648Z" fill="#007e7b" stroke="#007e7b" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M487 330L492.5559384430398 341.7529378462218L481.48152639671343 341.7705755632352Z" fill="#007e7b" stroke="#007e7b" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="507" y="434" font-size="18" font-weight="700" fill="#007e7b" text-anchor="start" letter-spacing="0">≥ 25 cm</text>
+<ellipse cx="563" cy="312" rx="17" ry="17" fill="#007e7b" stroke="#ffffff" stroke-width="3"/>
+<text x="563" y="318" font-size="17" font-weight="750" fill="#ffffff" text-anchor="middle" letter-spacing="0">2</text>
+<path d="M678 352L578 561H825L713 352Z" fill="#fce9c4" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M687 352L578 561" fill="none" stroke="#cc8721" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<path d="M713 352L825 561" fill="none" stroke="#cc8721" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<g transform="translate(700,249) scale(0.92)">
+<rect x="-48" y="0" width="96" height="12" fill="#10354a" stroke="none" stroke-width="0" rx="4"/>
+<rect x="-56" y="10" width="112" height="25" fill="url(#plastic)" stroke="#426175" stroke-width="2" rx="9"/>
+<path d="M-53 32 Q-79 92 -44 125 Q-14 148 23 135 Q71 120 61 69 L53 32 Z" fill="url(#plastic)" stroke="#426175" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<ellipse cx="0" cy="91" rx="39" ry="46" fill="#162e3d" stroke="#10354a" stroke-width="1.5"/>
+<ellipse cx="0" cy="99" rx="21" ry="21" fill="#38647e" stroke="#849fa9" stroke-width="2"/>
+<ellipse cx="0" cy="99" rx="15" ry="15" fill="#101e28" stroke="none" stroke-width="1.5"/>
+<ellipse cx="0" cy="99" rx="8" ry="8" fill="#0d5366" stroke="none" stroke-width="1.5"/>
+<ellipse cx="-5" cy="94" rx="4" ry="4" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<ellipse cx="0" cy="58" rx="3" ry="3" fill="#62f1ba" stroke="none" stroke-width="1.5"/>
+<text x="0" y="30" font-size="16" font-weight="700" fill="#10354a" text-anchor="middle" letter-spacing="0">tapo</text>
+</g>
+<path d="M767 313q10 -10 20 0" fill="none" stroke="#2570aa" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M759 305q18 -18 36 0" fill="none" stroke="#2570aa" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M751 297q26 -26 52 0" fill="none" stroke="#2570aa" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<ellipse cx="777" cy="323" rx="4" ry="4" fill="#2570aa" stroke="none" stroke-width="1.5"/>
+<ellipse cx="636" cy="286" rx="17" ry="17" fill="#007e7b" stroke="#ffffff" stroke-width="3"/>
+<text x="636" y="292" font-size="17" font-weight="750" fill="#ffffff" text-anchor="middle" letter-spacing="0">3</text>
+<rect x="851" y="249" width="12" height="57" fill="#426175" stroke="none" stroke-width="1.5" rx="0"/>
+<rect x="934" y="249" width="12" height="57" fill="#426175" stroke="none" stroke-width="1.5" rx="0"/>
+<path d="M846 284H950V344L910 370H882L846 344Z" fill="#f8e0b5" stroke="#10354a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<rect x="840" y="274" width="116" height="14" fill="#10354a" stroke="none" stroke-width="0" rx="3"/>
+<ellipse cx="857" cy="312" rx="4" ry="4" fill="#bf793e" stroke="none" stroke-width="1.5"/>
+<ellipse cx="874" cy="325" rx="4" ry="4" fill="#bf793e" stroke="none" stroke-width="1.5"/>
+<ellipse cx="891" cy="338" rx="4" ry="4" fill="#bf793e" stroke="none" stroke-width="1.5"/>
+<ellipse cx="908" cy="320" rx="4" ry="4" fill="#bf793e" stroke="none" stroke-width="1.5"/>
+<ellipse cx="925" cy="333" rx="4" ry="4" fill="#bf793e" stroke="none" stroke-width="1.5"/>
+<ellipse cx="860" cy="315" rx="4" ry="4" fill="#bf793e" stroke="none" stroke-width="1.5"/>
+<ellipse cx="877" cy="328" rx="4" ry="4" fill="#bf793e" stroke="none" stroke-width="1.5"/>
+<ellipse cx="894" cy="341" rx="4" ry="4" fill="#bf793e" stroke="none" stroke-width="1.5"/>
+<ellipse cx="911" cy="323" rx="4" ry="4" fill="#bf793e" stroke="none" stroke-width="1.5"/>
+<ellipse cx="928" cy="336" rx="4" ry="4" fill="#bf793e" stroke="none" stroke-width="1.5"/>
+<ellipse cx="863" cy="318" rx="4" ry="4" fill="#bf793e" stroke="none" stroke-width="1.5"/>
+<ellipse cx="880" cy="331" rx="4" ry="4" fill="#bf793e" stroke="none" stroke-width="1.5"/>
+<ellipse cx="897" cy="313" rx="4" ry="4" fill="#bf793e" stroke="none" stroke-width="1.5"/>
+<rect x="886" y="357" width="65" height="38" fill="#e5a727" stroke="#10354a" stroke-width="2" rx="5"/>
+<ellipse cx="884" cy="376" rx="22" ry="22" fill="#f7c65b" stroke="#10354a" stroke-width="2"/>
+<ellipse cx="884" cy="376" rx="6" ry="6" fill="#10354a" stroke="none" stroke-width="1.5"/>
+<path d="M879 397L752 445H723L859 390" fill="#d2e0e6" stroke="#10354a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<ellipse cx="734" cy="455" rx="3.7" ry="3.7" fill="#b87135" stroke="none" stroke-width="1.5"/>
+<ellipse cx="747" cy="470" rx="3.7" ry="3.7" fill="#b87135" stroke="none" stroke-width="1.5"/>
+<ellipse cx="741" cy="485" rx="3.7" ry="3.7" fill="#b87135" stroke="none" stroke-width="1.5"/>
+<ellipse cx="735" cy="500" rx="3.7" ry="3.7" fill="#b87135" stroke="none" stroke-width="1.5"/>
+<ellipse cx="748" cy="515" rx="3.7" ry="3.7" fill="#b87135" stroke="none" stroke-width="1.5"/>
+<ellipse cx="742" cy="530" rx="3.7" ry="3.7" fill="#b87135" stroke="none" stroke-width="1.5"/>
+<ellipse cx="736" cy="545" rx="3.7" ry="3.7" fill="#b87135" stroke="none" stroke-width="1.5"/>
+<ellipse cx="952" cy="309" rx="17" ry="17" fill="#007e7b" stroke="#ffffff" stroke-width="3"/>
+<text x="952" y="315" font-size="17" font-weight="750" fill="#ffffff" text-anchor="middle" letter-spacing="0">4</text>
+<ellipse cx="708" cy="562" rx="111" ry="12" fill="#f8ce75" stroke="#cc6318" stroke-width="1.5"/>
+<text x="708" y="568" font-size="17" font-weight="650" fill="#10354a" text-anchor="middle" letter-spacing="0">Vùng rải cám</text>
+<path d="M421 835V808Q421 797 436 797H501" fill="none" stroke="#10354a" stroke-width="18" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M421 835V808Q421 797 436 797H501" fill="none" stroke="#b8dcdf" stroke-width="11" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M510 790L562 790" fill="none" stroke="#2570aa" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M562 790L550.2470621537782 795.5559384430397L550.2294244367648 784.4815263967134Z" fill="#2570aa" stroke="#2570aa" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M510 807L562 807" fill="none" stroke="#2570aa" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M562 807L550.2470621537782 812.5559384430397L550.2294244367648 801.4815263967134Z" fill="#2570aa" stroke="#2570aa" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<rect x="378" y="835" width="97" height="61" fill="#10354a" stroke="none" stroke-width="0" rx="9"/>
+<path d="M390 850L390 879" fill="none" stroke="#789daa" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M397 850L397 879" fill="none" stroke="#789daa" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M404 850L404 879" fill="none" stroke="#789daa" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M411 850L411 879" fill="none" stroke="#789daa" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M418 850L418 879" fill="none" stroke="#789daa" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M425 850L425 879" fill="none" stroke="#789daa" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<ellipse cx="451" cy="865" rx="14" ry="14" fill="#2570aa" stroke="none" stroke-width="1.5"/>
+<ellipse cx="451" cy="865" rx="7" ry="7" fill="#eaf1f5" stroke="none" stroke-width="1.5"/>
+<ellipse cx="365" cy="817" rx="17" ry="17" fill="#007e7b" stroke="#ffffff" stroke-width="3"/>
+<text x="365" y="823" font-size="17" font-weight="750" fill="#ffffff" text-anchor="middle" letter-spacing="0">6</text>
+<rect x="77" y="649" width="172" height="82" fill="url(#plastic)" stroke="#10354a" stroke-width="2" rx="25"/>
+<rect x="95" y="721" width="137" height="11" fill="#162e3d" stroke="none" stroke-width="0" rx="4"/>
+<path d="M106 672L106 689" fill="none" stroke="#426175" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M116 672L116 689" fill="none" stroke="#426175" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M126 672L126 689" fill="none" stroke="#426175" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M136 672L136 689" fill="none" stroke="#426175" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M146 672L146 689" fill="none" stroke="#426175" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M156 672L156 689" fill="none" stroke="#426175" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<ellipse cx="220" cy="686" rx="8" ry="8" fill="#007e7b" stroke="none" stroke-width="1.5"/>
+<ellipse cx="82" cy="648" rx="17" ry="17" fill="#007e7b" stroke="#ffffff" stroke-width="3"/>
+<text x="82" y="654" font-size="17" font-weight="750" fill="#ffffff" text-anchor="middle" letter-spacing="0">7</text>
+<text x="164" y="761" font-size="18" font-weight="650" fill="#10354a" text-anchor="middle" letter-spacing="0">Sủi khí USB</text>
+<path d="M249 691 H303 V235 H985 V844 H883" fill="none" stroke="#426175" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M249 691 H303 V235 H985 V844 H883" fill="none" stroke="#b6d9e8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<rect x="266" y="678" width="22" height="26" fill="#eaf1f5" stroke="#426175" stroke-width="1.8" rx="4"/>
+<path d="M271 684L283 691L271 698Z" fill="#2570aa" stroke="#2570aa" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="85" y="607" font-size="16" font-weight="550" fill="#426175" text-anchor="start" letter-spacing="0">Ống khí và van một chiều</text>
+<path d="M270 614L276 673" fill="none" stroke="#557181" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 4"/>
+<rect x="855" y="732" width="29" height="120" fill="#c9e6e9" stroke="#426175" stroke-width="2" rx="4"/>
+<rect x="812" y="796" width="113" height="14" fill="url(#foam)" stroke="#10354a" stroke-width="1" rx="3"/>
+<rect x="812" y="812" width="113" height="14" fill="url(#foam)" stroke="#10354a" stroke-width="1" rx="3"/>
+<rect x="812" y="828" width="113" height="14" fill="url(#foam)" stroke="#10354a" stroke-width="1" rx="3"/>
+<rect x="812" y="844" width="113" height="14" fill="url(#foam)" stroke="#10354a" stroke-width="1" rx="3"/>
+<rect x="812" y="860" width="113" height="14" fill="url(#foam)" stroke="#10354a" stroke-width="1" rx="3"/>
+<rect x="812" y="876" width="113" height="14" fill="url(#foam)" stroke="#10354a" stroke-width="1" rx="3"/>
+<rect x="806" y="892" width="124" height="13" fill="#10354a" stroke="none" stroke-width="0" rx="4"/>
+<ellipse cx="870.0" cy="724" rx="3" ry="3" fill="#dcfaff" stroke="#78becf" stroke-width="1.4"/>
+<ellipse cx="869.243197504692" cy="715" rx="4" ry="4" fill="#dcfaff" stroke="#78becf" stroke-width="1.4"/>
+<ellipse cx="871.9787164932468" cy="706" rx="5" ry="5" fill="#dcfaff" stroke="#78becf" stroke-width="1.4"/>
+<ellipse cx="868.3902812459987" cy="697" rx="6" ry="6" fill="#dcfaff" stroke="#78becf" stroke-width="1.4"/>
+<ellipse cx="868.8483867333398" cy="688" rx="7" ry="7" fill="#dcfaff" stroke="#78becf" stroke-width="1.4"/>
+<ellipse cx="874.5647262536381" cy="679" rx="3" ry="3" fill="#dcfaff" stroke="#78becf" stroke-width="1.4"/>
+<ellipse cx="864.5665298279603" cy="670" rx="4" ry="4" fill="#dcfaff" stroke="#78becf" stroke-width="1.4"/>
+<ellipse cx="871.8963405181551" cy="661" rx="5" ry="5" fill="#dcfaff" stroke="#78becf" stroke-width="1.4"/>
+<ellipse cx="874.4114134499335" cy="652" rx="6" ry="6" fill="#dcfaff" stroke="#78becf" stroke-width="1.4"/>
+<ellipse cx="861.073990319012" cy="643" rx="7" ry="7" fill="#dcfaff" stroke="#78becf" stroke-width="1.4"/>
+<ellipse cx="877.4511316047935" cy="634" rx="3" ry="3" fill="#dcfaff" stroke="#78becf" stroke-width="1.4"/>
+<ellipse cx="870.1947211761595" cy="625" rx="4" ry="4" fill="#dcfaff" stroke="#78becf" stroke-width="1.4"/>
+<ellipse cx="860.7809440641159" cy="616" rx="5" ry="5" fill="#dcfaff" stroke="#78becf" stroke-width="1.4"/>
+<ellipse cx="882.8261586965264" cy="607" rx="6" ry="6" fill="#dcfaff" stroke="#78becf" stroke-width="1.4"/>
+<ellipse cx="862.6982859707832" cy="598" rx="7" ry="7" fill="#dcfaff" stroke="#78becf" stroke-width="1.4"/>
+<ellipse cx="865.4278406834668" cy="589" rx="3" ry="3" fill="#dcfaff" stroke="#78becf" stroke-width="1.4"/>
+<ellipse cx="884.7204166111486" cy="580" rx="4" ry="4" fill="#dcfaff" stroke="#78becf" stroke-width="1.4"/>
+<ellipse cx="854.7352294282821" cy="571" rx="5" ry="5" fill="#dcfaff" stroke="#78becf" stroke-width="1.4"/>
+<ellipse cx="789" cy="832" rx="17" ry="17" fill="#007e7b" stroke="#ffffff" stroke-width="3"/>
+<text x="789" y="838" font-size="17" font-weight="750" fill="#ffffff" text-anchor="middle" letter-spacing="0">8</text>
+<g transform="translate(636,652) scale(1.2,1.2)">
+<path d="M-18 0 Q-36 -12 -52 -19 Q-44 2 -53 19 Q-35 13 -18 0Z" fill="#e88b37" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M-21 0Q3 -32 38 0Q9 25 -21 0Z" fill="#e88b37" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M-8 -7Q2 -23 18 -15L16 -9Z" fill="#e88b37" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M-7 -4Q2 2 8 1 Q-1 10 -8 4Z" fill="#fff0bb" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<ellipse cx="25" cy="-2" rx="3.5" ry="3.5" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<ellipse cx="26" cy="-2" rx="2" ry="2" fill="#10354a" stroke="none" stroke-width="1.5"/>
+</g>
+<g transform="translate(732,718) scale(-0.95,0.95)">
+<path d="M-18 0 Q-36 -12 -52 -19 Q-44 2 -53 19 Q-35 13 -18 0Z" fill="#2578a4" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M-21 0Q3 -32 38 0Q9 25 -21 0Z" fill="#2578a4" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M-8 -7Q2 -23 18 -15L16 -9Z" fill="#2578a4" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M-7 -4Q2 2 8 1 Q-1 10 -8 4Z" fill="#fff0bb" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<ellipse cx="25" cy="-2" rx="3.5" ry="3.5" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<ellipse cx="26" cy="-2" rx="2" ry="2" fill="#10354a" stroke="none" stroke-width="1.5"/>
+</g>
+<g transform="translate(660,826) scale(-0.74,0.74)">
+<path d="M-18 0 Q-36 -12 -52 -19 Q-44 2 -53 19 Q-35 13 -18 0Z" fill="#ec9750" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M-21 0Q3 -32 38 0Q9 25 -21 0Z" fill="#ec9750" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M-8 -7Q2 -23 18 -15L16 -9Z" fill="#ec9750" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M-7 -4Q2 2 8 1 Q-1 10 -8 4Z" fill="#fff0bb" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<ellipse cx="25" cy="-2" rx="3.5" ry="3.5" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<ellipse cx="26" cy="-2" rx="2" ry="2" fill="#10354a" stroke="none" stroke-width="1.5"/>
+</g>
+<g transform="translate(759,627) scale(0.65,0.65)">
+<path d="M-18 0 Q-36 -12 -52 -19 Q-44 2 -53 19 Q-35 13 -18 0Z" fill="#237795" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M-21 0Q3 -32 38 0Q9 25 -21 0Z" fill="#237795" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M-8 -7Q2 -23 18 -15L16 -9Z" fill="#237795" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M-7 -4Q2 2 8 1 Q-1 10 -8 4Z" fill="#fff0bb" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<ellipse cx="25" cy="-2" rx="3.5" ry="3.5" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<ellipse cx="26" cy="-2" rx="2" ry="2" fill="#10354a" stroke="none" stroke-width="1.5"/>
+</g>
+<text x="72" y="976" font-size="17" font-weight="480" fill="#426175" text-anchor="start" letter-spacing="0">Vị trí minh họa. Dây tín hiệu và dây nguồn được lược bớt, xem bản 02 và 03.</text>
+<text x="1085" y="222" font-size="16" font-weight="740" fill="#007e7b" text-anchor="start" letter-spacing="1.1">ĐỐI CHIẾU VỚI MÔ HÌNH</text>
+<ellipse cx="1101" cy="258" rx="17" ry="17" fill="#007e7b" stroke="#ffffff" stroke-width="3"/>
+<text x="1101" y="264" font-size="17" font-weight="750" fill="#ffffff" text-anchor="middle" letter-spacing="0">1</text>
+<text x="1133" y="263" font-size="21" font-weight="700" fill="#10354a" text-anchor="start" letter-spacing="0">Hộp khô cạnh bể</text>
+<text x="1133" y="289" font-size="18" font-weight="440" fill="#426175" text-anchor="start" letter-spacing="0">Đặt hai bo và ba rơ-le ngoài vùng</text>
+<text x="1133" y="312" font-size="18" font-weight="440" fill="#426175" text-anchor="start" letter-spacing="0">nước bắn. Giữ adapter khô ráo.</text>
+<path d="M1133 329L1550 329" fill="none" stroke="#bed3d9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<ellipse cx="1101" cy="352" rx="17" ry="17" fill="#007e7b" stroke="#ffffff" stroke-width="3"/>
+<text x="1101" y="358" font-size="17" font-weight="750" fill="#ffffff" text-anchor="middle" letter-spacing="0">2</text>
+<text x="1133" y="357" font-size="21" font-weight="700" fill="#10354a" text-anchor="start" letter-spacing="0">Đầu dò mực nước</text>
+<text x="1133" y="383" font-size="18" font-weight="440" fill="#426175" text-anchor="start" letter-spacing="0">Chừa 25 cm khi bể đầy để tránh</text>
+<text x="1133" y="406" font-size="18" font-weight="440" fill="#426175" text-anchor="start" letter-spacing="0">vùng mù khoảng 20 cm của đầu dò.</text>
+<path d="M1133 423L1550 423" fill="none" stroke="#bed3d9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<ellipse cx="1101" cy="446" rx="17" ry="17" fill="#007e7b" stroke="#ffffff" stroke-width="3"/>
+<text x="1101" y="452" font-size="17" font-weight="750" fill="#ffffff" text-anchor="middle" letter-spacing="0">3</text>
+<text x="1133" y="451" font-size="21" font-weight="700" fill="#10354a" text-anchor="start" letter-spacing="0">Camera Tapo</text>
+<text x="1133" y="477" font-size="18" font-weight="440" fill="#426175" text-anchor="start" letter-spacing="0">Gá chắc trên cao, cố định góc quay.</text>
+<text x="1133" y="500" font-size="18" font-weight="440" fill="#426175" text-anchor="start" letter-spacing="0">Kiểm tra cả mép vùng rải cám.</text>
+<path d="M1133 517L1550 517" fill="none" stroke="#bed3d9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<ellipse cx="1101" cy="540" rx="17" ry="17" fill="#007e7b" stroke="#ffffff" stroke-width="3"/>
+<text x="1101" y="546" font-size="17" font-weight="750" fill="#ffffff" text-anchor="middle" letter-spacing="0">4</text>
+<text x="1133" y="545" font-size="21" font-weight="700" fill="#10354a" text-anchor="start" letter-spacing="0">Máy cho ăn</text>
+<text x="1133" y="571" font-size="18" font-weight="440" fill="#426175" text-anchor="start" letter-spacing="0">Động cơ TT xoay trống chia cám.</text>
+<text x="1133" y="594" font-size="18" font-weight="440" fill="#426175" text-anchor="start" letter-spacing="0">Đặt miệng xả lọt vào khung hình.</text>
+<path d="M1133 611L1550 611" fill="none" stroke="#bed3d9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<ellipse cx="1101" cy="634" rx="17" ry="17" fill="#007e7b" stroke="#ffffff" stroke-width="3"/>
+<text x="1101" y="640" font-size="17" font-weight="750" fill="#ffffff" text-anchor="middle" letter-spacing="0">5</text>
+<text x="1133" y="639" font-size="21" font-weight="700" fill="#10354a" text-anchor="start" letter-spacing="0">Ba đầu dò trong nước</text>
+<text x="1133" y="665" font-size="18" font-weight="440" fill="#426175" text-anchor="start" letter-spacing="0">pH, TDS và nhiệt độ đặt cách đáy,</text>
+<text x="1133" y="688" font-size="18" font-weight="440" fill="#426175" text-anchor="start" letter-spacing="0">xa bọt khí và tia nước mạnh.</text>
+<path d="M1133 705L1550 705" fill="none" stroke="#bed3d9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<ellipse cx="1101" cy="728" rx="17" ry="17" fill="#007e7b" stroke="#ffffff" stroke-width="3"/>
+<text x="1101" y="734" font-size="17" font-weight="750" fill="#ffffff" text-anchor="middle" letter-spacing="0">6</text>
+<text x="1133" y="733" font-size="21" font-weight="700" fill="#10354a" text-anchor="start" letter-spacing="0">Bơm tuần hoàn</text>
+<text x="1133" y="759" font-size="18" font-weight="440" fill="#426175" text-anchor="start" letter-spacing="0">Giữ bơm chìm và hướng miệng ống</text>
+<text x="1133" y="782" font-size="18" font-weight="440" fill="#426175" text-anchor="start" letter-spacing="0">ra xa vùng cho ăn.</text>
+<path d="M1133 799L1550 799" fill="none" stroke="#bed3d9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<ellipse cx="1101" cy="822" rx="17" ry="17" fill="#007e7b" stroke="#ffffff" stroke-width="3"/>
+<text x="1101" y="828" font-size="17" font-weight="750" fill="#ffffff" text-anchor="middle" letter-spacing="0">7</text>
+<text x="1133" y="827" font-size="21" font-weight="700" fill="#10354a" text-anchor="start" letter-spacing="0">Máy sủi và van</text>
+<text x="1133" y="853" font-size="18" font-weight="440" fill="#426175" text-anchor="start" letter-spacing="0">Máy đặt bên ngoài. Van hạn chế</text>
+<text x="1133" y="876" font-size="18" font-weight="440" fill="#426175" text-anchor="start" letter-spacing="0">nước chảy ngược qua ống khí.</text>
+<path d="M1133 893L1550 893" fill="none" stroke="#bed3d9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<ellipse cx="1101" cy="916" rx="17" ry="17" fill="#007e7b" stroke="#ffffff" stroke-width="3"/>
+<text x="1101" y="922" font-size="17" font-weight="750" fill="#ffffff" text-anchor="middle" letter-spacing="0">8</text>
+<text x="1133" y="921" font-size="21" font-weight="700" fill="#10354a" text-anchor="start" letter-spacing="0">Lọc mút</text>
+<text x="1133" y="947" font-size="18" font-weight="440" fill="#426175" text-anchor="start" letter-spacing="0">Dùng khí để kéo nước qua mút.</text>
+<text x="1133" y="970" font-size="18" font-weight="440" fill="#426175" text-anchor="start" letter-spacing="0">Duy trì sủi nếu lọc cần luồng khí.</text>
+<path d="M46 1031L1554 1031" fill="none" stroke="#bed3d9" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="46" y="1069" font-size="17" font-weight="500" fill="#557181" text-anchor="start" letter-spacing="0">Bản phác thảo không theo tỷ lệ. Đo kích thước bể và kiểm tra góc nhìn trước khi làm giá đỡ.</text>
+<text x="1554" y="1069" font-size="16" font-weight="700" fill="#007e7b" text-anchor="end" letter-spacing="1">AQUACARE    /    21.12.2026</text>
+</svg>

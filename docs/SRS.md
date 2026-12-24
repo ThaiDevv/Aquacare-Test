@@ -7,11 +7,11 @@
 | **Tên dự án (Tiếng Việt)** | AquaCare – Nền tảng IoT và Thị giác máy tính có thể cấu hình hỗ trợ giám sát, cho ăn thích ứng và quản lý thiết bị trong nuôi trồng thủy sản |
 | **Tên dự án (Tiếng Anh)** | AquaCare – A Configurable IoT and Computer Vision Platform for Aquaculture Monitoring, Adaptive Feeding, and Device Management |
 | **Mã tài liệu** | AQUACARE-OOSD-SRS-2026 |
-| **Phiên bản tài liệu** | 1.3 |
-| **Ngày ban hành** | 13/12/2026 |
+| **Phiên bản tài liệu** | 1.4 |
+| **Ngày ban hành** | 19/12/2026 |
 | **Nhóm tác giả** | Nhóm Phát triển Dự án AquaCare (6 thành viên `M1` – `M6`, danh sách họ tên và MSSV tại [README](../README.md#7-thành-viên-nhóm)) |
 | **Chuẩn áp dụng** | IEEE Std 830-1998 & Tiêu chuẩn Kiến trúc Microservices (DDD Bounded Contexts, Database-per-Service, Event-Driven) |
-| **Trạng thái** | Bản chính thức v1.3 – nhóm tự thống nhất, không cần Giảng viên hướng dẫn phê duyệt |
+| **Trạng thái** | Bản v1.4 cập nhật yêu cầu phần cứng HW-002 |
 
 ## Lịch Sử Sửa Đổi
 
@@ -19,6 +19,7 @@
 |-----------|------|---------|----------------|
 | 1.0 – 1.2 | 12/12/2026 | Nhóm Dự án AquaCare | Các bản nháp nội bộ soạn trong cùng ngày, gộp lại thành một dòng: khởi tạo SRS theo IEEE 830 từ Đề cương (Mục 3.1 & 3.2), chuyển sang kiến trúc **Microservices** (API Gateway, Event Bus, 7 dịch vụ *Schema-per-Service*, Saga/Outbox, Circuit Breaker, OpenTelemetry) và lộ trình **8 Sprint × 1 tuần**. |
 | 1.3 | 13/12/2026 | Trần Văn Thái (rà soát) | Vá khóa an toàn cho ăn: mọi lệnh FEEDER (tay, hẹn giờ) qua bảng chân trị và trừ hạn mức, thêm `FR-FEED-006` (cho ăn khẩn cấp có xác nhận và nhật ký) và `FR-DEV-004` (khóa an toàn cục bộ trên STM32); lệnh xả chỉ đi qua `svc-iot-device`. Supabase chỉ còn là PostgreSQL được host sẵn (bỏ Supabase Auth/Realtime/RLS phía client). Chốt công nghệ: Spring Boot, FastAPI, RabbitMQ, Kong, Mosquitto. Bảng chân trị dùng **4 hồ sơ an toàn** theo cảm biến được lắp (mặt nạ minterm khác nhau, thêm `CON-ARCH-002`). Giao việc so ngưỡng cho `svc-iot-device`. Viết lại các chỉ tiêu không đo được, thêm ca kiểm thử riêng cho từng NFR, sơ đồ lớp theo từng service, use case UML và activity diagram. |
+| 1.4 | 19/12/2026 | Nhóm Dự án AquaCare | Điều chỉnh dải đo TDS của nguyên mẫu theo TDS Meter V1.0 và đồng bộ HW-002 với OOP-10. |
 
 ---
 
@@ -392,7 +393,7 @@ flowchart LR
 | Mã HW | Giao diện phần cứng | Mô tả kỹ thuật chi tiết |
 |-------|---------------------|-------------------------|
 | **HW-001** | Giao diện Cảm biến pH | Cổng đo điện áp tương tự trở kháng cao kết nối tới kênh ADC của STM32 thông qua đầu cắm phân cực 3/4 chân chống cắm ngược, dải đo `0.00 – 14.00 pH`. |
-| **HW-002** | Giao diện Cảm biến Độ dẫn điện TDS | Cổng đo tín hiệu tương tự bù nhiệt kết nối kênh ADC của STM32 qua đầu cắm phân cực, dải đo `0 – 2000 ppm` (hoặc mở rộng theo hệ số đầu dò). |
+| **HW-002** | Giao diện Cảm biến Độ dẫn điện TDS | Cổng đo tín hiệu tương tự từ TDS Meter V1.0 qua đầu cắm phân cực và kênh ADC của STM32. Giá trị TDS có bù nhiệt độ, với dải đo `0–1.000 ppm` cho nguyên mẫu. |
 | **HW-003** | Giao diện Cảm biến Nhiệt độ Nước | Cổng giao tiếp kỹ thuật số 1-Wire / Analog chống thấm kết nối STM32 qua đầu cắm phân cực, dải đo `0.0 °C – 60.0 °C`. |
 | **HW-004** | Giao diện Cảm biến Mực nước | Cổng đo mực nước (siêu âm chống nước / áp suất / phao tuyến tính) kết nối STM32 qua đầu cắm phân cực, phản ánh chiều cao hoặc phần trăm mực nước ao/bể. |
 | **HW-005** | Cụm 3 Ngõ ra Rơ-le Điều khiển | 3 kênh rơ-le cách ly quang trên bo mạch do STM32 điều khiển thông qua đầu nối nguồn phân cực cho **Máy bơm nước**, **Máy sục khí** và **Máy cho ăn tự động**. |

@@ -246,9 +246,9 @@ paths:
           application/json:
             schema:
               type: object
-              required: [on]
+              required: ["on"]
               properties:
-                on: { type: boolean }
+                "on": { type: boolean }
       responses:
         '202': { description: 'Đã gửi lệnh, chờ ACK qua WebSocket' }
         '504': { description: Bo mạch không phản hồi trong 3 giây }

@@ -1,0 +1,13 @@
+{
+  "exchanges": [
+    {
+      "name": "aquacare.events",
+      "vhost": "${RABBITMQ_DEFAULT_VHOST}",
+      "type": "topic",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    }
+  ]
+}

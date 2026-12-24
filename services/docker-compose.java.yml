@@ -1,0 +1,193 @@
+x-java-env: &java-common-env
+  DB_HOST: ${DB_HOST:?Missing DB_HOST in .env}
+  DB_PORT: ${DB_PORT:-5432}
+  DB_NAME: ${DB_NAME:-postgres}
+  DB_SSLMODE: ${DB_SSLMODE:-prefer}
+  FLYWAY_ENABLED: ${FLYWAY_ENABLED:-true}
+  FLYWAY_HISTORY_SCHEMA: ${FLYWAY_HISTORY_SCHEMA:-flyway_admin}
+  FLYWAY_URL: ${FLYWAY_URL:-}
+  FLYWAY_USER: ${FLYWAY_USER:-}
+  FLYWAY_PASSWORD: ${FLYWAY_PASSWORD:-}
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+  APP_LOG_LEVEL: ${APP_LOG_LEVEL:-INFO}
+
+x-java-service: &java-service-base
+  restart: unless-stopped
+  security_opt:
+    - no-new-privileges:true
+  depends_on:
+    postgres:
+      condition: service_healthy
+      required: false
+  networks:
+    - aquacare-net
+
+services:
+  # Optional local PostgreSQL 15 + pgvector auto-initialized by OOP-3 (db/init/01-init-schemas-roles.sh).
+  # Activate with: docker compose --profile local-db up -d --build
+  # Omit --profile local-db when connecting to Supabase or an external PostgreSQL server.
+  postgres:
+    profiles: ["local-db"]
+    image: pgvector/pgvector:pg15
+    container_name: aquacare-postgres
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Missing POSTGRES_PASSWORD in .env}
+      DATABASE_URL: ""
+      DB_PASSWORD_IDENTITY: ${DB_PASSWORD_IDENTITY:?Missing DB_PASSWORD_IDENTITY in .env}
+      DB_PASSWORD_POND_CONFIG: ${DB_PASSWORD_POND_CONFIG:?Missing DB_PASSWORD_POND_CONFIG in .env}
+      DB_PASSWORD_IOT_DEVICE: ${DB_PASSWORD_IOT_DEVICE:?Missing DB_PASSWORD_IOT_DEVICE in .env}
+      DB_PASSWORD_FEEDING_VISION: ${DB_PASSWORD_FEEDING_VISION:-change_me_feeding_vision}
+      DB_PASSWORD_AI_RAG: ${DB_PASSWORD_AI_RAG:-change_me_ai_rag}
+      DB_PASSWORD_COMMERCE_OPS: ${DB_PASSWORD_COMMERCE_OPS:?Missing DB_PASSWORD_COMMERCE_OPS in .env}
+      DB_PASSWORD_NOTIFICATION: ${DB_PASSWORD_NOTIFICATION:?Missing DB_PASSWORD_NOTIFICATION in .env}
+    expose:
+      - "5432"
+    volumes:
+      - ../db/init:/docker-entrypoint-initdb.d:ro,z
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER:-postgres}\" -d \"$${POSTGRES_DB:-postgres}\""]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+    networks:
+      - aquacare-net
+
+  svc-identity:
+    <<: *java-service-base
+    build:
+      context: .
+      dockerfile: svc-identity/Dockerfile
+    image: aquacare-svc-identity:0.1.0
+    container_name: aquacare-svc-identity
+    environment:
+      <<: *java-common-env
+      SERVER_PORT: "8081"
+      DB_USER: ${DB_USER_IDENTITY:-svc_identity}
+      DB_PASSWORD: ${DB_PASSWORD_IDENTITY:?Missing DB_PASSWORD_IDENTITY in .env}
+    expose:
+      - "8081"
+    ports:
+      - "127.0.0.1:${SVC_IDENTITY_PORT:-8081}:8081"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "--max-time", "4", "http://127.0.0.1:8081/health/ready"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+
+  svc-pond-config:
+    <<: *java-service-base
+    build:
+      context: .
+      dockerfile: svc-pond-config/Dockerfile
+    image: aquacare-svc-pond-config:0.1.0
+    container_name: aquacare-svc-pond-config
+    environment:
+      <<: *java-common-env
+      SERVER_PORT: "8082"
+      DB_USER: ${DB_USER_POND_CONFIG:-svc_pond_config}
+      DB_PASSWORD: ${DB_PASSWORD_POND_CONFIG:?Missing DB_PASSWORD_POND_CONFIG in .env}
+    expose:
+      - "8082"
+    ports:
+      - "127.0.0.1:${SVC_POND_CONFIG_PORT:-8082}:8082"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "--max-time", "4", "http://127.0.0.1:8082/health/ready"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+
+  svc-iot-device:
+    <<: *java-service-base
+    build:
+      context: .
+      dockerfile: svc-iot-device/Dockerfile
+    image: aquacare-svc-iot-device:0.1.0
+    container_name: aquacare-svc-iot-device
+    environment:
+      <<: *java-common-env
+      SERVER_PORT: "8083"
+      DB_USER: ${DB_USER_IOT_DEVICE:-svc_iot_device}
+      MQTT_URL: ${MQTT_URL:-tcp://mqtt-broker:1883}
+      MQTT_USERNAME: ${MQTT_USERNAME:-svc-iot-device}
+      MQTT_PASSWORD: ${MQTT_PASSWORD:?Missing MQTT_PASSWORD in .env}
+      MQTT_CLIENT_ID: ${MQTT_CLIENT_ID:-svc-iot-device}
+      WS_ALLOWED_ORIGIN_PATTERNS: "${WS_ALLOWED_ORIGIN_PATTERNS:-http://localhost:[*],http://127.0.0.1:[*]}"
+      RABBITMQ_HOST: ${RABBITMQ_HOST:-event-bus}
+      RABBITMQ_PORT: ${RABBITMQ_PORT:-5672}
+      RABBITMQ_USERNAME: ${RABBITMQ_USERNAME:-${RABBITMQ_DEFAULT_USER:-guest}}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:-${RABBITMQ_DEFAULT_PASS:-guest}}
+      RABBITMQ_VHOST: ${RABBITMQ_VHOST:-${RABBITMQ_DEFAULT_VHOST:-/}}
+      DB_PASSWORD: ${DB_PASSWORD_IOT_DEVICE:?Missing DB_PASSWORD_IOT_DEVICE in .env}
+    expose:
+      - "8083"
+    ports:
+      - "127.0.0.1:${SVC_IOT_DEVICE_PORT:-8083}:8083"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "--max-time", "4", "http://127.0.0.1:8083/health/ready"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+
+  svc-commerce-ops:
+    <<: *java-service-base
+    build:
+      context: .
+      dockerfile: svc-commerce-ops/Dockerfile
+    image: aquacare-svc-commerce-ops:0.1.0
+    container_name: aquacare-svc-commerce-ops
+    environment:
+      <<: *java-common-env
+      SERVER_PORT: "8086"
+      DB_USER: ${DB_USER_COMMERCE_OPS:-svc_commerce_ops}
+      DB_PASSWORD: ${DB_PASSWORD_COMMERCE_OPS:?Missing DB_PASSWORD_COMMERCE_OPS in .env}
+    expose:
+      - "8086"
+    ports:
+      - "127.0.0.1:${SVC_COMMERCE_OPS_PORT:-8086}:8086"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "--max-time", "4", "http://127.0.0.1:8086/health/ready"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+
+  svc-notification:
+    <<: *java-service-base
+    build:
+      context: .
+      dockerfile: svc-notification/Dockerfile
+    image: aquacare-svc-notification:0.1.0
+    container_name: aquacare-svc-notification
+    environment:
+      <<: *java-common-env
+      SERVER_PORT: "8087"
+      DB_USER: ${DB_USER_NOTIFICATION:-svc_notification}
+      DB_PASSWORD: ${DB_PASSWORD_NOTIFICATION:?Missing DB_PASSWORD_NOTIFICATION in .env}
+    expose:
+      - "8087"
+    ports:
+      - "127.0.0.1:${SVC_NOTIFICATION_PORT:-8087}:8087"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "--max-time", "4", "http://127.0.0.1:8087/health/ready"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+
+networks:
+  aquacare-net:
+    name: aquacare-net
+    driver: bridge
+
+volumes:
+  postgres-data:

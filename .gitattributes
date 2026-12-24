@@ -1,0 +1,2 @@
+# Mosquitto chạy trong Linux: giữ LF để passwd/acl/conf không bị CRLF khi checkout trên Windows
+deploy/mosquitto/* text eol=lf

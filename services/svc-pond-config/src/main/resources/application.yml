@@ -1,0 +1,21 @@
+server:
+  port: ${SERVER_PORT:8082}
+
+spring:
+  application:
+    name: svc-pond-config
+  config:
+    import: classpath:application-common.yml
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:postgres}?currentSchema=pond_config_schema&sslmode=${DB_SSLMODE:prefer}&connectTimeout=3&socketTimeout=5}
+    username: ${DB_USER:svc_pond_config}
+    password: ${DB_PASSWORD}
+  jpa:
+    properties:
+      hibernate:
+        default_schema: pond_config_schema
+  flyway:
+    default-schema: ${FLYWAY_HISTORY_SCHEMA:flyway_admin}
+    schemas:
+      - pond_config_schema
+    table: ${FLYWAY_TABLE:flyway_history_svc_pond_config}

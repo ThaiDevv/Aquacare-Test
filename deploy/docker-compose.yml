@@ -1,0 +1,23 @@
+# Broker riêng cho OOP-6 (bộ giả lập, ACL theo MAC), tách khỏi hạ tầng OOP-1 (infra/, PR #4 chưa merge).
+# Khi OOP-1 merge, chuyển acl và tài khoản bo mạch sang infra/mosquitto rồi bỏ file này.
+services:
+  mqtt-broker:
+    image: eclipse-mosquitto:2.0.20
+    # Chỉ mở trên loopback: broker không TLS và tài khoản dev công khai trong repo. Client ngoài máy dùng broker TLS của OOP-1.
+    ports:
+      - "127.0.0.1:1883:1883"
+    volumes:
+      # z: gắn nhãn SELinux dùng chung (lệnh thêm tài khoản trong README cũng mount thư mục này).
+      - ./mosquitto:/mosquitto/config-src:ro,z
+      - mosquitto-data:/mosquitto/data
+    # Chép config vào container rồi đặt chủ sở hữu/quyền: file mount từ máy (Windows hay Linux) thường sai quyền
+    # nên Mosquitto không đọc được passwd sau khi hạ quyền xuống user mosquitto.
+    command: >
+      sh -c "cp /mosquitto/config-src/mosquitto.conf /mosquitto/config-src/acl /mosquitto/config-src/passwd /mosquitto/config/
+      && chown mosquitto:mosquitto /mosquitto/config/acl /mosquitto/config/passwd
+      && chmod 0700 /mosquitto/config/acl /mosquitto/config/passwd
+      && exec mosquitto -c /mosquitto/config/mosquitto.conf"
+    restart: unless-stopped
+
+volumes:
+  mosquitto-data:

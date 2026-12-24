@@ -1,0 +1,66 @@
+# Shared Spring Boot baseline imported by all 5 AquaCare Java microservices (OOP-4).
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX_SIZE:5}
+      minimum-idle: ${DB_POOL_MIN_IDLE:1}
+      connection-timeout: 3000
+      validation-timeout: 2000
+      initialization-fail-timeout: -1
+
+  jpa:
+    open-in-view: false
+    database: postgresql
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        boot:
+          allow_jdbc_metadata_access: false
+
+  flyway:
+    enabled: ${FLYWAY_ENABLED:true}
+    create-schemas: false
+    baseline-on-migrate: true
+    baseline-version: "0"
+    fail-on-missing-locations: false
+    locations:
+      - classpath:db/migration
+
+management:
+  endpoints:
+    web:
+      base-path: /
+      discovery:
+        enabled: false
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+      group:
+        live:
+          include: livenessState
+        ready:
+          include: readinessState,db
+  health:
+    livenessstate:
+      enabled: true
+    readinessstate:
+      enabled: true
+    db:
+      enabled: true
+
+logging:
+  structured:
+    format:
+      console: logstash
+    json:
+      add:
+        service: ${spring.application.name}
+  level:
+    root: ${LOG_LEVEL:INFO}
+    com.aquacare: ${APP_LOG_LEVEL:INFO}

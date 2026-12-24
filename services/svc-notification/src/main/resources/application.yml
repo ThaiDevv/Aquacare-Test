@@ -1,0 +1,21 @@
+server:
+  port: ${SERVER_PORT:8087}
+
+spring:
+  application:
+    name: svc-notification
+  config:
+    import: classpath:application-common.yml
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:postgres}?currentSchema=notification_schema&sslmode=${DB_SSLMODE:prefer}&connectTimeout=3&socketTimeout=5}
+    username: ${DB_USER:svc_notification}
+    password: ${DB_PASSWORD}
+  jpa:
+    properties:
+      hibernate:
+        default_schema: notification_schema
+  flyway:
+    default-schema: ${FLYWAY_HISTORY_SCHEMA:flyway_admin}
+    schemas:
+      - notification_schema
+    table: ${FLYWAY_TABLE:flyway_history_svc_notification}
