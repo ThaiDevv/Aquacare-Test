@@ -1,0 +1,14 @@
+[2026-12-25T15:36:38.685+07:00] === START TC-OOP29-08 ===
+[2026-12-25T15:36:38.696+07:00] Flyway history verified: 2 migrations applied cleanly
+[2026-12-25T15:36:38.743+07:00] Privilege checks passed: schema_privs={'iot_usage': True, 'iot_create': False, 'flyway_usage': False, 'pond_usage': False}
+[2026-12-25T15:36:38.752+07:00] Confirmed PostgreSQL InsufficientPrivilege for ddl_create_table_in_iot: permission denied for schema iot_device_schema
+LINE 1: CREATE TABLE iot_device_schema.qa_forbidden_ddl (id INT)
+                     ^
+[2026-12-25T15:36:38.759+07:00] Confirmed PostgreSQL InsufficientPrivilege for select_flyway_history: permission denied for schema flyway_admin
+LINE 1: SELECT * FROM flyway_admin.flyway_history_svc_iot_device LIM...
+                      ^
+[2026-12-25T15:36:38.766+07:00] Confirmed PostgreSQL InsufficientPrivilege for select_pond_config_schema: permission denied for schema pond_config_schema
+LINE 1: SELECT table_name FROM pond_config_schema.ponds LIMIT 1
+                               ^
+[2026-12-25T15:36:38.911+07:00] HTTP contract checks passed: /health/live=200, /health/ready=200, all 4 out-of-contract REST paths=404
+[2026-12-25T15:36:38.911+07:00] === PASSED TC-OOP29-08: Role svc_iot_device chỉ có quyền DML (SELECT/INSERT/UPDATE/DELETE) trên device_runtime_states, processed_events, outbox_events, telemetry_logs (không có CREATE/TRUNCATE/REFERENCES/TRIGGER); truy vấn flyway_admin, pond_config_schema và DDL đều bị PostgreSQL từ chối (permission denied); mã nguồn không tham chiếu pond_config_schema; GET /health/live và /health/ready trả 200 OK; 4 đường dẫn REST trạng thái thiết bị ngoài contracts/openapi.yaml đều trả 404. ===

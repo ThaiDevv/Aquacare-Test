@@ -1,0 +1,5 @@
+[2026-12-25T15:36:29.255+07:00] === START TC-OOP29-06C ===
+[2026-12-25T15:36:29.371+07:00] Published 3 malformed messages (empty, broken JSON, missing required fields) to each of pond.mac.bound & pond.mac.unbound
+[2026-12-25T15:36:38.625+07:00] Verified DLQ arrival: bound_dlq=3, unbound_dlq=3, main queues empty
+[2026-12-25T15:36:38.676+07:00] Verified subsequent valid MacBound & MacUnbound processed cleanly
+[2026-12-25T15:36:38.676+07:00] === PASSED TC-OOP29-06C: Cả 3 bản tin lỗi (rỗng, JSON hỏng, thiếu trường bắt buộc) trên pond.mac.bound và 3 bản tin lỗi trên pond.mac.unbound đều không bị requeue vô hạn và đi đúng vào svc-iot-device.pond.mac.bound.dlq (3 bản tin) và svc-iot-device.pond.mac.unbound.dlq (3 bản tin); hai sự kiện MacBound/MacUnbound hợp lệ kế tiếp vẫn xử lý bình thường. ===

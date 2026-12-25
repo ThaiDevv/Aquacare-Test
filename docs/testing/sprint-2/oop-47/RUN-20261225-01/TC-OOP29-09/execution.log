@@ -1,0 +1,13 @@
+[2026-12-25T15:44:07.370+07:00] === START TC-OOP29-09 (E2E svc-pond-config PR #33 -> RabbitMQ -> svc-iot-device PR #34) ===
+[2026-12-25T15:44:09.481+07:00] Flyway V1 & V2 applied cleanly for pond_config_schema
+[2026-12-25T15:44:09.557+07:00] Generated ephemeral QA RSA-2048 keypair and RS256 CUSTOMER JWT (sub=8a97f9ed-f911-47be-964e-66af95b74929)
+[2026-12-25T15:44:16.401+07:00] svc-pond-config (PR #33) ready on port 8082 (PID=5304)
+[2026-12-25T15:44:16.708+07:00] POST /api/v1/ponds -> 201 pond1=5c11937f-6dce-41ab-9f77-16cfaf8c2839 with deviceMac=A1:B2:C3:D4:E5:F6
+[2026-12-25T15:44:17.034+07:00] svc-iot-device consumed MacBound from svc-pond-config: {'device_mac': 'A1B2C3D4E5F6', 'logical_pond_id': UUID('5c11937f-6dce-41ab-9f77-16cfaf8c2839'), 'is_online': False, 'binding_updated_at': datetime.datetime(2026, 12, 25, 8, 44, 16, 589341, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC'))}
+[2026-12-25T15:44:19.135+07:00] Verified pond1: heartbeat -> WS ONLINE, telemetry seq=290901 -> 4 DB rows in pond1 + WS telemetry
+[2026-12-25T15:44:19.200+07:00] POST /api/v1/ponds -> 201 pond2=0ba31209-426c-469f-a930-37595036c6f8 with initial deviceMac=B1:B2:C3:D4:E5:F6
+[2026-12-25T15:44:19.253+07:00] DELETE /api/v1/ponds/5c11937f-6dce-41ab-9f77-16cfaf8c2839/mac -> 204 (unbound A1:B2:C3:D4:E5:F6)
+[2026-12-25T15:44:19.528+07:00] Verified pond1 unbind E2E: DB logical_pond_id=NULL + WS pond1 received UNBOUND
+[2026-12-25T15:44:19.684+07:00] PUT /api/v1/ponds/0ba31209-426c-469f-a930-37595036c6f8/mac (A1:B2:C3:D4:E5:F6) -> 204
+[2026-12-25T15:44:22.534+07:00] Verified pond2 E2E: telemetry seq=290902 -> 4 DB rows in pond2, WS pond2 got ONLINE+telemetry, WS pond1 got 0 extra telemetry. pond_config outbox count=10
+[2026-12-25T15:44:22.534+07:00] === PASSED TC-OOP29-09 ===

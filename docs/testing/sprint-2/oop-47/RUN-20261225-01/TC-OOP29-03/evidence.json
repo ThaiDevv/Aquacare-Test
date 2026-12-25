@@ -1,0 +1,133 @@
+{
+  "tc_id": "TC-OOP29-03",
+  "mac": "D4:E5:F6:01:02:03",
+  "pond_a": "33333333-3333-4333-8333-333333333301",
+  "pond_unbound": "33333333-3333-4333-8333-333333333399",
+  "hb1": {
+    "uptimeSec": 120,
+    "fwVersion": "fw-1.0.0",
+    "rssi": -62
+  },
+  "hb2": {
+    "uptimeSec": 150,
+    "fwVersion": "fw-1.1.0",
+    "rssi": -58
+  },
+  "db_state_1": {
+    "device_mac": "D4E5F6010203",
+    "logical_pond_id": "33333333-3333-4333-8333-333333333301",
+    "is_online": true,
+    "last_heartbeat_at": "2026-12-25T08:36:23.196918+00:00",
+    "current_fw_version": "fw-1.0.0",
+    "last_uptime_sec": 120,
+    "last_rssi": -62
+  },
+  "db_state_2": {
+    "device_mac": "D4E5F6010203",
+    "logical_pond_id": "33333333-3333-4333-8333-333333333301",
+    "is_online": true,
+    "last_heartbeat_at": "2026-12-25T08:36:25.240015+00:00",
+    "current_fw_version": "fw-1.1.0",
+    "last_uptime_sec": 150,
+    "last_rssi": -58
+  },
+  "ws1_frames": [
+    {
+      "received_at": "2026-12-25T15:36:23.179+07:00",
+      "frame": {
+        "type": "device_status",
+        "pondId": "33333333-3333-4333-8333-333333333301",
+        "deviceMac": "D4:E5:F6:01:02:03",
+        "status": "OFFLINE",
+        "online": false,
+        "lastHeartbeatAt": null,
+        "fwVersion": null,
+        "rssi": null,
+        "uptimeSec": null,
+        "statusChangedAt": null,
+        "updatedAt": "2026-12-25T08:36:23.144157Z"
+      }
+    },
+    {
+      "received_at": "2026-12-25T15:36:23.205+07:00",
+      "frame": {
+        "type": "device_status",
+        "pondId": "33333333-3333-4333-8333-333333333301",
+        "deviceMac": "D4:E5:F6:01:02:03",
+        "status": "ONLINE",
+        "online": true,
+        "lastHeartbeatAt": "2026-12-25T08:36:23.196918Z",
+        "fwVersion": "fw-1.0.0",
+        "rssi": -62,
+        "uptimeSec": 120,
+        "statusChangedAt": "2026-12-25T08:36:23.196918Z",
+        "updatedAt": "2026-12-25T08:36:23.196918Z"
+      }
+    },
+    {
+      "received_at": "2026-12-25T15:36:25.247+07:00",
+      "frame": {
+        "type": "device_status",
+        "pondId": "33333333-3333-4333-8333-333333333301",
+        "deviceMac": "D4:E5:F6:01:02:03",
+        "status": "ONLINE",
+        "online": true,
+        "lastHeartbeatAt": "2026-12-25T08:36:25.240015Z",
+        "fwVersion": "fw-1.1.0",
+        "rssi": -58,
+        "uptimeSec": 150,
+        "statusChangedAt": "2026-12-25T08:36:23.196918Z",
+        "updatedAt": "2026-12-25T08:36:25.240015Z"
+      }
+    }
+  ],
+  "ws2_frames": [
+    {
+      "received_at": "2026-12-25T15:36:26.287+07:00",
+      "frame": {
+        "type": "device_status",
+        "pondId": "33333333-3333-4333-8333-333333333301",
+        "deviceMac": "D4:E5:F6:01:02:03",
+        "status": "ONLINE",
+        "online": true,
+        "lastHeartbeatAt": "2026-12-25T08:36:25.240015Z",
+        "fwVersion": "fw-1.1.0",
+        "rssi": -58,
+        "uptimeSec": 150,
+        "statusChangedAt": "2026-12-25T08:36:23.196918Z",
+        "updatedAt": "2026-12-25T08:36:25.240015Z"
+      }
+    }
+  ],
+  "ws_empty_frames": [
+    {
+      "received_at": "2026-12-25T15:36:26.389+07:00",
+      "frame": {
+        "type": "device_status",
+        "pondId": "33333333-3333-4333-8333-333333333399",
+        "deviceMac": null,
+        "status": "UNBOUND",
+        "online": false,
+        "lastHeartbeatAt": null,
+        "fwVersion": null,
+        "rssi": null,
+        "uptimeSec": null,
+        "statusChangedAt": null,
+        "updatedAt": "2026-12-25T08:36:26.387222100Z"
+      }
+    }
+  ],
+  "status": "PASSED",
+  "actual_result": "Hai bản tin MqttHeartbeat QoS 0 cập nhật đúng device_runtime_states (is_online=true, fwVersion fw-1.0.0 -> fw-1.1.0, uptimeSec 120 -> 150, rssi -62 -> -58); WS client 1 nhận đủ frame device_status ONLINE với deviceMac dạng D4:E5:F6:01:02:03 và lastHeartbeatAt khớp DB; client mới vào ao A nhận ngay ảnh chụp ONLINE; client vào ao chưa gắn MAC nhận ngay status=UNBOUND, online=false, deviceMac=null.",
+  "started_at": "2026-12-25T15:36:23.132+07:00",
+  "finished_at": "2026-12-25T15:36:26.910+07:00",
+  "duration_seconds": 3.778,
+  "notes": "OOP-47 / OOP-29, truy vết SRS FR-MON-001 (TC-MON-01), FR-DEV-002.",
+  "service_log_excerpt": [
+    "2026-12-25T15:36:23.150+07:00  INFO 26948 --- [svc-iot-device] [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-1] c.a.i.application.DeviceRuntimeService   : Đã cập nhật ánh xạ MAC D4:E5:F6:01:02:03 -> pondId=33333333-3333-4333-8333-333333333301 (eventId=18171567-dff2-4a2b-9899-30a2dd1d24b0)",
+    "2026-12-25T15:36:23.171+07:00  INFO 26948 --- [svc-iot-device] [http-nio-8083-exec-1] c.a.common.web.CorrelationIdFilter       : HTTP GET /ws/v1/ponds/33333333-3333-4333-8333-333333333301/live -> 101 (1 ms)",
+    "2026-12-25T15:36:23.202+07:00  INFO 26948 --- [svc-iot-device] [MQTT Call: svc-iot-device] c.a.i.application.DeviceRuntimeService   : Thiết bị D4:E5:F6:01:02:03 chuyển sang ONLINE (pondId=33333333-3333-4333-8333-333333333301, fwVersion=fw-1.0.0)",
+    "2026-12-25T15:36:26.276+07:00  INFO 26948 --- [svc-iot-device] [http-nio-8083-exec-4] c.a.common.web.CorrelationIdFilter       : HTTP GET /ws/v1/ponds/33333333-3333-4333-8333-333333333301/live -> 101 (3 ms)",
+    "2026-12-25T15:36:26.384+07:00  INFO 26948 --- [svc-iot-device] [http-nio-8083-exec-5] c.a.common.web.CorrelationIdFilter       : HTTP GET /ws/v1/ponds/33333333-3333-4333-8333-333333333399/live -> 101 (1 ms)"
+  ]
+}
