@@ -1,0 +1,74 @@
+[2026-12-25T23:24:50.830+07:00] [console.debug] [vite] connecting...
+[2026-12-25T23:24:50.835+07:00] [ws.open] ws://127.0.0.1:5173/?token=bmndXIc_hUsH
+[2026-12-25T23:24:50.836+07:00] [ws.recv] {"type":"connected"}
+[2026-12-25T23:24:50.836+07:00] [console.debug] [vite] connected.
+[2026-12-25T23:24:50.870+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-25T23:24:51.146+07:00] [console.debug] [vite] connecting...
+[2026-12-25T23:24:51.148+07:00] [ws.open] ws://127.0.0.1:5173/?token=bmndXIc_hUsH
+[2026-12-25T23:24:51.149+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-25T23:24:51.153+07:00] [ws.recv] {"type":"connected"}
+[2026-12-25T23:24:51.153+07:00] [console.debug] [vite] connected.
+[2026-12-25T23:24:51.581+07:00] [http] POST http://localhost:8000/api/v1/auth/login -> 200
+[2026-12-25T23:24:51.610+07:00] [http] GET http://localhost:8000/api/v1/ponds -> 200
+[2026-12-25T23:24:51.624+07:00] [http] GET http://localhost:8000/api/v1/ponds -> 200
+[2026-12-25T23:24:51.710+07:00] Verified role CUSTOMER -> /farmer (Ao của tôi)
+[2026-12-25T23:24:51.967+07:00] [console.debug] [vite] connecting...
+[2026-12-25T23:24:51.968+07:00] [ws.open] ws://127.0.0.1:5173/?token=bmndXIc_hUsH
+[2026-12-25T23:24:51.976+07:00] [ws.recv] {"type":"connected"}
+[2026-12-25T23:24:51.976+07:00] [console.debug] [vite] connected.
+[2026-12-25T23:24:52.006+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-25T23:24:52.278+07:00] [console.debug] [vite] connecting...
+[2026-12-25T23:24:52.280+07:00] [ws.open] ws://127.0.0.1:5173/?token=bmndXIc_hUsH
+[2026-12-25T23:24:52.282+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-25T23:24:52.287+07:00] [ws.recv] {"type":"connected"}
+[2026-12-25T23:24:52.288+07:00] [console.debug] [vite] connected.
+[2026-12-25T23:24:52.693+07:00] [http] POST http://localhost:8000/api/v1/auth/login -> 200
+[2026-12-25T23:24:52.788+07:00] Verified role ADMIN -> /admin (Cổng Quản trị)
+[2026-12-25T23:24:53.010+07:00] [console.debug] [vite] connecting...
+[2026-12-25T23:24:53.011+07:00] [ws.open] ws://127.0.0.1:5173/?token=bmndXIc_hUsH
+[2026-12-25T23:24:53.018+07:00] [ws.recv] {"type":"connected"}
+[2026-12-25T23:24:53.019+07:00] [console.debug] [vite] connected.
+[2026-12-25T23:24:53.046+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-25T23:24:53.317+07:00] [console.debug] [vite] connecting...
+[2026-12-25T23:24:53.318+07:00] [ws.open] ws://127.0.0.1:5173/?token=bmndXIc_hUsH
+[2026-12-25T23:24:53.319+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-25T23:24:53.323+07:00] [ws.recv] {"type":"connected"}
+[2026-12-25T23:24:53.323+07:00] [console.debug] [vite] connected.
+[2026-12-25T23:24:53.644+07:00] [http] POST http://localhost:8000/api/v1/auth/login -> 200
+[2026-12-25T23:24:53.802+07:00] Verified role WAREHOUSE -> /warehouse (Cổng Kho)
+[2026-12-25T23:24:54.011+07:00] [console.debug] [vite] connecting...
+[2026-12-25T23:24:54.013+07:00] [ws.open] ws://127.0.0.1:5173/?token=bmndXIc_hUsH
+[2026-12-25T23:24:54.021+07:00] [ws.recv] {"type":"connected"}
+[2026-12-25T23:24:54.022+07:00] [console.debug] [vite] connected.
+[2026-12-25T23:24:54.051+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-25T23:24:54.325+07:00] [console.debug] [vite] connecting...
+[2026-12-25T23:24:54.329+07:00] [ws.open] ws://127.0.0.1:5173/?token=bmndXIc_hUsH
+[2026-12-25T23:24:54.332+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-25T23:24:54.338+07:00] [ws.recv] {"type":"connected"}
+[2026-12-25T23:24:54.339+07:00] [console.debug] [vite] connected.
+[2026-12-25T23:24:54.726+07:00] [http] POST http://localhost:8000/api/v1/auth/login -> 200
+[2026-12-25T23:24:54.832+07:00] Verified role DELIVERY -> /installation (Cổng KTV lắp đặt)
+[2026-12-25T23:24:55.035+07:00] [console.debug] [vite] connecting...
+[2026-12-25T23:24:55.038+07:00] [ws.open] ws://127.0.0.1:5173/?token=bmndXIc_hUsH
+[2026-12-25T23:24:55.044+07:00] [ws.recv] {"type":"connected"}
+[2026-12-25T23:24:55.045+07:00] [console.debug] [vite] connected.
+[2026-12-25T23:24:55.073+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-25T23:24:55.348+07:00] [console.debug] [vite] connecting...
+[2026-12-25T23:24:55.350+07:00] [ws.open] ws://127.0.0.1:5173/?token=bmndXIc_hUsH
+[2026-12-25T23:24:55.352+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-25T23:24:55.356+07:00] [ws.recv] {"type":"connected"}
+[2026-12-25T23:24:55.356+07:00] [console.debug] [vite] connected.
+[2026-12-25T23:24:55.636+07:00] [http] POST http://localhost:8000/api/v1/auth/login -> 200
+[2026-12-25T23:24:55.717+07:00] Verified role MAINTENANCE -> /maintenance (Cổng KTV bảo trì)
+[2026-12-25T23:24:55.923+07:00] [console.debug] [vite] connecting...
+[2026-12-25T23:24:55.925+07:00] [ws.open] ws://127.0.0.1:5173/?token=bmndXIc_hUsH
+[2026-12-25T23:24:55.933+07:00] [ws.recv] {"type":"connected"}
+[2026-12-25T23:24:55.934+07:00] [console.debug] [vite] connected.
+[2026-12-25T23:24:55.962+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-25T23:24:56.254+07:00] [console.debug] [vite] connecting...
+[2026-12-25T23:24:56.257+07:00] [ws.open] ws://127.0.0.1:5173/?token=bmndXIc_hUsH
+[2026-12-25T23:24:56.259+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-25T23:24:56.263+07:00] [ws.recv] {"type":"connected"}
+[2026-12-25T23:24:56.264+07:00] [console.debug] [vite] connected.
+[2026-12-25T23:24:56.643+07:00] [http] POST http://localhost:8000/api/v1/auth/login -> 200
+[2026-12-25T23:24:56.749+07:00] Verified role SUPPORT -> /support (Cổng CSKH)
