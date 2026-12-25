@@ -1,0 +1,72 @@
+=== TC-OOP26-09 ===
+
+[2026-12-25 11:59:58 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ PASS=$(grep "^SEED_USER_PASSWORD=" .env | cut -d= -f2-)
+
+[2026-12-25 12:00:13 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ ID_DB_PASS=$(grep "^DB_PASSWORD_IDENTITY=" .env | cut -d= -f2-)
+
+[2026-12-25 12:00:13 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ echo "=== Login OK (corr=qa-tc09-login-ok-001) ==="
+=== Login OK (corr=qa-tc09-login-ok-001) ===
+
+[2026-12-25 12:00:13 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ curl -sS -o /dev/null -w "HTTP=%{http_code}\n" -X POST http://127.0.0.1:8081/api/v1/auth/login -H "Content-Type: application/json" -H "X-Correlation-ID: qa-tc09-login-ok-001" -d "$(jq -nc --arg p "$PASS" '{email:"customer@aquacare.local",password:$p}')"
+HTTP=200
+
+[2026-12-25 12:00:13 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ echo "=== Login FAIL (corr=qa-tc09-login-fail-001) ==="
+=== Login FAIL (corr=qa-tc09-login-fail-001) ===
+
+[2026-12-25 12:00:13 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ curl -sS -o /dev/null -w "HTTP=%{http_code}\n" -X POST http://127.0.0.1:8081/api/v1/auth/login -H "Content-Type: application/json" -H "X-Correlation-ID: qa-tc09-login-fail-001" -d '{"email":"customer@aquacare.local","password":"WrongPassword!"}'
+HTTP=401
+
+[2026-12-25 12:00:13 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ docker exec aquacare-postgres psql -U postgres -d postgres -c "SELECT action_code, correlation_id, logged_at, detail FROM identity_schema.audit_logs WHERE correlation_id IN ('qa-tc09-login-ok-001', 'qa-tc09-login-fail-001') ORDER BY logged_at;"
+ action_code |     correlation_id     |           logged_at           |                            detail                             
+-------------+------------------------+-------------------------------+---------------------------------------------------------------
+ LOGIN       | qa-tc09-login-ok-001   | 2026-12-25 05:00:13.111404+00 | {"role": "CUSTOMER", "stage": "LOGIN", "outcome": "SUCCESS"}
+ LOGIN       | qa-tc09-login-fail-001 | 2026-12-25 05:00:13.671178+00 | {"stage": "LOGIN", "outcome": "FAILURE", "failedAttempts": 1}
+(2 rows)
+
+
+[2026-12-25 12:00:16 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ echo "=== Try UPDATE as svc_identity ==="
+=== Try UPDATE as svc_identity ===
+
+[2026-12-25 12:00:29 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ docker exec -e PGPASSWORD="$ID_DB_PASS" aquacare-postgres psql -U svc_identity -d postgres -c "UPDATE identity_schema.audit_logs SET action_code = 'LOGIN' WHERE correlation_id = 'qa-tc09-login-ok-001';"
+ERROR:  permission denied for table audit_logs
+
+[2026-12-25 12:00:29 exit=1 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ echo "=== Try DELETE as svc_identity ==="
+=== Try DELETE as svc_identity ===
+
+[2026-12-25 12:00:29 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ docker exec -e PGPASSWORD="$ID_DB_PASS" aquacare-postgres psql -U svc_identity -d postgres -c "DELETE FROM identity_schema.audit_logs WHERE correlation_id = 'qa-tc09-login-ok-001';"
+ERROR:  permission denied for table audit_logs
+
+[2026-12-25 12:00:29 exit=1 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ echo "=== Try TRUNCATE as svc_identity ==="
+=== Try TRUNCATE as svc_identity ===
+
+[2026-12-25 12:00:29 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ docker exec -e PGPASSWORD="$ID_DB_PASS" aquacare-postgres psql -U svc_identity -d postgres -c "TRUNCATE TABLE identity_schema.audit_logs;"
+ERROR:  permission denied for table audit_logs
+
+[2026-12-25 12:00:29 exit=1 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ echo "=== Verify rows still intact ==="
+=== Verify rows still intact ===
+
+[2026-12-25 12:00:29 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ docker exec -e PGPASSWORD="$ID_DB_PASS" aquacare-postgres psql -U svc_identity -d postgres -c "SELECT count(*), array_agg(correlation_id ORDER BY logged_at) FROM identity_schema.audit_logs WHERE correlation_id IN ('qa-tc09-login-ok-001', 'qa-tc09-login-fail-001');"
+ count |                   array_agg                   
+-------+-----------------------------------------------
+     2 | {qa-tc09-login-ok-001,qa-tc09-login-fail-001}
+(1 row)
+
+
+[2026-12-25 12:00:29 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ exit
+exit
