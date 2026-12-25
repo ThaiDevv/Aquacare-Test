@@ -1,0 +1,12 @@
+{
+  "run": "RUN-20261225-01",
+  "task": "OOP-50",
+  "source": "OOP-26",
+  "sprint": "2",
+  "build": "b760fdd1f1b99b5517326fc80b01ff472777aef2bfb27ee94b8683c276290f0b",
+  "tester": "Trần Văn Thái",
+  "title": "Kiểm thử svc-identity: đăng nhập, JWT và 6 vai trò",
+  "platform": "Fedora 44; GNOME 50.6 Wayland; Firefox 162.0; Docker 29.10.1; Docker Compose 5.8.1",
+  "environment": "LOCAL",
+  "created_at": "2026-12-25T11:38:04.923+07:00"
+}
