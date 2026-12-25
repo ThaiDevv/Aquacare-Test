@@ -1,0 +1,22 @@
+test_01_schema_seed_health_and_db_privilege_isolation (test_oop28_pond_config.TestOOP28PondConfig.test_01_schema_seed_health_and_db_privilege_isolation) ... ok
+test_02_create_two_ponds_different_types_with_defaults (test_oop28_pond_config.TestOOP28PondConfig.test_02_create_two_ponds_different_types_with_defaults) ... ok
+test_03_patch_and_delete_pond_cascade_with_outbox (test_oop28_pond_config.TestOOP28PondConfig.test_03_patch_and_delete_pond_cascade_with_outbox) ... ok
+test_04a_unbind_mac_idempotency_and_events (test_oop28_pond_config.TestOOP28PondConfig.test_04a_unbind_mac_idempotency_and_events) ... ok
+test_04b_bind_mac_idempotency_and_events (test_oop28_pond_config.TestOOP28PondConfig.test_04b_bind_mac_idempotency_and_events) ... ok
+test_05a_reject_invalid_mac_format_422 (test_oop28_pond_config.TestOOP28PondConfig.test_05a_reject_invalid_mac_format_422) ... ok
+test_05b_reject_unprovisioned_mac_422 (test_oop28_pond_config.TestOOP28PondConfig.test_05b_reject_unprovisioned_mac_422) ... ok
+test_05c_reject_non_installed_mac_422 (test_oop28_pond_config.TestOOP28PondConfig.test_05c_reject_non_installed_mac_422) ... ok
+test_06a_reject_duplicate_mac_on_post_409 (test_oop28_pond_config.TestOOP28PondConfig.test_06a_reject_duplicate_mac_on_post_409) ... ok
+test_06b_reject_duplicate_mac_on_put_unbound_pond_409 (test_oop28_pond_config.TestOOP28PondConfig.test_06b_reject_duplicate_mac_on_put_unbound_pond_409) ... ok
+test_06c_reject_overwrite_bound_pond_mac_409 (test_oop28_pond_config.TestOOP28PondConfig.test_06c_reject_overwrite_bound_pond_mac_409) ... ok
+test_07a_concurrent_post_same_mac (test_oop28_pond_config.TestOOP28PondConfig.test_07a_concurrent_post_same_mac) ... ok
+test_07b_concurrent_put_same_mac_two_unbound_ponds (test_oop28_pond_config.TestOOP28PondConfig.test_07b_concurrent_put_same_mac_two_unbound_ponds) ... ok
+test_08a_jwt_authentication_401 (test_oop28_pond_config.TestOOP28PondConfig.test_08a_jwt_authentication_401) ... ok
+test_08b_rbac_non_customer_roles_403 (test_oop28_pond_config.TestOOP28PondConfig.test_08b_rbac_non_customer_roles_403) ... ok
+test_08c_owner_isolation_between_customers_403 (test_oop28_pond_config.TestOOP28PondConfig.test_08c_owner_isolation_between_customers_403) ... ok
+test_09_outbox_relay_rabbitmq_outage_and_recovery (test_oop28_pond_config.TestOOP28PondConfig.test_09_outbox_relay_rabbitmq_outage_and_recovery) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 109.563s
+
+OK
