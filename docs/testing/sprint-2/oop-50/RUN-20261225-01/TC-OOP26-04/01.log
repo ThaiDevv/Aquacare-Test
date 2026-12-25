@@ -1,0 +1,70 @@
+=== TC-OOP26-04 ===
+
+[2026-12-25 11:54:37 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ curl -i -sS -X POST http://127.0.0.1:8081/api/v1/auth/register -H "Content-Type: application/json" -d '{"email":"tc04-new@aquacare.test","password":"QaRegPass2026!","fullName":"TC04 Customer"}'
+HTTP/1.1 201 
+X-Correlation-ID: 865125e1-6415-45ef-9c3c-f28f0e775c03
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 25 Dec 2026 04:54:49 GMT
+
+{"id":"d3814e0b-7a24-47ec-bc79-14aa5ec931b3","email":"tc04-new@aquacare.test","fullName":"TC04 Customer","role":"CUSTOMER"}
+[2026-12-25 11:54:49 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ docker exec aquacare-postgres psql -U postgres -d postgres -c "SELECT id, email, role FROM identity_schema.users WHERE email = 'tc04-new@aquacare.test';"
+                  id                  |         email          |   role   
+--------------------------------------+------------------------+----------
+ d3814e0b-7a24-47ec-bc79-14aa5ec931b3 | tc04-new@aquacare.test | CUSTOMER
+(1 row)
+
+
+[2026-12-25 11:54:51 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ TOK=$(curl -sS -X POST http://127.0.0.1:8081/api/v1/auth/login -H "Content-Type: application/json" -d '{"email":"tc04-new@aquacare.test","password":"QaRegPass2026!"}' | jq -r ".accessToken"); python3 -c "import base64,json,sys; p=sys.argv[1].split(\".\")[1]; d=json.loads(base64.urlsafe_b64decode(p+\"=\"*(-len(p)%4))); print(\"JWT claims:\", {k:d.get(k) for k in (\"sub\",\"role\",\"token_type\")})" "$TOK"
+JWT claims: {'sub': 'd3814e0b-7a24-47ec-bc79-14aa5ec931b3', 'role': 'CUSTOMER', 'token_type': 'ACCESS'}
+
+[2026-12-25 11:54:53 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ curl -i -sS -X POST http://127.0.0.1:8081/api/v1/auth/register -H "Content-Type: application/json" -d '{"email":"tc04-role@aquacare.test","password":"QaRegPass2026!","fullName":"TC04 Role Attack","role":"ADMIN"}'
+HTTP/1.1 422 
+X-Correlation-ID: 732aee42-8b8b-4cd8-85d6-711a0aa2e964
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 25 Dec 2026 04:55:06 GMT
+
+{"code":"UNKNOWN_FIELD","message":"Yêu cầu chứa trường không được phép: role","correlationId":"732aee42-8b8b-4cd8-85d6-711a0aa2e964"}
+[2026-12-25 11:55:06 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ docker exec aquacare-postgres psql -U postgres -d postgres -c "SELECT count(*) FROM identity_schema.users WHERE email = 'tc04-role@aquacare.test';"
+ count 
+-------
+     0
+(1 row)
+
+
+[2026-12-25 11:55:08 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ curl -i -sS -X POST http://127.0.0.1:8081/api/v1/auth/register -H "Content-Type: application/json" -d '{"email":"tc04-new@aquacare.test","password":"QaRegPass2026!","fullName":"TC04 Dup"}'
+HTTP/1.1 409 
+X-Correlation-ID: bf658477-298c-4f94-b8b6-3694fce9cc4f
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 25 Dec 2026 04:55:10 GMT
+
+{"code":"EMAIL_ALREADY_EXISTS","message":"Email này đã được đăng ký.","correlationId":"bf658477-298c-4f94-b8b6-3694fce9cc4f"}
+[2026-12-25 11:55:10 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ exit
+exit

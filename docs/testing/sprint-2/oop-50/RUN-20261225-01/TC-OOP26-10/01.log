@@ -1,0 +1,132 @@
+=== TC-OOP26-10 ===
+
+[2026-12-25 12:00:58 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ RMQ_USER=$(grep "^RABBITMQ_DEFAULT_USER=" .env | cut -d= -f2-)
+
+[2026-12-25 12:01:15 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ RMQ_PASS=$(grep "^RABBITMQ_DEFAULT_PASS=" .env | cut -d= -f2-)
+
+[2026-12-25 12:01:15 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ EVT_ID="11111111-2222-4333-8444-555555555510"
+
+[2026-12-25 12:01:15 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ PAYLOAD="{\"eventId\":\"$EVT_ID\",\"eventType\":\"audit.sensitive-action.performed\",\"occurredAt\":\"2026-12-25T05:00:00Z\",\"correlationId\":\"qa-tc10-valid-001\",\"actorUserId\":\"741d67f3-939d-4bb4-b686-2286a5e52456\",\"actionCode\":\"EMERGENCY_FEED\",\"detail\":{\"pondId\":\"qa-pond-01\",\"source\":\"tc10\"}}"
+
+[2026-12-25 12:01:15 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ echo "=== Publish valid event #1 ==="
+=== Publish valid event #1 ===
+
+[2026-12-25 12:01:15 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ docker exec aquacare-event-bus rabbitmqadmin -u "$RMQ_USER" -p "$RMQ_PASS" publish exchange=aquacare.events routing_key=audit.sensitive-action.performed properties="{\"content_type\":\"application/json\"}" payload="$PAYLOAD"
+Message published
+
+[2026-12-25 12:01:15 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ echo "=== Publish valid event #2 (duplicate eventId) ==="
+=== Publish valid event #2 (duplicate eventId) ===
+
+[2026-12-25 12:01:15 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ docker exec aquacare-event-bus rabbitmqadmin -u "$RMQ_USER" -p "$RMQ_PASS" publish exchange=aquacare.events routing_key=audit.sensitive-action.performed properties="{\"content_type\":\"application/json\"}" payload="$PAYLOAD"
+Message published
+
+[2026-12-25 12:01:15 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ sleep 2
+
+
+[2026-12-25 12:01:17 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ docker exec aquacare-postgres psql -U postgres -d postgres -c "SELECT count(*) AS row_count FROM identity_schema.audit_logs WHERE event_id = '$EVT_ID'; SELECT event_id, user_id, action_code, correlation_id, detail FROM identity_schema.audit_logs WHERE event_id = '$EVT_ID';"
+ row_count 
+-----------
+         0
+(1 row)
+
+ event_id | user_id | action_code | correlation_id | detail 
+----------+---------+-------------+----------------+--------
+(0 rows)
+
+
+[2026-12-25 12:01:17 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ docker exec aquacare-event-bus rabbitmqctl purge_queue svc-identity.audit.sensitive-action.performed.dlq
+Purging queue 'svc-identity.audit.sensitive-action.performed.dlq' in vhost '/' ...
+
+[2026-12-25 12:02:04 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ EVT_ID="11111111-2222-4333-8444-555555555520"
+
+[2026-12-25 12:02:04 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ PAYLOAD="{\"eventId\":\"$EVT_ID\",\"eventType\":\"SensitiveActionPerformed\",\"occurredAt\":\"2026-12-25T05:00:00Z\",\"correlationId\":\"qa-tc10-valid-002\",\"actorUserId\":\"741d67f3-939d-4bb4-b686-2286a5e52456\",\"actionCode\":\"EMERGENCY_FEED\",\"detail\":{\"pondId\":\"qa-pond-01\",\"source\":\"tc10\"}}"
+
+[2026-12-25 12:02:04 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ echo "=== Publish valid SensitiveActionPerformed #1 ==="
+=== Publish valid SensitiveActionPerformed #1 ===
+
+[2026-12-25 12:02:04 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ docker exec aquacare-event-bus rabbitmqadmin -u "$RMQ_USER" -p "$RMQ_PASS" publish exchange=aquacare.events routing_key=audit.sensitive-action.performed properties="{\"content_type\":\"application/json\"}" payload="$PAYLOAD"
+
+Message published
+
+[2026-12-25 12:02:04 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ echo "=== Publish valid SensitiveActionPerformed #2 (duplicate eventId) ==="
+=== Publish valid SensitiveActionPerformed #2 (duplicate eventId) ===
+
+[2026-12-25 12:02:04 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ docker exec aquacare-event-bus rabbitmqadmin -u "$RMQ_USER" -p "$RMQ_PASS" publish exchange=aquacare.events routing_key=audit.sensitive-action.performed properties="{\"content_type\":\"application/json\"}" payload="$PAYLOAD"
+Message published
+
+[2026-12-25 12:02:04 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ sleep 2
+
+[2026-12-25 12:02:06 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ docker exec aquacare-postgres psql -U postgres -d postgres -c "SELECT count(*) AS row_count FROM identity_schema.audit_logs WHERE event_id = '$EVT_ID'; SELECT event_id, user_id, action_code, correlation_id, detail FROM identity_schema.audit_logs WHERE event_id = '$EVT_ID';"
+ row_count 
+-----------
+         1
+(1 row)
+
+               event_id               |               user_id                |  action_code   |  correlation_id   |                   detail                   
+--------------------------------------+--------------------------------------+----------------+-------------------+--------------------------------------------
+ 11111111-2222-4333-8444-555555555520 | 741d67f3-939d-4bb4-b686-2286a5e52456 | EMERGENCY_FEED | qa-tc10-valid-002 | {"pondId": "qa-pond-01", "source": "tc10"}
+(1 row)
+
+
+[2026-12-25 12:02:07 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ echo "=== Audit count BEFORE invalid event ==="
+=== Audit count BEFORE invalid event ===
+
+[2026-12-25 12:02:32 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ docker exec aquacare-postgres psql -U postgres -d postgres -tAc "SELECT count(*) FROM identity_schema.audit_logs;"
+24
+
+[2026-12-25 12:02:32 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ echo "=== Publish invalid audit event ==="
+=== Publish invalid audit event ===
+
+[2026-12-25 12:02:32 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ docker exec aquacare-event-bus rabbitmqadmin -u "$RMQ_USER" -p "$RMQ_PASS" publish exchange=aquacare.events routing_key=audit.sensitive-action.performed properties="{\"content_type\":\"application/json\"}" payload="{\"eventId\":\"not-a-valid-uuid\",\"eventType\":\"SensitiveActionPerformed\",\"correlationId\":\"qa-tc10-bad-001\"}"
+Message published
+
+[2026-12-25 12:02:32 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ sleep 5
+
+
+[2026-12-25 12:02:37 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ echo "=== RabbitMQ queues (check DLQ) ==="
+=== RabbitMQ queues (check DLQ) ===
+
+[2026-12-25 12:02:37 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ docker exec aquacare-event-bus rabbitmqctl list_queues name messages consumers                                                                               s
+Timeout: 60.0 seconds ...
+Listing queues for vhost / ...
+name	messages	consumers
+svc-identity.audit.sensitive-action.performed	0	1
+svc-identity.audit.sensitive-action.performed.dlq	1	0
+
+[2026-12-25 12:02:38 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ echo "=== Audit count AFTER invalid event ==="
+=== Audit count AFTER invalid event ===
+
+[2026-12-25 12:02:38 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ docker exec aquacare-postgres psql -U postgres -d postgres -tAc "SELECT count(*) FROM identity_schema.audit_logs;"
+24
+
+[2026-12-25 12:02:38 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ exit
+exit

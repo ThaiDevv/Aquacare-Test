@@ -1,0 +1,63 @@
+=== TC-OOP26-01 ===
+
+[2026-12-25 11:46:23 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+=== TC-OOP26-01 ===
+
+[2026-12-25 11:50:10 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ PASS=$(grep "^SEED_USER_PASSWORD=" .env | cut -d= -f2-); PUB="$HOME/.cache/aquacare-test/b760fdd1f1b9-qa-keys/jwt-public.pem"; docker exec aquacare-postgres psql -U postgres -d postgres -c "SELECT id, email, role FROM identity_schema.users ORDER BY role;"
+                  id                  |           email            |    role     
+--------------------------------------+----------------------------+-------------
+ ce257409-7b0e-4638-9009-8e15c91d5aed | admin@aquacare.local       | ADMIN
+ 741d67f3-939d-4bb4-b686-2286a5e52456 | customer@aquacare.local    | CUSTOMER
+ e2168b95-5e76-41d6-9472-9313531d49d6 | delivery@aquacare.local    | DELIVERY
+ 60beefd5-921d-4d56-bdf3-7d312a7590f9 | maintenance@aquacare.local | MAINTENANCE
+ b862b64e-adb4-4e14-be2a-ac6db3999dd6 | support@aquacare.local     | SUPPORT
+ ac9b7805-9e22-4ed2-b33a-47d66dbbe23b | warehouse@aquacare.local   | WAREHOUSE
+(6 rows)
+
+
+[2026-12-25 11:50:26 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ verify_login() {
+>   local email="$1" tag="$2"
+>   local body=$(jq -nc --arg e "$email" --arg p "$PASS" "{email:\$e,password:\$p}")
+>   local resp=$(curl -sS -w "\nHTTP_CODE:%{http_code}" -X POST http://127.0.0.1:8081/api/v1/auth/login -H "Content-Type: application/json" -d "$body")
+>   local code=$(echo "$resp" | tail -n1 | cut -d: -f2)
+>   local json=$(echo "$resp" | sed "\$d")
+>   local role=$(echo "$json" | jq -r ".role")
+>   local tok=$(echo "$json" | jq -r ".accessToken")
+>   printf "%s" "$tok" > "/tmp/qa_tok_${tag}.txt"
+>   local h=$(echo "$tok" | cut -d. -f1) p=$(echo "$tok" | cut -d. -f2) s=$(echo "$tok" | cut -d. -f3)
+>   printf "%s.%s" "$h" "$p" > /tmp/jwt_in.txt
+>   python3 -c "import base64,sys; s=sys.argv[1]; sys.stdout.buffer.write(base64.urlsafe_b64decode(s + \"=\" * (-len(s)%4)))" "$s" > /tmp/jwt_sig.bin
+>   local sig=$(openssl dgst -sha256 -verify "$PUB" -signature /tmp/jwt_sig.bin /tmp/jwt_in.txt 2>&1)
+>   local claims=$(python3 -c "import base64,json,sys; p=sys.argv[1]; d=json.loads(base64.urlsafe_b64decode(p + \"=\"*(-len(p)%4))); print(f\"sub={d.get('sub')} role={d.get('role')} type={d.get('token_type')} ttl={d.get('exp',0)-d.get('iat',0)}\")" "$p")
+>   echo "[$tag] HTTP=$code resp.role=$role | $sig | $claims"
+> }
+
+[2026-12-25 11:50:51 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ verify_login customer@aquacare.local CUSTOMER
+[CUSTOMER] HTTP=200 resp.role=CUSTOMER | Verified OK | sub=741d67f3-939d-4bb4-b686-2286a5e52456 role=CUSTOMER type=ACCESS ttl=900
+
+[2026-12-25 11:50:53 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ verify_login admin@aquacare.local ADMIN
+[ADMIN] HTTP=200 resp.role=ADMIN | Verified OK | sub=ce257409-7b0e-4638-9009-8e15c91d5aed role=ADMIN type=ACCESS ttl=900
+
+[2026-12-25 11:50:56 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ verify_login warehouse@aquacare.local WAREHOUSE
+[WAREHOUSE] HTTP=200 resp.role=WAREHOUSE | Verified OK | sub=ac9b7805-9e22-4ed2-b33a-47d66dbbe23b role=WAREHOUSE type=ACCESS ttl=900
+
+[2026-12-25 11:50:58 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ verify_login delivery@aquacare.local DELIVERY
+[DELIVERY] HTTP=200 resp.role=DELIVERY | Verified OK | sub=e2168b95-5e76-41d6-9472-9313531d49d6 role=DELIVERY type=ACCESS ttl=900
+
+[2026-12-25 11:51:43 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ verify_login maintenance@aquacare.local MAINTENANCE
+[MAINTENANCE] HTTP=200 resp.role=MAINTENANCE | Verified OK | sub=60beefd5-921d-4d56-bdf3-7d312a7590f9 role=MAINTENANCE type=ACCESS ttl=900
+
+[2026-12-25 11:51:45 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ verify_login support@aquacare.local SUPPORT
+[SUPPORT] HTTP=200 resp.role=SUPPORT | Verified OK | sub=b862b64e-adb4-4e14-be2a-ac6db3999dd6 role=SUPPORT type=ACCESS ttl=900
+
+[2026-12-25 11:51:48 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ exit
+exit

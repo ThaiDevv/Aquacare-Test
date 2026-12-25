@@ -1,0 +1,140 @@
+=== TC-OOP26-07 ===
+
+[2026-12-25 11:57:31 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ curl -sS -o /dev/null -w "reg=%{http_code}\n" -X POST http://127.0.0.1:8081/api/v1/auth/register -H "Content-Type: application/json" -d '{"email":"tc07-session@aquacare.test","password":"QaSessPass2026!","fullName":"TC07 Session"}'
+reg=201
+
+[2026-12-25 11:57:47 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ LOGIN1=$(curl -sS -X POST http://127.0.0.1:8081/api/v1/auth/login -H "Content-Type: application/json" -d '{"email":"tc07-session@aquacare.test","password":"QaSessPass2026!"}')
+
+[2026-12-25 11:57:48 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ RT1=$(echo "$LOGIN1" | jq -r ".refreshToken")
+
+[2026-12-25 11:57:48 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ echo "=== Refresh with valid RT1 ==="
+=== Refresh with valid RT1 ===
+
+[2026-12-25 11:57:48 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ REF1=$(curl -sS -w "\nHTTP:%{http_code}" -X POST http://127.0.0.1:8081/api/v1/auth/refresh -H "Content-Type: application/json" -d "{\"refreshToken\":\"$RT1\"}")
+
+[2026-12-25 11:57:48 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ CODE1=$(echo "$REF1" | tail -n1); JSON1=$(echo "$REF1" | sed "\$d")
+
+[2026-12-25 11:57:48 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ AT2=$(echo "$JSON1" | jq -r ".accessToken"); RT2=$(echo "$JSON1" | jq -r ".refreshToken")
+
+[2026-12-25 11:57:48 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ echo "$CODE1 | role=$(echo "$JSON1" | jq -r .role) | rotated=$([ "$RT1" != "$RT2" ] && echo true || echo false) | has_access=$([ -n "$AT2" ] && echo true || echo false)"
+HTTP:200 | role=CUSTOMER | rotated=true | has_access=true
+
+[2026-12-25 11:57:48 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ echo "=== Reuse old RT1 after rotation ==="; curl -i -sS -X POST http://127.0.0.1:8081/api/v1/auth/refresh -H "Content-Type: application/json" -d "{\"refreshToken\":\"$RT1\"}"
+=== Reuse old RT1 after rotation ===
+HTTP/1.1 401 
+X-Correlation-ID: bab6f446-8e23-483c-9f55-30946159d0d6
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 25 Dec 2026 04:57:51 GMT
+
+{"code":"INVALID_TOKEN","message":"Refresh token đã bị thu hồi hoặc đã hết hạn.","correlationId":"bab6f446-8e23-483c-9f55-30946159d0d6"}
+[2026-12-25 11:57:51 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ echo "=== Logout with AT2 + RT2 ==="; curl -i -sS -X POST http://127.0.0.1:8081/api/v1/auth/logout -H "Authorization: Bearer $AT2" -H "Content-Type: application/json" -d "{\"refreshToken\":\"$RT2\"}"
+=== Logout with AT2 + RT2 ===
+HTTP/1.1 204 
+X-Correlation-ID: fd1b24dd-c1c4-439e-8000-8aba7cdc40a2
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+Date: Fri, 25 Dec 2026 04:58:04 GMT
+
+
+[2026-12-25 11:58:04 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ echo "=== Refresh after logout (RT2) ==="; curl -i -sS -X POST http://127.0.0.1:8081/api/v1/auth/refresh -H "Content-Type: application/json" -d "{\"refreshToken\":\"$RT2\"}"
+=== Refresh after logout (RT2) ===
+HTTP/1.1 401 
+X-Correlation-ID: 97461bfe-50df-4317-af33-1bef9434da1c
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 25 Dec 2026 04:58:07 GMT
+
+{"code":"INVALID_TOKEN","message":"Refresh token đã bị thu hồi hoặc đã hết hạn.","correlationId":"97461bfe-50df-4317-af33-1bef9434da1c"}
+[2026-12-25 11:58:07 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ RT3=$(curl -sS -X POST http://127.0.0.1:8081/api/v1/auth/login -H "Content-Type: application/json" -d '{"email":"tc07-session@aquacare.test","password":"QaSessPass2026!"}' | jq -r ".refreshToken")
+
+[2026-12-25 11:58:08 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ RT3_HASH=$(printf "%s" "$RT3" | sha256sum | awk "{print \$1}")
+
+[2026-12-25 11:58:08 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ docker exec aquacare-postgres psql -U postgres -d postgres -c "UPDATE identity_schema.refresh_tokens SET expires_at = NOW() - INTERVAL '1 minute' WHERE token_hash = '$RT3_HASH';"
+UPDATE 1
+
+[2026-12-25 11:58:08 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ echo "=== Refresh with expired token fixture (RT3) ==="; curl -i -sS -X POST http://127.0.0.1:8081/api/v1/auth/refresh -H "Content-Type: application/json" -d "{\"refreshToken\":\"$RT3\"}"
+=== Refresh with expired token fixture (RT3) ===
+HTTP/1.1 401 
+X-Correlation-ID: 03608cf3-db2a-4da4-b9a4-df875ba36395
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 25 Dec 2026 04:58:09 GMT
+
+{"code":"INVALID_TOKEN","message":"Refresh token đã bị thu hồi hoặc đã hết hạn.","correlationId":"03608cf3-db2a-4da4-b9a4-df875ba36395"}
+[2026-12-25 11:58:09 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ L4=$(curl -sS -X POST http://127.0.0.1:8081/api/v1/auth/login -H "Content-Type: application/json" -d '{"email":"tc07-session@aquacare.test","password":"QaSessPass2026!"}')
+
+[2026-12-25 11:58:30 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ AT4=$(echo "$L4" | jq -r ".accessToken"); RT4=$(echo "$L4" | jq -r ".refreshToken")
+
+[2026-12-25 11:58:30 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ echo "=== Logout ==="; curl -i -sS -X POST http://127.0.0.1:8081/api/v1/auth/logout -H "Authorization: Bearer $AT4" -H "Content-Type: application/json" -d "{\"refreshToken\":\"$RT4\"}"
+=== Logout ===
+HTTP/1.1 204 
+X-Correlation-ID: 444ed8fe-35be-48c8-a0ab-142391afbb4b
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+Date: Fri, 25 Dec 2026 04:58:30 GMT
+
+
+[2026-12-25 11:58:30 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ echo "=== Refresh after logout ==="; curl -i -sS -X POST http://127.0.0.1:8081/api/v1/auth/refresh -H "Content-Type: application/json" -d "{\"refreshToken\":\"$RT4\"}"
+=== Refresh after logout ===
+HTTP/1.1 401 
+X-Correlation-ID: f89f62c0-fb04-4627-b375-9f87f16c123f
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 25 Dec 2026 04:58:30 GMT
+
+{"code":"INVALID_TOKEN","message":"Refresh token đã bị thu hồi hoặc đã hết hạn.","correlationId":"f89f62c0-fb04-4627-b375-9f87f16c123f"}
+[2026-12-25 11:58:30 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ exit
+exit

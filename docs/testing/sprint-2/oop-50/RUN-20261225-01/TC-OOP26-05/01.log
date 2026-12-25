@@ -1,0 +1,53 @@
+=== TC-OOP26-05 ===
+
+[2026-12-25 11:55:35 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ curl -sS -o /dev/null -w "reg active=%{http_code}\n" -X POST http://127.0.0.1:8081/api/v1/auth/register -H "Content-Type: application/json" -d '{"email":"tc05-active@aquacare.test","password":"QaFixturePass2026!","fullName":"TC05 Active"}'
+reg active=201
+
+[2026-12-25 11:55:48 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ curl -sS -o /dev/null -w "reg locked=%{http_code}\n" -X POST http://127.0.0.1:8081/api/v1/auth/register -H "Content-Type: application/json" -d '{"email":"tc05-locked@aquacare.test","password":"QaFixturePass2026!","fullName":"TC05 Locked"}'
+reg locked=201
+
+[2026-12-25 11:55:48 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ docker exec aquacare-postgres psql -U postgres -d postgres -c "UPDATE identity_schema.users SET locked = true WHERE email = 'tc05-locked@aquacare.test'; SELECT email, locked FROM identity_schema.users WHERE email LIKE 'tc05-%' ORDER BY email;"
+UPDATE 1
+           email           | locked 
+---------------------------+--------
+ tc05-active@aquacare.test | f
+ tc05-locked@aquacare.test | t
+(2 rows)
+
+
+[2026-12-25 11:55:49 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ curl -i -sS -X POST http://127.0.0.1:8081/api/v1/auth/login -H "Content-Type: application/json" -d '{"email":"tc05-active@aquacare.test","password":"WrongPassword999!"}'
+HTTP/1.1 401 
+X-Correlation-ID: 5e38ecbd-3a5f-4f9d-81c8-bf808af29198
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 25 Dec 2026 04:55:51 GMT
+
+{"code":"INVALID_CREDENTIALS","message":"Email hoặc mật khẩu không đúng.","correlationId":"5e38ecbd-3a5f-4f9d-81c8-bf808af29198"}
+[2026-12-25 11:55:51 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ curl -i -sS -X POST http://127.0.0.1:8081/api/v1/auth/login -H "Content-Type: application/json" -d '{"email":"tc05-locked@aquacare.test","password":"QaFixturePass2026!"}'
+HTTP/1.1 401 
+X-Correlation-ID: f88ab569-86d6-429a-a91d-a2f5cff62d1f
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 25 Dec 2026 04:55:53 GMT
+
+{"code":"ACCOUNT_LOCKED","message":"Tài khoản hiện đang bị khóa. Vui lòng liên hệ hỗ trợ.","correlationId":"f88ab569-86d6-429a-a91d-a2f5cff62d1f"}
+[2026-12-25 11:55:53 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ exit
+exit
