@@ -1,38 +1,94 @@
-python.exe : test_01_dynamic_mac_binding_and_switch (test_oop29_iot_device.Oop29IotDeviceVerificationTest.test_01_dynamic_mac_binding_and_switch)
+python.exe : 
+test_01_dynamic_mac_binding_and_switch (test_o
+op29_iot_device.Oop29IotDeviceVerificationTest
+.test_01_dynamic_mac_binding_and_switch)
 At line:9 char:1
-+ & $py -m unittest discover -s tests/sprint-2/oop-47 -v 2>&1 | Tee-Obj ...
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (test_01_dynamic...ing_and_switch):String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
++ & $py -m unittest discover -s 
+tests/sprint-2/oop-47 -v 2>&1 | Tee-Obj ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( 
+   test_01_dynamic...ing_and_switch):String)  
+   [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandEr 
+   ror
  
-TC-OOP29-01: Dynamic MAC mapping & pond switch without service restart. ... C:\Users\LENOVO\orca\workspaces\Aquacare-Test\S2-Kiểm-thử-svc-iot-device-ánh-
-xạ-MAC-sang-ao-và-phát-hiện-Offline-OOP-29\tests\sprint-2\oop-47\test_oop29_iot_device.py:446: DeprecationWarning: BlockingConnection is deprecated and 
-will be removed in Pika 2.0. Use Connection instead, which runs its own IOLoop on a background thread and provides a thread-safe blocking API that does 
-not stall heartbeats on slow message processing. See https://pika.github.io/pika/latest/modules/adapters/thread_safe/
+TC-OOP29-01: Dynamic MAC mapping & pond 
+switch without service restart. ... C:\Users\L
+ENOVO\orca\workspaces\Aquacare-Test\S2-Kiểm-th
+ử-svc-iot-device-ánh-xạ-MAC-sang-ao-và-phát-hi
+ện-Offline-OOP-29\tests\sprint-2\oop-47\test_o
+op29_iot_device.py:463: DeprecationWarning: 
+BlockingConnection is deprecated and will be 
+removed in Pika 2.0. Use Connection instead, 
+which runs its own IOLoop on a background 
+thread and provides a thread-safe blocking 
+API that does not stall heartbeats on slow 
+message processing. See https://pika.github.io
+/pika/latest/modules/adapters/thread_safe/
   return pika.BlockingConnection(
 ok
-test_02a_unbound_mac_drops_telemetry (test_oop29_iot_device.Oop29IotDeviceVerificationTest.test_02a_unbound_mac_drops_telemetry)
-TC-OOP29-02A: Unbound MAC produces 0 telemetry_logs, 0 TelemetryIngested, 0 WS frames. ... ok
-test_02b_mac_unbound_drops_telemetry_and_pushes_unbound 
-(test_oop29_iot_device.Oop29IotDeviceVerificationTest.test_02b_mac_unbound_drops_telemetry_and_pushes_unbound)
-TC-OOP29-02B: MacUnbound sets logical_pond_id=NULL, pushes UNBOUND, drops telemetry. ... ok
-test_03_heartbeat_online_and_websocket_snapshots (test_oop29_iot_device.Oop29IotDeviceVerificationTest.test_03_heartbeat_online_and_websocket_snapshots)
-TC-OOP29-03: MQTT Heartbeat QoS 0 updates DB + WS ONLINE + late/unbound snapshots. ... ok
-test_04_offline_detection_single_event_recovery_and_second_cycle 
-(test_oop29_iot_device.Oop29IotDeviceVerificationTest.test_04_offline_detection_single_event_recovery_and_second_cycle)
-TC-OOP29-04: Offline after timeout, 1 DeviceOffline event, Online recovery, 2nd offline new eventId. ... ok
-test_05_stale_reboot_and_malformed_heartbeats (test_oop29_iot_device.Oop29IotDeviceVerificationTest.test_05_stale_reboot_and_malformed_heartbeats)
-TC-OOP29-05A/05B/05C: Stale rejection while ONLINE & OFFLINE, reboot recovery, malformed payloads. ... ok
-test_06_idempotency_out_of_order_and_dlq (test_oop29_iot_device.Oop29IotDeviceVerificationTest.test_06_idempotency_out_of_order_and_dlq)
-TC-OOP29-06A/06B/06C: Idempotent MacBound, out-of-order & mismatched MacUnbound, DLQ routing. ... ok
-test_07_outbox_recovery_across_rabbitmq_outage (test_oop29_iot_device.Oop29IotDeviceVerificationTest.test_07_outbox_recovery_across_rabbitmq_outage)
-TC-OOP29-07: Outbox retries while RabbitMQ stopped, relays to PUBLISHED upon restart without service restart. ... ok
-test_08_db_isolation_and_openapi_contract (test_oop29_iot_device.Oop29IotDeviceVerificationTest.test_08_db_isolation_and_openapi_contract)
-TC-OOP29-08: Role svc_iot_device DML-only isolation (SW-002) & OpenAPI contract compliance. ... ok
-test_09_e2e_pond_config_integration (test_oop29_iot_device.Oop29IotDeviceVerificationTest.test_09_e2e_pond_config_integration)
-TC-OOP29-09: E2E MacBound/MacUnbound from svc-pond-config (OOP-28) to svc-iot-device (OOP-29). ... ok
+test_02a_unbound_mac_drops_telemetry (test_oop
+29_iot_device.Oop29IotDeviceVerificationTest.t
+est_02a_unbound_mac_drops_telemetry)
+TC-OOP29-02A: Unbound MAC produces 0 
+telemetry_logs, 0 TelemetryIngested, 0 WS 
+frames. ... ok
+test_02b_mac_unbound_drops_telemetry_and_pushe
+s_unbound (test_oop29_iot_device.Oop29IotDevic
+eVerificationTest.test_02b_mac_unbound_drops_t
+elemetry_and_pushes_unbound)
+TC-OOP29-02B: MacUnbound sets 
+logical_pond_id=NULL, pushes UNBOUND, drops 
+telemetry. ... ok
+test_03_heartbeat_online_and_websocket_snapsho
+ts (test_oop29_iot_device.Oop29IotDeviceVerifi
+cationTest.test_03_heartbeat_online_and_websoc
+ket_snapshots)
+TC-OOP29-03: MQTT Heartbeat QoS 0 updates DB 
++ WS ONLINE + late/unbound snapshots. ... ok
+test_04_offline_detection_single_event_recover
+y_and_second_cycle (test_oop29_iot_device.Oop2
+9IotDeviceVerificationTest.test_04_offline_det
+ection_single_event_recovery_and_second_cycle)
+TC-OOP29-04: Offline after timeout, 1 
+DeviceOffline event, Online recovery, 2nd 
+offline new eventId. ... ok
+test_05_stale_reboot_and_malformed_heartbeats 
+(test_oop29_iot_device.Oop29IotDeviceVerificat
+ionTest.test_05_stale_reboot_and_malformed_hea
+rtbeats)
+TC-OOP29-05A/05B/05C: Stale rejection while 
+ONLINE & OFFLINE, reboot recovery, malformed 
+payloads. ... ok
+test_06_idempotency_out_of_order_and_dlq (test
+_oop29_iot_device.Oop29IotDeviceVerificationTe
+st.test_06_idempotency_out_of_order_and_dlq)
+TC-OOP29-06A/06B/06C: Idempotent MacBound, 
+out-of-order & mismatched MacUnbound, DLQ 
+routing. ... ok
+test_07_outbox_recovery_across_rabbitmq_outage
+ (test_oop29_iot_device.Oop29IotDeviceVerifica
+tionTest.test_07_outbox_recovery_across_rabbit
+mq_outage)
+TC-OOP29-07: Outbox retries while RabbitMQ 
+stopped, relays to PUBLISHED upon restart 
+without service restart. ... ok
+test_08_db_isolation_and_openapi_contract (tes
+t_oop29_iot_device.Oop29IotDeviceVerificationT
+est.test_08_db_isolation_and_openapi_contract)
+TC-OOP29-08: Role svc_iot_device DML-only 
+isolation (SW-002) & OpenAPI contract 
+compliance. ... ok
+test_09_e2e_pond_config_integration (test_oop2
+9_iot_device.Oop29IotDeviceVerificationTest.te
+st_09_e2e_pond_config_integration)
+TC-OOP29-09: E2E MacBound/MacUnbound from 
+svc-pond-config (OOP-28) to svc-iot-device 
+(OOP-29). ... ok
 
-----------------------------------------------------------------------
-Ran 10 tests in 136.552s
+----------------------------------------------
+------------------------
+Ran 10 tests in 132.923s
 
 OK

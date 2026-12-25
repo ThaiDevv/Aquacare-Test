@@ -192,15 +192,24 @@ class _WsCollector:
         with self._lock:
             return list(self.frames)
 
-    def wait_for(self, predicate: Any, timeout: float = 10.0) -> dict[str, Any] | None:
+    def wait_for_with_index(
+        self, predicate: Any, timeout: float = 10.0, start_index: int = 0
+    ) -> tuple[int, dict[str, Any]] | None:
         deadline = time.monotonic() + timeout
         while time.monotonic() < deadline:
             with self._lock:
-                for frame in self.frames:
+                for idx in range(start_index, len(self.frames)):
+                    frame = self.frames[idx]
                     if predicate(frame):
-                        return frame
+                        return idx, frame
             time.sleep(0.1)
         return None
+
+    def wait_for(
+        self, predicate: Any, timeout: float = 10.0, start_index: int = 0
+    ) -> dict[str, Any] | None:
+        found = self.wait_for_with_index(predicate, timeout=timeout, start_index=start_index)
+        return found[1] if found is not None else None
 
     def close(self) -> None:
         self._stop.set()
@@ -795,6 +804,13 @@ class Oop29IotDeviceVerificationTest(unittest.TestCase):
         )
         self.assertIsNotNone(st1)
         t_hb1 = time.monotonic()
+        online1 = ws.wait_for_with_index(
+            lambda f: f.get("type") == "device_status"
+            and f.get("status") == "ONLINE"
+            and f.get("deviceMac") == mac_colon
+        )
+        self.assertIsNotNone(online1, "Expected initial ONLINE WebSocket frame after heartbeat #1")
+        online1_idx = online1[0]
 
         # Pre-timeout check (~60% of timeout)
         time.sleep(max(1.0, OFFLINE_TIMEOUT_SEC * 0.6))
@@ -825,7 +841,15 @@ class Oop29IotDeviceVerificationTest(unittest.TestCase):
         self.assertEqual(ev1["eventType"], "DeviceOffline")
         self.assertEqual(ev1["pondId"], pond_id)
         self.assertTrue(ev1["occurredAt"] and ev1["correlationId"] and ev1["lastHeartbeatAt"])
-        self.assertIsNotNone(ws.wait_for(lambda f: f.get("type") == "device_status" and f.get("status") == "OFFLINE"))
+        offline1 = ws.wait_for_with_index(
+            lambda f: f.get("type") == "device_status"
+            and f.get("status") == "OFFLINE"
+            and f.get("deviceMac") == mac_colon
+            and f.get("lastHeartbeatAt") is not None,
+            start_index=online1_idx + 1,
+        )
+        self.assertIsNotNone(offline1, "Expected OFFLINE WebSocket frame strictly after ONLINE frame #1")
+        offline1_idx = offline1[0]
 
         # Recover Online
         self.mqtt_publish(mac_compact, "heartbeat", {"uptimeSec": 220, "fwVersion": "fw-off-1.0", "rssi": -59}, qos=0)
@@ -838,14 +862,29 @@ class Oop29IotDeviceVerificationTest(unittest.TestCase):
             )
         )
         t_hb2 = time.monotonic()
-        self.assertTrue(_wait_until(lambda: len([f for f in ws.snapshot() if f.get("type") == "device_status" and f.get("status") == "ONLINE"]) >= 2))
+        online2 = ws.wait_for_with_index(
+            lambda f: f.get("type") == "device_status"
+            and f.get("status") == "ONLINE"
+            and f.get("deviceMac") == mac_colon
+            and f.get("uptimeSec") == 220,
+            start_index=offline1_idx + 1,
+        )
+        self.assertIsNotNone(online2, "Expected recovery ONLINE WebSocket frame strictly after OFFLINE frame #1")
+        online2_idx = online2[0]
 
-        # Second offline cycle -> 1 new event with distinct eventId
+        # Second offline cycle -> 1 new event with distinct eventId + new OFFLINE frame after recovery ONLINE
         while time.monotonic() - t_hb2 < OFFLINE_TIMEOUT_SEC + extra_wait:
             time.sleep(0.3)
         msgs2 = [m["body"] for m in self.rmq_drain(q_name) if isinstance(m["body"], dict) and m["body"].get("deviceMac") == mac_colon]
         self.assertEqual(len(msgs2), 1)
         self.assertNotEqual(msgs2[0]["eventId"], ev1["eventId"])
+        offline2 = ws.wait_for_with_index(
+            lambda f: f.get("type") == "device_status"
+            and f.get("status") == "OFFLINE"
+            and f.get("deviceMac") == mac_colon,
+            start_index=online2_idx + 1,
+        )
+        self.assertIsNotNone(offline2, "Expected OFFLINE WebSocket frame #2 strictly after recovery ONLINE frame")
 
     def test_05_stale_reboot_and_malformed_heartbeats(self) -> None:
         """TC-OOP29-05A/05B/05C: Stale rejection while ONLINE & OFFLINE, reboot recovery, malformed payloads."""
@@ -1080,7 +1119,13 @@ class Oop29IotDeviceVerificationTest(unittest.TestCase):
         self.addCleanup(ws.close)
 
         self.mqtt_publish(mac_compact, "heartbeat", {"uptimeSec": 50, "fwVersion": "fw-outbox", "rssi": -63}, qos=0)
-        self.assertIsNotNone(ws.wait_for(lambda f: f.get("type") == "device_status" and f.get("status") == "ONLINE"))
+        online_frame = ws.wait_for_with_index(
+            lambda f: f.get("type") == "device_status"
+            and f.get("status") == "ONLINE"
+            and f.get("deviceMac") == mac_colon
+        )
+        self.assertIsNotNone(online_frame, "Expected ONLINE WebSocket frame before stopping RabbitMQ")
+        online_idx = online_frame[0]
 
         rmq_stopped = False
         try:
@@ -1105,7 +1150,13 @@ class Oop29IotDeviceVerificationTest(unittest.TestCase):
                 interval=0.5,
             )
             self.assertIsNotNone(pending1)
-            self.assertIsNotNone(ws.wait_for(lambda f: f.get("type") == "device_status" and f.get("status") == "OFFLINE"))
+            offline_frame = ws.wait_for_with_index(
+                lambda f: f.get("type") == "device_status"
+                and f.get("status") == "OFFLINE"
+                and f.get("deviceMac") == mac_colon,
+                start_index=online_idx + 1,
+            )
+            self.assertIsNotNone(offline_frame, "Expected OFFLINE WebSocket frame strictly after ONLINE frame during outage")
             st_off = self.pg_query("SELECT is_online FROM iot_device_schema.device_runtime_states WHERE device_mac=%s", (mac_compact,))[0]
             self.assertFalse(st_off["is_online"])
 
