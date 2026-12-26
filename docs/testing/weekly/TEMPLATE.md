@@ -45,9 +45,23 @@ Chép mục 3 của báo cáo tuần trước. Ghi thêm việc còn nợ đã x
 
 ## 5. Lỗi và ca bị chặn
 
-| Ca | Hiện tượng | Mức | Ở đâu | Người sửa | Task sửa lỗi | Trạng thái |
-|---|---|:-:|---|---|---|---|
-| | | | | | | |
+Gom từ mục lỗi còn mở của mọi `REPORT.docx`. Không tạo Bug trên Jira trong sprint này. Cột "Task sửa" để trống tới đầu sprint sau.
+
+| Mã lỗi | Ca, `Execution_ID` | Hiện tượng | Mức | Task tính năng | Report | Người sửa | Sprint sửa | Task sửa |
+|---|---|---|:-:|---|---|---|:-:|---|
+| `LOI-NN-01` | | | | | | | | |
+
+Lỗi của tuần trước:
+
+| Mã lỗi | Task sửa | Trạng thái | Chạy lại |
+|---|---|---|---|
+| | | | |
+
+Ca bị chặn:
+
+| Ca | Vì sao | Cần gì để chạy | Người theo dõi |
+|---|---|---|---|
+| | | | |
 
 ## 6. Môi trường
 

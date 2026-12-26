@@ -21,6 +21,7 @@ Tài liệu này nói ai làm gì, lúc nào, bằng công cụ nào. Chiến l�
 | Thiết kế test case và unit test | 555 ca trong [test-cases](test-cases/README.md), 50 mục trong [UNIT-TESTS.md](UNIT-TESTS.md) | [6](#6-kế-hoạch-từng-tuần) |
 | Họp tổng kết cuối tuần | 20:00 thứ 6, 45 phút, có biên bản | [7](#7-báo-cáo-và-họp-tuần) |
 | Môi trường trên mỗi máy hoặc GitHub Actions | Dùng cả hai | [4](#4-môi-trường) |
+| Lỗi không tạo Bug trong sprint đang chạy | Ghi vào report, gom vào báo cáo tuần, sprint sau mới tạo task | [7](#lỗi-đi-từ-ca-test-tới-task-sửa) |
 | Vai trò rõ ràng | 6 vai trò, có người chính và người dự phòng | [2](#2-vai-trò) |
 
 ## 1. Công cụ
@@ -104,13 +105,13 @@ Quy tắc:
 
 | Lúc | Việc | Người chính | Xong khi |
 |---|---|---|---|
-| Thứ 7, 09:00 | Họp đầu tuần 30 phút: chia ca, tạo task sửa lỗi của sprint trước | Test Lead | Mỗi task tính năng có một task `kiem-chung` và một người test |
+| Thứ 7, 09:00 | Họp đầu tuần 30 phút: chia ca, tạo task sửa lỗi từ báo cáo tuần trước | Test Lead | Mỗi task tính năng có một task `kiem-chung` và một người test. Mỗi lỗi phải sửa có mã task Jira |
 | Chủ nhật – thứ 3 | Viết ca và unit test cho tính năng mới, chuẩn bị dữ liệu | Tester | 21:00 thứ 3 người rà soát đã duyệt ca |
 | **Thứ 4, 20:00** | **Chốt code.** Merge vào `main` của OOSD, chạy tay workflow đồng bộ | Người viết tính năng, CI/CD | Pipeline chạy hết, smoke test đạt |
 | Thứ 5 | Chạy mọi ca P1 | Tester | 21:00 Test Lead rà ca chưa chạy, chuyển người nếu cần |
 | Thứ 6, 12:00 | Ca P2, chạy lại ca lỗi, hồi quy | Tester | Mọi PR test đã mở |
 | **Thứ 6, 17:00** | **Đóng sổ.** | Test Lead | PR đã duyệt và merge vào `sprint-N`, CSV tổng hợp và Jira đã cập nhật |
-| Thứ 6, 18:00 | Báo cáo tuần | Test Lead | File `weekly/week-NN.md` có đủ số |
+| Thứ 6, 18:00 | Báo cáo tuần, gom lỗi từ mọi `REPORT.docx` | Test Lead | File `weekly/week-NN.md` có đủ số, đủ lỗi |
 | Thứ 6, 20:00 | Họp tổng kết | Test Lead | Có biên bản, mở PR `sprint-N` → `main` |
 
 **Vì sao đổi giờ chốt code.** Áp dụng từ Sprint 3. Giờ cũ trong [workflow.md](../workflow.md) là 12:00 thứ 5, chỉ còn một ngày rưỡi để test. Hai tuần qua đều trễ, số liệu ở [báo cáo tuần 2](weekly/week-02.md). Lịch đồng bộ tự động đặt 12:00 thứ 5 nhưng hai lần gần nhất chạy lúc 18:32 và 19:16, nên phải chạy tay. Chốt sớm hơn 16 giờ thì có trọn hai ngày. Phải báo cho người viết tính năng và sửa giờ trong workflow.md ở repo OOSD.
@@ -240,7 +241,7 @@ Jenkins hỏi GitHub 5 phút một lần, vì máy trong mạng riêng không nh
 | 7 | 23/01 – 29/01 | 80 | 61 | 40 | 19 | 18 | Đầu-cuối, tải, chịu lỗi, bể thật |
 | 8 | 30/01 – 03/02 | – | – | – | – | – | Chạy lại toàn bộ, go/no-go |
 
-Sprint 2 không phải chạy lại từ đầu. Trong 59 ca thiết kế, nhóm đã chạy 34 ca, 11 ca đi cùng OOP-61. Tuần 3 chỉ chạy thêm [14 ca còn thiếu](TRACEABILITY.md#ca-sprint-2-đã-có-kết-quả), trong đó 4 ca P1. Cộng 57 ca P1 mới và 50 unit test, khối lượng vẫn lớn nên phải tự động hóa ngay từ lúc viết ca.
+Sprint 2 không phải chạy lại từ đầu. Trong 59 ca thiết kế, nhóm đã chạy 36 ca, 9 ca chạy một phần. Tuần 3 chỉ chạy thêm [14 ca còn thiếu](TRACEABILITY.md#ca-sprint-2-đã-có-kết-quả), trong đó 4 ca P1. Cộng 57 ca P1 mới và 50 unit test, khối lượng vẫn lớn nên phải tự động hóa ngay từ lúc viết ca.
 
 ### Tuần 3 (26/12 – 01/01)
 
@@ -258,7 +259,7 @@ Sprint 2 không phải chạy lại từ đầu. Trong 59 ca thiết kế, nhóm
 
 | Ngày | CI/CD | Tester backend | Tester dữ liệu và IoT | Tester web | Test Lead |
 |---|---|---|---|---|---|
-| CN 27/12 | Dựng Jenkins, SonarQube | Kiểm môi trường | Kiểm môi trường | Kiểm môi trường | Chia ca, xong OOP-61 |
+| CN 27/12 | Dựng Jenkins, SonarQube | Kiểm môi trường | Kiểm môi trường | Kiểm môi trường | Chia ca, chuyển OOP-61 sang `Done` |
 | T2 28/12 | Bước 1–4 của pipeline, `unit-tests.yml` | [UT-PND](UNIT-TESTS.md#ut-pnd) | [UT-IOT](UNIT-TESTS.md#ut-iot) | [UT-WEB](UNIT-TESTS.md#ut-web), khung `tests/unit/web/` | [UT-IDN](UNIT-TESTS.md#ut-idn) |
 | T3 29/12 | Bước 5, 6, lượt quét đầu | [UT-LIB](UNIT-TESTS.md#ut-lib), ca POND-05 đến 10 | [UT-PY](UNIT-TESTS.md#ut-py), ca MON-02, 03 | Ca POND-03, 04, 05 trên web | Rà ca, 8 ca AUTH còn thiếu của Sprint 2 |
 | T4 30/12 | Bước 7–10. **20:00 chốt code**, deploy lượt đầu | 2 ca POND còn thiếu của Sprint 2, chạy lại `TC-OOP28-04A` sau khi PR #38 merge | 4 ca DEV, INFRA còn thiếu của Sprint 2 | Chạy lại hồ sơ OOP-49 trên bản đã merge | Theo dõi giờ chốt |
@@ -329,24 +330,43 @@ Không thêm tính năng. Thứ 5 04/02 để dự phòng.
 
 ## 7. Báo cáo và họp tuần
 
-**Báo cáo.** Mỗi tuần một file `weekly/week-NN.md`, chép từ [mẫu](weekly/TEMPLATE.md). Có số của tuần này cạnh tuần trước, việc đã làm, lỗi, việc trễ và kế hoạch tuần sau.
+### Báo cáo
+
+Mỗi tuần một file `weekly/week-NN.md`, chép từ [mẫu](weekly/TEMPLATE.md). Có số của tuần này cạnh tuần trước, việc đã làm, lỗi, việc trễ và kế hoạch tuần sau.
 
 | Số liệu | Lấy từ đâu | Ai gửi |
 |---|---|---|
 | Ca đạt, không đạt, bị chặn | CSV của từng task, lượt cuối cùng | Tester, trước 17:00 |
 | Unit test, coverage, quality gate | Jenkins, SonarQube | CI/CD, trước 17:00 |
+| Lỗi | Mục lỗi còn mở trong `REPORT.docx` của từng task | Tester, trước 17:00 |
 | Task đúng hạn, trễ | Giờ chuyển `Done` trên Jira và giờ merge PR | Test Lead |
 
 Không ghi `Done` khi PR chưa merge. Không gộp ca bị chặn vào ca đạt.
 
-**Họp cuối tuần, 45 phút**
+### Lỗi đi từ ca test tới task sửa
+
+**Không tạo Bug trên Jira trong sprint phát hiện lỗi.**
+
+| Bước | Lúc | Việc | Ai | Ghi ở đâu |
+|---:|---|---|---|---|
+| 1 | Khi ca không đạt | Ghi `FAILED`, kết quả thực tế, bằng chứng. Mô tả lỗi trong report | Tester | CSV và `REPORT.docx` của task |
+| 2 | Thứ 6, 18:00 | Gom lỗi của mọi task, đặt mã `LOI-<tuần>-<số>` | Test Lead | Mục 5 của `weekly/week-NN.md` |
+| 3 | Thứ 6, 20:00 | Duyệt từng lỗi: mức độ, người sửa, sửa sprint sau hay để lại kèm lý do | Cả nhóm | Biên bản họp |
+| 4 | Thứ 7, 09:00 | Tạo task sửa lỗi **trong sprint kế tiếp**, nhãn `kiem-chung`, nối với task tính năng, ghi mã `LOI-*` | Test Lead | Jira, rồi ghi mã task trở lại mục 5 |
+| 5 | Trong sprint kế tiếp | Sửa ở repo OOSD, đồng bộ, chạy lại ca lỗi | Người viết tính năng, Tester | Dòng CSV mới, ghi `Execution_ID` cũ |
+
+- Task test vẫn được `Done` khi có ca `FAILED`, nếu hồ sơ đầy đủ và đã duyệt.
+- Lỗi mất an toàn, mất dữ liệu, lộ thông tin hoặc chặn việc test: báo nhóm ngay, không chờ thứ 6. Vẫn ghi vào report, vẫn không tạo Bug trong sprint.
+- Lỗi tìm thấy ở Sprint 8 không còn sprint sau. Nhóm quyết ở cuộc họp go/no-go: sửa ngay hay ghi vào danh sách lỗi đã biết.
+
+### Họp cuối tuần, 45 phút
 
 | Phút | Nội dung | Người nói |
 |---|---|---|
 | 0–5 | Quyết định tuần trước đã làm chưa | Test Lead |
 | 5–15 | Demo bản vừa deploy | CI/CD |
 | 15–25 | Số liệu tuần này so với tuần trước | Test Lead |
-| 25–35 | Ca không đạt, bị chặn, việc trễ và nguyên nhân | Tester |
+| 25–35 | Duyệt từng lỗi trong danh sách: mức, người sửa, sửa sprint sau hay để lại. Ca bị chặn, việc trễ | Tester |
 | 35–45 | Chốt `V-xx`, việc và người của tuần sau | Cả nhóm |
 
 Biên bản ghi ngay ở cuối file báo cáo tuần. Mỗi quyết định có người làm và hạn.

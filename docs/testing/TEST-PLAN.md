@@ -103,8 +103,7 @@ Một ca có thể chờ nhiều điều kiện cùng lúc nên tổng các cộ
 | Nhánh | Hồ sơ | Số mã ca |
 |---|---|---:|
 | `sprint-1` | OOP-14 đến OOP-22 (kiểm OOP-1 đến OOP-9) | 114 |
-| `sprint-2` | OOP-47 (15 ca), OOP-48 (17 ca), OOP-49 (10 ca), OOP-50 (10 ca) | 52 |
-| Chưa có hồ sơ | OOP-61 | Đang làm |
+| `sprint-2` | OOP-47 (15 ca), OOP-48 (17 ca), OOP-49 (10 ca), OOP-50 (10 ca), OOP-61 (31 ca) | 83 |
 
 Các ca này dùng mã `TC-OOP*`, `TC-DB-*`. Hồ sơ cũ giữ nguyên. [TRACEABILITY.md](TRACEABILITY.md#5-hồ-sơ-kiểm-thử-đã-có) nối chúng với yêu cầu của SRS.
 
@@ -336,7 +335,7 @@ stateDiagram-v2
     [*] --> GhiNhan : Ca không đạt, ghi CSV và REPORT.docx
     GhiNhan --> BaoNgay : Mất an toàn, mất dữ liệu, lộ thông tin, chặn kiểm thử
     BaoNgay --> DoiChieu : Nhóm quyết định dừng hay tiếp tục
-    GhiNhan --> DoiChieu : Chốt sprint tối thứ 6
+    GhiNhan --> DoiChieu : Chốt sprint, gom vào báo cáo tuần, họp tối thứ 6
     DoiChieu --> TaskSua : Đầu sprint kế tiếp, trưởng nhóm tạo task kiem-chung
     DoiChieu --> KhongPhaiLoi : Đúng yêu cầu hoặc trùng, ghi lý do
     TaskSua --> DangSua : Sửa ở repo OOSD, nhánh fix/OOP-xx
@@ -348,7 +347,7 @@ stateDiagram-v2
     Dong --> [*]
 ```
 
-Theo quy tắc hiện hành, sprint phát hiện lỗi **không** tạo Bug trên Jira. "Bug" trong tài liệu này là lỗi ghi ở `REPORT.docx`, sau đó thành task sửa lỗi ở sprint kế tiếp.
+Theo quy tắc hiện hành, sprint phát hiện lỗi **không** tạo Bug trên Jira. "Bug" trong tài liệu này là lỗi ghi ở `REPORT.docx`, được gom vào [báo cáo tuần](weekly/TEMPLATE.md), rồi thành task sửa lỗi ở sprint kế tiếp. Các bước ở [WEEKLY-PLAN](WEEKLY-PLAN.md#lỗi-đi-từ-ca-test-tới-task-sửa).
 
 Mỗi lỗi ghi: mã ca và `Execution_ID`, mức S, commit và môi trường, bước tái hiện, mong đợi, thực tế, bằng chứng, task tính năng liên quan. Không sửa code tính năng trong repo test (`workflow:131`).
 
@@ -411,7 +410,7 @@ Ngày Sprint 4–8 suy ra từ chu kỳ một tuần, chưa có trên Jira. Nộ
 | 7 | 29/01/2027 | Tích hợp, hai ao, bể thật | Đầu-cuối, tắt service, 500 node, bể thật, chạy 72 giờ | MICRO, NFR, FEED bể thật | 80 |
 | 8 | 05/02/2027, đóng sổ sớm 03/02 vì Tết | Phát hành | Hồi quy đủ, diễn tập khôi phục, go/no-go, không thêm tính năng | Toàn bộ P1, P2 | Chạy lại |
 
-`Sprint` trong mỗi ca là sprint dự kiến làm tính năng. Ca được chạy sau khi mã của sprint đó về repo này, sớm nhất là tối thứ 4 cùng sprint. Sprint 2 đã chạy 34/59 ca dưới mã `TC-OOP*`, `TC-DB-*`. Sprint 3 chỉ chạy 14 ca còn thiếu, danh sách ở [TRACEABILITY](TRACEABILITY.md#ca-sprint-2-đã-có-kết-quả).
+`Sprint` trong mỗi ca là sprint dự kiến làm tính năng. Ca được chạy sau khi mã của sprint đó về repo này, sớm nhất là tối thứ 4 cùng sprint. Sprint 2 đã chạy 36/59 ca, 9 ca chạy một phần, dưới mã `TC-OOP*`, `TC-DB-*`. Sprint 3 chỉ chạy 14 ca còn thiếu, danh sách ở [TRACEABILITY](TRACEABILITY.md#ca-sprint-2-đã-có-kết-quả).
 
 Rơ-le (OOP-41) nằm ở Sprint 3 trên Jira, nhưng ca [TC-DEV-01](test-cases/DEV.md#tc-dev-01) xếp Sprint 4, vì cần bộ giả lập nhận lệnh (OOP-36) và bộ này cũng chỉ xong vào cuối Sprint 3. Có sớm thì chạy sớm.
 

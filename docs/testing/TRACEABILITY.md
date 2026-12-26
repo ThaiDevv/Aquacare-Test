@@ -490,11 +490,11 @@ Hồ sơ cũ dùng mã riêng và giữ nguyên. Ca mới không thay hồ sơ c
 | OOP-49 | OOP-30 Web đăng nhập, danh sách ao | `sprint-2`. Test ở commit `8c5668b`, PR #38 đã đổi thêm, phải chạy lại | `TC-OOP30-01` đến `TC-OOP30-10` | FR-AUTH-001, FR-POND-001, UI-001, UI-002 | [AUTH-01.02](test-cases/AUTH.md#tc-auth-0102), [AUTH-01.21](test-cases/AUTH.md#tc-auth-0121), [AUTH-02.12](test-cases/AUTH.md#tc-auth-0212), [POND-01.03](test-cases/POND.md#tc-pond-0103) |
 | OOP-50 | OOP-26 Đăng nhập, JWT | `sprint-2` | `TC-OOP26-01` đến `TC-OOP26-10` | FR-AUTH-001, NFR-SEC-003, NFR-SEC-004 | [AUTH-01](test-cases/AUTH.md#tc-auth-01), [NFR-05.03](test-cases/NFR.md#tc-nfr-0503), [NFR-07.04](test-cases/NFR.md#tc-nfr-0704), [NFR-08](test-cases/NFR.md#tc-nfr-08) |
 
-OOP-61 (kiểm OOP-27) mới tạo, chưa có hồ sơ. Dùng [INFRA-04](test-cases/INFRA.md#tc-infra-04), [NFR-05](test-cases/NFR.md#tc-nfr-05), [AUTH-02](test-cases/AUTH.md#tc-auth-02), [NFR-06](test-cases/NFR.md#tc-nfr-06).
+OOP-61 (kiểm OOP-27) đã có hồ sơ `RUN-20261226-01`. Ca tương ứng: [INFRA-04](test-cases/INFRA.md#tc-infra-04), [NFR-05](test-cases/NFR.md#tc-nfr-05), [AUTH-02](test-cases/AUTH.md#tc-auth-02), [NFR-06](test-cases/NFR.md#tc-nfr-06).
 
 ### Ca Sprint 2 đã có kết quả
 
-Trong 59 ca thiết kế cho Sprint 2, nhóm đã chạy 34 ca dưới mã khác. Không chạy lại các ca này, trừ khi mã thay đổi.
+Trong 59 ca thiết kế cho Sprint 2, nhóm đã chạy 36 ca dưới mã khác, 9 ca nữa chạy một phần. Không chạy lại 36 ca này, trừ khi mã thay đổi.
 
 | Tình trạng | Số ca | Ca |
 |---|---:|---|
@@ -503,8 +503,11 @@ Trong 59 ca thiết kế cho Sprint 2, nhóm đã chạy 34 ca dưới mã khác
 | Đã chạy, hồ sơ `TC-OOP29-*` | 4 | [DEV-04.01](test-cases/DEV.md#tc-dev-0401), [DEV-04.04](test-cases/DEV.md#tc-dev-0404), [MON-01.10](test-cases/MON.md#tc-mon-0110), [POND-01.08](test-cases/POND.md#tc-pond-0108) |
 | Đã chạy, hồ sơ `TC-OOP30-*` | 6 | [AUTH-01.02](test-cases/AUTH.md#tc-auth-0102), [AUTH-01.21](test-cases/AUTH.md#tc-auth-0121), [AUTH-01.22](test-cases/AUTH.md#tc-auth-0122), [AUTH-02.12](test-cases/AUTH.md#tc-auth-0212), [POND-01.03](test-cases/POND.md#tc-pond-0103), [POND-01.09](test-cases/POND.md#tc-pond-0109) |
 | Đã chạy, hồ sơ `TC-OOP7-*`, `TC-DB-*` | 3 | [MON-01.07](test-cases/MON.md#tc-mon-0107), [MON-01.08](test-cases/MON.md#tc-mon-0108), [INFRA-02.02](test-cases/INFRA.md#tc-infra-0202) |
-| Thuộc phạm vi OOP-61, đang làm | 11 | [AUTH-02.01](test-cases/AUTH.md#tc-auth-0201), [AUTH-02.02](test-cases/AUTH.md#tc-auth-0202), [AUTH-02.05](test-cases/AUTH.md#tc-auth-0205), [AUTH-02.10](test-cases/AUTH.md#tc-auth-0210), [AUTH-02.11](test-cases/AUTH.md#tc-auth-0211), [INFRA-04.01](test-cases/INFRA.md#tc-infra-0401), [INFRA-04.02](test-cases/INFRA.md#tc-infra-0402), [INFRA-04.03](test-cases/INFRA.md#tc-infra-0403), [INFRA-04.04](test-cases/INFRA.md#tc-infra-0404), [INFRA-04.05](test-cases/INFRA.md#tc-infra-0405), [MON-01.06](test-cases/MON.md#tc-mon-0106) |
+| Đã chạy, hồ sơ `TC-OOP27-*` | 2 | [AUTH-02.05](test-cases/AUTH.md#tc-auth-0205), [INFRA-04.04](test-cases/INFRA.md#tc-infra-0404) |
+| Chạy một phần, hồ sơ `TC-OOP27-*` | 9 | [AUTH-02.01](test-cases/AUTH.md#tc-auth-0201), [AUTH-02.02](test-cases/AUTH.md#tc-auth-0202), [AUTH-02.10](test-cases/AUTH.md#tc-auth-0210), [AUTH-02.11](test-cases/AUTH.md#tc-auth-0211), [INFRA-04.01](test-cases/INFRA.md#tc-infra-0401), [INFRA-04.02](test-cases/INFRA.md#tc-infra-0402), [INFRA-04.03](test-cases/INFRA.md#tc-infra-0403), [INFRA-04.05](test-cases/INFRA.md#tc-infra-0405), [MON-01.06](test-cases/MON.md#tc-mon-0106) |
 | **Chưa có trong hồ sơ nào** | 14 | [AUTH-01.04](test-cases/AUTH.md#tc-auth-0104), [AUTH-01.08](test-cases/AUTH.md#tc-auth-0108), [AUTH-01.11](test-cases/AUTH.md#tc-auth-0111), [AUTH-01.12](test-cases/AUTH.md#tc-auth-0112), [AUTH-01.14](test-cases/AUTH.md#tc-auth-0114), [AUTH-01.16](test-cases/AUTH.md#tc-auth-0116), [AUTH-01.17](test-cases/AUTH.md#tc-auth-0117), [AUTH-02.09](test-cases/AUTH.md#tc-auth-0209), [DEV-04.03](test-cases/DEV.md#tc-dev-0403), [DEV-04.05](test-cases/DEV.md#tc-dev-0405), [INFRA-02.01](test-cases/INFRA.md#tc-infra-0201), [INFRA-02.03](test-cases/INFRA.md#tc-infra-0203), [POND-01.05](test-cases/POND.md#tc-pond-0105), [POND-01.06](test-cases/POND.md#tc-pond-0106) |
+
+Chín ca chạy một phần đã kiểm đúng hành vi nhưng chưa đủ dữ liệu của ca thiết kế. Ví dụ ma trận vai trò mới thử 12 tổ hợp, ca thiết kế có 54. Cấu hình Kong sai mới thử 1 trên 6 kiểu.
 
 Đối chiếu theo bước và kết quả ghi trong CSV. Bốn ca trong nhóm chưa chạy là P1: [AUTH-01.14](test-cases/AUTH.md#tc-auth-0114), [INFRA-02.01](test-cases/INFRA.md#tc-infra-0201), [INFRA-02.03](test-cases/INFRA.md#tc-infra-0203), [POND-01.06](test-cases/POND.md#tc-pond-0106). [AUTH-01.14](test-cases/AUTH.md#tc-auth-0114) và [AUTH-01.11](test-cases/AUTH.md#tc-auth-0111) đã chạy một phần: còn thiếu token giả, token rỗng và email khác chữ hoa.
 
