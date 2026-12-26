@@ -1,0 +1,66 @@
+{
+  "tc_id": "TC-OOP29-05B",
+  "mac": "11:22:33:44:55:66",
+  "state_before": {
+    "is_online": false,
+    "last_uptime_sec": 300,
+    "last_heartbeat_at": "2026-12-25T08:38:00.320581+00:00"
+  },
+  "state_after_290": {
+    "is_online": false,
+    "last_uptime_sec": 300,
+    "last_heartbeat_at": "2026-12-25T08:38:00.320581+00:00"
+  },
+  "online_frames_after_290": [],
+  "state_after_reboot_2": {
+    "is_online": true,
+    "last_uptime_sec": 2,
+    "current_fw_version": "fw-reboot-1.1",
+    "last_heartbeat_at": "2026-12-25T08:39:43.189381+00:00"
+  },
+  "ws_frames": [
+    {
+      "received_at": "2026-12-25T15:39:39.537+07:00",
+      "frame": {
+        "type": "device_status",
+        "pondId": "55555555-5555-4555-8555-555555555501",
+        "deviceMac": "11:22:33:44:55:66",
+        "status": "OFFLINE",
+        "online": false,
+        "lastHeartbeatAt": "2026-12-25T08:38:00.320581Z",
+        "fwVersion": "fw-stale-1.0",
+        "rssi": -61,
+        "uptimeSec": 300,
+        "statusChangedAt": "2026-12-25T08:39:32.146749Z",
+        "updatedAt": "2026-12-25T08:39:32.146749Z"
+      }
+    },
+    {
+      "received_at": "2026-12-25T15:39:43.197+07:00",
+      "frame": {
+        "type": "device_status",
+        "pondId": "55555555-5555-4555-8555-555555555501",
+        "deviceMac": "11:22:33:44:55:66",
+        "status": "ONLINE",
+        "online": true,
+        "lastHeartbeatAt": "2026-12-25T08:39:43.189381Z",
+        "fwVersion": "fw-reboot-1.1",
+        "rssi": -59,
+        "uptimeSec": 2,
+        "statusChangedAt": "2026-12-25T08:39:43.189381Z",
+        "updatedAt": "2026-12-25T08:39:43.189381Z"
+      }
+    }
+  ],
+  "status": "PASSED",
+  "actual_result": "Khi đang OFFLINE ở last_uptime_sec=300, gói cũ uptimeSec=290 giữ nguyên is_online=false (0 nhấp nháy, 0 frame ONLINE); gói mô phỏng khởi động lại thật uptimeSec=2 chuyển ngay sang is_online=true và đẩy frame WebSocket device_status=ONLINE.",
+  "started_at": "2026-12-25T15:39:39.518+07:00",
+  "finished_at": "2026-12-25T15:39:44.251+07:00",
+  "duration_seconds": 4.733,
+  "notes": "OOP-47 / OOP-29 AC #3 (biến thể 05B — chống nhấp nháy khi OFFLINE và nhận diện reboot).",
+  "service_log_excerpt": [
+    "2026-12-25T15:39:39.533+07:00  INFO 26948 --- [svc-iot-device] [http-nio-8083-exec-8] c.a.common.web.CorrelationIdFilter       : HTTP GET /ws/v1/ponds/55555555-5555-4555-8555-555555555501/live -> 101 (0 ms)",
+    "2026-12-25T15:39:39.639+07:00  WARN 26948 --- [svc-iot-device] [MQTT Call: svc-iot-device] c.a.i.application.DeviceRuntimeService   : Bỏ heartbeat đến trễ/đảo thứ tự cho MAC 11:22:33:44:55:66: incomingUptime=290 lastUptime=300 receivedAt=2026-12-25T08:39:39.637168200Z lastHeartbeatAt=2026-12-25T08:38:00.320581Z",
+    "2026-12-25T15:39:43.192+07:00  INFO 26948 --- [svc-iot-device] [MQTT Call: svc-iot-device] c.a.i.application.DeviceRuntimeService   : Thiết bị 11:22:33:44:55:66 chuyển sang ONLINE (pondId=55555555-5555-4555-8555-555555555501, fwVersion=fw-reboot-1.1)"
+  ]
+}

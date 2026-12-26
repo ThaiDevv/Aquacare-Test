@@ -1,0 +1,8 @@
+[2026-12-25T15:36:29.143+07:00] === START TC-OOP29-06B ===
+[2026-12-25T15:36:29.159+07:00] Published newer MacUnbound(T+5s=2026-12-25T08:36:34.143993Z) for 33:44:55:66:77:88
+[2026-12-25T15:36:29.173+07:00] State after MacUnbound(T+5s): {'device_mac': '334455667788', 'logical_pond_id': None, 'binding_updated_at': datetime.datetime(2026, 12, 25, 8, 36, 34, 143993, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC'))}
+[2026-12-25T15:36:29.190+07:00] Published older MacBound(T=2026-12-25T08:36:29.143993Z) for 33:44:55:66:77:88
+[2026-12-25T15:36:29.213+07:00] Verified older MacBound(T) was ignored; logical_pond_id remained NULL
+[2026-12-25T15:36:29.228+07:00] Published mismatched MacUnbound(wrongPond=66666666-6666-4666-8666-6666666666ff) for 22:33:44:55:66:77
+[2026-12-25T15:36:29.248+07:00] Verified mismatched MacUnbound ignored; MAC 22:33:44:55:66:77 still bound to 66666666-6666-4666-8666-666666666601
+[2026-12-25T15:36:29.248+07:00] === PASSED TC-OOP29-06B: MacUnbound(T+5s) ghi nhận binding_updated_at kèm logical_pond_id=NULL nên MacBound(T) cũ hơn bị bỏ qua (không gắn lại ao cũ); MacUnbound lệch pondId cho MAC 22:33:44:55:66:77 bị bỏ qua và không gỡ liên kết đang khớp. ===

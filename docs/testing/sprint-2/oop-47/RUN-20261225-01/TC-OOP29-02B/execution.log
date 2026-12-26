@@ -1,0 +1,6 @@
+[2026-12-25T15:36:19.875+07:00] === START TC-OOP29-02B ===
+[2026-12-25T15:36:19.930+07:00] Bound MAC C3:D4:E5:F6:01:02 -> pond 22222222-2222-4222-8222-22222222222b
+[2026-12-25T15:36:19.952+07:00] Published MacUnbound matching (22222222-2222-4222-8222-22222222222b, C3:D4:E5:F6:01:02)
+[2026-12-25T15:36:19.964+07:00] Verified DB logical_pond_id=NULL and WS UNBOUND frame: {'type': 'device_status', 'pondId': '22222222-2222-4222-8222-22222222222b', 'deviceMac': None, 'status': 'UNBOUND', 'online': False, 'lastHeartbeatAt': None, 'fwVersion': None, 'rssi': None, 'uptimeSec': None, 'statusChangedAt': None, 'updatedAt': '2026-12-25T08:36:19.944677400Z'}
+[2026-12-25T15:36:23.006+07:00] Verified: after MacUnbound, telemetry_logs=0, TelemetryIngested=0, WS telemetry=0
+[2026-12-25T15:36:23.123+07:00] === PASSED TC-OOP29-02B: Sau MacUnbound khớp (pond, MAC C3:D4:E5:F6:01:02), device_runtime_states.logical_pond_id chuyển NULL, WebSocket nhận frame device_status (status=UNBOUND, online=false, deviceMac=null); telemetry seq=290202 tạo 0 dòng telemetry_logs, 0 sự kiện TelemetryIngested và 0 frame telemetry. ===

@@ -1,0 +1,4 @@
+[2026-12-25T15:36:16.680+07:00] === START TC-OOP29-02A ===
+[2026-12-25T15:36:17.737+07:00] Published valid MqttTelemetry seq=290201 for unbound MAC B2C3D4E5F601
+[2026-12-25T15:36:19.768+07:00] Verified: telemetry_logs delta=0, TelemetryIngested=0, WS telemetry=0
+[2026-12-25T15:36:19.867+07:00] === PASSED TC-OOP29-02A: MAC B2C3D4E5F601 chưa gắn ao gửi telemetry seq=290201: 0 dòng mới trong telemetry_logs, 0 sự kiện TelemetryIngested trên aquacare.events, 0 frame telemetry trên WebSocket. ===

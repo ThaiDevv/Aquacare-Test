@@ -1,0 +1,26 @@
+{
+  "os": "Windows 11 Home 10.0.26200 (x64)",
+  "java": "OpenJDK 21.0.12 LTS (Microsoft-14653896)",
+  "maven": "Apache Maven 3.9.11",
+  "docker": "Docker 29.9.3",
+  "postgresql": "pgvector/pgvector:pg15 (PostgreSQL 15.20)",
+  "flyway": "flyway/flyway:10 (Flyway OSS 10.22.0)",
+  "rabbitmq": "rabbitmq:3.13-management-alpine",
+  "mosquitto": "eclipse-mosquitto:2.0.20",
+  "python": "Python 3.13.0",
+  "svc_iot_device": {
+    "pr": "ngnsusinn/aquacare-oosd#34",
+    "commit": "1bfd06b666340e7dd6439ca9077dc2b2b7e3de09f0d91bc4d949f2706e4b53d8",
+    "port": 8083,
+    "heartbeat_offline_timeout_seconds": 90,
+    "heartbeat_offline_check_interval_ms": 5000,
+    "heartbeat_reboot_tolerance_seconds": 5,
+    "outbox_exchange": "aquacare.events",
+    "outbox_max_retry_delay_seconds": 60
+  },
+  "svc_pond_config": {
+    "pr": "ngnsusinn/aquacare-oosd#33",
+    "commit": "f7d31d7759676228e5d2421f977405badc9128493758b926cc79642cb9c4de9e",
+    "port": 8082
+  }
+}

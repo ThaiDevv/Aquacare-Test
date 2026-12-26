@@ -1,0 +1,8 @@
+[2026-12-25T15:39:44.261+07:00] === START TC-OOP29-05C ===
+[2026-12-25T15:39:45.285+07:00] Published invalid heartbeat (broken_json)
+[2026-12-25T15:39:46.307+07:00] Published invalid heartbeat (negative_uptime)
+[2026-12-25T15:39:47.329+07:00] Published invalid heartbeat (missing_fw_version)
+[2026-12-25T15:39:48.349+07:00] Published invalid heartbeat (fw_version_gt_64)
+[2026-12-25T15:39:50.368+07:00] Verified 0 DB changes and 4 WARN log entries mentioning MAC 112233445566
+[2026-12-25T15:39:51.410+07:00] Verified follow-up valid heartbeat processed cleanly: {'is_online': True, 'last_uptime_sec': 15, 'current_fw_version': 'fw-after-err-1.2', 'last_rssi': -57, 'last_heartbeat_at': datetime.datetime(2026, 12, 25, 8, 39, 50, 397713, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC'))}
+[2026-12-25T15:39:51.410+07:00] === PASSED TC-OOP29-05C: 4 payload lỗi (JSON hỏng, uptimeSec=-5, thiếu fwVersion, fwVersion 66 ký tự > 64) đều bị bỏ qua kèm 4 log WARN chứa MAC 112233445566 và 0 thay đổi CSDL; bản tin hợp lệ kế tiếp (uptimeSec=15, fwVersion=fw-after-err-1.2) vẫn cập nhật bình thường. ===

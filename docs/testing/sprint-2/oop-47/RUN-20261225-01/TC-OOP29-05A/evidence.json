@@ -1,0 +1,87 @@
+{
+  "tc_id": "TC-OOP29-05A",
+  "mac": "11:22:33:44:55:66",
+  "pond_id": "55555555-5555-4555-8555-555555555501",
+  "initial_last_heartbeat_at": "2026-12-25T08:38:00.320581+00:00",
+  "state_after_stale": {
+    "is_online": true,
+    "last_heartbeat_at": "2026-12-25T08:38:00.320581+00:00",
+    "last_uptime_sec": 300,
+    "current_fw_version": "fw-stale-1.0"
+  },
+  "warn_log_count": 2,
+  "offline_state": {
+    "is_online": false,
+    "last_heartbeat_at": "2026-12-25T08:38:00.320581+00:00",
+    "offline_notified_at": "2026-12-25T08:39:32.146749+00:00",
+    "last_uptime_sec": 300
+  },
+  "offline_elapsed_from_valid_sec": 91.826,
+  "ws_frames": [
+    {
+      "received_at": "2026-12-25T15:38:00.320+07:00",
+      "frame": {
+        "type": "device_status",
+        "pondId": "55555555-5555-4555-8555-555555555501",
+        "deviceMac": "11:22:33:44:55:66",
+        "status": "OFFLINE",
+        "online": false,
+        "lastHeartbeatAt": null,
+        "fwVersion": null,
+        "rssi": null,
+        "uptimeSec": null,
+        "statusChangedAt": null,
+        "updatedAt": "2026-12-25T08:38:00.293200Z"
+      }
+    },
+    {
+      "received_at": "2026-12-25T15:38:00.328+07:00",
+      "frame": {
+        "type": "device_status",
+        "pondId": "55555555-5555-4555-8555-555555555501",
+        "deviceMac": "11:22:33:44:55:66",
+        "status": "ONLINE",
+        "online": true,
+        "lastHeartbeatAt": "2026-12-25T08:38:00.320581Z",
+        "fwVersion": "fw-stale-1.0",
+        "rssi": -61,
+        "uptimeSec": 300,
+        "statusChangedAt": "2026-12-25T08:38:00.320581Z",
+        "updatedAt": "2026-12-25T08:38:00.320581Z"
+      }
+    },
+    {
+      "received_at": "2026-12-25T15:39:32.154+07:00",
+      "frame": {
+        "type": "device_status",
+        "pondId": "55555555-5555-4555-8555-555555555501",
+        "deviceMac": "11:22:33:44:55:66",
+        "status": "OFFLINE",
+        "online": false,
+        "lastHeartbeatAt": "2026-12-25T08:38:00.320581Z",
+        "fwVersion": "fw-stale-1.0",
+        "rssi": -61,
+        "uptimeSec": 300,
+        "statusChangedAt": "2026-12-25T08:39:32.146749Z",
+        "updatedAt": "2026-12-25T08:39:32.146749Z"
+      }
+    }
+  ],
+  "status": "PASSED",
+  "actual_result": "Khi đang ONLINE ở uptimeSec=300, gửi lại uptimeSec=300 và uptimeSec=250 tại +20s đều bị bỏ qua kèm 2 log WARN; last_heartbeat_at và last_uptime_sec không bị gia hạn/ghi đè; thiết bị chuyển OFFLINE đúng hạn ở 91.826s tính từ gói hợp lệ ban đầu.",
+  "started_at": "2026-12-25T15:38:00.281+07:00",
+  "finished_at": "2026-12-25T15:39:39.508+07:00",
+  "duration_seconds": 99.227,
+  "notes": "OOP-47 / OOP-29 AC #3 (biến thể 05A — gói trễ/trùng khi đang ONLINE).",
+  "service_log_excerpt": [
+    "2026-12-25T15:38:00.298+07:00  INFO 26948 --- [svc-iot-device] [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-1] c.a.i.application.DeviceRuntimeService   : Đã cập nhật ánh xạ MAC 11:22:33:44:55:66 -> pondId=55555555-5555-4555-8555-555555555501 (eventId=c0382797-09ed-4a5d-8803-101881eb97b0)",
+    "2026-12-25T15:38:00.316+07:00  INFO 26948 --- [svc-iot-device] [http-nio-8083-exec-3] c.a.common.web.CorrelationIdFilter       : HTTP GET /ws/v1/ponds/55555555-5555-4555-8555-555555555501/live -> 101 (1 ms)",
+    "2026-12-25T15:38:00.323+07:00  INFO 26948 --- [svc-iot-device] [MQTT Call: svc-iot-device] c.a.i.application.DeviceRuntimeService   : Thiết bị 11:22:33:44:55:66 chuyển sang ONLINE (pondId=55555555-5555-4555-8555-555555555501, fwVersion=fw-stale-1.0)",
+    "2026-12-25T15:38:11.959+07:00  WARN 26948 --- [svc-iot-device] [scheduling-1] c.a.i.application.DeviceRuntimeService   : Thiết bị F6:01:02:03:04:05 chuyển sang OFFLINE do quá 90 giây không nhận heartbeat (pondId=44444444-4444-4444-8444-444444444401, lastHeartbeatAt=2026-12-25T08:36:38.976975Z)",
+    "2026-12-25T15:38:11.967+07:00  INFO 26948 --- [svc-iot-device] [iot-outbox-relay] c.a.i.i.DeviceOutboxRelayProcessor       : Published outbox event id=d161e660-d521-42c9-8cb6-899de2f0ac5a type=DeviceOffline routingKey=device.offline",
+    "2026-12-25T15:38:21.372+07:00  WARN 26948 --- [svc-iot-device] [MQTT Call: svc-iot-device] c.a.i.application.DeviceRuntimeService   : Bỏ heartbeat đến trễ/đảo thứ tự cho MAC 11:22:33:44:55:66: incomingUptime=300 lastUptime=300 receivedAt=2026-12-25T08:38:21.370339900Z lastHeartbeatAt=2026-12-25T08:38:00.320581Z",
+    "2026-12-25T15:38:23.381+07:00  WARN 26948 --- [svc-iot-device] [MQTT Call: svc-iot-device] c.a.i.application.DeviceRuntimeService   : Bỏ heartbeat đến trễ/đảo thứ tự cho MAC 11:22:33:44:55:66: incomingUptime=250 lastUptime=300 receivedAt=2026-12-25T08:38:23.380271100Z lastHeartbeatAt=2026-12-25T08:38:00.320581Z",
+    "2026-12-25T15:39:32.149+07:00  WARN 26948 --- [svc-iot-device] [scheduling-1] c.a.i.application.DeviceRuntimeService   : Thiết bị 11:22:33:44:55:66 chuyển sang OFFLINE do quá 90 giây không nhận heartbeat (pondId=55555555-5555-4555-8555-555555555501, lastHeartbeatAt=2026-12-25T08:38:00.320581Z)",
+    "2026-12-25T15:39:32.160+07:00  INFO 26948 --- [svc-iot-device] [iot-outbox-relay] c.a.i.i.DeviceOutboxRelayProcessor       : Published outbox event id=da301f5b-65e7-43b8-8d6b-fa5f91a4a7e9 type=DeviceOffline routingKey=device.offline"
+  ]
+}

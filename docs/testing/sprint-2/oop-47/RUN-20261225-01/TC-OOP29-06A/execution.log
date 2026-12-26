@@ -1,0 +1,4 @@
+[2026-12-25T15:36:26.921+07:00] === START TC-OOP29-06A ===
+[2026-12-25T15:36:27.098+07:00] Published identical MacBound eventId=39d8ba2b-639d-4f38-bca4-3b2dd432795a 10 times
+[2026-12-25T15:36:29.134+07:00] Verified processed_events count=1, mapping preserved (66666666-6666-4666-8666-666666666601), DLQ=0
+[2026-12-25T15:36:29.134+07:00] === PASSED TC-OOP29-06A: Phát lại 10 lần cùng sự kiện MacBound (eventId=39d8ba2b-639d-4f38-bca4-3b2dd432795a): bảng processed_events ghi đúng 1 bản ghi, ánh xạ MAC 22:33:44:55:66:77 -> 66666666-6666-4666-8666-666666666601 giữ nguyên, 0 bản tin vào DLQ và không phát sinh lỗi. ===
