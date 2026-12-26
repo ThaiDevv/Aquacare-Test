@@ -411,7 +411,7 @@ Ngày Sprint 4–8 suy ra từ chu kỳ một tuần, chưa có trên Jira. Nộ
 | 7 | 29/01/2027 | Tích hợp, hai ao, bể thật | Đầu-cuối, tắt service, 500 node, bể thật, chạy 72 giờ | MICRO, NFR, FEED bể thật | 80 |
 | 8 | 05/02/2027, đóng sổ sớm 03/02 vì Tết | Phát hành | Hồi quy đủ, diễn tập khôi phục, go/no-go, không thêm tính năng | Toàn bộ P1, P2 | Chạy lại |
 
-`Sprint` trong mỗi ca là sprint dự kiến làm tính năng. Ca được chạy sau khi mã của sprint đó về repo này, sớm nhất là tối thứ 4 cùng sprint. Các ca Sprint 2 đang chờ lần đồng bộ kế tiếp nên chạy bù ở Sprint 3.
+`Sprint` trong mỗi ca là sprint dự kiến làm tính năng. Ca được chạy sau khi mã của sprint đó về repo này, sớm nhất là tối thứ 4 cùng sprint. Sprint 2 đã chạy 34/59 ca dưới mã `TC-OOP*`, `TC-DB-*`. Sprint 3 chỉ chạy 14 ca còn thiếu, danh sách ở [TRACEABILITY](TRACEABILITY.md#ca-sprint-2-đã-có-kết-quả).
 
 Rơ-le (OOP-41) nằm ở Sprint 3 trên Jira, nhưng ca [TC-DEV-01](test-cases/DEV.md#tc-dev-01) xếp Sprint 4, vì cần bộ giả lập nhận lệnh (OOP-36) và bộ này cũng chỉ xong vào cuối Sprint 3. Có sớm thì chạy sớm.
 

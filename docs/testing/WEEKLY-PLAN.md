@@ -240,7 +240,7 @@ Jenkins hỏi GitHub 5 phút một lần, vì máy trong mạng riêng không nh
 | 7 | 23/01 – 29/01 | 80 | 61 | 40 | 19 | 18 | Đầu-cuối, tải, chịu lỗi, bể thật |
 | 8 | 30/01 – 03/02 | – | – | – | – | – | Chạy lại toàn bộ, go/no-go |
 
-Tuần 3 còn chạy bù 59 ca của Sprint 2 (38 ca P1 chạy được), vì mã Sprint 2 chưa về repo này. Tuần 1 nhóm ghi 129 dòng kết quả, tuần 2 ghi 52. Tuần 3 có 95 ca P1 và 50 unit test nên phải tự động hóa ngay từ lúc viết ca.
+Sprint 2 không phải chạy lại từ đầu. Trong 59 ca thiết kế, nhóm đã chạy 34 ca, 11 ca đi cùng OOP-61. Tuần 3 chỉ chạy thêm [14 ca còn thiếu](TRACEABILITY.md#ca-sprint-2-đã-có-kết-quả), trong đó 4 ca P1. Cộng 57 ca P1 mới và 50 unit test, khối lượng vẫn lớn nên phải tự động hóa ngay từ lúc viết ca.
 
 ### Tuần 3 (26/12 – 01/01)
 
@@ -260,8 +260,8 @@ Tuần 3 còn chạy bù 59 ca của Sprint 2 (38 ca P1 chạy được), vì m�
 |---|---|---|---|---|---|
 | CN 27/12 | Dựng Jenkins, SonarQube | Kiểm môi trường | Kiểm môi trường | Kiểm môi trường | Chia ca, xong OOP-61 |
 | T2 28/12 | Bước 1–4 của pipeline, `unit-tests.yml` | [UT-PND](UNIT-TESTS.md#ut-pnd) | [UT-IOT](UNIT-TESTS.md#ut-iot) | [UT-WEB](UNIT-TESTS.md#ut-web), khung `tests/unit/web/` | [UT-IDN](UNIT-TESTS.md#ut-idn) |
-| T3 29/12 | Bước 5, 6, lượt quét đầu | [UT-LIB](UNIT-TESTS.md#ut-lib), ca POND-05 đến 10 | [UT-PY](UNIT-TESTS.md#ut-py), ca MON-02, 03 | Ca POND-03, 04, 05 trên web | Rà ca, chạy bù ca P1 AUTH |
-| T4 30/12 | Bước 7–10. **20:00 chốt code**, deploy lượt đầu | Chạy bù ca P1 POND của Sprint 2 | Chạy bù ca P1 DEV, MON, INFRA của Sprint 2 | Chạy lại hồ sơ OOP-49 trên bản đã merge | Theo dõi giờ chốt |
+| T3 29/12 | Bước 5, 6, lượt quét đầu | [UT-LIB](UNIT-TESTS.md#ut-lib), ca POND-05 đến 10 | [UT-PY](UNIT-TESTS.md#ut-py), ca MON-02, 03 | Ca POND-03, 04, 05 trên web | Rà ca, 8 ca AUTH còn thiếu của Sprint 2 |
+| T4 30/12 | Bước 7–10. **20:00 chốt code**, deploy lượt đầu | 2 ca POND còn thiếu của Sprint 2, chạy lại `TC-OOP28-04A` sau khi PR #38 merge | 4 ca DEV, INFRA còn thiếu của Sprint 2 | Chạy lại hồ sơ OOP-49 trên bản đã merge | Theo dõi giờ chốt |
 | T5 31/12 | Nghiệm thu pipeline, ca INFRA | Mọi ca P1 POND | Mọi ca P1 MON | Mọi ca P1 trên web | 21:00 rà nguy cơ trễ |
 | T6 01/01 | Hồi quy HQ-H | P2, chạy lại | P2, chạy lại | P2, chạy lại | 17:00 đóng sổ, 20:00 họp trực tuyến |
 

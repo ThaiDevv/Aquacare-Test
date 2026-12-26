@@ -25,7 +25,7 @@ Danh mục này gồm 50 mục cho phần mã đã có. Viết ở Sprint 3. Uni
 | Việc | Vì sao | Nơi làm |
 |---|---|---|
 | Thêm `spring-boot-starter-test` (`scope` là `test`) vào `services/pom.xml` | Hiện chưa có. Đã thử: đặt một file test vào `src/test/java` thì build hỏng vì không có JUnit | Repo OOSD, cần PR |
-| Đồng bộ mã Sprint 2 về repo này | `main` của repo này chưa có `svc-common`, đăng nhập, hồ sơ ao, ánh xạ MAC | OOSD merge `sprint-2` vào `main`, rồi chạy tay workflow đồng bộ |
+| Đồng bộ mã Sprint 2 về repo này | `main` của repo này mới có khung service. Chưa có phần JWT trong `svc-common`, đăng nhập, hồ sơ ao, ánh xạ MAC | OOSD merge `sprint-2` vào `main`, rồi chạy tay workflow đồng bộ |
 | Tạo `tests/unit/web/` có `package.json`, Vitest | Unit test web hiện chỉ nằm trong `tests/sprint-2/oop-49/`, gắn với một task | Repo này |
 
 **Lưu ý khi đóng gói image.** `Dockerfile` của các service Java chạy `mvn package`, nên chạy luôn test có trong `src/test`. Một test không đạt sẽ làm hỏng bước đóng gói và chặn cả test tích hợp. Cách xử lý: trước bước đóng gói, Jenkins ghi `-DskipTests` vào `services/.mvn/maven.config` trong thư mục làm việc. Unit test đã chạy ở bước riêng trước đó. Đã thử: có file này thì `mvn package` thành công dù test hỏng.

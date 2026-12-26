@@ -82,7 +82,7 @@ Mỗi người đang tự dựng Docker Compose trên máy mình. Chưa có bả
 
 | Nguyên nhân | Bằng chứng |
 |---|---|
-| Tính năng vào nhánh chung sau hạn | Bốn PR tính năng của OOSD (#33, #34, #35, #39) merge sáng 26/12, từ 09:18 đến 11:05. PR #38 của OOP-30 vẫn mở, đang bị yêu cầu sửa |
+| Tính năng vào nhánh chung sau hạn | Bốn PR tính năng của OOSD (#33, #34, #35, #39) merge sáng 26/12, từ 09:18 đến 11:05. PR #38 của OOP-30 vẫn mở: đã có một lượt duyệt, còn một lượt yêu cầu sửa từ 24/12 của người khác chưa gỡ |
 | Mã Sprint 2 chưa về repo này | Lần đồng bộ 24/12 lấy bản `8b0d01b` ngày 21/12. Người test phải tự lấy mã từ PR |
 | Đồng bộ tự động chạy muộn | Đặt lịch 12:00 thứ 5, thực tế chạy 18:32 ngày 17/12 và 19:16 ngày 24/12 |
 | Task test tạo muộn | OOP-20, OOP-21, OOP-22 và OOP-61 được tạo sau khi hết tuần |
@@ -90,14 +90,14 @@ Mỗi người đang tự dựng Docker Compose trên máy mình. Chưa có bả
 
 Hai việc cần sửa lại cho đúng quy trình:
 
-- OOP-30 và OOP-49 đang là `Done` trên Jira nhưng mã OOP-30 chưa merge. Merge xong phải chạy lại 10 ca của OOP-49.
+- OOP-49 test ở commit `8c5668b` ngày 24/12. Sau đó PR #38 còn sửa `Ponds.tsx`, `session.ts`, `usePondPh.ts` và phần gỡ bo của `svc-pond-config`. Merge xong phải chạy lại 10 ca của OOP-49 và `TC-OOP28-04A`.
 - PR #2, #9, #12, #15 đã merge mà không có lượt duyệt chính thức của người khác.
 
 Cách khắc phục nằm trong [nhịp mỗi tuần](../WEEKLY-PLAN.md#3-nhịp-mỗi-tuần): chốt code 20:00 thứ 4, chạy đồng bộ bằng tay, tạo task test ngay thứ 7, người rà soát xoay vòng.
 
 ## 8. Kế hoạch tuần 3 (26/12 – 01/01)
 
-- Mục tiêu: pipeline Jenkins deploy được một lượt, SonarQube có lượt quét đầu, 50 mục unit test, ca P1 của Sprint 3 và phần nợ của Sprint 2.
+- Mục tiêu: pipeline Jenkins deploy được một lượt, SonarQube có lượt quét đầu, 50 mục unit test, ca P1 của Sprint 3 và 14 ca Sprint 2 còn thiếu ([danh sách](../TRACEABILITY.md#ca-sprint-2-đã-có-kết-quả)).
 - Trần Hồng Sơn chưa có task test nào ở tuần 2. Tuần 3 nhận phần backend.
 - Năm việc chặn phải xong trước 28/12 và lịch từng ngày: [WEEKLY-PLAN mục 6](../WEEKLY-PLAN.md#tuần-3-2612--0101).
 
