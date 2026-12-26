@@ -80,6 +80,23 @@ Trước bàn giao, mở hoặc xuất bản DOCX để kiểm tra tất cả c�
 
 Mỗi PR task cần được một thành viên khác rà soát trước khi merge vào nhánh sprint. Một kết quả `FAILED` vẫn có thể được `APPROVED` nếu bản ghi đầy đủ, chính xác. Xem [quy trình chốt sprint](../../README-TEST.md#review-và-merge-theo-sprint).
 
+## Ghi nhận và bàn giao lỗi
+
+### Trong sprint phát hiện lỗi
+
+1. Người kiểm thử giữ `Status=FAILED` cho ca không đạt. Ghi kết quả thực tế vào `Actual_Result`, dẫn bằng chứng ở `Evidence_URLs` và ghi sprint dự kiến xử lý vào `Notes`.
+2. Trong mục lỗi còn mở của `REPORT.docx`, ghi mã task tính năng, mã ca và `Execution_ID`, ảnh hưởng, người theo dõi và sprint xử lý. Dẫn đến dòng CSV tương ứng để tra build, môi trường, bước tái hiện, kết quả mong đợi, kết quả thực tế và bằng chứng.
+3. Nếu lỗi chặn kiểm thử hoặc có nguy cơ gây mất dữ liệu, mất an toàn hay lộ thông tin, báo ngay cho nhóm để quyết định có dừng phần việc bị ảnh hưởng hay không.
+4. Khi chốt sprint, nhóm đối chiếu các dòng `FAILED` với danh sách lỗi trong báo cáo và bàn giao từng lỗi cho sprint kế tiếp. Có thể gộp nhiều ca cùng một lỗi nếu liệt kê đủ mã ca.
+
+Trong sprint phát hiện lỗi, **không tạo Bug Jira và không yêu cầu mã Bug để merge PR kiểm thử**. Người rà soát kiểm tra hồ sơ, bằng chứng, CI và các điều kiện duyệt PR như thường lệ. Ca kiểm thử vẫn giữ kết quả `FAILED` khi hồ sơ được duyệt.
+
+### Trong sprint kế tiếp
+
+1. Khi lập kế hoạch, Trần Văn Thái (`ThaiDevv`) tổng hợp lỗi từ `REPORT.docx` của từng task và kiểm tra các task Jira hiện có để tránh trùng. Với mỗi lỗi mới, Thái tạo task sửa lỗi trên Jira, gắn nhãn `kiem-chung`, liên kết với task tính năng, dẫn tới báo cáo và bằng chứng, rồi giao người triển khai sửa trong sprint này.
+2. Người kiểm thử giữ nguyên hồ sơ của lượt chạy ban đầu. Người triển khai sửa lỗi trong repo OOSD.
+3. Sau khi đồng bộ bản sửa, người kiểm thử chạy lại và ghi dòng mới với `Execution_ID` mới. Trong `Notes` của dòng mới, ghi mã task sửa lỗi cùng `Execution_ID` cũ. Chỉ đóng task sửa lỗi khi các ca liên quan đã đạt.
+
 ## Quy tắc CSV và báo cáo
 
 - File dùng dấu phẩy, UTF-8 BOM và xuống dòng CRLF. Ô có dấu phẩy, dấu ngoặc kép hoặc xuống dòng phải được bao bởi `"`; dấu `"` bên trong ô được ghi thành `""`. Khi dùng phần mềm bảng tính, để ứng dụng tự xử lý escaping khi lưu CSV.
