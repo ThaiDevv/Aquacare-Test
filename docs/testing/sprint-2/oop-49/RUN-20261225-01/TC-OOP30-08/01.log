@@ -1,0 +1,28 @@
+[2026-12-25T23:26:06.717+07:00] [console.debug] [vite] connecting...
+[2026-12-25T23:26:06.719+07:00] [ws.open] ws://127.0.0.1:5173/?token=bmndXIc_hUsH
+[2026-12-25T23:26:06.724+07:00] [ws.recv] {"type":"connected"}
+[2026-12-25T23:26:06.725+07:00] [console.debug] [vite] connected.
+[2026-12-25T23:26:06.750+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-25T23:26:07.177+07:00] [http] POST http://localhost:8000/api/v1/auth/login -> 200
+[2026-12-25T23:26:07.214+07:00] [http] GET http://localhost:8000/api/v1/ponds -> 200
+[2026-12-25T23:26:07.229+07:00] [http] GET http://localhost:8000/api/v1/ponds -> 200
+[2026-12-25T23:26:07.291+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/d9d3a7b4-c6de-49c4-beb3-b9e06da34775/live
+[2026-12-25T23:26:07.304+07:00] [ws.sent] {"type":"auth","token":"<REDACTED>"}
+[2026-12-25T23:26:07.317+07:00] [ws.recv] {"type":"device_status","pondId":"d9d3a7b4-c6de-49c4-beb3-b9e06da34775","deviceMac":"A1:B2:C3:D4:E5:F6","status":"OFFLINE","online":false,"lastHeartbeatAt":null,"fwVersion":null,"rssi":null,"uptimeSec":null,"statusChangedAt":null,"updatedAt":"2026-12-25T16:26:04.913250Z"}
+[2026-12-25T23:26:07.325+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/d88845ac-68ca-4323-bfed-610426ef48ef/live
+[2026-12-25T23:26:07.328+07:00] [ws.sent] {"type":"auth","token":"<REDACTED>"}
+[2026-12-25T23:26:07.353+07:00] [ws.recv] {"type":"device_status","pondId":"d88845ac-68ca-4323-bfed-610426ef48ef","deviceMac":"B1:B2:C3:D4:E5:F6","status":"OFFLINE","online":false,"lastHeartbeatAt":null,"fwVersion":null,"rssi":null,"uptimeSec":null,"statusChangedAt":null,"updatedAt":"2026-12-25T16:26:02.989119Z"}
+[2026-12-25T23:26:07.590+07:00] [console.error] Failed to load resource: net::ERR_INTERNET_DISCONNECTED
+[2026-12-25T23:26:07.740+07:00] [http] GET http://localhost:8000/api/v1/ponds -> 200
+[2026-12-25T23:26:07.761+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/d9d3a7b4-c6de-49c4-beb3-b9e06da34775/live
+[2026-12-25T23:26:07.771+07:00] [ws.sent] {"type":"auth","token":"<REDACTED>"}
+[2026-12-25T23:26:07.781+07:00] [ws.recv] {"type":"device_status","pondId":"d9d3a7b4-c6de-49c4-beb3-b9e06da34775","deviceMac":"A1:B2:C3:D4:E5:F6","status":"OFFLINE","online":false,"lastHeartbeatAt":null,"fwVersion":null,"rssi":null,"uptimeSec":null,"statusChangedAt":null,"updatedAt":"2026-12-25T16:26:04.913250Z"}
+[2026-12-25T23:26:07.782+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/d88845ac-68ca-4323-bfed-610426ef48ef/live
+[2026-12-25T23:26:07.792+07:00] [ws.sent] {"type":"auth","token":"<REDACTED>"}
+[2026-12-25T23:26:07.800+07:00] [ws.recv] {"type":"device_status","pondId":"d88845ac-68ca-4323-bfed-610426ef48ef","deviceMac":"B1:B2:C3:D4:E5:F6","status":"OFFLINE","online":false,"lastHeartbeatAt":null,"fwVersion":null,"rssi":null,"uptimeSec":null,"statusChangedAt":null,"updatedAt":"2026-12-25T16:26:02.989119Z"}
+[2026-12-25T23:26:07.981+07:00] [http] POST http://localhost:8000/api/v1/ponds -> 201
+[2026-12-25T23:26:07.997+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/9a6397ad-7b1d-43af-bdad-f87bbd44649a/live
+[2026-12-25T23:26:08.009+07:00] [ws.sent] {"type":"auth","token":"<REDACTED>"}
+[2026-12-25T23:26:08.019+07:00] [ws.recv] {"type":"device_status","pondId":"9a6397ad-7b1d-43af-bdad-f87bbd44649a","deviceMac":"C1:B2:C3:D4:E5:F6","status":"OFFLINE","online":false,"lastHeartbeatAt":null,"fwVersion":null,"rssi":null,"uptimeSec":null,"statusChangedAt":null,"updatedAt":"2026-12-25T16:26:07.983212Z"}
+[2026-12-25T23:26:08.144+07:00] [http] DELETE http://localhost:8000/api/v1/ponds/9a6397ad-7b1d-43af-bdad-f87bbd44649a/mac -> 204
+[2026-12-25T23:26:08.211+07:00] Verified offline + in-flight abort + Tải lại reconciliation; created pond3=9a6397ad-7b1d-43af-bdad-f87bbd44649a and unbound for TC-09.

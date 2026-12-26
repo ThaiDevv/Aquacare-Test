@@ -1,0 +1,32 @@
+[2026-12-25T23:27:07.850+07:00] [console.debug] [vite] connecting...
+[2026-12-25T23:27:07.852+07:00] [ws.open] ws://127.0.0.1:5173/?token=bmndXIc_hUsH
+[2026-12-25T23:27:07.858+07:00] [ws.recv] {"type":"connected"}
+[2026-12-25T23:27:07.859+07:00] [console.debug] [vite] connected.
+[2026-12-25T23:27:07.885+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-25T23:27:08.297+07:00] [http] POST http://localhost:8000/api/v1/auth/login -> 200
+[2026-12-25T23:27:08.334+07:00] [http] GET http://localhost:8000/api/v1/ponds -> 200
+[2026-12-25T23:27:08.351+07:00] [http] GET http://localhost:8000/api/v1/ponds -> 200
+[2026-12-25T23:27:08.412+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/d9d3a7b4-c6de-49c4-beb3-b9e06da34775/live
+[2026-12-25T23:27:08.429+07:00] [ws.sent] {"type":"auth","token":"<REDACTED>"}
+[2026-12-25T23:27:08.453+07:00] [ws.recv] {"type":"device_status","pondId":"d9d3a7b4-c6de-49c4-beb3-b9e06da34775","deviceMac":"A1:B2:C3:D4:E5:F6","status":"ONLINE","online":true,"lastHeartbeatAt":"2026-12-25T16:26:45.664971Z","fwVersion":"sim-0.1.0","rssi":-45,"uptimeSec":0,"statusChangedAt":"2026-12-25T16:26:45.664971Z","updatedAt":"2026-12-25T16:26:45.664971Z"}
+[2026-12-25T23:27:08.454+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/d88845ac-68ca-4323-bfed-610426ef48ef/live
+[2026-12-25T23:27:08.458+07:00] [ws.sent] {"type":"auth","token":"<REDACTED>"}
+[2026-12-25T23:27:08.468+07:00] [ws.recv] {"type":"device_status","pondId":"d88845ac-68ca-4323-bfed-610426ef48ef","deviceMac":"B1:B2:C3:D4:E5:F6","status":"ONLINE","online":true,"lastHeartbeatAt":"2026-12-25T16:26:40.478787Z","fwVersion":"sim-0.1.0","rssi":-51,"uptimeSec":30,"statusChangedAt":"2026-12-25T16:26:10.486063Z","updatedAt":"2026-12-25T16:26:40.478787Z"}
+[2026-12-25T23:27:08.752+07:00] [http] PATCH http://localhost:8000/api/v1/ponds/d88845ac-68ca-4323-bfed-610426ef48ef -> 200
+[2026-12-25T23:27:08.970+07:00] Verified desktop (1280x800): desktop(1280x800): scrollWidth=1280/1280<=1280
+[2026-12-25T23:27:09.197+07:00] [console.debug] [vite] connecting...
+[2026-12-25T23:27:09.200+07:00] [ws.open] ws://127.0.0.1:5173/?token=bmndXIc_hUsH
+[2026-12-25T23:27:09.202+07:00] [ws.recv] {"type":"connected"}
+[2026-12-25T23:27:09.203+07:00] [console.debug] [vite] connected.
+[2026-12-25T23:27:09.237+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-25T23:27:09.635+07:00] [http] POST http://localhost:8000/api/v1/auth/login -> 200
+[2026-12-25T23:27:09.664+07:00] [http] GET http://localhost:8000/api/v1/ponds -> 200
+[2026-12-25T23:27:09.677+07:00] [http] GET http://localhost:8000/api/v1/ponds -> 200
+[2026-12-25T23:27:09.724+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/d9d3a7b4-c6de-49c4-beb3-b9e06da34775/live
+[2026-12-25T23:27:09.735+07:00] [ws.sent] {"type":"auth","token":"<REDACTED>"}
+[2026-12-25T23:27:09.742+07:00] [ws.recv] {"type":"device_status","pondId":"d9d3a7b4-c6de-49c4-beb3-b9e06da34775","deviceMac":"A1:B2:C3:D4:E5:F6","status":"ONLINE","online":true,"lastHeartbeatAt":"2026-12-25T16:26:45.664971Z","fwVersion":"sim-0.1.0","rssi":-45,"uptimeSec":0,"statusChangedAt":"2026-12-25T16:26:45.664971Z","updatedAt":"2026-12-25T16:26:45.664971Z"}
+[2026-12-25T23:27:09.755+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/d88845ac-68ca-4323-bfed-610426ef48ef/live
+[2026-12-25T23:27:09.765+07:00] [ws.sent] {"type":"auth","token":"<REDACTED>"}
+[2026-12-25T23:27:09.773+07:00] [ws.recv] {"type":"device_status","pondId":"d88845ac-68ca-4323-bfed-610426ef48ef","deviceMac":"B1:B2:C3:D4:E5:F6","status":"ONLINE","online":true,"lastHeartbeatAt":"2026-12-25T16:26:40.478787Z","fwVersion":"sim-0.1.0","rssi":-51,"uptimeSec":30,"statusChangedAt":"2026-12-25T16:26:10.486063Z","updatedAt":"2026-12-25T16:26:40.478787Z"}
+[2026-12-25T23:27:09.987+07:00] [http] PATCH http://localhost:8000/api/v1/ponds/d88845ac-68ca-4323-bfed-610426ef48ef -> 200
+[2026-12-25T23:27:10.187+07:00] Verified mobile (390x844): mobile(390x844): scrollWidth=390/390<=390

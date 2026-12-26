@@ -1,0 +1,34 @@
+[2026-12-25T23:26:03.963+07:00] [console.debug] [vite] connecting...
+[2026-12-25T23:26:03.966+07:00] [ws.open] ws://127.0.0.1:5173/?token=bmndXIc_hUsH
+[2026-12-25T23:26:03.972+07:00] [ws.recv] {"type":"connected"}
+[2026-12-25T23:26:03.973+07:00] [console.debug] [vite] connected.
+[2026-12-25T23:26:04.004+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-25T23:26:04.433+07:00] [http] POST http://localhost:8000/api/v1/auth/login -> 200
+[2026-12-25T23:26:04.468+07:00] [http] GET http://localhost:8000/api/v1/ponds -> 200
+[2026-12-25T23:26:04.484+07:00] [http] GET http://localhost:8000/api/v1/ponds -> 200
+[2026-12-25T23:26:04.540+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/d9d3a7b4-c6de-49c4-beb3-b9e06da34775/live
+[2026-12-25T23:26:04.551+07:00] [ws.sent] {"type":"auth","token":"<REDACTED>"}
+[2026-12-25T23:26:04.559+07:00] [ws.recv] {"type":"device_status","pondId":"d9d3a7b4-c6de-49c4-beb3-b9e06da34775","deviceMac":"A1:B2:C3:D4:E5:F6","status":"OFFLINE","online":false,"lastHeartbeatAt":null,"fwVersion":null,"rssi":null,"uptimeSec":null,"statusChangedAt":null,"updatedAt":"2026-12-25T16:26:02.743974Z"}
+[2026-12-25T23:26:04.568+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/d88845ac-68ca-4323-bfed-610426ef48ef/live
+[2026-12-25T23:26:04.576+07:00] [ws.sent] {"type":"auth","token":"<REDACTED>"}
+[2026-12-25T23:26:04.583+07:00] [ws.recv] {"type":"device_status","pondId":"d88845ac-68ca-4323-bfed-610426ef48ef","deviceMac":"B1:B2:C3:D4:E5:F6","status":"OFFLINE","online":false,"lastHeartbeatAt":null,"fwVersion":null,"rssi":null,"uptimeSec":null,"statusChangedAt":null,"updatedAt":"2026-12-25T16:26:02.989119Z"}
+[2026-12-25T23:26:04.724+07:00] [http] DELETE http://localhost:8000/api/v1/ponds/d9d3a7b4-c6de-49c4-beb3-b9e06da34775/mac -> 204
+[2026-12-25T23:26:04.912+07:00] [http] PUT http://localhost:8000/api/v1/ponds/d9d3a7b4-c6de-49c4-beb3-b9e06da34775/mac -> 204
+[2026-12-25T23:26:04.926+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/d9d3a7b4-c6de-49c4-beb3-b9e06da34775/live
+[2026-12-25T23:26:04.934+07:00] [ws.sent] {"type":"auth","token":"<REDACTED>"}
+[2026-12-25T23:26:04.942+07:00] [ws.recv] {"type":"device_status","pondId":"d9d3a7b4-c6de-49c4-beb3-b9e06da34775","deviceMac":"A1:B2:C3:D4:E5:F6","status":"OFFLINE","online":false,"lastHeartbeatAt":null,"fwVersion":null,"rssi":null,"uptimeSec":null,"statusChangedAt":null,"updatedAt":"2026-12-25T16:26:04.913250Z"}
+[2026-12-25T23:26:04.973+07:00] [console.debug] [vite] connecting...
+[2026-12-25T23:26:04.974+07:00] [ws.open] ws://127.0.0.1:5173/?token=bmndXIc_hUsH
+[2026-12-25T23:26:04.976+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-25T23:26:04.986+07:00] [ws.recv] {"type":"connected"}
+[2026-12-25T23:26:04.987+07:00] [console.debug] [vite] connected.
+[2026-12-25T23:26:05.140+07:00] [http] POST http://localhost:8000/api/v1/auth/refresh -> 200
+[2026-12-25T23:26:05.164+07:00] [http] GET http://localhost:8000/api/v1/ponds -> 200
+[2026-12-25T23:26:05.179+07:00] [http] GET http://localhost:8000/api/v1/ponds -> 200
+[2026-12-25T23:26:05.190+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/d9d3a7b4-c6de-49c4-beb3-b9e06da34775/live
+[2026-12-25T23:26:05.199+07:00] [ws.sent] {"type":"auth","token":"<REDACTED>"}
+[2026-12-25T23:26:05.206+07:00] [ws.recv] {"type":"device_status","pondId":"d9d3a7b4-c6de-49c4-beb3-b9e06da34775","deviceMac":"A1:B2:C3:D4:E5:F6","status":"OFFLINE","online":false,"lastHeartbeatAt":null,"fwVersion":null,"rssi":null,"uptimeSec":null,"statusChangedAt":null,"updatedAt":"2026-12-25T16:26:04.913250Z"}
+[2026-12-25T23:26:05.220+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/d88845ac-68ca-4323-bfed-610426ef48ef/live
+[2026-12-25T23:26:05.228+07:00] [ws.sent] {"type":"auth","token":"<REDACTED>"}
+[2026-12-25T23:26:05.232+07:00] [ws.recv] {"type":"device_status","pondId":"d88845ac-68ca-4323-bfed-610426ef48ef","deviceMac":"B1:B2:C3:D4:E5:F6","status":"OFFLINE","online":false,"lastHeartbeatAt":null,"fwVersion":null,"rssi":null,"uptimeSec":null,"statusChangedAt":null,"updatedAt":"2026-12-25T16:26:02.989119Z"}
+[2026-12-25T23:26:05.316+07:00] Verified DELETE /mac 204 and PUT /mac payload={"deviceMac":"A1:B2:C3:D4:E5:F6"}

@@ -1,0 +1,26 @@
+{
+  "name": "oop49-verification",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "OOP-49 automated verification harness for web auth, role routing, and pond list (OOP-30)",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test:unit": "vitest run",
+    "test:mock": "playwright test tests/e2e/mock-and-ui.spec.ts",
+    "test:ci": "npm run typecheck && npm run test:unit && npm run test:mock",
+    "test:live": "playwright test tests/e2e/kong-integration.spec.ts",
+    "build-checks": "node scripts/run-build-checks.mjs",
+    "csv:generate": "node scripts/generate-csv.mjs",
+    "report:build": "python scripts/build_report.py"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^22.15.0",
+    "@types/ws": "^8.18.1",
+    "jsdom": "^26.1.0",
+    "typescript": "^5.7.3",
+    "vitest": "^3.1.3",
+    "ws": "^8.18.1"
+  }
+}

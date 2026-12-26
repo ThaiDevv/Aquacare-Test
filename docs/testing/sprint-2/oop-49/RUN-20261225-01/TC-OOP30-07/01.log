@@ -1,0 +1,19 @@
+[2026-12-25T23:26:05.473+07:00] [console.debug] [vite] connecting...
+[2026-12-25T23:26:05.475+07:00] [ws.open] ws://127.0.0.1:5173/?token=bmndXIc_hUsH
+[2026-12-25T23:26:05.482+07:00] [ws.recv] {"type":"connected"}
+[2026-12-25T23:26:05.483+07:00] [console.debug] [vite] connected.
+[2026-12-25T23:26:05.509+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-25T23:26:05.909+07:00] [http] POST http://localhost:8000/api/v1/auth/login -> 200
+[2026-12-25T23:26:05.940+07:00] [http] GET http://localhost:8000/api/v1/ponds -> 200
+[2026-12-25T23:26:05.957+07:00] [http] GET http://localhost:8000/api/v1/ponds -> 200
+[2026-12-25T23:26:05.969+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/d9d3a7b4-c6de-49c4-beb3-b9e06da34775/live
+[2026-12-25T23:26:06.017+07:00] [ws.sent] {"type":"auth","token":"<REDACTED>"}
+[2026-12-25T23:26:06.018+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/d88845ac-68ca-4323-bfed-610426ef48ef/live
+[2026-12-25T23:26:06.025+07:00] [ws.sent] {"type":"auth","token":"<REDACTED>"}
+[2026-12-25T23:26:06.027+07:00] [ws.recv] {"type":"device_status","pondId":"d9d3a7b4-c6de-49c4-beb3-b9e06da34775","deviceMac":"A1:B2:C3:D4:E5:F6","status":"OFFLINE","online":false,"lastHeartbeatAt":null,"fwVersion":null,"rssi":null,"uptimeSec":null,"statusChangedAt":null,"updatedAt":"2026-12-25T16:26:04.913250Z"}
+[2026-12-25T23:26:06.034+07:00] [ws.recv] {"type":"device_status","pondId":"d88845ac-68ca-4323-bfed-610426ef48ef","deviceMac":"B1:B2:C3:D4:E5:F6","status":"OFFLINE","online":false,"lastHeartbeatAt":null,"fwVersion":null,"rssi":null,"uptimeSec":null,"statusChangedAt":null,"updatedAt":"2026-12-25T16:26:02.989119Z"}
+[2026-12-25T23:26:06.311+07:00] [http] POST http://localhost:8000/api/v1/ponds -> 409
+[2026-12-25T23:26:06.315+07:00] [console.error] Failed to load resource: the server responded with a status of 409 ()
+[2026-12-25T23:26:06.442+07:00] [http] POST http://localhost:8000/api/v1/ponds -> 422
+[2026-12-25T23:26:06.445+07:00] [console.error] Failed to load resource: the server responded with a status of 422 ()
+[2026-12-25T23:26:06.557+07:00] Verified malformed client check, 409 duplicate MAC, 422 unprovisioned MAC, and 0 new ponds.

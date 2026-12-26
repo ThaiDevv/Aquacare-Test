@@ -1,0 +1,32 @@
+[2026-12-26T09:47:26.708+07:00] [console.debug] [vite] connecting...
+[2026-12-26T09:47:26.711+07:00] [ws.open] ws://127.0.0.1:5173/?token=8FKyqaEqNVY5
+[2026-12-26T09:47:26.729+07:00] [ws.recv] {"type":"connected"}
+[2026-12-26T09:47:26.730+07:00] [console.debug] [vite] connected.
+[2026-12-26T09:47:26.789+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-26T09:47:27.708+07:00] [http] POST http://localhost:8000/api/v1/auth/login -> 200
+[2026-12-26T09:47:27.767+07:00] [http] GET http://localhost:8000/api/v1/ponds -> 200
+[2026-12-26T09:47:27.786+07:00] [http] GET http://localhost:8000/api/v1/ponds -> 200
+[2026-12-26T09:47:28.613+07:00] [http] POST http://localhost:8000/api/v1/ponds -> 201
+[2026-12-26T09:47:28.691+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/743065ee-7e7d-4da2-bd9a-8e25f123f1f8/live
+[2026-12-26T09:47:28.835+07:00] [ws.sent] {"type":"auth","token":"<REDACTED>"}
+[2026-12-26T09:47:28.940+07:00] [ws.recv] {"type":"device_status","pondId":"743065ee-7e7d-4da2-bd9a-8e25f123f1f8","deviceMac":"A1:B2:C3:D4:E5:F6","status":"OFFLINE","online":false,"lastHeartbeatAt":null,"fwVersion":null,"rssi":null,"uptimeSec":null,"statusChangedAt":null,"updatedAt":"2026-12-26T02:47:28.617454Z"}
+[2026-12-26T09:47:28.973+07:00] [http] POST http://localhost:8000/api/v1/ponds -> 201
+[2026-12-26T09:47:29.006+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/e7baaefa-5733-43ec-98e7-685e40506ada/live
+[2026-12-26T09:47:29.045+07:00] [ws.sent] {"type":"auth","token":"<REDACTED>"}
+[2026-12-26T09:47:29.057+07:00] [ws.recv] {"type":"device_status","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1:B2:C3:D4:E5:F6","status":"OFFLINE","online":false,"lastHeartbeatAt":null,"fwVersion":null,"rssi":null,"uptimeSec":null,"statusChangedAt":null,"updatedAt":"2026-12-26T02:47:28.982065Z"}
+[2026-12-26T09:47:29.511+07:00] [http] PATCH http://localhost:8000/api/v1/ponds/743065ee-7e7d-4da2-bd9a-8e25f123f1f8 -> 200
+[2026-12-26T09:47:29.599+07:00] [console.debug] [vite] connecting...
+[2026-12-26T09:47:29.600+07:00] [ws.open] ws://127.0.0.1:5173/?token=8FKyqaEqNVY5
+[2026-12-26T09:47:29.603+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-26T09:47:29.620+07:00] [ws.recv] {"type":"connected"}
+[2026-12-26T09:47:29.621+07:00] [console.debug] [vite] connected.
+[2026-12-26T09:47:29.971+07:00] [http] POST http://localhost:8000/api/v1/auth/refresh -> 200
+[2026-12-26T09:47:30.026+07:00] [http] GET http://localhost:8000/api/v1/ponds -> 200
+[2026-12-26T09:47:30.056+07:00] [http] GET http://localhost:8000/api/v1/ponds -> 200
+[2026-12-26T09:47:30.077+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/743065ee-7e7d-4da2-bd9a-8e25f123f1f8/live
+[2026-12-26T09:47:30.096+07:00] [ws.sent] {"type":"auth","token":"<REDACTED>"}
+[2026-12-26T09:47:30.110+07:00] [ws.recv] {"type":"device_status","pondId":"743065ee-7e7d-4da2-bd9a-8e25f123f1f8","deviceMac":"A1:B2:C3:D4:E5:F6","status":"OFFLINE","online":false,"lastHeartbeatAt":null,"fwVersion":null,"rssi":null,"uptimeSec":null,"statusChangedAt":null,"updatedAt":"2026-12-26T02:47:28.617454Z"}
+[2026-12-26T09:47:30.112+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/e7baaefa-5733-43ec-98e7-685e40506ada/live
+[2026-12-26T09:47:30.126+07:00] [ws.sent] {"type":"auth","token":"<REDACTED>"}
+[2026-12-26T09:47:30.135+07:00] [ws.recv] {"type":"device_status","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1:B2:C3:D4:E5:F6","status":"OFFLINE","online":false,"lastHeartbeatAt":null,"fwVersion":null,"rssi":null,"uptimeSec":null,"statusChangedAt":null,"updatedAt":"2026-12-26T02:47:28.982065Z"}
+[2026-12-26T09:47:30.873+07:00] Created pond1=743065ee-7e7d-4da2-bd9a-8e25f123f1f8, pond2=e7baaefa-5733-43ec-98e7-685e40506ada, edited pond1 and verified reload switch.
