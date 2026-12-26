@@ -70,15 +70,15 @@ Vấn đề SonarQube tìm ra thì người test ghi vào báo cáo tuần. Ngư
 
 ## 2. Vai trò
 
-Cột người là **đề xuất**, dựa trên task mỗi người đã test ở Sprint 1 và 2. Trưởng nhóm chốt ở cuộc họp đầu.
+Phân vai do Test Lead đề xuất, cập nhật ngày 27/12/2026. Trưởng nhóm chốt ở cuộc họp đầu.
 
 | Vai trò | Trách nhiệm | Người chính | Dự phòng |
 |---|---|---|---|
 | **Test Lead** | Chia ca, giữ lịch, đóng sổ, viết báo cáo tuần, chủ trì họp, đề nghị go/no-go | Trần Văn Thái | Trần Duy Tân |
-| **CI/CD và môi trường** | Jenkins, SonarQube, GitHub Actions, môi trường chung, deploy, quay lui | Trần Duy Tân | Trần Văn Thái |
+| **CI/CD và môi trường** | Jenkins, SonarQube, GitHub Actions, môi trường chung, deploy, quay lui | Nguyễn Sun Sin | Trần Văn Thái |
 | **Tester backend** | Unit test Java, ca API, phân quyền, đơn hàng | Trần Hồng Sơn | Trần Văn Ngọc Thắng |
 | **Tester dữ liệu và IoT** | CSDL, RabbitMQ, MQTT, thiết bị, service Python | Trần Văn Ngọc Thắng | Trần Hồng Sơn |
-| **Tester web** | Vitest, Playwright, trình duyệt, khả dụng | Nguyễn Sun Sin | Trần Văn Thái |
+| **Tester web** | Vitest, Playwright, trình duyệt, khả dụng | Trần Duy Tân | Trần Văn Thái |
 | **Người rà soát** | Đọc ca trước khi chạy, xem bằng chứng, duyệt PR | Xoay vòng mỗi tuần | – |
 
 Quy tắc:
@@ -263,10 +263,14 @@ Sprint 2 không phải chạy lại từ đầu. Trong 59 ca thiết kế, nhóm
 | T2 28/12 | Bước 1–4 của pipeline, `unit-tests.yml` | [UT-PND](UNIT-TESTS.md#ut-pnd) | [UT-IOT](UNIT-TESTS.md#ut-iot) | [UT-WEB](UNIT-TESTS.md#ut-web), khung `tests/unit/web/` | [UT-IDN](UNIT-TESTS.md#ut-idn) |
 | T3 29/12 | Bước 5, 6, lượt quét đầu | [UT-LIB](UNIT-TESTS.md#ut-lib), ca POND-05 đến 10 | [UT-PY](UNIT-TESTS.md#ut-py), ca MON-02, 03 | Ca POND-03, 04, 05 trên web | Rà ca, 8 ca AUTH còn thiếu của Sprint 2 |
 | T4 30/12 | Bước 7–10. **20:00 chốt code**, deploy lượt đầu | 2 ca POND còn thiếu của Sprint 2, chạy lại `TC-OOP28-04A` sau khi PR #38 merge | 4 ca DEV, INFRA còn thiếu của Sprint 2 | Chạy lại hồ sơ OOP-49 trên bản đã merge | Theo dõi giờ chốt |
-| T5 31/12 | Nghiệm thu pipeline, ca INFRA | Mọi ca P1 POND | Mọi ca P1 MON | Mọi ca P1 trên web | 21:00 rà nguy cơ trễ |
+| T5 31/12 | Nghiệm thu pipeline, ca INFRA-01, 04 | Mọi ca P1 POND | Mọi ca P1 MON | Mọi ca P1 trên web, ca INFRA-03, 05, 09.01 | 21:00 rà nguy cơ trễ |
 | T6 01/01 | Hồi quy HQ-H | P2, chạy lại | P2, chạy lại | P2, chạy lại | 17:00 đóng sổ, 20:00 họp trực tuyến |
 
-- Tester backend không nhận [UT-IDN](UNIT-TESTS.md#ut-idn), tester web không nhận [UT-PND](UNIT-TESTS.md#ut-pnd) và [UT-IOT](UNIT-TESTS.md#ut-iot), theo quy tắc người viết không tự test. Đổi người thì kiểm lại quy tắc này.
+- Theo quy tắc người viết không tự test:
+  - Tester backend không nhận [UT-IDN](UNIT-TESTS.md#ut-idn).
+  - CI/CD không nhận [UT-PND](UNIT-TESTS.md#ut-pnd), [UT-IOT](UNIT-TESTS.md#ut-iot) và ca về Docker Compose, RabbitMQ, CI: [INFRA-03](test-cases/INFRA.md#tc-infra-03), [INFRA-05](test-cases/INFRA.md#tc-infra-05), [INFRA-09.01](test-cases/INFRA.md#tc-infra-0901). Tester web chạy ba nhóm ca này.
+  - Tester web không nhận [UT-LIB](UNIT-TESTS.md#ut-lib), [UT-PY](UNIT-TESTS.md#ut-py) và ca Kong [INFRA-04](test-cases/INFRA.md#tc-infra-04).
+  - Đổi người thì kiểm lại các dòng trên.
 - Nếu OOP-30 chưa merge trước giờ chốt thì ca web của nó chuyển sang tuần 4.
 - **Xong khi:** pipeline deploy được một lượt; 41 unit test P1 chạy trong Jenkins; ca P1 chạy được đã có kết luận; bao phủ mỗi service cốt lõi ≥ 40%.
 
