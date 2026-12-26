@@ -1,0 +1,424 @@
+{
+  "run_id": "RUN-20261226-01",
+  "cases": [
+    {
+      "execution_id": "EXE-OOP-48-20261226-0001",
+      "test_case_id": "TC-OOP28-01",
+      "method": "test_01_schema_seed_health_and_db_privilege_isolation",
+      "title": "Khởi tạo schema, nạp 10 MAC mẫu, healthcheck và cô lập quyền DB role svc_pond_config",
+      "requirements": [
+        "FR-POND-001",
+        "NFR-SEC-002"
+      ],
+      "srs_ref": "OOP-28 DB;SW-002",
+      "status": "PASSED",
+      "started_at": "2026-12-26T09:46:55.137517+07:00",
+      "finished_at": "2026-12-26T09:46:56.250210+07:00",
+      "duration_seconds": 1.109,
+      "actual_result": "/health/live (200 UP) và /health/ready (200 UP) đều sẵn sàng; pond_config_schema có đủ 5 bảng ['actuator_configs', 'outbox_events', 'ponds', 'provisioned_mac_projection', 'sensor_configs'], đủ 2 ràng buộc ['fk_ponds_device_mac', 'uq_ponds_device_mac']; provisioned_mac_projection có đúng 10/10 MAC mẫu trạng thái INSTALLED; role runtime svc_pond_config bị PostgreSQL từ chối với 'permission denied' cả khi thử CREATE TABLE trong pond_config_schema lẫn đọc bảng ở identity_schema.",
+      "details": {
+        "health_live": {
+          "status": "UP"
+        },
+        "health_ready": {
+          "status": "UP"
+        },
+        "tables": [
+          "actuator_configs",
+          "outbox_events",
+          "ponds",
+          "provisioned_mac_projection",
+          "sensor_configs"
+        ],
+        "constraints": [
+          "fk_ponds_device_mac",
+          "uq_ponds_device_mac"
+        ],
+        "seed_mac_count": 10,
+        "ddl_denied_err": "ERROR:  permission denied for schema pond_config_schema",
+        "cross_schema_denied_err": "ERROR:  permission denied for schema identity_schema"
+      }
+    },
+    {
+      "execution_id": "EXE-OOP-48-20261226-0002",
+      "test_case_id": "TC-OOP28-02",
+      "method": "test_02_create_two_ponds_different_types_with_defaults",
+      "title": "Tạo 2 hồ sơ ao khác loại (RAS, NURSERY) trên cùng tài khoản kèm cấu hình mặc định riêng",
+      "requirements": [
+        "FR-POND-001"
+      ],
+      "srs_ref": "AC #1;TC-POND-01",
+      "status": "PASSED",
+      "started_at": "2026-12-26T09:46:56.250210+07:00",
+      "finished_at": "2026-12-26T09:46:59.806104+07:00",
+      "duration_seconds": 3.547,
+      "actual_result": "Tạo thành công 2 ao khác loại cho tài khoản A: RAS (f461d820-6912-49c4-aa44-73aed8785303, A1:B2:C3:D4:E5:F6) và NURSERY (0e31adab-2a24-45b4-8114-7467724e2a93, B1:B2:C3:D4:E5:F6), cả hai trả 201 Created kèm Location; GET /api/v1/ponds trả đúng 2 ao; mỗi ao có đủ 4 sensor_configs (PH/TDS/TEMP/LEVEL, is_hidden=false, is_sampling_enabled=true, sync_status=APPLIED) và 3 actuator_configs (PUMP/AERATOR/FEEDER, timer_schedules=[]) đúng cấu hình mặc định (RAS: pH 6.8–7.6, hold_seconds=30, FEEDER=ADAPTIVE; NURSERY: pH 6.8–7.8, hold_seconds=45, FEEDER=TIMER).",
+      "details": {
+        "pond_ras_id": "f461d820-6912-49c4-aa44-73aed8785303",
+        "pond_nursery_id": "0e31adab-2a24-45b4-8114-7467724e2a93"
+      }
+    },
+    {
+      "execution_id": "EXE-OOP-48-20261226-0003",
+      "test_case_id": "TC-OOP28-03",
+      "method": "test_03_patch_and_delete_pond_cascade_with_outbox",
+      "title": "Sửa hồ sơ ao (PATCH hợp lệ/scheme cấm) và xóa ao (DELETE cascade + MacUnbound & audit)",
+      "requirements": [
+        "FR-POND-001",
+        "NFR-SEC-004"
+      ],
+      "srs_ref": "FR-POND-001;OOP-25",
+      "status": "PASSED",
+      "started_at": "2026-12-26T09:46:59.806104+07:00",
+      "finished_at": "2026-12-26T09:47:07.453266+07:00",
+      "duration_seconds": 7.656,
+      "actual_result": "PATCH hợp lệ (rtsp:// và https://) trả 200 OK, cập nhật pondName/pondType/cameraStreamUrl và giữ nguyên deviceMac; PATCH scheme cấm (javascript:, file://) trả 422 Unprocessable Entity theo Error. DELETE ao 1427ec6f-eb77-43f2-86f6-1882deddbe5f trả 204 No Content, GET lại trả 404, còn 0 dòng trong ponds/sensor_configs/actuator_configs; outbox_events (2 bản ghi PUBLISHED) và RabbitMQ nhận đúng 1 MacUnbound + 1 audit MAC_UNBOUND.",
+      "details": {
+        "pond_id": "1427ec6f-eb77-43f2-86f6-1882deddbe5f",
+        "bad_schemes": {
+          "javascript:alert(1)": 422,
+          "file:///etc/passwd": 422
+        },
+        "outbox_published": 2
+      }
+    },
+    {
+      "execution_id": "EXE-OOP-48-20261226-0004",
+      "test_case_id": "TC-OOP28-04A",
+      "method": "test_04a_unbind_mac_idempotency_and_events",
+      "title": "Gỡ MAC (DELETE /mac), tính lũy đẳng gọi lặp và phát đúng 1 MacUnbound kèm 1 audit",
+      "requirements": [
+        "FR-POND-001",
+        "NFR-SEC-004"
+      ],
+      "srs_ref": "AC #2;TC-NFR-08",
+      "status": "PASSED",
+      "started_at": "2026-12-26T09:47:07.453812+07:00",
+      "finished_at": "2026-12-26T09:47:12.909858+07:00",
+      "duration_seconds": 5.453,
+      "actual_result": "Lần 1 DELETE /api/v1/ponds/0e31adab-2a24-45b4-8114-7467724e2a93/mac (X-Correlation-ID=corr-oop48-04a-1-a23c27a3-7d24-4ae1-a71b-e497ea838492) trả 204, GET không còn deviceMac, outbox_events chuyển PUBLISHED (2/2), RabbitMQ nhận đúng 1 MacUnbound (pond.mac.unbound) và 1 SensitiveActionPerformed (actionCode=MAC_UNBOUND, đúng actorUserId, detail.pondId, detail.deviceMac, correlationId). Lần gọi lặp trả 204 và phát 0 sự kiện mới (0 outbox, 0 RabbitMQ).",
+      "details": {
+        "pond_id": "0e31adab-2a24-45b4-8114-7467724e2a93",
+        "corr1": "corr-oop48-04a-1-a23c27a3-7d24-4ae1-a71b-e497ea838492",
+        "corr2": "corr-oop48-04a-2-2a5449d3-4316-423d-9539-0dfec2830e9b"
+      }
+    },
+    {
+      "execution_id": "EXE-OOP-48-20261226-0005",
+      "test_case_id": "TC-OOP28-04B",
+      "method": "test_04b_bind_mac_idempotency_and_events",
+      "title": "Gắn lại MAC (PUT /mac), tính lũy đẳng gọi lặp và phát đúng 1 MacBound kèm 1 audit",
+      "requirements": [
+        "FR-POND-001",
+        "NFR-SEC-004"
+      ],
+      "srs_ref": "AC #2;TC-NFR-08",
+      "status": "PASSED",
+      "started_at": "2026-12-26T09:47:12.909858+07:00",
+      "finished_at": "2026-12-26T09:47:21.362540+07:00",
+      "duration_seconds": 8.453,
+      "actual_result": "Lần 1 PUT /api/v1/ponds/0e31adab-2a24-45b4-8114-7467724e2a93/mac gắn B1:B2:C3:D4:E5:F6 (X-Correlation-ID=corr-oop48-04b-1-91318e9a-c25a-4834-ad61-619e325395b7) trả 204, RabbitMQ nhận đúng 1 MacBound (pond.mac.bound) và 1 SensitiveActionPerformed (actionCode=MAC_BOUND, đúng actorUserId, detail, correlationId). Lần gọi lặp cùng cặp (pondId, deviceMac) trả 204 và phát 0 sự kiện mới.",
+      "details": {
+        "pond_id": "0e31adab-2a24-45b4-8114-7467724e2a93",
+        "corr1": "corr-oop48-04b-1-91318e9a-c25a-4834-ad61-619e325395b7",
+        "corr2": "corr-oop48-04b-2-c72cf055-96e1-404c-97cd-34ccc1e99b7a"
+      }
+    },
+    {
+      "execution_id": "EXE-OOP-48-20261226-0006",
+      "test_case_id": "TC-OOP28-05A",
+      "method": "test_05a_reject_invalid_mac_format_422",
+      "title": "Từ chối MAC sai định dạng với mã 422 trên cả POST và PUT",
+      "requirements": [
+        "FR-POND-001"
+      ],
+      "srs_ref": "AC #3",
+      "status": "PASSED",
+      "started_at": "2026-12-26T09:47:21.362540+07:00",
+      "finished_at": "2026-12-26T09:47:22.305709+07:00",
+      "duration_seconds": 0.938,
+      "actual_result": "6/6 yêu cầu MAC sai định dạng (a1:b2:c3:d4:e5:f6, A1-B2-C3-D4-E5-F6, INVALID-MAC trên cả POST và PUT) đều trả 422 Unprocessable Entity đúng schema Error (không lộ stack trace/SQL); 0 bản ghi thay đổi trong ponds và 0 bản ghi outbox mới.",
+      "details": {
+        "observed": [
+          {
+            "mac": "a1:b2:c3:d4:e5:f6",
+            "post": 422,
+            "put": 422,
+            "code": "INVALID_MAC"
+          },
+          {
+            "mac": "A1-B2-C3-D4-E5-F6",
+            "post": 422,
+            "put": 422,
+            "code": "INVALID_MAC"
+          },
+          {
+            "mac": "INVALID-MAC",
+            "post": 422,
+            "put": 422,
+            "code": "INVALID_MAC"
+          }
+        ]
+      }
+    },
+    {
+      "execution_id": "EXE-OOP-48-20261226-0007",
+      "test_case_id": "TC-OOP28-05B",
+      "method": "test_05b_reject_unprovisioned_mac_422",
+      "title": "Từ chối MAC ngoài danh mục provisioned_mac_projection với mã 422",
+      "requirements": [
+        "FR-POND-001"
+      ],
+      "srs_ref": "AC #3",
+      "status": "PASSED",
+      "started_at": "2026-12-26T09:47:22.305709+07:00",
+      "finished_at": "2026-12-26T09:47:23.341559+07:00",
+      "duration_seconds": 1.047,
+      "actual_result": "MAC ngoài danh mục FF:EE:DD:CC:BB:AA bị từ chối 422 Unprocessable Entity trên cả POST (code=MAC_NOT_PROVISIONED) và PUT (code=MAC_NOT_PROVISIONED) theo schema Error; 0 thay đổi trong ponds và 0 outbox mới.",
+      "details": {
+        "mac": "FF:EE:DD:CC:BB:AA",
+        "post_code": "MAC_NOT_PROVISIONED",
+        "put_code": "MAC_NOT_PROVISIONED"
+      }
+    },
+    {
+      "execution_id": "EXE-OOP-48-20261226-0008",
+      "test_case_id": "TC-OOP28-05C",
+      "method": "test_05c_reject_non_installed_mac_422",
+      "title": "Từ chối MAC có lifecycle_status khác INSTALLED (IN_STOCK, MAINTENANCE) với mã 422",
+      "requirements": [
+        "FR-POND-001"
+      ],
+      "srs_ref": "AC #3",
+      "status": "PASSED",
+      "started_at": "2026-12-26T09:47:23.341559+07:00",
+      "finished_at": "2026-12-26T09:47:25.088063+07:00",
+      "duration_seconds": 1.734,
+      "actual_result": "MAC có trong provisioned_mac_projection nhưng lifecycle_status=IN_STOCK (DE:AD:BE:EF:00:01) và MAINTENANCE (DE:AD:BE:EF:00:02) đều bị từ chối 422 Unprocessable Entity trên cả POST và PUT theo schema Error; 0 thay đổi DB và 0 outbox mới.",
+      "details": {
+        "observed": [
+          {
+            "mac": "DE:AD:BE:EF:00:01",
+            "lifecycle_status": "IN_STOCK",
+            "post": 422,
+            "put": 422,
+            "code": "MAC_NOT_READY"
+          },
+          {
+            "mac": "DE:AD:BE:EF:00:02",
+            "lifecycle_status": "MAINTENANCE",
+            "post": 422,
+            "put": 422,
+            "code": "MAC_NOT_READY"
+          }
+        ]
+      }
+    },
+    {
+      "execution_id": "EXE-OOP-48-20261226-0009",
+      "test_case_id": "TC-OOP28-06A",
+      "method": "test_06a_reject_duplicate_mac_on_post_409",
+      "title": "Từ chối POST tạo ao mới dùng MAC đã gắn cho ao khác với mã 409",
+      "requirements": [
+        "FR-POND-001"
+      ],
+      "srs_ref": "AC #3;TC-POND-02",
+      "status": "PASSED",
+      "started_at": "2026-12-26T09:47:25.088063+07:00",
+      "finished_at": "2026-12-26T09:47:25.470421+07:00",
+      "duration_seconds": 0.391,
+      "actual_result": "POST /api/v1/ponds với MAC A1:B2:C3:D4:E5:F6 đang gắn cho ao 1 trả 409 Conflict (code=MAC_ALREADY_BOUND) đúng schema Error; trạng thái liên kết MAC giữ nguyên và 0 sự kiện mới.",
+      "details": {
+        "status": 409,
+        "error_code": "MAC_ALREADY_BOUND"
+      }
+    },
+    {
+      "execution_id": "EXE-OOP-48-20261226-0010",
+      "test_case_id": "TC-OOP28-06B",
+      "method": "test_06b_reject_duplicate_mac_on_put_unbound_pond_409",
+      "title": "Từ chối PUT gắn MAC đã gắn cho ao khác vào ao chưa có MAC với mã 409",
+      "requirements": [
+        "FR-POND-001"
+      ],
+      "srs_ref": "AC #3;TC-POND-02",
+      "status": "PASSED",
+      "started_at": "2026-12-26T09:47:25.470421+07:00",
+      "finished_at": "2026-12-26T09:47:26.056282+07:00",
+      "duration_seconds": 0.578,
+      "actual_result": "PUT /api/v1/ponds/0e31adab-2a24-45b4-8114-7467724e2a93/mac gắn MAC A1:B2:C3:D4:E5:F6 (đang gắn ở ao 1) vào ao 2 chưa có MAC trả 409 Conflict (code=MAC_ALREADY_BOUND) đúng schema Error; ao 2 vẫn chưa có MAC và 0 sự kiện mới.",
+      "details": {
+        "status": 409,
+        "error_code": "MAC_ALREADY_BOUND"
+      }
+    },
+    {
+      "execution_id": "EXE-OOP-48-20261226-0011",
+      "test_case_id": "TC-OOP28-06C",
+      "method": "test_06c_reject_overwrite_bound_pond_mac_409",
+      "title": "Từ chối PUT gắn đè MAC mới lên ao đang có MAC cũ chưa gỡ với mã 409",
+      "requirements": [
+        "FR-POND-001"
+      ],
+      "srs_ref": "AC #3;TC-POND-02",
+      "status": "PASSED",
+      "started_at": "2026-12-26T09:47:26.056806+07:00",
+      "finished_at": "2026-12-26T09:47:26.623055+07:00",
+      "duration_seconds": 0.578,
+      "actual_result": "PUT /api/v1/ponds/f461d820-6912-49c4-aa44-73aed8785303/mac gắn đè C1:B2:C3:D4:E5:F6 lên ao 1 khi chưa gỡ MAC cũ trả 409 Conflict (code=POND_ALREADY_HAS_MAC) đúng schema Error; ao 1 vẫn giữ nguyên A1:B2:C3:D4:E5:F6 và 0 sự kiện mới.",
+      "details": {
+        "status": 409,
+        "error_code": "POND_ALREADY_HAS_MAC"
+      }
+    },
+    {
+      "execution_id": "EXE-OOP-48-20261226-0012",
+      "test_case_id": "TC-OOP28-07A",
+      "method": "test_07a_concurrent_post_same_mac",
+      "title": "Gửi đồng thời 2 yêu cầu POST /api/v1/ponds cùng một MAC trên PostgreSQL thật",
+      "requirements": [
+        "FR-POND-001"
+      ],
+      "srs_ref": "AC #3;TC-POND-02;uq_ponds_device_mac",
+      "status": "PASSED",
+      "started_at": "2026-12-26T09:47:26.623055+07:00",
+      "finished_at": "2026-12-26T09:47:30.978613+07:00",
+      "duration_seconds": 4.344,
+      "actual_result": "2 luồng đồng thời (Barrier) gọi POST /api/v1/ponds cùng MAC AA:BB:CC:DD:EE:01: tập mã trả về đúng [201, 409]; pond_config_schema.ponds có đúng 1 dòng gắn AA:BB:CC:DD:EE:01; outbox_events ghi đúng MacBound=1, SensitiveActionPerformed(MAC_BOUND)=1; RabbitMQ nhận đúng MacBound=1, SensitiveActionPerformed(MAC_BOUND)=1.",
+      "details": {
+        "mac": "AA:BB:CC:DD:EE:01",
+        "statuses": [
+          201,
+          409
+        ],
+        "db_count": 1,
+        "outbox_mac_bound": 1,
+        "outbox_audit_mac_bound": 1,
+        "rabbitmq_mac_bound": 1,
+        "rabbitmq_audit_mac_bound": 1
+      }
+    },
+    {
+      "execution_id": "EXE-OOP-48-20261226-0013",
+      "test_case_id": "TC-OOP28-07B",
+      "method": "test_07b_concurrent_put_same_mac_two_unbound_ponds",
+      "title": "Gửi đồng thời 2 yêu cầu PUT /mac gắn cùng một MAC vào 2 ao chưa có MAC",
+      "requirements": [
+        "FR-POND-001"
+      ],
+      "srs_ref": "AC #3;TC-POND-02;uq_ponds_device_mac",
+      "status": "PASSED",
+      "started_at": "2026-12-26T09:47:30.978613+07:00",
+      "finished_at": "2026-12-26T09:47:39.931856+07:00",
+      "duration_seconds": 8.969,
+      "actual_result": "2 luồng đồng thời (Barrier) gọi PUT /api/v1/ponds/{pondId}/mac gắn cùng AA:BB:CC:DD:EE:02 vào 2 ao chưa có MAC (0e31adab-2a24-45b4-8114-7467724e2a93, 6e615473-5482-4079-8eef-b1b5ebe370d2): tập mã trả về đúng [204, 409]; ponds có đúng 1 dòng gắn AA:BB:CC:DD:EE:02; outbox_events ghi đúng MacBound=1, SensitiveActionPerformed(MAC_BOUND)=1; RabbitMQ nhận đúng MacBound=1, SensitiveActionPerformed(MAC_BOUND)=1.",
+      "details": {
+        "mac": "AA:BB:CC:DD:EE:02",
+        "statuses": [
+          204,
+          409
+        ],
+        "db_count": 1,
+        "outbox_mac_bound": 1,
+        "outbox_audit_mac_bound": 1,
+        "rabbitmq_mac_bound": 1,
+        "rabbitmq_audit_mac_bound": 1
+      }
+    },
+    {
+      "execution_id": "EXE-OOP-48-20261226-0014",
+      "test_case_id": "TC-OOP28-08A",
+      "method": "test_08a_jwt_authentication_401",
+      "title": "Kiểm soát xác thực JWT (thiếu, hết hạn, sai chữ ký, thiếu exp, refresh, step-up) trả 401",
+      "requirements": [
+        "FR-AUTH-001",
+        "NFR-SEC-001"
+      ],
+      "srs_ref": "FR-AUTH-001;NFR-SEC-001",
+      "status": "PASSED",
+      "started_at": "2026-12-26T09:47:39.931856+07:00",
+      "finished_at": "2026-12-26T09:47:40.084875+07:00",
+      "duration_seconds": 0.14,
+      "actual_result": "Cả 6/6 biến thể xác thực JWT không hợp lệ (missing_token=401, expired_token=401, wrong_signature=401, missing_exp=401, refresh_token=401, step_up_token=401) đều bị từ chối với 401 Unauthorized đúng schema Error.",
+      "details": {
+        "statuses": {
+          "missing_token": 401,
+          "expired_token": 401,
+          "wrong_signature": 401,
+          "missing_exp": 401,
+          "refresh_token": 401,
+          "step_up_token": 401
+        }
+      }
+    },
+    {
+      "execution_id": "EXE-OOP-48-20261226-0015",
+      "test_case_id": "TC-OOP28-08B",
+      "method": "test_08b_rbac_non_customer_roles_403",
+      "title": "Kiểm soát phân quyền RBAC từ chối vai trò ngoài CUSTOMER (ADMIN, SUPPORT) với mã 403",
+      "requirements": [
+        "NFR-SEC-002"
+      ],
+      "srs_ref": "NFR-SEC-002",
+      "status": "PASSED",
+      "started_at": "2026-12-26T09:47:40.085400+07:00",
+      "finished_at": "2026-12-26T09:47:40.144257+07:00",
+      "duration_seconds": 0.063,
+      "actual_result": "JWT hợp lệ vai trò ngoài CUSTOMER ({'ADMIN': 403, 'SUPPORT': 403}) đều bị chặn 403 Forbidden đúng schema Error.",
+      "details": {
+        "statuses": {
+          "ADMIN": 403,
+          "SUPPORT": 403
+        }
+      }
+    },
+    {
+      "execution_id": "EXE-OOP-48-20261226-0016",
+      "test_case_id": "TC-OOP28-08C",
+      "method": "test_08c_owner_isolation_between_customers_403",
+      "title": "Cô lập dữ liệu ao và MAC giữa 2 tài khoản CUSTOMER (A và B)",
+      "requirements": [
+        "FR-POND-001",
+        "NFR-SEC-002"
+      ],
+      "srs_ref": "NFR-SEC-002",
+      "status": "PASSED",
+      "started_at": "2026-12-26T09:47:40.144257+07:00",
+      "finished_at": "2026-12-26T09:47:40.568018+07:00",
+      "duration_seconds": 0.422,
+      "actual_result": "Tài khoản B gọi GET /api/v1/ponds trả 0 ao của A; cả 6/6 thao tác truy cập chéo (GET_pond=403, PATCH_pond=403, DELETE_pond=403, PUT_mac=403, DELETE_mac=403, POST_owned_mac_of_A=403) đều trả 403 Forbidden đúng schema Error; ao f461d820-6912-49c4-aa44-73aed8785303 và MAC A1:B2:C3:D4:E5:F6 của A giữ nguyên.",
+      "details": {
+        "statuses": {
+          "GET_pond": 403,
+          "PATCH_pond": 403,
+          "DELETE_pond": 403,
+          "PUT_mac": 403,
+          "DELETE_mac": 403,
+          "POST_owned_mac_of_A": 403
+        }
+      }
+    },
+    {
+      "execution_id": "EXE-OOP-48-20261226-0017",
+      "test_case_id": "TC-OOP28-09",
+      "method": "test_09_outbox_relay_rabbitmq_outage_and_recovery",
+      "title": "Độ tin cậy OutboxRelay khi RabbitMQ gián đoạn và tự phát bù khi phục hồi",
+      "requirements": [
+        "FR-POND-001",
+        "NFR-SEC-004"
+      ],
+      "srs_ref": "OOP-28 Outbox;TC-NFR-08",
+      "status": "PASSED",
+      "started_at": "2026-12-26T09:47:40.568552+07:00",
+      "finished_at": "2026-12-26T09:48:05.675051+07:00",
+      "duration_seconds": 25.109,
+      "actual_result": "Tạm dừng RabbitMQ rồi gọi DELETE /api/v1/ponds/f461d820-6912-49c4-aa44-73aed8785303/mac (X-Correlation-ID=corr-oop48-outage-c20c348d-3d7b-4638-a14f-24993b21f080): HTTP vẫn trả 204 No Content; outbox_events giữ PENDING với retry_count tăng và next_retry_at lùi backoff (MacUnbound|PENDING|1|true; SensitiveActionPerformed|PENDING|0|false). Khởi động lại RabbitMQ trong khi giữ svc-pond-config chạy (StartedAt giữ nguyên 2026-12-26T02:46:30.306417739Z): OutboxRelay tự phát bù sang aquacare.events và cập nhật status=PUBLISHED + published_at sau 0.16s (<= 60s); queue nhận đúng 1 MacUnbound và 1 SensitiveActionPerformed (0 trùng lặp).",
+      "details": {
+        "correlation_id": "corr-oop48-outage-c20c348d-3d7b-4638-a14f-24993b21f080",
+        "pending_snapshot": "MacUnbound|PENDING|1|true; SensitiveActionPerformed|PENDING|0|false",
+        "recovery_seconds": 0.16,
+        "svc_restarted": false
+      }
+    }
+  ]
+}

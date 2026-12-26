@@ -1,0 +1,56 @@
+name: OOP-28 svc-pond-config verification (OOP-48)
+
+on:
+  pull_request:
+    paths:
+      - 'tests/sprint-2/oop-48/**'
+      - '.github/workflows/oop28-verification.yml'
+  workflow_dispatch:
+    inputs:
+      implementation_ref:
+        description: Implementation ref in ngnsusinn/aquacare-oosd (PR ref or branch; recorded as full SHA-256 commit ID)
+        required: true
+        default: refs/pull/33/head
+
+permissions:
+  contents: read
+
+jobs:
+  oop28-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Checkout ngnsusinn/aquacare-oosd (SHA-256 repo)
+        shell: bash
+        run: |
+          target_ref="${{ inputs.implementation_ref || 'refs/pull/33/head' }}"
+          git init --object-format=sha256 .qa-ci-source
+          git -C .qa-ci-source remote add origin https://github.com/ngnsusinn/aquacare-oosd.git
+          git -C .qa-ci-source fetch --depth 1 origin "$target_ref"
+          git -C .qa-ci-source checkout FETCH_HEAD
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run OOP-48 automated verification suite
+        run: |
+          source_sha=$(git -C .qa-ci-source rev-parse HEAD)
+          run_id="RUN-$(date -u +%Y%m%d)-CI"
+          python tests/sprint-2/oop-48/run_oop28_verification.py \
+            --source .qa-ci-source \
+            --sha "$source_sha" \
+            --evidence "qa-evidence/oop48/$run_id" \
+            --run-id "$run_id" \
+            --tester "GitHub Actions (oop28-verify)" \
+            --environment QA
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oop48-verification-evidence
+          path: qa-evidence/oop48
