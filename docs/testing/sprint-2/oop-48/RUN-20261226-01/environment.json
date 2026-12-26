@@ -1,0 +1,12 @@
+{
+  "os": "Windows 11 (10.0.26300, AMD64)",
+  "python": "3.12.6",
+  "docker": "Client 28.3.0 / Server 28.3.0",
+  "compose": "Docker Compose version v2.38.1-desktop.1",
+  "openssl": "OpenSSL 4.1.0 23 Oct 2026 (Library: OpenSSL 4.1.0 23 Oct 2026)",
+  "images": {
+    "postgres": "pgvector/pgvector:pg15",
+    "rabbitmq": "rabbitmq:3.13-management-alpine",
+    "svc_pond_config": "aquacare-svc-pond-config:0.1.0 (JDK 21, Spring Boot 3.4.5)"
+  }
+}

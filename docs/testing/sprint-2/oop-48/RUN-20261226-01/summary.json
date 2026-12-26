@@ -1,0 +1,36 @@
+{
+  "task_qa": "OOP-48",
+  "task_feature": "OOP-28",
+  "pr_source": "ngnsusinn/aquacare-oosd#33",
+  "run": "RUN-20261226-01",
+  "sha": "f7d31d7759676228e5d2421f977405badc9128493758b926cc79642cb9c4de9e",
+  "environment": "LOCAL",
+  "tester": "Trần Duy Tân",
+  "started_at": "2026-12-26T09:46:15.084878+07:00",
+  "finished_at": "2026-12-26T09:48:08.235519+07:00",
+  "total": 17,
+  "status": {
+    "PASSED": 17,
+    "FAILED": 0,
+    "BLOCKED": 0,
+    "SKIPPED": 0,
+    "NOT_RUN": 0
+  },
+  "pass_rate": 100.0,
+  "conclusion_rate": 100.0,
+  "unittest": {
+    "tests_run": 17,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "was_successful": true
+  },
+  "out_of_scope_not_failed": [
+    "Hide/Disable kênh cảm biến và lưu bố cục thẻ dashboard (Sprint 3, OOP-37)",
+    "Nhập kho thiết bị và tiêu thụ sự kiện DeviceProvisioned thay danh mục MAC mẫu (Sprint 5)",
+    "Đồng bộ ánh xạ MAC phía svc-iot-device (OOP-29)",
+    "Giao diện web danh sách ao (OOP-30)"
+  ],
+  "review": "",
+  "completion_status": "COMPLETED_CURRENT_SCOPE"
+}
