@@ -460,7 +460,11 @@ def main() -> int:
 
     check_counts(files, cases, rep)
     cover = check_coverage(cases, srs, base, files["docs/testing/TRACEABILITY.md"], rep)
-    links = check_links(root, files, cases, rep)
+    # Kế hoạch tuần, unit test, báo cáo tuần: chỉ kiểm liên kết và mã được nhắc tới.
+    extra = {str(p.relative_to(root)): read(p)
+             for p in [base_dir / "WEEKLY-PLAN.md", base_dir / "UNIT-TESTS.md",
+                       *sorted((base_dir / "weekly").glob("*.md"))] if p.is_file()}
+    links = check_links(root, {**files, **extra}, cases, rep)
 
     for w in rep.warnings:
         print("CẢNH BÁO", w)

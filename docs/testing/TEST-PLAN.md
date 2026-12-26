@@ -2,7 +2,7 @@
 
 | Mục | Giá trị |
 |---|---|
-| Phiên bản | 0.2 (bản nháp chờ duyệt) |
+| Phiên bản | 0.3 (bản nháp chờ duyệt) |
 | Ngày soạn | 26/12/2026 |
 | Mốc yêu cầu | SRS v1.6, openapi 0.2.1, asyncapi 0.2.0, lấy ở repo OOSD nhánh `sprint-2`, commit `ac557ba` |
 | Mốc mã đã đọc | Repo này: `de674fc`. Repo OOSD: nhánh `sprint-2` tới commit `b9e1c40` |
@@ -12,7 +12,9 @@ Cấu trúc tham khảo ISO/IEC/IEEE 29119-3. Tài liệu này không tuyên b�
 
 **Cách ghi nguồn.** Mỗi nguồn SRS và hợp đồng, ví dụ [SRS:754](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/docs/SRS.md?plain=1#L754), là liên kết tới đúng dòng đó trên repo OOSD ở commit mốc. Bản trong repo này còn cũ (SRS v1.4, hợp đồng 0.1.0) nên số dòng không khớp. `WBS:269` là dòng 269 của [docs/WBS.md](../WBS.md), `workflow:93` là dòng 93 của [docs/workflow.md](../workflow.md).
 
-**Tài liệu đi kèm:** [cách đọc, dữ liệu và thủ tục chung](test-cases/README.md) · [ma trận truy vết](TRACEABILITY.md) · [quy ước hồ sơ và CSV](README.md). Sau mỗi lần sửa, chạy `python3 tests/tools/check_test_cases.py`.
+**Tài liệu đi kèm:** [kế hoạch theo tuần, Jenkins, SonarQube, vai trò](WEEKLY-PLAN.md) · [thiết kế unit test](UNIT-TESTS.md) · [báo cáo tuần 2](weekly/week-02.md) · [cách đọc, dữ liệu và thủ tục chung](test-cases/README.md) · [ma trận truy vết](TRACEABILITY.md) · [quy ước hồ sơ và CSV](README.md). Sau mỗi lần sửa, chạy `python3 tests/tools/check_test_cases.py`.
+
+**Khác với bản 0.2:** chọn SonarQube và Jenkins; đổi nhịp tuần; thêm kế hoạch tuần, danh mục unit test và báo cáo tuần.
 
 **Khác với bản 0.1:** đổi mốc sang SRS v1.6 theo quyết định của nhóm; thêm 10 nhóm ca; thêm vấn đề [V-30](#v-30) đến [V-58](#v-58); cập nhật hiện trạng và nghi vấn lỗi.
 
@@ -101,8 +103,8 @@ Một ca có thể chờ nhiều điều kiện cùng lúc nên tổng các cộ
 | Nhánh | Hồ sơ | Số mã ca |
 |---|---|---:|
 | `sprint-1` | OOP-14 đến OOP-22 (kiểm OOP-1 đến OOP-9) | 114 |
-| `sprint-2` | OOP-48 (17 ca), OOP-50 (10 ca) | 27 |
-| Chưa gộp | OOP-47, OOP-49 | Đang làm |
+| `sprint-2` | OOP-47 (15 ca), OOP-48 (17 ca), OOP-49 (10 ca), OOP-50 (10 ca) | 52 |
+| Chưa có hồ sơ | OOP-61 | Đang làm |
 
 Các ca này dùng mã `TC-OOP*`, `TC-DB-*`. Hồ sơ cũ giữ nguyên. [TRACEABILITY.md](TRACEABILITY.md#5-hồ-sơ-kiểm-thử-đã-có) nối chúng với yêu cầu của SRS.
 
@@ -144,7 +146,7 @@ Quy trình ghi lỗi: [docs/testing/README.md](README.md#ghi-nhận-và-bàn-gia
 | R-09 | Camera đếm sai cám chìm | 4 | 3 | 12 | Nước đục, cá che, đáy có cặn. Chưa có chỉ tiêu độ chính xác ([V-28](#v-28)) | [TC-FEED-05.07](test-cases/FEED.md#tc-feed-0507), ca bể thật |
 | R-10 | Bộ giả lập không giống bo thật | 4 | 3 | 12 | Phần lớn ca chạy trên giả lập | [TC-INFRA-08](test-cases/INFRA.md#tc-infra-08). Cùng bộ ca hợp đồng MQTT cho giả lập và bo thật, so ACK và thời gian |
 | R-11 | VPS lộ cổng, mật khẩu yếu, không sao lưu | 3 | 4 | 12 | Hệ thống mở ra Internet từ Sprint 3 | [TC-INFRA-10](test-cases/INFRA.md#tc-infra-10), [TC-NFR-05](test-cases/NFR.md#tc-nfr-05) đến [TC-NFR-09](test-cases/NFR.md#tc-nfr-09), danh sách go/no-go |
-| R-12 | Tính năng trễ, việc test dồn vào thứ 5 và thứ 6 | 4 | 3 | 12 | `workflow` chốt code 12:00 thứ 5, họp tối thứ 6. Sprint 6 có 134 ca, nhiều nhất cả dự án | Ca đã viết sẵn. Tự động hóa ca INTEGRATION trước, chạy ca P1 trước |
+| R-12 | Tính năng trễ, việc test dồn vào thứ 5 và thứ 6 | 4 | 3 | 12 | Chốt code 20:00 thứ 4, họp tối thứ 6. Hai sprint đầu đều trễ. Sprint 6 có 134 ca, nhiều nhất cả dự án | Ca đã viết sẵn. Tự động hóa ca INTEGRATION trước, chạy ca P1 trước |
 | R-13 | Điện giật hoặc chập điện khi thử gần nước | 2 | 5 | 10 | Bơm, sủi khí, máy cho ăn đặt gần bể | Thủ tục [TT-12](test-cases/README.md#tt-12) và [TT-13](test-cases/README.md#tt-13), luôn có hai người |
 
 **Thứ tự chạy khi thiếu thời gian:** an toàn cho ăn và phân quyền → mất mạng và mất dữ liệu → OTA → luồng chính của người nuôi → bán hàng và vận hành → giao diện phụ. Không bỏ ca P1 để chạy ca P3.
@@ -256,6 +258,9 @@ Mỗi lượt chạy ghi đủ commit, phiên bản image, phiên bản firmware
 | Kiểm hợp đồng tĩnh | `@redocly/cli` 1.25.0, `@asyncapi/cli` | `contracts/README.md` |
 | E2E web | Playwright | Đã dùng ở OOP-22, OOP-49 |
 | Kiểm hồ sơ ca | `tests/tools/check_test_cases.py`, chỉ cần Python 3.11 | Có trong repo này |
+| Phân tích mã tĩnh, quality gate | SonarQube Community Build | [Lý do chọn](WEEKLY-PLAN.md#1-công-cụ) |
+| Pipeline, deploy | Jenkins | [Các bước](WEEKLY-PLAN.md#5-pipeline-jenkins) |
+| Kiểm mỗi PR | GitHub Actions | [Môi trường](WEEKLY-PLAN.md#github-actions) |
 | Tải | Script paho-mqtt 500 node, k6 50 người dùng ảo | [SRS:1320](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/docs/SRS.md?plain=1#L1320) |
 | Khả năng tiếp cận | Lighthouse | NFR-USA-002 |
 | Unit firmware | Khung test C chạy trên máy tính | Chưa chọn, đề xuất Unity |
@@ -361,7 +366,8 @@ Mỗi lỗi ghi: mã ca và `Execution_ID`, mức S, commit và môi trường, 
 |---|---|---|---|
 | Bảng chân trị | Số dòng đã chạy / 128, tính riêng bản Python và bản C | 100% mỗi bản | NFR-MAINT-002, FR-FEED-002 |
 | Hợp đồng liên dịch vụ | Số thao tác REST và sự kiện có ca hợp đồng / tổng trong `contracts/` | 100% | NFR-MAINT-002 |
-| Bao phủ mã | JaCoCo, pytest-cov theo từng service nghiệp vụ cốt lõi | ≥ 80% | NFR-MAINT-002 |
+| Bao phủ mã | JaCoCo, pytest-cov, Vitest theo từng service nghiệp vụ cốt lõi, xem trên SonarQube | ≥ 80% cuối Sprint 7, [mức từng sprint](UNIT-TESTS.md#5-mục-tiêu-bao-phủ) | NFR-MAINT-002 |
+| Quality gate | Lượt quét cuối tuần trên nhánh sprint | Đạt từ Sprint 4 | [WEEKLY-PLAN](WEEKLY-PLAN.md#1-công-cụ) |
 | Yêu cầu có ca | FR và NFR có ít nhất 1 ca / 44 | 100% | Đề xuất |
 | Tiêu chí nghiệm thu có ca | Số tiêu chí có ca / tổng tiêu chí | 100%, thiếu phải ghi lý do | Đề xuất |
 | Tỷ lệ đạt | Đạt / (đạt + không đạt) | Báo cáo theo P1–P4 | [README](README.md) |
@@ -382,10 +388,13 @@ Không dùng tỷ lệ đạt một mình để kết luận sẵn sàng phát h
 | Lúc | Việc kiểm thử |
 |---|---|
 | Thứ 7 | Nhận task, tạo task sửa lỗi của sprint trước, rà rủi ro |
-| Tới tối thứ 4 | Viết ca và dữ liệu từ SRS, một người khác đọc |
-| Thứ 5, sau 12:00 | Đồng bộ code, chạy smoke test, chạy ca P1 |
-| Thứ 6 ban ngày | Ca P2, P3, hồi quy, hoàn thiện hồ sơ, review chéo |
-| Thứ 6 tối | Chốt kết quả, bàn giao lỗi, PR `sprint-N` → `main` |
+| Tới tối thứ 3 | Viết ca, unit test và dữ liệu từ SRS, một người khác đọc |
+| Thứ 4, 20:00 | Chốt code, đồng bộ, chạy pipeline và smoke test |
+| Thứ 5 | Chạy ca P1 |
+| Thứ 6, trước 17:00 | Ca P2, P3, hồi quy, hoàn thiện hồ sơ, review chéo, đóng sổ |
+| Thứ 6, 20:00 | Họp tổng kết, bàn giao lỗi, PR `sprint-N` → `main` |
+
+Giờ chốt thứ 4 áp dụng từ Sprint 3, [workflow.md](../workflow.md) còn ghi giờ cũ là 12:00 thứ 5. Lý do, vai trò và lịch từng tuần ở [WEEKLY-PLAN.md](WEEKLY-PLAN.md#3-nhịp-mỗi-tuần).
 
 ### Tám sprint
 
@@ -400,9 +409,9 @@ Ngày Sprint 4–8 suy ra từ chu kỳ một tuần, chưa có trên Jira. Nộ
 | 5 | 15/01/2027 | Bảng chân trị, lệnh cho ăn, khóa cục bộ, Admin, Kho | **128 dòng × 2 bản**, chặn từng điều kiện, tải giả | FEED-01 đến 04, 14, DEV-07 đến 10, ADM, OPS-01, 02, NFR-15 | 112 |
 | 6 | 22/01/2027 | Cho ăn thích ứng, khẩn cấp, RAG, dự báo, giao lắp, bảo trì, CSKH | Chu trình 4 bước bằng video, khẩn cấp, chịu lỗi | FEED-05 đến 09, 12, 13, 15 đến 17, MON-03 đến 08, COM-03, OPS-03 đến 06 | 134 |
 | 7 | 29/01/2027 | Tích hợp, hai ao, bể thật | Đầu-cuối, tắt service, 500 node, bể thật, chạy 72 giờ | MICRO, NFR, FEED bể thật | 80 |
-| 8 | 05/02/2027 | Phát hành | Hồi quy đủ, diễn tập khôi phục, go/no-go, không thêm tính năng | Toàn bộ P1, P2 | Chạy lại |
+| 8 | 05/02/2027, đóng sổ sớm 03/02 vì Tết | Phát hành | Hồi quy đủ, diễn tập khôi phục, go/no-go, không thêm tính năng | Toàn bộ P1, P2 | Chạy lại |
 
-`Sprint` trong mỗi ca là sprint dự kiến làm tính năng. Ca được chạy sau khi mã của sprint đó về repo này, sớm nhất là chiều thứ 5 cùng sprint. Các ca Sprint 2 đang chờ lần đồng bộ kế tiếp nên chạy bù ở Sprint 3.
+`Sprint` trong mỗi ca là sprint dự kiến làm tính năng. Ca được chạy sau khi mã của sprint đó về repo này, sớm nhất là tối thứ 4 cùng sprint. Các ca Sprint 2 đang chờ lần đồng bộ kế tiếp nên chạy bù ở Sprint 3.
 
 Rơ-le (OOP-41) nằm ở Sprint 3 trên Jira, nhưng ca [TC-DEV-01](test-cases/DEV.md#tc-dev-01) xếp Sprint 4, vì cần bộ giả lập nhận lệnh (OOP-36) và bộ này cũng chỉ xong vào cuối Sprint 3. Có sớm thì chạy sớm.
 
@@ -481,6 +490,8 @@ Mọi mục **bắt buộc** phải đạt mới phát hành. Cột kết quả 
 
 ## 14. Vai trò
 
+Sáu vai trò dùng hằng tuần, người chính và người dự phòng ở [WEEKLY-PLAN mục 2](WEEKLY-PLAN.md#2-vai-trò). Bảng dưới là danh sách đủ, gồm cả vai trò chỉ cần ở một số ca.
+
 | Vai trò | Việc | Người phụ trách |
 |---|---|---|
 | Phụ trách kiểm thử | Giữ kế hoạch, phân ca, theo dõi chỉ số, chủ trì go/no-go | Trưởng nhóm phân |
@@ -538,7 +549,7 @@ Cột "Ca liên quan": **in đậm** là ca bị chặn tới khi chốt, chữ 
 
 | Mã | Vấn đề | Nguồn | Ca liên quan | Đề xuất | Hạn |
 |---|---|---|---|---|:-:|
-| <a id="v-01"></a>V-01 | **Đã chốt 26/12/2026: dùng SRS v1.6, openapi 0.2.1, asyncapi 0.2.0.** Việc còn lại: đưa bản này về repo kiểm chứng | OOSD `ac557ba` | Mọi ca | Merge `sprint-2` vào `main` ở OOSD, bot đồng bộ 12:00 thứ 5 | 3 |
+| <a id="v-01"></a>V-01 | **Đã chốt 26/12/2026: dùng SRS v1.6, openapi 0.2.1, asyncapi 0.2.0.** Việc còn lại: đưa bản này về repo kiểm chứng | OOSD `ac557ba` | Mọi ca | Merge `sprint-2` vào `main` ở OOSD, rồi chạy tay workflow đồng bộ | 3 |
 | <a id="v-02"></a>V-02 | Mặt nạ hợp lệ là mọi tập con của `0x80808080`, hay chỉ 4 giá trị? | [SRS:805](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/docs/SRS.md?plain=1#L805), [SRS:1501](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/docs/SRS.md?plain=1#L1501), [openapi:1149](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/contracts/openapi.yaml#L1149) ↔ [asyncapi:583](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/contracts/asyncapi.yaml#L583) | **[FEED-14.10](test-cases/FEED.md#tc-feed-1410)** | Chỉ 4 giá trị, vì các tập con khác không ứng với hồ sơ nào | 5 |
 | <a id="v-03"></a>V-03 | Một bữa có nhiều lệnh `FEEDER`. STM32 kiểm thời gian nghỉ cho từng lệnh, nhưng lệnh không có mã phiên. Xung thứ hai có bị chặn không? | [SRS:1065](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/docs/SRS.md?plain=1#L1065) ↔ [SRS:864](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/docs/SRS.md?plain=1#L864), [asyncapi:562](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/contracts/asyncapi.yaml#L562) | **[FEED-08.09](test-cases/FEED.md#tc-feed-0809)** | Thêm `sessionId` vào `FEEDER`, bo mạch bỏ qua thời gian nghỉ trong cùng phiên | 5 |
 | <a id="v-04"></a>V-04 | Telemetry của bo không có trạng thái rơ-le, trong khi sự kiện nội bộ có `relayBitmap`. Bơm chạy theo lịch trên bo thì cloud không biết để tính `PUMP_QUIET` | [asyncapi:490](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/contracts/asyncapi.yaml#L490) ↔ [asyncapi:377](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/contracts/asyncapi.yaml#L377) | **[FEED-03.09](test-cases/FEED.md#tc-feed-0309)**, [FEED-04.06](test-cases/FEED.md#tc-feed-0406) | Thêm trạng thái rơ-le và thời điểm tắt bơm vào telemetry | 5 |
