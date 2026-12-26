@@ -311,7 +311,7 @@ test.describe('OOP-49 CI-safe UI & Mock Gateway Verification (TC-OOP30-01..10)',
     await expect(page.locator('.aq-device strong')).toHaveText('Chưa gắn bo');
   });
 
-  test('TC-OOP30-08: Offline before save, in-flight FetchError abort, reload & single record recovery', async ({ context, page }) => {
+  test('TC-OOP30-08: Offline before save, in-flight FetchError abort, backend-saved response drop & reload reconciliation', async ({ context, page }) => {
     await uiLogin(page, PORTAL_META.CUSTOMER.email, MOCK_SEED_PASSWORD);
     await page.locator('button:has-text("＋ Tạo ao")').click();
     await page.locator('input[name="name"]').fill('Ao Kiểm Tra Mạng');
@@ -324,7 +324,7 @@ test.describe('OOP-49 CI-safe UI & Mock Gateway Verification (TC-OOP30-01..10)',
     await expect(page.locator('form [role="alert"]')).toContainText('Mất mạng. Dữ liệu chưa được gửi.');
     await expect(page.locator('input[name="name"]')).toHaveValue('Ao Kiểm Tra Mạng');
 
-    // Restore online, Variant B: in-flight network drop via route.abort
+    // Restore online, Variant B: in-flight network drop before reaching backend
     await context.setOffline(false);
     await page.route('**/api/v1/ponds', async (route) => {
       if (route.request().method() === 'POST') {
@@ -349,6 +349,53 @@ test.describe('OOP-49 CI-safe UI & Mock Gateway Verification (TC-OOP30-01..10)',
     await page.locator('form button.aq-primary').click();
     await expect(page.locator('.aq-heading p')).toHaveText('1 ao · 1 bo đã gắn');
     await expect(page.locator('.aq-list button')).toHaveCount(1);
+
+    // Variant C: backend commits POST /api/v1/ponds (201), but browser loses the response
+    await page.locator('button:has-text("＋ Tạo ao")').click();
+    await page.locator('input[name="name"]').fill('Ao Đã Lưu Mất Phản Hồi');
+    await page.locator('select[name="type"]').selectOption('NURSERY');
+    await page.locator('input[name="mac"]').fill('B1:B2:C3:D4:E5:F6');
+
+    let backendSavedStatus = 0;
+    let backendSavedId = '';
+    await page.route('**/api/v1/ponds', async (route) => {
+      if (route.request().method() === 'POST') {
+        const res = await route.fetch();
+        backendSavedStatus = res.status();
+        if (res.ok()) {
+          const body = (await res.json()) as { id: string };
+          backendSavedId = body.id;
+        }
+        await route.abort('internetdisconnected');
+      } else {
+        await route.continue();
+      }
+    });
+    await page.locator('form button.aq-primary').click();
+    await expect(page.locator('form [role="alert"]')).toContainText('Mất kết nối khi lưu. Chưa xác nhận kết quả.');
+    await expect(page.locator('input[name="name"]')).toHaveValue('Ao Đã Lưu Mất Phản Hồi');
+    expect(backendSavedStatus).toBe(201);
+    expect(backendSavedId).toBeTruthy();
+    await expect(page.locator('.aq-heading p')).toHaveText('1 ao · 1 bo đã gắn');
+
+    // Unroute and click Tải lại: saved pond appears exactly once with zero resubmit POSTs
+    await page.unroute('**/api/v1/ponds');
+    const postCountBeforeReload = gateway.requests.filter(
+      (r) => r.method === 'POST' && r.path === '/api/v1/ponds',
+    ).length;
+    await page.locator('button:has-text("Tải lại")').click();
+    await expect(page.locator('.aq-heading p')).toHaveText('2 ao · 2 bo đã gắn');
+    await expect(page.locator('.aq-list button')).toHaveCount(2);
+    await expect(page.locator('.aq-list button', { hasText: 'Ao Đã Lưu Mất Phản Hồi' })).toHaveCount(1);
+    await expect(page.locator('form button.aq-primary')).toHaveCount(0);
+
+    await page.locator('.aq-list button', { hasText: 'Ao Đã Lưu Mất Phản Hồi' }).click();
+    await expect(page.locator('.aq-details h2').first()).toHaveText('Ao Đã Lưu Mất Phản Hồi');
+    await expect(page.locator('.aq-device strong')).toHaveText('B1:B2:C3:D4:E5:F6');
+    const postCountAfterReload = gateway.requests.filter(
+      (r) => r.method === 'POST' && r.path === '/api/v1/ponds',
+    ).length;
+    expect(postCountAfterReload).toBe(postCountBeforeReload);
   });
 
   test('TC-OOP30-09: Per-pond realtime device_status (Online/Offline/Chưa rõ/Chưa gắn bo), pH isolation & WS reconnect', async ({ page }) => {

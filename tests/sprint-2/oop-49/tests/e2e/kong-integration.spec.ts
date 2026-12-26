@@ -79,6 +79,7 @@ const SIMULATOR_SCRIPT =
   'C:\\Users\\ngnsusinn\\.gemini\\antigravity-cli\\brain\\e11543b0-4bd4-4d65-8cf2-7582c95e018c\\scratch\\pr34\\tools\\node-simulator\\simulator.py';
 const SIMULATOR_STATE_DIR = STACK.simulator?.stateDir;
 const TEST_RUN_ID = process.env.TEST_RUN_ID ?? 'RUN-20261225-01';
+const RETEST_OF_RUN = process.env.QA_RETEST_OF_RUN?.trim() ?? '';
 const TESTER_NAME = process.env.QA_TESTER_NAME ?? 'Nguyễn Sun Sin';
 const HEARTBEAT_TIMEOUT = Number(
   process.env.QA_HEARTBEAT_TIMEOUT_SECONDS ?? STACK.stack?.heartbeatConfig?.offlineTimeoutSeconds ?? 35,
@@ -97,6 +98,7 @@ const PORTAL_META: Record<Role, { email: string; path: string; name: string; h1:
 const MAC_A1 = 'A1:B2:C3:D4:E5:F6';
 const MAC_A2 = 'B1:B2:C3:D4:E5:F6';
 const MAC_A3 = 'C1:B2:C3:D4:E5:F6';
+const MAC_A4 = 'D1:B2:C3:D4:E5:F6';
 const MAC_B_CANDIDATES = ['AA:BB:CC:DD:EE:02', 'AA:BB:CC:DD:EE:03', 'AA:BB:CC:DD:EE:04', '10:20:30:40:50:01', '10:20:30:40:50:02'];
 const MAC_UNPROVISIONED = 'DE:AD:BE:EF:00:99';
 
@@ -208,6 +210,7 @@ const sharedState: {
   pond1Id?: string;
   pond2Id?: string;
   pond3Id?: string;
+  pond4Id?: string;
 } = {};
 
 async function executeRecordedCase(
@@ -239,6 +242,12 @@ async function executeRecordedCase(
   } finally {
     const finishedAt = isoNowWithOffset();
     const durationSeconds = Number(((Date.now() - startMs) / 1000).toFixed(3));
+    const caseNumMatch = /TC-OOP30-(\d+)$/.exec(def.testCaseId);
+    const retestNote =
+      RETEST_OF_RUN && caseNumMatch
+        ? `Retest EXE-OOP-49-${RETEST_OF_RUN}-${caseNumMatch[1].padStart(4, '0')}`
+        : '';
+    const finalNotes = [retestNote, notes].filter(Boolean).join('; ');
     recorder.recordCase({
       ...def,
       actualResult: actualResult || 'Không ghi nhận được kết quả.',
@@ -247,7 +256,7 @@ async function executeRecordedCase(
       startedAt,
       finishedAt,
       durationSeconds,
-      notes,
+      notes: finalNotes,
     });
   }
 }
@@ -291,7 +300,7 @@ test.describe.serial('OOP-49 Live Kong & Stack Integration Verification (TC-OOP3
       });
       if (loginA.ok) {
         const { accessToken } = (await loginA.json()) as { accessToken: string };
-        for (const pid of [sharedState.pond1Id, sharedState.pond2Id, sharedState.pond3Id]) {
+        for (const pid of [sharedState.pond1Id, sharedState.pond2Id, sharedState.pond3Id, sharedState.pond4Id]) {
           if (pid) {
             await fetch(`${KONG_URL}/api/v1/ponds/${pid}`, {
               method: 'DELETE',
@@ -906,17 +915,17 @@ test.describe.serial('OOP-49 Live Kong & Stack Integration Verification (TC-OOP3
       executionId: `EXE-OOP-49-${TEST_RUN_ID}-0008`,
       testCaseId: 'TC-OOP30-08',
       requirementIds: 'FR-POND-001',
-      title: 'Mất mạng trước khi lưu và khi yêu cầu đang gửi, đối chiếu danh sách và lưu một hồ sơ duy nhất',
+      title: 'Mất mạng trước khi lưu, rớt mạng trước/sau khi backend lưu và đối chiếu không trùng lặp',
       testLevel: 'SYSTEM',
       testType: 'RELIABILITY;FUNCTIONAL',
       executionMode: 'AUTOMATED',
       priority: 'P1',
-      preconditions: `Đang đăng nhập ${farmerAEmail}; MAC dự phòng ${MAC_A3} đã provision.`,
-      testData: `Ao thứ 3: Ao Kiểm Tra Mạng (COMMERCIAL, ${MAC_A3}).`,
+      preconditions: `Đang đăng nhập ${farmerAEmail}; hai MAC dự phòng ${MAC_A3} và ${MAC_A4} đã provision.`,
+      testData: `Ao thứ 3: Ao Kiểm Tra Mạng (COMMERCIAL, ${MAC_A3}); Ao thứ 4: Ao Đã Lưu Mất Phản Hồi (NURSERY, ${MAC_A4}).`,
       testSteps:
-        '1. Điền biểu mẫu Tạo ao, bật offline trước khi bấm Lưu; 2. Khôi phục mạng và chặn rớt mạng giữa chừng với route.abort("internetdisconnected"); 3. Gỡ chặn, bấm Tải lại để đối chiếu; 4. Lưu lại và gỡ bo ao 3 để chuẩn bị trạng thái Chưa gắn bo cho TC-09.',
+        '1. Điền biểu mẫu Tạo ao (Ao Kiểm Tra Mạng), bật offline trước khi bấm Lưu; 2. Khôi phục mạng và chặn POST trước khi tới Kong với route.abort("internetdisconnected"), gỡ chặn rồi bấm Tải lại để xác nhận backend chưa lưu và lưu lại 1 lần; 3. Mở Tạo ao (Ao Đã Lưu Mất Phản Hồi), chuyển tiếp POST tới Kong/svc-pond-config để backend lưu thành công (201) nhưng hủy phản hồi trước khi về trình duyệt; 4. Gỡ chặn, bấm Tải lại và xác nhận ao đã lưu xuất hiện đúng 1 lần mà không cần gửi lại POST.',
       expectedResult:
-        'Cả hai biến thể đều giữ dữ liệu đang nhập và báo lỗi đúng ngữ cảnh; sau kết nối lại và Tải lại chỉ tạo đúng 1 hồ sơ mới.',
+        'Cả ba biến thể đều giữ dữ liệu đang nhập và báo lỗi đúng ngữ cảnh; trường hợp backend chưa nhận yêu cầu tạo đúng 1 hồ sơ khi gửi lại; trường hợp backend đã lưu (201) nhưng mất phản hồi thì sau khi Tải lại ao xuất hiện đúng 1 lần và không cần gửi lại.',
     };
 
     await executeRecordedCase(def, async ({ evidence, log }) => {
@@ -935,7 +944,7 @@ test.describe.serial('OOP-49 Live Kong & Stack Integration Verification (TC-OOP3
         await expect(page.locator('input[name="name"]')).toHaveValue('Ao Kiểm Tra Mạng');
         evidence.push(await recorder.captureScreenshot(page, def.testCaseId, '01-offline-before-save.png'));
 
-        // Variant B: in-flight network drop via route.abort
+        // Variant B: in-flight network drop BEFORE reaching Kong (backend never received POST)
         await context.setOffline(false);
         await page.route('**/api/v1/ponds', async (route) => {
           if (route.request().method() === 'POST') {
@@ -966,18 +975,95 @@ test.describe.serial('OOP-49 Live Kong & Stack Integration Verification (TC-OOP3
         sharedState.pond3Id = body3.id;
         await expect(page.locator('.aq-heading p')).toHaveText('3 ao · 3 bo đã gắn');
 
-        // Unbind pond 3 so TC-09 can verify unbound pond ("Chưa gắn bo") alongside 2 bound ponds
+        // Unbind pond 3 so TC-09 can verify unbound pond ("Chưa gắn bo") alongside bound ponds
         await page.locator('.aq-device button', { hasText: 'Gỡ bo' }).click();
         await page.locator('form button.aq-primary', { hasText: 'Xác nhận gỡ' }).click();
         await expect(page.locator('.aq-heading p')).toHaveText('3 ao · 2 bo đã gắn');
         evidence.push(await recorder.captureScreenshot(page, def.testCaseId, '03-reconciled-single-record.png'));
-        log(`Verified offline + in-flight abort + Tải lại reconciliation; created pond3=${body3.id} and unbound for TC-09.`);
+
+        // Variant C: backend COMMITS POST /api/v1/ponds (HTTP 201), but browser loses the response
+        await page.locator('button:has-text("＋ Tạo ao")').click();
+        await page.locator('input[name="name"]').fill('Ao Đã Lưu Mất Phản Hồi');
+        await page.locator('select[name="type"]').selectOption('NURSERY');
+        await page.locator('input[name="mac"]').fill(MAC_A4);
+
+        let backendStatus = 0;
+        let savedOnBackend: { id: string; pondName?: string; deviceMac?: string } | undefined;
+        await page.route('**/api/v1/ponds', async (route) => {
+          if (route.request().method() === 'POST') {
+            const backendRes = await route.fetch();
+            backendStatus = backendRes.status();
+            if (backendRes.ok()) {
+              savedOnBackend = (await backendRes.json()) as { id: string; pondName?: string; deviceMac?: string };
+            }
+            await route.abort('internetdisconnected');
+          } else {
+            await route.continue();
+          }
+        });
+        await page.locator('form button.aq-primary').click();
+        await expect(page.locator('form [role="alert"]')).toContainText('Mất kết nối khi lưu. Chưa xác nhận kết quả.');
+        await expect(page.locator('input[name="name"]')).toHaveValue('Ao Đã Lưu Mất Phản Hồi');
+        expect(backendStatus).toBe(201);
+        expect(savedOnBackend?.id).toBeTruthy();
+        sharedState.pond4Id = savedOnBackend!.id;
+        // Browser has not received the response yet so list still shows 3 ponds
+        await expect(page.locator('.aq-heading p')).toHaveText('3 ao · 2 bo đã gắn');
+        log(
+          `[variant-c] Backend committed POST /api/v1/ponds -> ${backendStatus} (pondId=${savedOnBackend!.id}, mac=${MAC_A4}) before aborting response to browser.`,
+        );
+        evidence.push(await recorder.captureScreenshot(page, def.testCaseId, '04-backend-saved-response-dropped.png'));
+
+        // Unroute, reload list via Tải lại, verify pond appears exactly once with 0 resubmit POSTs
+        await page.unroute('**/api/v1/ponds');
+        let resubmitPostCalls = 0;
+        const onPostReq = (r: { url: () => string; method: () => string }) => {
+          if (r.url().endsWith('/api/v1/ponds') && r.method() === 'POST') resubmitPostCalls++;
+        };
+        page.on('request', onPostReq);
+        try {
+          const reloadListPromise = page.waitForResponse(
+            (r) => r.url().endsWith('/api/v1/ponds') && r.request().method() === 'GET',
+          );
+          await page.locator('button:has-text("Tải lại")').click();
+          const reloadListRes = await reloadListPromise;
+          expect(reloadListRes.status()).toBe(200);
+          const reloadedPonds = (await reloadListRes.json()) as Array<{
+            id: string;
+            pondName: string;
+            deviceMac?: string;
+          }>;
+          const matchingById = reloadedPonds.filter((p) => p.id === savedOnBackend!.id);
+          const matchingByName = reloadedPonds.filter((p) => p.pondName === 'Ao Đã Lưu Mất Phản Hồi');
+          expect(matchingById).toHaveLength(1);
+          expect(matchingByName).toHaveLength(1);
+          expect(matchingById[0].deviceMac).toBe(MAC_A4);
+
+          await expect(page.locator('.aq-heading p')).toHaveText('4 ao · 3 bo đã gắn');
+          await expect(page.locator('.aq-list button')).toHaveCount(4);
+          await expect(page.locator('.aq-list button', { hasText: 'Ao Đã Lưu Mất Phản Hồi' })).toHaveCount(1);
+          await expect(page.locator('form button.aq-primary')).toHaveCount(0);
+
+          await page.locator('.aq-list button', { hasText: 'Ao Đã Lưu Mất Phản Hồi' }).click();
+          await expect(page.locator('.aq-details h2').first()).toHaveText('Ao Đã Lưu Mất Phản Hồi');
+          await expect(page.locator('.aq-details .aq-summary p')).toContainText('Bể ươm giống');
+          await expect(page.locator('.aq-device strong')).toHaveText(MAC_A4);
+          expect(resubmitPostCalls).toBe(0);
+        } finally {
+          page.off('request', onPostReq);
+        }
+        evidence.push(await recorder.captureScreenshot(page, def.testCaseId, '05-reconciled-saved-no-resubmit.png'));
+        log(
+          `Verified offline + pre-Kong abort + post-commit response drop (pond4=${savedOnBackend!.id}) + Tải lại reconciliation (1 occurrence, 0 POST resends); pond3=${body3.id} unbound for TC-09.`,
+        );
 
         return {
           actual:
-            'Mất mạng trước khi lưu và rớt mạng giữa chừng đều giữ nguyên dữ liệu form, báo đúng thông báo; sau Tải lại và gửi lại chỉ tạo duy nhất 1 hồ sơ mới (3 ao).',
+            'Cả 3 biến thể đều giữ nguyên dữ liệu form và báo lỗi đúng ngữ cảnh: mất mạng trước lưu bị chặn tại chỗ; rớt trước Kong sau Tải lại vẫn 2 ao và gửi lại tạo đúng 1 ao (3 ao); biến thể backend đã lưu HTTP 201 nhưng trình duyệt mất phản hồi sau khi bấm Tải lại hiển thị đúng 1 lần Ao Đã Lưu Mất Phản Hồi (4 ao · 3 bo đã gắn, MAC D1:B2:C3:D4:E5:F6) với 0 lần gửi lại POST.',
+          notes: 'Bổ sung biến thể backend lưu 201 nhưng trình duyệt mất phản hồi theo review PR #15.',
         };
       } finally {
+        await page.unroute('**/api/v1/ponds').catch(() => {});
         await context.setOffline(false);
         detach();
       }

@@ -1,0 +1,81 @@
+[2026-12-26T09:45:39.803+07:00] Created Farmer B pond id=6ff378b7-fb5b-4e0c-8b57-651dffcd48ca with MAC=AA:BB:CC:DD:EE:02
+[2026-12-26T09:45:40.087+07:00] [console.debug] [vite] connecting...
+[2026-12-26T09:45:40.090+07:00] [ws.open] ws://127.0.0.1:5173/?token=8FKyqaEqNVY5
+[2026-12-26T09:45:40.107+07:00] [ws.recv] {"type":"connected"}
+[2026-12-26T09:45:40.110+07:00] [console.debug] [vite] connected.
+[2026-12-26T09:45:40.185+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-26T09:45:41.498+07:00] [http] POST http://localhost:8000/api/v1/auth/login -> 200
+[2026-12-26T09:45:41.562+07:00] [http] GET http://localhost:8000/api/v1/ponds -> 200
+[2026-12-26T09:45:41.602+07:00] [console.debug] [vite] connecting...
+[2026-12-26T09:45:41.608+07:00] [ws.open] ws://127.0.0.1:5173/?token=8FKyqaEqNVY5
+[2026-12-26T09:45:41.613+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-26T09:45:41.636+07:00] [ws.recv] {"type":"connected"}
+[2026-12-26T09:45:41.639+07:00] [console.debug] [vite] connected.
+[2026-12-26T09:45:42.031+07:00] [http] POST http://localhost:8000/api/v1/auth/refresh -> 200
+[2026-12-26T09:45:42.216+07:00] UI cross-portal denied verified: CUSTOMER -> /admin
+[2026-12-26T09:45:42.852+07:00] [console.debug] [vite] connecting...
+[2026-12-26T09:45:42.858+07:00] [ws.open] ws://127.0.0.1:5173/?token=8FKyqaEqNVY5
+[2026-12-26T09:45:42.871+07:00] [ws.recv] {"type":"connected"}
+[2026-12-26T09:45:42.872+07:00] [console.debug] [vite] connected.
+[2026-12-26T09:45:42.948+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-26T09:45:43.791+07:00] [http] POST http://localhost:8000/api/v1/auth/login -> 200
+[2026-12-26T09:45:43.895+07:00] [console.debug] [vite] connecting...
+[2026-12-26T09:45:43.900+07:00] [ws.open] ws://127.0.0.1:5173/?token=8FKyqaEqNVY5
+[2026-12-26T09:45:43.903+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-26T09:45:43.909+07:00] [ws.recv] {"type":"connected"}
+[2026-12-26T09:45:43.910+07:00] [console.debug] [vite] connected.
+[2026-12-26T09:45:44.256+07:00] [http] POST http://localhost:8000/api/v1/auth/refresh -> 200
+[2026-12-26T09:45:44.489+07:00] UI cross-portal denied verified: ADMIN -> /farmer
+[2026-12-26T09:45:45.075+07:00] [console.debug] [vite] connecting...
+[2026-12-26T09:45:45.078+07:00] [ws.open] ws://127.0.0.1:5173/?token=8FKyqaEqNVY5
+[2026-12-26T09:45:45.098+07:00] [ws.recv] {"type":"connected"}
+[2026-12-26T09:45:45.099+07:00] [console.debug] [vite] connected.
+[2026-12-26T09:45:45.179+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-26T09:45:46.080+07:00] [http] POST http://localhost:8000/api/v1/auth/login -> 200
+[2026-12-26T09:45:46.233+07:00] [console.debug] [vite] connecting...
+[2026-12-26T09:45:46.239+07:00] [ws.open] ws://127.0.0.1:5173/?token=8FKyqaEqNVY5
+[2026-12-26T09:45:46.240+07:00] [ws.recv] {"type":"connected"}
+[2026-12-26T09:45:46.242+07:00] [console.debug] [vite] connected.
+[2026-12-26T09:45:46.245+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-26T09:45:46.546+07:00] [http] POST http://localhost:8000/api/v1/auth/refresh -> 200
+[2026-12-26T09:45:46.677+07:00] UI cross-portal denied verified: WAREHOUSE -> /support
+[2026-12-26T09:45:47.115+07:00] [console.debug] [vite] connecting...
+[2026-12-26T09:45:47.119+07:00] [ws.open] ws://127.0.0.1:5173/?token=8FKyqaEqNVY5
+[2026-12-26T09:45:47.133+07:00] [ws.recv] {"type":"connected"}
+[2026-12-26T09:45:47.135+07:00] [console.debug] [vite] connected.
+[2026-12-26T09:45:47.199+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-26T09:45:47.936+07:00] [http] POST http://localhost:8000/api/v1/auth/login -> 200
+[2026-12-26T09:45:48.018+07:00] [console.debug] [vite] connecting...
+[2026-12-26T09:45:48.020+07:00] [ws.open] ws://127.0.0.1:5173/?token=8FKyqaEqNVY5
+[2026-12-26T09:45:48.024+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-26T09:45:48.042+07:00] [ws.recv] {"type":"connected"}
+[2026-12-26T09:45:48.043+07:00] [console.debug] [vite] connected.
+[2026-12-26T09:45:48.372+07:00] [http] POST http://localhost:8000/api/v1/auth/refresh -> 200
+[2026-12-26T09:45:48.529+07:00] UI cross-portal denied verified: DELIVERY -> /maintenance
+[2026-12-26T09:45:49.088+07:00] [console.debug] [vite] connecting...
+[2026-12-26T09:45:49.091+07:00] [ws.open] ws://127.0.0.1:5173/?token=8FKyqaEqNVY5
+[2026-12-26T09:45:49.103+07:00] [ws.recv] {"type":"connected"}
+[2026-12-26T09:45:49.104+07:00] [console.debug] [vite] connected.
+[2026-12-26T09:45:49.161+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-26T09:45:49.919+07:00] [http] POST http://localhost:8000/api/v1/auth/login -> 200
+[2026-12-26T09:45:50.046+07:00] [console.debug] [vite] connecting...
+[2026-12-26T09:45:50.050+07:00] [ws.open] ws://127.0.0.1:5173/?token=8FKyqaEqNVY5
+[2026-12-26T09:45:50.058+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-26T09:45:50.074+07:00] [ws.recv] {"type":"connected"}
+[2026-12-26T09:45:50.076+07:00] [console.debug] [vite] connected.
+[2026-12-26T09:45:50.355+07:00] [http] POST http://localhost:8000/api/v1/auth/refresh -> 200
+[2026-12-26T09:45:50.417+07:00] UI cross-portal denied verified: MAINTENANCE -> /warehouse
+[2026-12-26T09:45:50.844+07:00] [console.debug] [vite] connecting...
+[2026-12-26T09:45:50.847+07:00] [ws.open] ws://127.0.0.1:5173/?token=8FKyqaEqNVY5
+[2026-12-26T09:45:50.860+07:00] [ws.recv] {"type":"connected"}
+[2026-12-26T09:45:50.862+07:00] [console.debug] [vite] connected.
+[2026-12-26T09:45:50.918+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-26T09:45:51.664+07:00] [http] POST http://localhost:8000/api/v1/auth/login -> 200
+[2026-12-26T09:45:51.822+07:00] [console.debug] [vite] connecting...
+[2026-12-26T09:45:51.825+07:00] [ws.open] ws://127.0.0.1:5173/?token=8FKyqaEqNVY5
+[2026-12-26T09:45:51.829+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-26T09:45:51.836+07:00] [ws.recv] {"type":"connected"}
+[2026-12-26T09:45:51.837+07:00] [console.debug] [vite] connected.
+[2026-12-26T09:45:52.190+07:00] [http] POST http://localhost:8000/api/v1/auth/refresh -> 200
+[2026-12-26T09:45:52.295+07:00] UI cross-portal denied verified: SUPPORT -> /installation
+[2026-12-26T09:45:53.753+07:00] API RBAC verified: staff [ADMIN=403, WAREHOUSE=403, DELIVERY=403, MAINTENANCE=403, SUPPORT=403]; Farmer A GET pond B -> 403.

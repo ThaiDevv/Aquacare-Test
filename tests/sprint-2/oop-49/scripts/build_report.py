@@ -141,20 +141,42 @@ def pick_representative_figures(run_dir: Path, rows: list[dict[str, str]]) -> li
         ev_list = [e.strip() for e in r["Evidence_URLs"].split(";") if e.strip().endswith(".png")]
         if not ev_list:
             continue
-        # Pick the primary outcome screenshot (last or most descriptive PNG) for each case
-        chosen_rel = ev_list[-1]
-        for cand in ev_list:
-            if any(k in cand for k in ("200", "online", "edited", "rebound", "409", "reconciled", "denied", "mobile", "proactive")):
-                chosen_rel = cand
-        abs_path = docs_testing / chosen_rel
-        if abs_path.exists():
-            figures.append({
-                "tc": tc,
-                "rel": chosen_rel,
-                "abs": str(abs_path),
-                "timestamp": r["Finished_At"],
-                "caption": f"{tc} — {r['Test_Case_Title']} ({r['Status']})",
-            })
+        # For TC-OOP30-08, include both the backend-saved/response-dropped frame and the post-reload reconciliation frame when present
+        selected_rels: list[tuple[str, str]] = []
+        if tc == "TC-OOP30-08":
+            dropped = [c for c in ev_list if "backend-saved-response-dropped" in c]
+            reconciled = [c for c in ev_list if "reconciled-saved-no-resubmit" in c]
+            if dropped:
+                selected_rels.append(
+                    (
+                        dropped[-1],
+                        f"{tc} (biến thể backend đã lưu 201 nhưng trình duyệt mất phản hồi) — {r['Status']}",
+                    )
+                )
+            if reconciled:
+                selected_rels.append(
+                    (
+                        reconciled[-1],
+                        f"{tc} (sau khi bấm Tải lại: ao đã lưu xuất hiện đúng 1 lần, không cần gửi lại) — {r['Status']}",
+                    )
+                )
+        if not selected_rels:
+            chosen_rel = ev_list[-1]
+            for cand in ev_list:
+                if any(k in cand for k in ("200", "online", "edited", "rebound", "409", "reconciled", "denied", "mobile", "proactive")):
+                    chosen_rel = cand
+            selected_rels.append((chosen_rel, f"{tc} — {r['Test_Case_Title']} ({r['Status']})"))
+
+        for chosen_rel, caption in selected_rels:
+            abs_path = docs_testing / chosen_rel
+            if abs_path.exists():
+                figures.append({
+                    "tc": tc,
+                    "rel": chosen_rel,
+                    "abs": str(abs_path),
+                    "timestamp": r["Finished_At"],
+                    "caption": caption,
+                })
     return figures
 
 
@@ -209,6 +231,7 @@ def main() -> None:
     run_id = run_meta.get("run", run_dir.name)
     platform = run_meta.get("platform", "")
     notes = run_meta.get("notes", "")
+    report_version = "1.1" if run_id != "RUN-20261225-01" else "1.0"
 
     figures = pick_representative_figures(run_dir, csv_rows)
 
@@ -269,7 +292,7 @@ def main() -> None:
         )
         footer1_xml = zin.read("word/footer1.xml").decode("utf-8").replace(
             "[Mã task]     [Phiên bản]     Trang ",
-            "OOP-49     Phiên bản 1.0     Trang ",
+            f"OOP-49     Phiên bản {report_version}     Trang ",
         )
 
         # Build body elements
@@ -282,10 +305,10 @@ def main() -> None:
                 ["Kiểm soát tài liệu", "Thông tin"],
                 [
                     ["Mã tài liệu / task", "OOP-30 (PR #38) / OOP-49"],
-                    ["Phiên bản / ngày lập", f"1.0 / {finished_max[:10]} (UTC+7)"],
+                    ["Phiên bản / ngày lập", f"{report_version} / {finished_max[:10]} (UTC+7)"],
                     ["Đợt kiểm thử / sprint", f"{run_id} / Sprint 2"],
                     ["Người lập / người thực hiện", f"{tester} (ngnsusinn) — Playwright + Vitest + Docker Kong Stack"],
-                    ["Người rà soát / trạng thái", "Chưa phân công / PENDING"],
+                    ["Người rà soát / trạng thái", "ThaiDevv (đang rà soát PR #15) / PENDING"],
                 ],
                 [3024, 6336],
                 sz=22,
@@ -338,7 +361,12 @@ def main() -> None:
         )
         body_parts.append(
             p_xml(
-                f"Lịch sử sửa đổi: Phiên bản 1.0, {finished_max[:10]}, {tester}, lập báo cáo kết quả từ {run_id}.",
+                "Lịch sử sửa đổi: Phiên bản 1.0, 2026-12-25, Nguyễn Sun Sin, lập báo cáo kết quả từ RUN-20261225-01. "
+                + (
+                    f"Phiên bản {report_version}, {finished_max[:10]}, {tester}, cập nhật theo góp ý review PR #15 (workflow CI dùng SHA thực tế, bổ sung biến thể TC-OOP30-08 backend đã lưu 201 nhưng trình duyệt mất phản hồi, chuẩn hóa CRLF + UTF-8 BOM cho CSV) và kiểm thử lại toàn bộ 10/10 ca trong đợt chạy {run_id}."
+                    if report_version != "1.0"
+                    else ""
+                ),
                 sz=22,
             )
         )
@@ -394,6 +422,12 @@ def main() -> None:
                 "Toàn bộ 10/10 ca kiểm thử tích hợp qua Kong và 10/10 ca mock-CI + unit test đều đạt trong phạm vi UI-001/UI-002. Ghi chú ranh giới liên PR: WebSocket trong pr34 kiểm tra non-blank auth token trước khi hợp nhất IotDeviceSecurityRulesConfig từ pr39 (không tính lỗi OOP-30).",
                 "Không cần mở Bug issue trên ngnsusinn/aquacare-oosd trong đợt chạy này.",
             ]]
+            if report_version != "1.0":
+                dep_rows.append([
+                    "Kiểm thử lại theo review PR #15",
+                    f"Đã bổ sung biến thể TC-OOP30-08 (backend đã lưu ao HTTP 201 nhưng trình duyệt mất phản hồi; sau khi bấm Tải lại ao xuất hiện đúng 1 lần với 0 lần gửi lại POST), sửa workflow CI truyền implementation_ref qua env và ghi SHA thực tế vào CSV, chuẩn hóa CRLF + UTF-8 BOM cho CSV.",
+                    f"Đợt chạy lại {run_id} (kế thừa lịch sử RUN-20261225-01): 10/10 PASSED, đầy đủ bằng chứng cho biến thể mới của TC-OOP30-08.",
+                ])
         else:
             dep_rows = []
             for r in csv_rows:
@@ -458,8 +492,8 @@ def main() -> None:
                 [
                     ["Đề xuất của người lập", f"{closure} — {closure_reason}"],
                     ["Kết quả rà soát", "PENDING"],
-                    ["Người rà soát / thời điểm", "Chưa rà soát (chờ thành viên khác trong nhóm review PR vào nhánh sprint-2)"],
-                    ["Ý kiến / điều kiện còn mở", "Chưa có ý kiến rà soát; không tự điền phê duyệt trước khi review diễn ra."],
+                    ["Người rà soát / thời điểm", "ThaiDevv (chờ rà soát lại sau khi bổ sung theo góp ý PR #15)"],
+                    ["Ý kiến / điều kiện còn mở", "Đã khắc phục 3 điểm góp ý PR #15 và bổ sung bằng chứng biến thể mới của TC-OOP30-08; chờ xác nhận phê duyệt từ người rà soát."],
                 ],
                 [3024, 6336],
                 sz=20,

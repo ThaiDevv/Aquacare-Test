@@ -44,7 +44,10 @@ function parseArgs(argv) {
   let runDir = null;
   let ciJson = null;
   let outPath = null;
-  let buildCommit = process.env.EXPECTED_SHA || '8c5668b2a77e242e56997c120e85257829654b0c1e583cec7b5e89cffbb29ae4';
+  let buildCommit =
+    process.env.RESOLVED_SHA ||
+    process.env.EXPECTED_SHA ||
+    '8c5668b2a77e242e56997c120e85257829654b0c1e583cec7b5e89cffbb29ae4';
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--run-dir' && argv[i + 1]) {
       runDir = path.resolve(argv[i + 1]);

@@ -1,0 +1,178 @@
+[2026-12-26T09:47:41.165+07:00] [console.debug] [vite] connecting...
+[2026-12-26T09:47:41.167+07:00] [ws.open] ws://127.0.0.1:5173/?token=8FKyqaEqNVY5
+[2026-12-26T09:47:41.182+07:00] [ws.recv] {"type":"connected"}
+[2026-12-26T09:47:41.185+07:00] [console.debug] [vite] connected.
+[2026-12-26T09:47:41.248+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-26T09:47:42.058+07:00] [http] POST http://localhost:8000/api/v1/auth/login -> 200
+[2026-12-26T09:47:42.131+07:00] [http] GET http://localhost:8000/api/v1/ponds -> 200
+[2026-12-26T09:47:42.165+07:00] [http] GET http://localhost:8000/api/v1/ponds -> 200
+[2026-12-26T09:47:42.294+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/743065ee-7e7d-4da2-bd9a-8e25f123f1f8/live
+[2026-12-26T09:47:42.364+07:00] [ws.sent] {"type":"auth","token":"<REDACTED>"}
+[2026-12-26T09:47:42.364+07:00] [ws.recv] {"type":"device_status","pondId":"743065ee-7e7d-4da2-bd9a-8e25f123f1f8","deviceMac":"A1:B2:C3:D4:E5:F6","status":"OFFLINE","online":false,"lastHeartbeatAt":null,"fwVersion":null,"rssi":null,"uptimeSec":null,"statusChangedAt":null,"updatedAt":"2026-12-26T02:47:33.566798Z"}
+[2026-12-26T09:47:42.365+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/e7baaefa-5733-43ec-98e7-685e40506ada/live
+[2026-12-26T09:47:42.366+07:00] [ws.sent] {"type":"auth","token":"<REDACTED>"}
+[2026-12-26T09:47:42.367+07:00] [ws.recv] {"type":"device_status","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1:B2:C3:D4:E5:F6","status":"OFFLINE","online":false,"lastHeartbeatAt":null,"fwVersion":null,"rssi":null,"uptimeSec":null,"statusChangedAt":null,"updatedAt":"2026-12-26T02:47:28.982065Z"}
+[2026-12-26T09:47:42.368+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/5dfd5d8b-759e-41d6-9369-86f5eca832b3/live
+[2026-12-26T09:47:42.370+07:00] [ws.sent] {"type":"auth","token":"<REDACTED>"}
+[2026-12-26T09:47:42.372+07:00] [ws.recv] {"type":"device_status","pondId":"5dfd5d8b-759e-41d6-9369-86f5eca832b3","deviceMac":"D1:B2:C3:D4:E5:F6","status":"OFFLINE","online":false,"lastHeartbeatAt":null,"fwVersion":null,"rssi":null,"uptimeSec":null,"statusChangedAt":null,"updatedAt":"2026-12-26T02:47:40.202169Z"}
+[2026-12-26T09:47:44.789+07:00] Started simulator containers oop49-sim-pond1 (7.45) and oop49-sim-pond2 (6.80).
+[2026-12-26T09:47:44.796+07:00] [ws.recv] {"type":"telemetry","pondId":"743065ee-7e7d-4da2-bd9a-8e25f123f1f8","deviceMac":"A1B2C3D4E5F6","seq":1798253264,"recordedAt":"2026-12-26T02:47:44.209Z","readings":{"PH":7.45,"TDS":351.0,"TEMP":28.0,"LEVEL":80.4}}
+[2026-12-26T09:47:44.797+07:00] [ws.recv] {"type":"device_status","pondId":"743065ee-7e7d-4da2-bd9a-8e25f123f1f8","deviceMac":"A1:B2:C3:D4:E5:F6","status":"ONLINE","online":true,"lastHeartbeatAt":"2026-12-26T02:47:44.352547Z","fwVersion":"sim-0.1.0","rssi":-72,"uptimeSec":0,"statusChangedAt":"2026-12-26T02:47:44.352547Z","updatedAt":"2026-12-26T02:47:44.352547Z"}
+[2026-12-26T09:47:45.050+07:00] [ws.recv] {"type":"telemetry","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1B2C3D4E5F6","seq":1798253265,"recordedAt":"2026-12-26T02:47:45.015Z","readings":{"PH":6.8,"TDS":353.0,"TEMP":27.9,"LEVEL":79.8}}
+[2026-12-26T09:47:45.061+07:00] [ws.recv] {"type":"device_status","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1:B2:C3:D4:E5:F6","status":"ONLINE","online":true,"lastHeartbeatAt":"2026-12-26T02:47:45.049490Z","fwVersion":"sim-0.1.0","rssi":-51,"uptimeSec":0,"statusChangedAt":"2026-12-26T02:47:45.049490Z","updatedAt":"2026-12-26T02:47:45.049490Z"}
+[2026-12-26T09:47:47.328+07:00] [ws.recv] {"type":"telemetry","pondId":"743065ee-7e7d-4da2-bd9a-8e25f123f1f8","deviceMac":"A1B2C3D4E5F6","seq":1798253265,"recordedAt":"2026-12-26T02:47:47.207Z","readings":{"PH":7.45,"TDS":348.0,"TEMP":28.0,"LEVEL":80.7}}
+[2026-12-26T09:47:48.113+07:00] [ws.recv] {"type":"telemetry","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1B2C3D4E5F6","seq":1798253266,"recordedAt":"2026-12-26T02:47:48.014Z","readings":{"PH":6.8,"TDS":351.0,"TEMP":27.9,"LEVEL":79.5}}
+[2026-12-26T09:47:48.633+07:00] Stopping oop49-sim-pond1; waiting up to 65s for Offline transition...
+[2026-12-26T09:47:51.111+07:00] [ws.recv] {"type":"telemetry","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1B2C3D4E5F6","seq":1798253267,"recordedAt":"2026-12-26T02:47:51.014Z","readings":{"PH":6.8,"TDS":355.0,"TEMP":28.0,"LEVEL":79.6}}
+[2026-12-26T09:47:54.117+07:00] [ws.recv] {"type":"telemetry","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1B2C3D4E5F6","seq":1798253268,"recordedAt":"2026-12-26T02:47:54.014Z","readings":{"PH":6.8,"TDS":351.0,"TEMP":28.1,"LEVEL":80.0}}
+[2026-12-26T09:47:57.048+07:00] [ws.recv] {"type":"telemetry","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1B2C3D4E5F6","seq":1798253269,"recordedAt":"2026-12-26T02:47:57.014Z","readings":{"PH":6.8,"TDS":348.0,"TEMP":28.2,"LEVEL":79.8}}
+[2026-12-26T09:48:00.120+07:00] [ws.recv] {"type":"telemetry","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1B2C3D4E5F6","seq":1798253270,"recordedAt":"2026-12-26T02:48:00.013Z","readings":{"PH":6.8,"TDS":349.0,"TEMP":28.1,"LEVEL":79.4}}
+[2026-12-26T09:48:00.132+07:00] [ws.recv] {"type":"device_status","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1:B2:C3:D4:E5:F6","status":"ONLINE","online":true,"lastHeartbeatAt":"2026-12-26T02:48:00.119584Z","fwVersion":"sim-0.1.0","rssi":-64,"uptimeSec":15,"statusChangedAt":"2026-12-26T02:47:45.049490Z","updatedAt":"2026-12-26T02:48:00.119584Z"}
+[2026-12-26T09:48:03.120+07:00] [ws.recv] {"type":"telemetry","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1B2C3D4E5F6","seq":1798253271,"recordedAt":"2026-12-26T02:48:03.014Z","readings":{"PH":6.8,"TDS":354.0,"TEMP":28.1,"LEVEL":79.4}}
+[2026-12-26T09:48:06.112+07:00] [ws.recv] {"type":"telemetry","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1B2C3D4E5F6","seq":1798253272,"recordedAt":"2026-12-26T02:48:06.014Z","readings":{"PH":6.8,"TDS":351.0,"TEMP":28.1,"LEVEL":79.4}}
+[2026-12-26T09:48:09.053+07:00] [ws.recv] {"type":"telemetry","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1B2C3D4E5F6","seq":1798253273,"recordedAt":"2026-12-26T02:48:09.014Z","readings":{"PH":6.8,"TDS":353.0,"TEMP":28.1,"LEVEL":79.7}}
+[2026-12-26T09:48:11.188+07:00] [ws.sent] {"type":"ping"}
+[2026-12-26T09:48:12.053+07:00] [ws.recv] {"type":"telemetry","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1B2C3D4E5F6","seq":1798253274,"recordedAt":"2026-12-26T02:48:12.014Z","readings":{"PH":6.8,"TDS":356.0,"TEMP":28.0,"LEVEL":79.9}}
+[2026-12-26T09:48:15.105+07:00] [ws.recv] {"type":"telemetry","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1B2C3D4E5F6","seq":1798253275,"recordedAt":"2026-12-26T02:48:15.013Z","readings":{"PH":6.8,"TDS":351.0,"TEMP":28.1,"LEVEL":80.2}}
+[2026-12-26T09:48:15.113+07:00] [ws.recv] {"type":"device_status","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1:B2:C3:D4:E5:F6","status":"ONLINE","online":true,"lastHeartbeatAt":"2026-12-26T02:48:15.103976Z","fwVersion":"sim-0.1.0","rssi":-68,"uptimeSec":30,"statusChangedAt":"2026-12-26T02:47:45.049490Z","updatedAt":"2026-12-26T02:48:15.103976Z"}
+[2026-12-26T09:48:18.119+07:00] [ws.recv] {"type":"telemetry","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1B2C3D4E5F6","seq":1798253276,"recordedAt":"2026-12-26T02:48:18.014Z","readings":{"PH":6.8,"TDS":355.0,"TEMP":28.1,"LEVEL":79.9}}
+[2026-12-26T09:48:21.120+07:00] [ws.recv] {"type":"telemetry","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1B2C3D4E5F6","seq":1798253277,"recordedAt":"2026-12-26T02:48:21.014Z","readings":{"PH":6.8,"TDS":351.0,"TEMP":28.1,"LEVEL":79.8}}
+[2026-12-26T09:48:22.155+07:00] [ws.recv] {"type":"device_status","pondId":"743065ee-7e7d-4da2-bd9a-8e25f123f1f8","deviceMac":"A1:B2:C3:D4:E5:F6","status":"OFFLINE","online":false,"lastHeartbeatAt":"2026-12-26T02:47:44.352547Z","fwVersion":"sim-0.1.0","rssi":-72,"uptimeSec":0,"statusChangedAt":"2026-12-26T02:48:22.138209Z","updatedAt":"2026-12-26T02:48:22.138209Z"}
+[2026-12-26T09:48:23.741+07:00] [ws.recv] {"type":"telemetry","pondId":"743065ee-7e7d-4da2-bd9a-8e25f123f1f8","deviceMac":"A1B2C3D4E5F6","seq":1798253266,"recordedAt":"2026-12-26T02:48:23.710Z","readings":{"PH":7.52,"TDS":352.0,"TEMP":28.0,"LEVEL":80.5}}
+[2026-12-26T09:48:23.756+07:00] [ws.recv] {"type":"device_status","pondId":"743065ee-7e7d-4da2-bd9a-8e25f123f1f8","deviceMac":"A1:B2:C3:D4:E5:F6","status":"ONLINE","online":true,"lastHeartbeatAt":"2026-12-26T02:48:23.739698Z","fwVersion":"sim-0.1.0","rssi":-60,"uptimeSec":0,"statusChangedAt":"2026-12-26T02:48:23.739698Z","updatedAt":"2026-12-26T02:48:23.739698Z"}
+[2026-12-26T09:48:24.048+07:00] [ws.recv] {"type":"telemetry","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1B2C3D4E5F6","seq":1798253278,"recordedAt":"2026-12-26T02:48:24.014Z","readings":{"PH":6.8,"TDS":346.0,"TEMP":28.1,"LEVEL":79.8}}
+[2026-12-26T09:48:26.804+07:00] [ws.recv] {"type":"telemetry","pondId":"743065ee-7e7d-4da2-bd9a-8e25f123f1f8","deviceMac":"A1B2C3D4E5F6","seq":1798253267,"recordedAt":"2026-12-26T02:48:26.707Z","readings":{"PH":7.52,"TDS":353.0,"TEMP":28.0,"LEVEL":80.4}}
+[2026-12-26T09:48:27.045+07:00] [ws.recv] {"type":"telemetry","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1B2C3D4E5F6","seq":1798253279,"recordedAt":"2026-12-26T02:48:27.014Z","readings":{"PH":6.8,"TDS":344.0,"TEMP":28.2,"LEVEL":79.9}}
+[2026-12-26T09:48:27.095+07:00] Restarting svc-iot-device to verify WebSocket interruption (Chưa rõ) and auto-reconnect...
+[2026-12-26T09:48:31.974+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/e7baaefa-5733-43ec-98e7-685e40506ada/live
+[2026-12-26T09:48:31.975+07:00] [console.error] WebSocket connection to 'ws://localhost:8000/ws/v1/ponds/e7baaefa-5733-43ec-98e7-685e40506ada/live' failed: Error during WebSocket handshake: Unexpected response code: 502
+[2026-12-26T09:48:31.976+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/5dfd5d8b-759e-41d6-9369-86f5eca832b3/live
+[2026-12-26T09:48:31.983+07:00] [console.error] WebSocket connection to 'ws://localhost:8000/ws/v1/ponds/5dfd5d8b-759e-41d6-9369-86f5eca832b3/live' failed: Error during WebSocket handshake: Unexpected response code: 502
+[2026-12-26T09:48:31.984+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/743065ee-7e7d-4da2-bd9a-8e25f123f1f8/live
+[2026-12-26T09:48:31.985+07:00] [console.error] WebSocket connection to 'ws://localhost:8000/ws/v1/ponds/743065ee-7e7d-4da2-bd9a-8e25f123f1f8/live' failed: Error during WebSocket handshake: Unexpected response code: 502
+[2026-12-26T09:48:31.986+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/e7baaefa-5733-43ec-98e7-685e40506ada/live
+[2026-12-26T09:48:31.987+07:00] [console.error] WebSocket connection to 'ws://localhost:8000/ws/v1/ponds/e7baaefa-5733-43ec-98e7-685e40506ada/live' failed: Error during WebSocket handshake: Unexpected response code: 502
+[2026-12-26T09:48:31.989+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/5dfd5d8b-759e-41d6-9369-86f5eca832b3/live
+[2026-12-26T09:48:31.989+07:00] [console.error] WebSocket connection to 'ws://localhost:8000/ws/v1/ponds/5dfd5d8b-759e-41d6-9369-86f5eca832b3/live' failed: Error during WebSocket handshake: Unexpected response code: 502
+[2026-12-26T09:48:31.991+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/743065ee-7e7d-4da2-bd9a-8e25f123f1f8/live
+[2026-12-26T09:48:31.991+07:00] [console.error] WebSocket connection to 'ws://localhost:8000/ws/v1/ponds/743065ee-7e7d-4da2-bd9a-8e25f123f1f8/live' failed: Error during WebSocket handshake: Unexpected response code: 502
+[2026-12-26T09:48:31.993+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/e7baaefa-5733-43ec-98e7-685e40506ada/live
+[2026-12-26T09:48:31.994+07:00] [console.error] WebSocket connection to 'ws://localhost:8000/ws/v1/ponds/e7baaefa-5733-43ec-98e7-685e40506ada/live' failed: Error during WebSocket handshake: Unexpected response code: 502
+[2026-12-26T09:48:31.995+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/5dfd5d8b-759e-41d6-9369-86f5eca832b3/live
+[2026-12-26T09:48:31.995+07:00] [console.error] WebSocket connection to 'ws://localhost:8000/ws/v1/ponds/5dfd5d8b-759e-41d6-9369-86f5eca832b3/live' failed: Error during WebSocket handshake: Unexpected response code: 502
+[2026-12-26T09:48:31.996+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/743065ee-7e7d-4da2-bd9a-8e25f123f1f8/live
+[2026-12-26T09:48:31.996+07:00] [console.error] WebSocket connection to 'ws://localhost:8000/ws/v1/ponds/743065ee-7e7d-4da2-bd9a-8e25f123f1f8/live' failed: Error during WebSocket handshake: Unexpected response code: 502
+[2026-12-26T09:48:35.878+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/e7baaefa-5733-43ec-98e7-685e40506ada/live
+[2026-12-26T09:48:35.894+07:00] [console.error] WebSocket connection to 'ws://localhost:8000/ws/v1/ponds/e7baaefa-5733-43ec-98e7-685e40506ada/live' failed: Error during WebSocket handshake: Unexpected response code: 502
+[2026-12-26T09:48:35.924+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/5dfd5d8b-759e-41d6-9369-86f5eca832b3/live
+[2026-12-26T09:48:35.936+07:00] [console.error] WebSocket connection to 'ws://localhost:8000/ws/v1/ponds/5dfd5d8b-759e-41d6-9369-86f5eca832b3/live' failed: Error during WebSocket handshake: Unexpected response code: 502
+[2026-12-26T09:48:35.969+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/743065ee-7e7d-4da2-bd9a-8e25f123f1f8/live
+[2026-12-26T09:48:35.985+07:00] [console.error] WebSocket connection to 'ws://localhost:8000/ws/v1/ponds/743065ee-7e7d-4da2-bd9a-8e25f123f1f8/live' failed: Error during WebSocket handshake: Unexpected response code: 502
+[2026-12-26T09:48:39.912+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/e7baaefa-5733-43ec-98e7-685e40506ada/live
+[2026-12-26T09:48:39.922+07:00] [console.error] WebSocket connection to 'ws://localhost:8000/ws/v1/ponds/e7baaefa-5733-43ec-98e7-685e40506ada/live' failed: Error during WebSocket handshake: Unexpected response code: 502
+[2026-12-26T09:48:39.940+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/5dfd5d8b-759e-41d6-9369-86f5eca832b3/live
+[2026-12-26T09:48:39.951+07:00] [console.error] WebSocket connection to 'ws://localhost:8000/ws/v1/ponds/5dfd5d8b-759e-41d6-9369-86f5eca832b3/live' failed: Error during WebSocket handshake: Unexpected response code: 502
+[2026-12-26T09:48:40.003+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/743065ee-7e7d-4da2-bd9a-8e25f123f1f8/live
+[2026-12-26T09:48:40.014+07:00] [console.error] WebSocket connection to 'ws://localhost:8000/ws/v1/ponds/743065ee-7e7d-4da2-bd9a-8e25f123f1f8/live' failed: Error during WebSocket handshake: Unexpected response code: 502
+[2026-12-26T09:48:41.182+07:00] [ws.sent] {"type":"ping"}
+[2026-12-26T09:48:43.931+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/e7baaefa-5733-43ec-98e7-685e40506ada/live
+[2026-12-26T09:48:43.944+07:00] [console.error] WebSocket connection to 'ws://localhost:8000/ws/v1/ponds/e7baaefa-5733-43ec-98e7-685e40506ada/live' failed: Error during WebSocket handshake: Unexpected response code: 502
+[2026-12-26T09:48:43.961+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/5dfd5d8b-759e-41d6-9369-86f5eca832b3/live
+[2026-12-26T09:48:43.970+07:00] [console.error] WebSocket connection to 'ws://localhost:8000/ws/v1/ponds/5dfd5d8b-759e-41d6-9369-86f5eca832b3/live' failed: Error during WebSocket handshake: Unexpected response code: 502
+[2026-12-26T09:48:44.023+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/743065ee-7e7d-4da2-bd9a-8e25f123f1f8/live
+[2026-12-26T09:48:44.035+07:00] [console.error] WebSocket connection to 'ws://localhost:8000/ws/v1/ponds/743065ee-7e7d-4da2-bd9a-8e25f123f1f8/live' failed: Error during WebSocket handshake: Unexpected response code: 502
+[2026-12-26T09:48:47.947+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/e7baaefa-5733-43ec-98e7-685e40506ada/live
+[2026-12-26T09:48:47.956+07:00] [console.error] WebSocket connection to 'ws://localhost:8000/ws/v1/ponds/e7baaefa-5733-43ec-98e7-685e40506ada/live' failed: Error during WebSocket handshake: Unexpected response code: 502
+[2026-12-26T09:48:47.977+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/5dfd5d8b-759e-41d6-9369-86f5eca832b3/live
+[2026-12-26T09:48:47.987+07:00] [console.error] WebSocket connection to 'ws://localhost:8000/ws/v1/ponds/5dfd5d8b-759e-41d6-9369-86f5eca832b3/live' failed: Error during WebSocket handshake: Unexpected response code: 502
+[2026-12-26T09:48:48.053+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/743065ee-7e7d-4da2-bd9a-8e25f123f1f8/live
+[2026-12-26T09:48:48.062+07:00] [console.error] WebSocket connection to 'ws://localhost:8000/ws/v1/ponds/743065ee-7e7d-4da2-bd9a-8e25f123f1f8/live' failed: Error during WebSocket handshake: Unexpected response code: 502
+[2026-12-26T09:48:51.971+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/e7baaefa-5733-43ec-98e7-685e40506ada/live
+[2026-12-26T09:48:51.980+07:00] [console.error] WebSocket connection to 'ws://localhost:8000/ws/v1/ponds/e7baaefa-5733-43ec-98e7-685e40506ada/live' failed: Error during WebSocket handshake: Unexpected response code: 502
+[2026-12-26T09:48:52.001+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/5dfd5d8b-759e-41d6-9369-86f5eca832b3/live
+[2026-12-26T09:48:52.011+07:00] [console.error] WebSocket connection to 'ws://localhost:8000/ws/v1/ponds/5dfd5d8b-759e-41d6-9369-86f5eca832b3/live' failed: Error during WebSocket handshake: Unexpected response code: 502
+[2026-12-26T09:48:52.093+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/743065ee-7e7d-4da2-bd9a-8e25f123f1f8/live
+[2026-12-26T09:48:52.103+07:00] [console.error] WebSocket connection to 'ws://localhost:8000/ws/v1/ponds/743065ee-7e7d-4da2-bd9a-8e25f123f1f8/live' failed: Error during WebSocket handshake: Unexpected response code: 502
+[2026-12-26T09:48:55.991+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/e7baaefa-5733-43ec-98e7-685e40506ada/live
+[2026-12-26T09:48:56.324+07:00] [ws.sent] {"type":"auth","token":"<REDACTED>"}
+[2026-12-26T09:48:56.346+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/5dfd5d8b-759e-41d6-9369-86f5eca832b3/live
+[2026-12-26T09:48:56.372+07:00] [ws.sent] {"type":"auth","token":"<REDACTED>"}
+[2026-12-26T09:48:56.393+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/743065ee-7e7d-4da2-bd9a-8e25f123f1f8/live
+[2026-12-26T09:48:56.416+07:00] [ws.sent] {"type":"auth","token":"<REDACTED>"}
+[2026-12-26T09:48:56.447+07:00] [ws.recv] {"type":"device_status","pondId":"5dfd5d8b-759e-41d6-9369-86f5eca832b3","deviceMac":"D1:B2:C3:D4:E5:F6","status":"OFFLINE","online":false,"lastHeartbeatAt":null,"fwVersion":null,"rssi":null,"uptimeSec":null,"statusChangedAt":null,"updatedAt":"2026-12-26T02:47:40.202169Z"}
+[2026-12-26T09:48:56.449+07:00] [ws.recv] {"type":"device_status","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1:B2:C3:D4:E5:F6","status":"OFFLINE","online":false,"lastHeartbeatAt":"2026-12-26T02:48:15.103976Z","fwVersion":"sim-0.1.0","rssi":-68,"uptimeSec":30,"statusChangedAt":"2026-12-26T02:48:54.827676Z","updatedAt":"2026-12-26T02:48:54.827676Z"}
+[2026-12-26T09:48:56.451+07:00] [ws.recv] {"type":"device_status","pondId":"743065ee-7e7d-4da2-bd9a-8e25f123f1f8","deviceMac":"A1:B2:C3:D4:E5:F6","status":"ONLINE","online":true,"lastHeartbeatAt":"2026-12-26T02:48:23.739698Z","fwVersion":"sim-0.1.0","rssi":-60,"uptimeSec":0,"statusChangedAt":"2026-12-26T02:48:23.739698Z","updatedAt":"2026-12-26T02:48:23.739698Z"}
+[2026-12-26T09:48:59.986+07:00] [ws.recv] {"type":"device_status","pondId":"743065ee-7e7d-4da2-bd9a-8e25f123f1f8","deviceMac":"A1:B2:C3:D4:E5:F6","status":"OFFLINE","online":false,"lastHeartbeatAt":"2026-12-26T02:48:23.739698Z","fwVersion":"sim-0.1.0","rssi":-60,"uptimeSec":0,"statusChangedAt":"2026-12-26T02:48:59.903279Z","updatedAt":"2026-12-26T02:48:59.903279Z"}
+[2026-12-26T09:49:11.183+07:00] [ws.sent] {"type":"ping"}
+[2026-12-26T09:49:24.332+07:00] [ws.recv] {"type":"telemetry","pondId":"743065ee-7e7d-4da2-bd9a-8e25f123f1f8","deviceMac":"A1B2C3D4E5F6","seq":1798253268,"recordedAt":"2026-12-26T02:48:29.707Z","readings":{"PH":7.52,"TDS":351.0,"TEMP":28.1,"LEVEL":80.7}}
+[2026-12-26T09:49:24.357+07:00] [ws.recv] {"type":"telemetry","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1B2C3D4E5F6","seq":1798253280,"recordedAt":"2026-12-26T02:48:30.014Z","readings":{"PH":6.8,"TDS":347.0,"TEMP":28.0,"LEVEL":80.3}}
+[2026-12-26T09:49:24.381+07:00] [ws.recv] {"type":"telemetry","pondId":"743065ee-7e7d-4da2-bd9a-8e25f123f1f8","deviceMac":"A1B2C3D4E5F6","seq":1798253269,"recordedAt":"2026-12-26T02:48:32.707Z","readings":{"PH":7.52,"TDS":350.0,"TEMP":28.0,"LEVEL":80.6}}
+[2026-12-26T09:49:24.401+07:00] [ws.recv] {"type":"telemetry","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1B2C3D4E5F6","seq":1798253281,"recordedAt":"2026-12-26T02:48:33.014Z","readings":{"PH":6.8,"TDS":346.0,"TEMP":28.1,"LEVEL":80.2}}
+[2026-12-26T09:49:24.419+07:00] [ws.recv] {"type":"telemetry","pondId":"743065ee-7e7d-4da2-bd9a-8e25f123f1f8","deviceMac":"A1B2C3D4E5F6","seq":1798253270,"recordedAt":"2026-12-26T02:48:35.711Z","readings":{"PH":7.52,"TDS":349.0,"TEMP":28.0,"LEVEL":80.4}}
+[2026-12-26T09:49:24.435+07:00] [ws.recv] {"type":"telemetry","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1B2C3D4E5F6","seq":1798253282,"recordedAt":"2026-12-26T02:48:36.013Z","readings":{"PH":6.8,"TDS":350.0,"TEMP":28.1,"LEVEL":80.6}}
+[2026-12-26T09:49:24.451+07:00] [ws.recv] {"type":"telemetry","pondId":"743065ee-7e7d-4da2-bd9a-8e25f123f1f8","deviceMac":"A1B2C3D4E5F6","seq":1798253271,"recordedAt":"2026-12-26T02:48:38.707Z","readings":{"PH":7.52,"TDS":347.0,"TEMP":27.9,"LEVEL":80.0}}
+[2026-12-26T09:49:24.469+07:00] [ws.recv] {"type":"telemetry","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1B2C3D4E5F6","seq":1798253283,"recordedAt":"2026-12-26T02:48:39.014Z","readings":{"PH":6.8,"TDS":347.0,"TEMP":28.1,"LEVEL":80.9}}
+[2026-12-26T09:49:24.487+07:00] [ws.recv] {"type":"telemetry","pondId":"743065ee-7e7d-4da2-bd9a-8e25f123f1f8","deviceMac":"A1B2C3D4E5F6","seq":1798253272,"recordedAt":"2026-12-26T02:48:41.707Z","readings":{"PH":7.52,"TDS":349.0,"TEMP":28.0,"LEVEL":80.4}}
+[2026-12-26T09:49:24.507+07:00] [ws.recv] {"type":"telemetry","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1B2C3D4E5F6","seq":1798253284,"recordedAt":"2026-12-26T02:48:42.014Z","readings":{"PH":6.8,"TDS":349.0,"TEMP":28.1,"LEVEL":81.0}}
+[2026-12-26T09:49:24.521+07:00] [ws.recv] {"type":"telemetry","pondId":"743065ee-7e7d-4da2-bd9a-8e25f123f1f8","deviceMac":"A1B2C3D4E5F6","seq":1798253273,"recordedAt":"2026-12-26T02:48:44.707Z","readings":{"PH":7.52,"TDS":354.0,"TEMP":28.0,"LEVEL":80.5}}
+[2026-12-26T09:49:24.535+07:00] [ws.recv] {"type":"telemetry","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1B2C3D4E5F6","seq":1798253285,"recordedAt":"2026-12-26T02:48:45.013Z","readings":{"PH":6.8,"TDS":347.0,"TEMP":28.0,"LEVEL":80.9}}
+[2026-12-26T09:49:24.549+07:00] [ws.recv] {"type":"telemetry","pondId":"743065ee-7e7d-4da2-bd9a-8e25f123f1f8","deviceMac":"A1B2C3D4E5F6","seq":1798253274,"recordedAt":"2026-12-26T02:48:47.707Z","readings":{"PH":7.52,"TDS":356.0,"TEMP":27.9,"LEVEL":80.7}}
+[2026-12-26T09:49:24.561+07:00] [ws.recv] {"type":"telemetry","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1B2C3D4E5F6","seq":1798253286,"recordedAt":"2026-12-26T02:48:48.013Z","readings":{"PH":6.8,"TDS":352.0,"TEMP":28.1,"LEVEL":80.4}}
+[2026-12-26T09:49:24.572+07:00] [ws.recv] {"type":"telemetry","pondId":"743065ee-7e7d-4da2-bd9a-8e25f123f1f8","deviceMac":"A1B2C3D4E5F6","seq":1798253275,"recordedAt":"2026-12-26T02:48:50.707Z","readings":{"PH":7.52,"TDS":352.0,"TEMP":27.9,"LEVEL":80.2}}
+[2026-12-26T09:49:24.585+07:00] [ws.recv] {"type":"telemetry","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1B2C3D4E5F6","seq":1798253287,"recordedAt":"2026-12-26T02:48:51.014Z","readings":{"PH":6.8,"TDS":350.0,"TEMP":28.2,"LEVEL":80.4}}
+[2026-12-26T09:49:24.597+07:00] [ws.recv] {"type":"telemetry","pondId":"743065ee-7e7d-4da2-bd9a-8e25f123f1f8","deviceMac":"A1B2C3D4E5F6","seq":1798253276,"recordedAt":"2026-12-26T02:48:53.707Z","readings":{"PH":7.52,"TDS":355.0,"TEMP":27.9,"LEVEL":80.4}}
+[2026-12-26T09:49:24.608+07:00] [ws.recv] {"type":"telemetry","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1B2C3D4E5F6","seq":1798253288,"recordedAt":"2026-12-26T02:48:54.014Z","readings":{"PH":6.8,"TDS":349.0,"TEMP":28.0,"LEVEL":80.0}}
+[2026-12-26T09:49:24.620+07:00] [ws.recv] {"type":"telemetry","pondId":"743065ee-7e7d-4da2-bd9a-8e25f123f1f8","deviceMac":"A1B2C3D4E5F6","seq":1798253277,"recordedAt":"2026-12-26T02:48:56.707Z","readings":{"PH":7.52,"TDS":358.0,"TEMP":27.9,"LEVEL":80.3}}
+[2026-12-26T09:49:24.633+07:00] [ws.recv] {"type":"telemetry","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1B2C3D4E5F6","seq":1798253289,"recordedAt":"2026-12-26T02:48:57.013Z","readings":{"PH":6.8,"TDS":353.0,"TEMP":28.0,"LEVEL":80.2}}
+[2026-12-26T09:49:24.653+07:00] [ws.recv] {"type":"device_status","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1:B2:C3:D4:E5:F6","status":"ONLINE","online":true,"lastHeartbeatAt":"2026-12-26T02:49:24.632886Z","fwVersion":"sim-0.1.0","rssi":-49,"uptimeSec":75,"statusChangedAt":"2026-12-26T02:49:24.632886Z","updatedAt":"2026-12-26T02:49:24.632886Z"}
+[2026-12-26T09:49:24.687+07:00] [ws.recv] {"type":"device_status","pondId":"743065ee-7e7d-4da2-bd9a-8e25f123f1f8","deviceMac":"A1:B2:C3:D4:E5:F6","status":"ONLINE","online":true,"lastHeartbeatAt":"2026-12-26T02:49:24.651631Z","fwVersion":"sim-0.1.0","rssi":-60,"uptimeSec":45,"statusChangedAt":"2026-12-26T02:49:24.651631Z","updatedAt":"2026-12-26T02:49:24.651631Z"}
+[2026-12-26T09:49:24.701+07:00] [ws.recv] {"type":"device_status","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1:B2:C3:D4:E5:F6","status":"ONLINE","online":true,"lastHeartbeatAt":"2026-12-26T02:49:24.681718Z","fwVersion":"sim-0.1.0","rssi":-54,"uptimeSec":90,"statusChangedAt":"2026-12-26T02:49:24.632886Z","updatedAt":"2026-12-26T02:49:24.681718Z"}
+[2026-12-26T09:49:24.712+07:00] [ws.recv] {"type":"device_status","pondId":"743065ee-7e7d-4da2-bd9a-8e25f123f1f8","deviceMac":"A1:B2:C3:D4:E5:F6","status":"ONLINE","online":true,"lastHeartbeatAt":"2026-12-26T02:49:24.697407Z","fwVersion":"sim-0.1.0","rssi":-61,"uptimeSec":60,"statusChangedAt":"2026-12-26T02:49:24.651631Z","updatedAt":"2026-12-26T02:49:24.697407Z"}
+[2026-12-26T09:49:24.728+07:00] [ws.recv] {"type":"telemetry","pondId":"743065ee-7e7d-4da2-bd9a-8e25f123f1f8","deviceMac":"A1B2C3D4E5F6","seq":1798253278,"recordedAt":"2026-12-26T02:48:59.707Z","readings":{"PH":7.52,"TDS":358.0,"TEMP":27.9,"LEVEL":79.9}}
+[2026-12-26T09:49:24.741+07:00] [ws.recv] {"type":"telemetry","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1B2C3D4E5F6","seq":1798253290,"recordedAt":"2026-12-26T02:49:00.013Z","readings":{"PH":6.8,"TDS":354.0,"TEMP":28.0,"LEVEL":80.2}}
+[2026-12-26T09:49:24.755+07:00] [ws.recv] {"type":"telemetry","pondId":"743065ee-7e7d-4da2-bd9a-8e25f123f1f8","deviceMac":"A1B2C3D4E5F6","seq":1798253279,"recordedAt":"2026-12-26T02:49:02.707Z","readings":{"PH":7.52,"TDS":359.0,"TEMP":27.9,"LEVEL":80.2}}
+[2026-12-26T09:49:24.769+07:00] [ws.recv] {"type":"telemetry","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1B2C3D4E5F6","seq":1798253291,"recordedAt":"2026-12-26T02:49:03.013Z","readings":{"PH":6.8,"TDS":353.0,"TEMP":27.9,"LEVEL":79.9}}
+[2026-12-26T09:49:24.784+07:00] [ws.recv] {"type":"telemetry","pondId":"743065ee-7e7d-4da2-bd9a-8e25f123f1f8","deviceMac":"A1B2C3D4E5F6","seq":1798253280,"recordedAt":"2026-12-26T02:49:05.707Z","readings":{"PH":7.52,"TDS":354.0,"TEMP":27.8,"LEVEL":80.6}}
+[2026-12-26T09:49:24.797+07:00] [ws.recv] {"type":"telemetry","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1B2C3D4E5F6","seq":1798253292,"recordedAt":"2026-12-26T02:49:06.013Z","readings":{"PH":6.8,"TDS":349.0,"TEMP":28.0,"LEVEL":79.9}}
+[2026-12-26T09:49:24.812+07:00] [ws.recv] {"type":"telemetry","pondId":"743065ee-7e7d-4da2-bd9a-8e25f123f1f8","deviceMac":"A1B2C3D4E5F6","seq":1798253281,"recordedAt":"2026-12-26T02:49:08.707Z","readings":{"PH":7.52,"TDS":352.0,"TEMP":27.8,"LEVEL":80.7}}
+[2026-12-26T09:49:24.824+07:00] [ws.recv] {"type":"telemetry","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1B2C3D4E5F6","seq":1798253293,"recordedAt":"2026-12-26T02:49:09.013Z","readings":{"PH":6.8,"TDS":347.0,"TEMP":28.0,"LEVEL":79.6}}
+[2026-12-26T09:49:24.838+07:00] [ws.recv] {"type":"telemetry","pondId":"743065ee-7e7d-4da2-bd9a-8e25f123f1f8","deviceMac":"A1B2C3D4E5F6","seq":1798253282,"recordedAt":"2026-12-26T02:49:11.707Z","readings":{"PH":7.52,"TDS":354.0,"TEMP":27.8,"LEVEL":80.4}}
+[2026-12-26T09:49:24.851+07:00] [ws.recv] {"type":"telemetry","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1B2C3D4E5F6","seq":1798253294,"recordedAt":"2026-12-26T02:49:12.014Z","readings":{"PH":6.8,"TDS":346.0,"TEMP":27.9,"LEVEL":80.0}}
+[2026-12-26T09:49:24.864+07:00] [ws.recv] {"type":"telemetry","pondId":"743065ee-7e7d-4da2-bd9a-8e25f123f1f8","deviceMac":"A1B2C3D4E5F6","seq":1798253283,"recordedAt":"2026-12-26T02:49:14.707Z","readings":{"PH":7.52,"TDS":354.0,"TEMP":27.9,"LEVEL":80.8}}
+[2026-12-26T09:49:24.876+07:00] [ws.recv] {"type":"telemetry","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1B2C3D4E5F6","seq":1798253295,"recordedAt":"2026-12-26T02:49:15.014Z","readings":{"PH":6.8,"TDS":346.0,"TEMP":27.8,"LEVEL":80.2}}
+[2026-12-26T09:49:24.889+07:00] [ws.recv] {"type":"telemetry","pondId":"743065ee-7e7d-4da2-bd9a-8e25f123f1f8","deviceMac":"A1B2C3D4E5F6","seq":1798253284,"recordedAt":"2026-12-26T02:49:17.707Z","readings":{"PH":7.52,"TDS":352.0,"TEMP":27.8,"LEVEL":80.4}}
+[2026-12-26T09:49:24.902+07:00] [ws.recv] {"type":"telemetry","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1B2C3D4E5F6","seq":1798253296,"recordedAt":"2026-12-26T02:49:18.013Z","readings":{"PH":6.8,"TDS":350.0,"TEMP":27.9,"LEVEL":80.5}}
+[2026-12-26T09:49:24.917+07:00] [ws.recv] {"type":"telemetry","pondId":"743065ee-7e7d-4da2-bd9a-8e25f123f1f8","deviceMac":"A1B2C3D4E5F6","seq":1798253285,"recordedAt":"2026-12-26T02:49:20.707Z","readings":{"PH":7.52,"TDS":349.0,"TEMP":27.9,"LEVEL":80.8}}
+[2026-12-26T09:49:24.932+07:00] [ws.recv] {"type":"telemetry","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1B2C3D4E5F6","seq":1798253297,"recordedAt":"2026-12-26T02:49:21.013Z","readings":{"PH":6.8,"TDS":352.0,"TEMP":27.9,"LEVEL":80.3}}
+[2026-12-26T09:49:24.947+07:00] [ws.recv] {"type":"telemetry","pondId":"743065ee-7e7d-4da2-bd9a-8e25f123f1f8","deviceMac":"A1B2C3D4E5F6","seq":1798253286,"recordedAt":"2026-12-26T02:49:23.707Z","readings":{"PH":7.52,"TDS":350.0,"TEMP":27.8,"LEVEL":80.4}}
+[2026-12-26T09:49:24.957+07:00] [ws.recv] {"type":"telemetry","pondId":"e7baaefa-5733-43ec-98e7-685e40506ada","deviceMac":"B1B2C3D4E5F6","seq":1798253298,"recordedAt":"2026-12-26T02:49:24.014Z","readings":{"PH":6.8,"TDS":355.0,"TEMP":27.8,"LEVEL":79.9}}
+[2026-12-26T09:49:25.573+07:00] sim-pond1 logs:
+2026-12-26 02:48:23,707 INFO Giả lập MAC A1B2C3D4E5F6: telemetry mỗi 3.0s, heartbeat mỗi 15.0s, ép {'PH': 7.52}
+2026-12-26 02:48:23,719 INFO Đã kết nối mqtt-broker:1883 với username aquacare_iot
+2026-12-26 02:48:23,723 INFO telemetry seq=1798253266 {'PH': 7.52, 'TDS': 352.0, 'TEMP': 28.0, 'LEVEL': 80.5}
+2026-12-26 02:48:23,724 INFO heartbeat
+2026-12-26 02:48:26,722 INFO telemetry seq=1798253267 {'PH': 7.52, 'TDS': 353.0, 'TEMP': 28.0, 'LEVEL': 80.4}
+2026-12-26 02:48:29,727 INFO telemetry seq=1798253268 {'PH': 7.52, 'TDS': 351.0, 'TEMP': 28.1, 'LEVEL': 80.7}
+2026-12-26 02:48:32,722 INFO telemetry seq=1798253269 {'PH': 7.52, 'TDS': 350.0, 'TEMP': 28.0, 'LEVEL': 80.6}
+2026-12-26 02:48:35,730 INFO telemetry seq=1798253270 {'PH': 7.52, 'TDS': 349.0, 'TEMP': 28.0, 'LEVEL': 80.4}
+2026-12-26 02:48:38,728 INFO telemetry seq=1798253271 {'PH': 7.52, 'TDS': 347.0, 'TEMP': 27.9, 'LEVEL': 80.0}
+2026-12-26 02:48:38,729 INFO heartbeat
+2026-12-26 02:48:41,722 INFO telemetry seq=1798253272 {'PH': 7.52, 'TDS': 349.0, 'TEMP': 28.0, 'LEVEL': 80.4}
+2026-12-26 02:48:44,720 INFO telemetry seq=1798253273 {'PH': 7.52, 'TDS': 354.0, 'TEMP': 28.0, 'LEVEL': 80.5}
+2026-12-26 02:48:47,723 INFO telemetry seq=1798253274 {'PH': 7.52, 'TDS': 356.0, 'TEMP': 27.9, 'LEVEL': 80.7}
+2026-12-26 02:48:50,723 INFO telemetry seq=1798253275 {'PH': 7.52, 'TDS': 352.0, 'TEMP': 27.9, 'LEVEL': 80.2}
+2026-12-26 02:48:53,722 INFO telemetry seq=1798253276 {'PH': 7.52, 'TDS': 355.0, 'TEMP': 27.9, 'LEVEL': 80.4}
+2026-12-26 02:48:53,723 INFO heartbeat
+2026-12-26 02:48:56,723 INFO telemetry seq=1798253277 {'PH': 7.52, 'TDS': 358.0, 'TEMP': 27.9, 'LEVEL': 80.3}
+2026-12-26 02:48:59,720 INFO telemetry seq=1798253278 {'PH': 7.52, 'TDS': 358.0, 'TEMP': 27.9, 'LEVEL': 79.9}
+2026-12-26 02:49:02,726 INFO telemetry seq=1798253279 {'PH': 7.52, 'TDS': 359.0, 'TEMP': 27.9, 'LEVEL': 80.2}
+2026-12-26 02:49:05,724 INFO telemetry seq=1798253280 {'PH': 7.52, 'TDS': 354.0, 'TEMP': 27.8, 'LEVEL': 80.6}
+2026-12-26 02:49:08,721 INFO telemetry seq=1798253281 {'PH': 7.52, 'TDS': 352.0, 'TEMP': 27.8, 'LEVEL': 80.7}
+2026-12-26 02:49:08,721 INFO heartbeat
+2026-12-26 02:49:11,724 INFO telemetry seq=1798253282 {'PH': 7.52, 'TDS': 354.0, 'TEMP': 27.8, 'LEVEL': 80.4}
+2026-12-26 02:49:14,725 INFO telemetry seq=1798253283 {'PH': 7.52, 'TDS': 354.0, 'TEMP': 27.9, 'LEVEL': 80.8}
+2026-12-26 02:49:17,721 INFO telemetry seq=1798253284 {'PH': 7.52, 'TDS': 352.0, 'TEMP': 27.8, 'LEVEL': 80.4}
+2026-12-26 02:49:20,721 INFO telemetry seq=1798253285 {'PH': 7.52, 'TDS': 349.0, 'TEMP': 27.9, 'LEVEL': 80.8}
+2026-12-26 02:49:23,726 INFO telemetry seq=1798253286 {'PH': 7.52, 'TDS': 350.0, 'TEMP': 27.8, 'LEVEL': 80.4}
+2026-12-26 02:49:23,727 INFO heartbeat
+

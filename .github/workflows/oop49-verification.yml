@@ -27,12 +27,21 @@ jobs:
 
       - name: Checkout ngnsusinn/aquacare-oosd (SHA-256 repo)
         shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          IMPLEMENTATION_REF: ${{ inputs.implementation_ref }}
         run: |
-          target_ref="${{ github.event_name == 'workflow_dispatch' && inputs.implementation_ref || '8c5668b2a77e242e56997c120e85257829654b0c1e583cec7b5e89cffbb29ae4' }}"
+          if [[ "$EVENT_NAME" == "workflow_dispatch" && -n "$IMPLEMENTATION_REF" ]]; then
+            target_ref="$IMPLEMENTATION_REF"
+          else
+            target_ref="$EXPECTED_SHA"
+          fi
           git init --object-format=sha256 .qa-ci-source
           git -C .qa-ci-source remote add origin https://github.com/ngnsusinn/aquacare-oosd.git
           if [[ "$target_ref" =~ ^[0-9a-f]{64}$ ]]; then
-            git -C .qa-ci-source fetch --depth 20 origin refs/pull/38/head
+            if ! git -C .qa-ci-source fetch --depth 1 origin "$target_ref" 2>/dev/null; then
+              git -C .qa-ci-source fetch --depth 20 origin refs/pull/38/head
+            fi
             git -C .qa-ci-source checkout --detach "$target_ref"
           else
             git -C .qa-ci-source fetch --depth 1 origin "$target_ref"
@@ -40,11 +49,17 @@ jobs:
           fi
 
       - name: Verify implementation SHA
+        id: resolve_sha
         shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          IMPLEMENTATION_REF: ${{ inputs.implementation_ref }}
         run: |
           actual_sha=$(git -C .qa-ci-source rev-parse HEAD)
           echo "Resolved implementation SHA: $actual_sha"
-          if [[ "${{ github.event_name }}" != "workflow_dispatch" || "${{ inputs.implementation_ref }}" == "$EXPECTED_SHA" ]]; then
+          echo "RESOLVED_SHA=$actual_sha" >> "$GITHUB_ENV"
+          echo "sha=$actual_sha" >> "$GITHUB_OUTPUT"
+          if [[ "$EVENT_NAME" != "workflow_dispatch" || -z "$IMPLEMENTATION_REF" || "$IMPLEMENTATION_REF" == "$EXPECTED_SHA" ]]; then
             if [[ "$actual_sha" != "$EXPECTED_SHA" ]]; then
               echo "::error::Expected SHA $EXPECTED_SHA but got $actual_sha"
               exit 1
@@ -82,14 +97,15 @@ jobs:
         env:
           OOSD_WEB_DIR: ${{ github.workspace }}/.qa-ci-source/web
           PLAYWRIGHT_JSON_OUTPUT_NAME: ${{ github.workspace }}/qa-evidence/oop49/playwright-mock.json
+          CI_CSV_OUT: ${{ github.workspace }}/qa-evidence/oop49/test-results.csv
         run: |
           npm run typecheck
           npm run test:unit
           npx playwright test tests/e2e/mock-and-ui.spec.ts --reporter=list,json
           node scripts/generate-csv.mjs \
-            --ci-json "${{ github.workspace }}/qa-evidence/oop49/playwright-mock.json" \
-            --out "${{ github.workspace }}/qa-evidence/oop49/test-results.csv" \
-            --sha "$EXPECTED_SHA"
+            --ci-json "$PLAYWRIGHT_JSON_OUTPUT_NAME" \
+            --out "$CI_CSV_OUT" \
+            --sha "$RESOLVED_SHA"
 
       - uses: actions/upload-artifact@v4
         if: always()

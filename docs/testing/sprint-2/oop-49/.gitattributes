@@ -1,0 +1,2 @@
+# Giữ nguyên CRLF + UTF-8 BOM cho nhật ký CSV bàn giao Jira, nhưng vẫn hiển thị diff dạng văn bản trên Git/GitHub
+*.csv -text diff
