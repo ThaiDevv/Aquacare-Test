@@ -1,9 +1,0 @@
-{
-  "containers.log": "d978544d6b7fbc356186ad632ef3807fac3446223ba768617d3729da439e259c",
-  "environment.json": "90b32e080d9d95e97ecbba9cee1e553340cc88d82226e278f6a40ea9ff1ba778",
-  "provenance.json": "35bd2cd727af6bf28e1f5772c52b093fa4cdef8914dc5e1578035995ee3e0dc7",
-  "results.json": "944ff1968416d24ed3a40e25d717426dfb3d1a6c29c3b4fb7b46f15c5adcb00f",
-  "summary.json": "80e85fac2c2f23f407ac5fa8a6bb9ad31b9a0b8561375bae9cc3986960a35ae1",
-  "test-results.csv": "42d7330336578de765822f3947446162cfe9187d65daf3d762e1f8e2b2d01bd9",
-  "unittest.log": "57427e2938bf19d2c40924cca4a0b5c86febdfa2b548408c1561e84a40e6c7b9"
-}

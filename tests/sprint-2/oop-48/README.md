@@ -25,14 +25,14 @@ Ngoài phạm vi đợt này (không đánh `FAILED` cho OOP-28): Hide/Disable k
 python tests/sprint-2/oop-48/run_oop28_verification.py \
   --source /path/to/aquacare-oosd-pr33 \
   --sha f7d31d7759676228e5d2421f977405badc9128493758b926cc79642cb9c4de9e \
-  --evidence docs/testing/sprint-2/oop-48/RUN-20261225-01 \
-  --run-id RUN-20261225-01 \
+  --evidence docs/testing/sprint-2/oop-48/RUN-20261226-01 \
+  --run-id RUN-20261226-01 \
   --tester "Trần Duy Tân" \
   --environment LOCAL
 ```
 
 ## Hồ sơ bàn giao & CI
 
-- Nhật ký thực thi CSV (27 cột, UTF-8 BOM, CRLF) và bằng chứng: `docs/testing/sprint-2/oop-48/RUN-20261225-01/`
+- Nhật ký thực thi CSV (27 cột, UTF-8 BOM, CRLF) và bằng chứng: `docs/testing/sprint-2/oop-48/RUN-20261226-01/`
 - Báo cáo Word đơn sắc: `docs/testing/sprint-2/oop-48/REPORT.docx`
 - CI GitHub Actions tự động: `.github/workflows/oop28-verification.yml`

@@ -194,7 +194,7 @@ def build_report(template_path: Path, evidence_dir: Path, out_path: Path) -> Non
         tables[0],
         [
             ["Mã tài liệu / task", "RPT-OOP-48 / OOP-28 (svc-pond-config: hồ sơ ao & gắn MAC) / OOP-48"],
-            ["Phiên bản / ngày lập", "v1.0 / 25/12/2026 (+07:00)"],
+            ["Phiên bản / ngày lập", "v1.1 / 26/12/2026 (+07:00)"],
             ["Đợt kiểm thử / sprint", f"{run_id} / Sprint 2"],
             ["Người lập / người thực hiện", f"{tester} (QA độc lập, khác Nguyễn Sun Sin & Nguyễn Phúc Cẩm Tú) — unittest tự động"],
             ["Người rà soát / trạng thái", "Chưa phân công / PENDING (chờ rà soát chéo trên PR vào nhánh sprint-2)"],
@@ -244,7 +244,8 @@ def build_report(template_path: Path, evidence_dir: Path, out_path: Path) -> Non
 
     replace_p(
         "[Lịch sử sửa đổi",
-        f"Lịch sử sửa đổi: v1.0 — 25/12/2026 (+07:00) — {tester} — Phát hành báo cáo kiểm thử đợt chạy {run_id} cho PR #33 (commit {sha_short}).",
+        f"Lịch sử sửa đổi: v1.0 (25/12/2026) — {tester} — Phát hành đợt đầu (RUN-20261225-01, PR #33 {sha_short}); "
+        f"v1.1 (26/12/2026) — {tester} — Bổ sung assertion đếm outbox_events (MacBound & SensitiveActionPerformed/MAC_BOUND) cho TC-OOP28-07A/07B theo review ThaiDevv, chạy lại {run_id}.",
     )
 
     _populate_table(
@@ -401,7 +402,7 @@ def build_report(template_path: Path, evidence_dir: Path, out_path: Path) -> Non
     ftr_root = ET.fromstring(ftr_xml_orig)
     for t_el in ftr_root.findall(".//w:t", NS):
         if t_el.text and "[Mã task]" in t_el.text:
-            t_el.text = t_el.text.replace("[Mã task]", "OOP-48 (OOP-28)").replace("[Phiên bản]", "v1.0")
+            t_el.text = t_el.text.replace("[Mã task]", "OOP-48 (OOP-28)").replace("[Phiên bản]", "v1.1")
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(out_path, "w", compression=zipfile.ZIP_DEFLATED) as zout:

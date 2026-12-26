@@ -1137,20 +1137,48 @@ class TestOOP28PondConfig(unittest.TestCase):
         self.assertEqual(audit_msgs[0]["actionCode"], "MAC_BOUND")
         self.assertEqual(audit_msgs[0]["detail"]["deviceMac"], mac)
 
-        ob_cnt = int(
+        ob_bound_cnt = int(
             psql_query(
                 f"SELECT count(*) FROM pond_config_schema.outbox_events "
                 f"WHERE event_type='MacBound' AND payload->>'deviceMac'='{mac}';"
             ).stdout.strip()
         )
-        self.assertEqual(ob_cnt, 1)
+        ob_audit_cnt = int(
+            psql_query(
+                f"SELECT count(*) FROM pond_config_schema.outbox_events "
+                f"WHERE event_type='SensitiveActionPerformed' "
+                f"AND payload->>'actionCode'='MAC_BOUND' "
+                f"AND payload->'detail'->>'deviceMac'='{mac}';"
+            ).stdout.strip()
+        )
+        self.assertEqual(ob_bound_cnt, 1, f"Kỳ vọng đúng 1 MacBound trong outbox_events cho {mac}, nhận {ob_bound_cnt}")
+        self.assertEqual(
+            ob_audit_cnt,
+            1,
+            f"Kỳ vọng đúng 1 SensitiveActionPerformed (MAC_BOUND) trong outbox_events cho {mac}, nhận {ob_audit_cnt}",
+        )
 
         actual = (
             f"2 luồng đồng thời (Barrier) gọi POST /api/v1/ponds cùng MAC {mac}: tập mã trả về đúng [201, 409]; "
-            f"pond_config_schema.ponds có đúng 1 dòng gắn {mac}; outbox_events và RabbitMQ chỉ phát đúng 1 MacBound "
-            "và 1 SensitiveActionPerformed (MAC_BOUND)."
+            f"pond_config_schema.ponds có đúng {db_cnt} dòng gắn {mac}; "
+            f"outbox_events ghi đúng MacBound={ob_bound_cnt}, SensitiveActionPerformed(MAC_BOUND)={ob_audit_cnt}; "
+            f"RabbitMQ nhận đúng MacBound={len(bound_msgs)}, SensitiveActionPerformed(MAC_BOUND)={len(audit_msgs)}."
         )
-        self._record(cid, started_at, t0, actual, {"mac": mac, "statuses": statuses, "db_count": db_cnt, "outbox_mac_bound": ob_cnt})
+        self._record(
+            cid,
+            started_at,
+            t0,
+            actual,
+            {
+                "mac": mac,
+                "statuses": statuses,
+                "db_count": db_cnt,
+                "outbox_mac_bound": ob_bound_cnt,
+                "outbox_audit_mac_bound": ob_audit_cnt,
+                "rabbitmq_mac_bound": len(bound_msgs),
+                "rabbitmq_audit_mac_bound": len(audit_msgs),
+            },
+        )
 
     def test_07b_concurrent_put_same_mac_two_unbound_ponds(self) -> None:
         cid = "TC-OOP28-07B"
@@ -1198,15 +1226,52 @@ class TestOOP28PondConfig(unittest.TestCase):
         self.assertEqual(len(audit_msgs), 1)
         self.assertEqual(bound_msgs[0]["deviceMac"], mac)
         self.assertEqual(audit_msgs[0]["actionCode"], "MAC_BOUND")
+        self.assertEqual(audit_msgs[0]["detail"]["deviceMac"], mac)
+
+        ob_bound_cnt = int(
+            psql_query(
+                f"SELECT count(*) FROM pond_config_schema.outbox_events "
+                f"WHERE event_type='MacBound' AND payload->>'deviceMac'='{mac}';"
+            ).stdout.strip()
+        )
+        ob_audit_cnt = int(
+            psql_query(
+                f"SELECT count(*) FROM pond_config_schema.outbox_events "
+                f"WHERE event_type='SensitiveActionPerformed' "
+                f"AND payload->>'actionCode'='MAC_BOUND' "
+                f"AND payload->'detail'->>'deviceMac'='{mac}';"
+            ).stdout.strip()
+        )
+        self.assertEqual(ob_bound_cnt, 1, f"Kỳ vọng đúng 1 MacBound trong outbox_events cho {mac}, nhận {ob_bound_cnt}")
+        self.assertEqual(
+            ob_audit_cnt,
+            1,
+            f"Kỳ vọng đúng 1 SensitiveActionPerformed (MAC_BOUND) trong outbox_events cho {mac}, nhận {ob_audit_cnt}",
+        )
 
         self.shared_state["pond_race_y"] = pond_y
 
         actual = (
             f"2 luồng đồng thời (Barrier) gọi PUT /api/v1/ponds/{{pondId}}/mac gắn cùng {mac} vào 2 ao chưa có MAC "
-            f"({pond_x}, {pond_y}): tập mã trả về đúng [204, 409]; ponds chỉ có đúng 1 dòng gắn {mac}; "
-            "outbox_events và RabbitMQ chỉ phát đúng 1 MacBound và 1 SensitiveActionPerformed."
+            f"({pond_x}, {pond_y}): tập mã trả về đúng [204, 409]; ponds có đúng {db_cnt} dòng gắn {mac}; "
+            f"outbox_events ghi đúng MacBound={ob_bound_cnt}, SensitiveActionPerformed(MAC_BOUND)={ob_audit_cnt}; "
+            f"RabbitMQ nhận đúng MacBound={len(bound_msgs)}, SensitiveActionPerformed(MAC_BOUND)={len(audit_msgs)}."
         )
-        self._record(cid, started_at, t0, actual, {"mac": mac, "statuses": statuses, "db_count": db_cnt})
+        self._record(
+            cid,
+            started_at,
+            t0,
+            actual,
+            {
+                "mac": mac,
+                "statuses": statuses,
+                "db_count": db_cnt,
+                "outbox_mac_bound": ob_bound_cnt,
+                "outbox_audit_mac_bound": ob_audit_cnt,
+                "rabbitmq_mac_bound": len(bound_msgs),
+                "rabbitmq_audit_mac_bound": len(audit_msgs),
+            },
+        )
 
     # -------------------------------------------------------------------------
     # TC-OOP28-08A / 08B / 08C (JWT, RBAC, owner isolation)
