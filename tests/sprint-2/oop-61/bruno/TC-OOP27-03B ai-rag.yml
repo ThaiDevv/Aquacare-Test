@@ -1,0 +1,21 @@
+{
+  "info": {
+    "name": "TC-OOP27-03B ai-rag",
+    "type": "http",
+    "seq": 36
+  },
+  "http": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8085/api/v1/ai/chat",
+    "headers": [
+      {
+        "name": "X-Correlation-ID",
+        "value": "oop61-03b-ai-rag"
+      }
+    ],
+    "auth": {
+      "type": "bearer",
+      "token": "{{token_expired}}"
+    }
+  }
+}

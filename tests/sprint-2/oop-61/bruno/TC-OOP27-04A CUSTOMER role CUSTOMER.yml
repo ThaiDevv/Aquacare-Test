@@ -1,0 +1,15 @@
+{
+  "info": {
+    "name": "TC-OOP27-04A CUSTOMER role CUSTOMER",
+    "type": "http",
+    "seq": 46
+  },
+  "http": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8000/api/v1/ponds",
+    "auth": {
+      "type": "bearer",
+      "token": "{{token_customer}}"
+    }
+  }
+}

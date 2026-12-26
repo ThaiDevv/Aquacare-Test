@@ -1,0 +1,25 @@
+{
+  "info": {
+    "name": "TC-OOP27-07B 127.0.0.1-5173",
+    "type": "http",
+    "seq": 2
+  },
+  "http": {
+    "method": "OPTIONS",
+    "url": "http://127.0.0.1:8000/api/v1/auth/me",
+    "headers": [
+      {
+        "name": "Origin",
+        "value": "http://127.0.0.1:5173"
+      },
+      {
+        "name": "Access-Control-Request-Method",
+        "value": "GET"
+      },
+      {
+        "name": "Access-Control-Request-Headers",
+        "value": "authorization"
+      }
+    ]
+  }
+}

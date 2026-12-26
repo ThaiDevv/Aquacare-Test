@@ -1,0 +1,21 @@
+{
+  "info": {
+    "name": "TC-OOP27-03B identity",
+    "type": "http",
+    "seq": 32
+  },
+  "http": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8081/api/v1/auth/me",
+    "headers": [
+      {
+        "name": "X-Correlation-ID",
+        "value": "oop61-03b-identity"
+      }
+    ],
+    "auth": {
+      "type": "bearer",
+      "token": "{{token_expired}}"
+    }
+  }
+}

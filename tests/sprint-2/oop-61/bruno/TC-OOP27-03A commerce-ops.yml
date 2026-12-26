@@ -1,0 +1,17 @@
+{
+  "info": {
+    "name": "TC-OOP27-03A commerce-ops",
+    "type": "http",
+    "seq": 30
+  },
+  "http": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8086/api/v1/orders",
+    "headers": [
+      {
+        "name": "X-Correlation-ID",
+        "value": "oop61-03a-commerce-ops"
+      }
+    ]
+  }
+}

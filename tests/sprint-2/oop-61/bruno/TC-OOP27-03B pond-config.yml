@@ -1,0 +1,21 @@
+{
+  "info": {
+    "name": "TC-OOP27-03B pond-config",
+    "type": "http",
+    "seq": 33
+  },
+  "http": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8082/api/v1/ponds",
+    "headers": [
+      {
+        "name": "X-Correlation-ID",
+        "value": "oop61-03b-pond-config"
+      }
+    ],
+    "auth": {
+      "type": "bearer",
+      "token": "{{token_expired}}"
+    }
+  }
+}
