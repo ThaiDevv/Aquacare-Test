@@ -1,0 +1,11 @@
+=== TC-OOP27-01A ===
+
+[2026-12-26 23:45:25 exit=0 ~/.cache/aquacare-test/ac557bac3e36]
+$ docker compose -p aquacare-qa -f "$(cat /tmp/aquacare-oop61-runtime-path)/compose.json" logs --no-log-prefix svc-identity svc-commerce-ops 2>&1 | rg "oop61-public" | jq -r "[.service,.correlationId,.message] | join(\" | \")" 
+svc-identity | oop61-public-register | HTTP POST /api/v1/auth/register -> 422 (91 ms)
+svc-identity | oop61-public-login | HTTP POST /api/v1/auth/login -> 422 (11 ms)
+svc-commerce-ops | oop61-public-packages | HTTP GET /api/v1/packages -> 404 (22 ms)
+svc-commerce-ops | oop61-public-package-id | HTTP GET /api/v1/packages/00000000-0000-4000-8000-000000000061 -> 404 (2 ms)
+svc-identity | oop61-public-refresh | HTTP POST /api/v1/auth/refresh -> 422 (116 ms)
+
+[2026-12-26 23:45:34 exit=0 ~/.cache/aquacare-test/ac557bac3e36]

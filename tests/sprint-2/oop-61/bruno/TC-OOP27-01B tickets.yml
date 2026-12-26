@@ -1,0 +1,17 @@
+{
+  "info": {
+    "name": "TC-OOP27-01B tickets",
+    "type": "http",
+    "seq": 19
+  },
+  "http": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8000/api/v1/tickets",
+    "headers": [
+      {
+        "name": "X-Correlation-ID",
+        "value": "oop61-protected-tickets"
+      }
+    ]
+  }
+}

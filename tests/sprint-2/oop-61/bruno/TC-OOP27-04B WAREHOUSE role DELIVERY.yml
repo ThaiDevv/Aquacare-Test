@@ -1,0 +1,19 @@
+{
+  "info": {
+    "name": "TC-OOP27-04B WAREHOUSE role DELIVERY",
+    "type": "http",
+    "seq": 54
+  },
+  "http": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8000/api/v1/warehouse/orders/00000000-0000-4000-8000-000000000061/scan",
+    "auth": {
+      "type": "bearer",
+      "token": "{{token_delivery}}"
+    },
+    "body": {
+      "type": "json",
+      "data": "{\"barcode\": \"QA-OOP61-001\"}"
+    }
+  }
+}

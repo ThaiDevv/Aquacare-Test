@@ -1,0 +1,10 @@
+=== TC-OOP27-07D ===
+
+[2026-12-26 11:17:20 exit=0 ~/.cache/aquacare-test/ac557bac3e36]
+=== TC-OOP27-07D ===
+
+[2026-12-26 11:18:13 exit=0 ~/.cache/aquacare-test/ac557bac3e36]
+$ docker run --rm --network none -e KONG_CORS_ORIGINS="*" -e JWT_PUBLIC_KEY_LOCATION=/qa-public.pem -v "$(cat /tmp/aquacare-oop61-runtime-path)/jwt-public.pem:/qa-public.pem:ro,z" -v "$PWD/infra/kong:/oop61-kong:ro,z" -v "$PWD/infra/kong/kong.yml.template:/etc/kong/kong.yml.template:ro,z" --entrypoint sh kong:3.8 /oop61-kong/docker-entrypoint.sh kong docker-start
+ERROR: KONG_CORS_ORIGINS must not contain wildcard '*' — specify explicit project web origins only.
+
+[2026-12-26 11:20:04 exit=1 ~/.cache/aquacare-test/ac557bac3e36]

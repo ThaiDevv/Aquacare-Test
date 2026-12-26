@@ -1,0 +1,17 @@
+{
+  "info": {
+    "name": "TC-OOP27-01B packages-write",
+    "type": "http",
+    "seq": 16
+  },
+  "http": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8000/api/v1/packages",
+    "headers": [
+      {
+        "name": "X-Correlation-ID",
+        "value": "oop61-protected-packages-write"
+      }
+    ]
+  }
+}

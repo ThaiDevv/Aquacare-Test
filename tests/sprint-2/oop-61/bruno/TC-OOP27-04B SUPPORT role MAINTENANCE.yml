@@ -1,0 +1,19 @@
+{
+  "info": {
+    "name": "TC-OOP27-04B SUPPORT role MAINTENANCE",
+    "type": "http",
+    "seq": 56
+  },
+  "http": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8000/api/v1/tickets",
+    "auth": {
+      "type": "bearer",
+      "token": "{{token_maintenance}}"
+    },
+    "body": {
+      "type": "json",
+      "data": "{\"deviceSerial\": \"QA-OOP61-001\", \"type\": \"SUPPORT\", \"description\": \"Dữ liệu QA\"}"
+    }
+  }
+}

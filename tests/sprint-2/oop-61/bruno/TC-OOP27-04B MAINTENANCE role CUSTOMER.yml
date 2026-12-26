@@ -1,0 +1,15 @@
+{
+  "info": {
+    "name": "TC-OOP27-04B MAINTENANCE role CUSTOMER",
+    "type": "http",
+    "seq": 57
+  },
+  "http": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8000/api/v1/tickets/00000000-0000-4000-8000-000000000061",
+    "auth": {
+      "type": "bearer",
+      "token": "{{token_customer}}"
+    }
+  }
+}

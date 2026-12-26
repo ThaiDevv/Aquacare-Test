@@ -1,0 +1,507 @@
+[
+  {
+    "id": "TC-OOP27-01A",
+    "title": "Năm API công khai đến đúng upstream",
+    "requirements": "NFR-SEC-001",
+    "level": "SYSTEM",
+    "type": "SECURITY",
+    "priority": "P1",
+    "preconditions": "Stack aquacare-qa chạy trên loopback",
+    "data": "Dữ liệu QA cục bộ",
+    "steps": [
+      "Trong Bruno mở TC-OOP27-01A register, bấm Send, đọc mã HTTP và body.",
+      "Trong Bruno mở TC-OOP27-01A login, bấm Send, đọc mã HTTP và body.",
+      "Trong Bruno mở TC-OOP27-01A refresh, bấm Send, đọc mã HTTP và body.",
+      "Trong Bruno mở TC-OOP27-01A packages, bấm Send, đọc mã HTTP và body.",
+      "Trong Bruno mở TC-OOP27-01A package-id, bấm Send, đọc mã HTTP và body.",
+      "Mở Headers của từng phản hồi để đọc dấu hiệu upstream. Trong terminal mở log Kong theo ID tương quan và đối chiếu tuyến."
+    ],
+    "expected": "Cả 5 request đi upstream. Ghi riêng mã HTTP nghiệp vụ và tuyến."
+  },
+  {
+    "id": "TC-OOP27-01B",
+    "title": "Các nhóm REST bảo vệ từ chối request thiếu Bearer",
+    "requirements": "NFR-SEC-001",
+    "level": "SYSTEM",
+    "type": "SECURITY",
+    "priority": "P1",
+    "preconditions": "Stack aquacare-qa chạy trên loopback",
+    "data": "Dữ liệu QA cục bộ",
+    "steps": [
+      "Trong Bruno mở TC-OOP27-01B auth-me, bấm Send, đọc mã HTTP và body.",
+      "Trong Bruno mở TC-OOP27-01B ponds, bấm Send, đọc mã HTTP và body.",
+      "Trong Bruno mở TC-OOP27-01B telemetry, bấm Send, đọc mã HTTP và body.",
+      "Trong Bruno mở TC-OOP27-01B relays, bấm Send, đọc mã HTTP và body.",
+      "Trong Bruno mở TC-OOP27-01B devices, bấm Send, đọc mã HTTP và body.",
+      "Trong Bruno mở TC-OOP27-01B feeding, bấm Send, đọc mã HTTP và body.",
+      "Trong Bruno mở TC-OOP27-01B ai, bấm Send, đọc mã HTTP và body.",
+      "Trong Bruno mở TC-OOP27-01B packages-write, bấm Send, đọc mã HTTP và body.",
+      "Trong Bruno mở TC-OOP27-01B orders, bấm Send, đọc mã HTTP và body.",
+      "Trong Bruno mở TC-OOP27-01B warehouse, bấm Send, đọc mã HTTP và body.",
+      "Trong Bruno mở TC-OOP27-01B tickets, bấm Send, đọc mã HTTP và body.",
+      "Trong Bruno mở TC-OOP27-01B alerts, bấm Send, đọc mã HTTP và body."
+    ],
+    "expected": "Cả 12 request trả 401 từ Kong. Các request bị chặn trước upstream."
+  },
+  {
+    "id": "TC-OOP27-02A",
+    "title": "Kong kiểm JWT hợp lệ",
+    "requirements": "NFR-SEC-001",
+    "level": "SYSTEM",
+    "type": "SECURITY",
+    "priority": "P1",
+    "preconditions": "Stack aquacare-qa chạy trên loopback",
+    "data": "JWT RS256 QA hợp lệ",
+    "steps": [
+      "Trong Bruno mở TC-OOP27-02A token_customer, bấm Send, đọc mã HTTP và body.",
+      "Đối chiếu JSON. Với lỗi, đối chiếu các trường code và message theo schema Error."
+    ],
+    "expected": "HTTP 200 và thông tin tài khoản QA."
+  },
+  {
+    "id": "TC-OOP27-02B",
+    "title": "Kong kiểm JWT hết hạn",
+    "requirements": "NFR-SEC-001",
+    "level": "SYSTEM",
+    "type": "SECURITY",
+    "priority": "P1",
+    "preconditions": "Stack aquacare-qa chạy trên loopback",
+    "data": "JWT RS256 QA hết hạn",
+    "steps": [
+      "Trong Bruno mở TC-OOP27-02B token_expired, bấm Send, đọc mã HTTP và body.",
+      "Đối chiếu JSON. Với lỗi, đối chiếu các trường code và message theo schema Error."
+    ],
+    "expected": "HTTP 401, JSON có code và message."
+  },
+  {
+    "id": "TC-OOP27-02C",
+    "title": "Kong kiểm JWT sai chữ ký",
+    "requirements": "NFR-SEC-001",
+    "level": "SYSTEM",
+    "type": "SECURITY",
+    "priority": "P1",
+    "preconditions": "Stack aquacare-qa chạy trên loopback",
+    "data": "JWT RS256 QA sai chữ ký",
+    "steps": [
+      "Trong Bruno mở TC-OOP27-02C token_bad_signature, bấm Send, đọc mã HTTP và body.",
+      "Đối chiếu JSON. Với lỗi, đối chiếu các trường code và message theo schema Error."
+    ],
+    "expected": "HTTP 401, JSON có code và message."
+  },
+  {
+    "id": "TC-OOP27-02D",
+    "title": "Kong kiểm JWT sai issuer",
+    "requirements": "NFR-SEC-001",
+    "level": "SYSTEM",
+    "type": "SECURITY",
+    "priority": "P1",
+    "preconditions": "Stack aquacare-qa chạy trên loopback",
+    "data": "JWT RS256 QA sai issuer",
+    "steps": [
+      "Trong Bruno mở TC-OOP27-02D token_wrong_issuer, bấm Send, đọc mã HTTP và body.",
+      "Đối chiếu JSON. Với lỗi, đối chiếu các trường code và message theo schema Error."
+    ],
+    "expected": "HTTP 401, JSON có code và message."
+  },
+  {
+    "id": "TC-OOP27-03A",
+    "title": "Bảy service tự xác thực khi thiếu Bearer",
+    "requirements": "NFR-SEC-001",
+    "level": "SYSTEM",
+    "type": "SECURITY",
+    "priority": "P1",
+    "preconditions": "Stack aquacare-qa chạy trên loopback",
+    "data": "Dữ liệu QA cục bộ",
+    "steps": [
+      "Trong Bruno mở TC-OOP27-03A identity, bấm Send, đọc mã HTTP và body. Mở Headers phản hồi và đối chiếu cùng correlationId trong JSON.",
+      "Trong Bruno mở TC-OOP27-03A pond-config, bấm Send, đọc mã HTTP và body. Mở Headers phản hồi và đối chiếu cùng correlationId trong JSON.",
+      "Trong Bruno mở TC-OOP27-03A iot-device, bấm Send, đọc mã HTTP và body. Mở Headers phản hồi và đối chiếu cùng correlationId trong JSON.",
+      "Trong Bruno mở TC-OOP27-03A feeding-vision, bấm Send, đọc mã HTTP và body. Mở Headers phản hồi và đối chiếu cùng correlationId trong JSON.",
+      "Trong Bruno mở TC-OOP27-03A ai-rag, bấm Send, đọc mã HTTP và body. Mở Headers phản hồi và đối chiếu cùng correlationId trong JSON.",
+      "Trong Bruno mở TC-OOP27-03A commerce-ops, bấm Send, đọc mã HTTP và body. Mở Headers phản hồi và đối chiếu cùng correlationId trong JSON.",
+      "Trong Bruno mở TC-OOP27-03A notification, bấm Send, đọc mã HTTP và body. Mở Headers phản hồi và đối chiếu cùng correlationId trong JSON."
+    ],
+    "expected": "Cả 7 service trả 401. X-Correlation-ID và correlationId khớp ID đã gửi. Ghi trạng thái handler riêng."
+  },
+  {
+    "id": "TC-OOP27-03B",
+    "title": "Bảy service tự xác thực khi JWT hết hạn",
+    "requirements": "NFR-SEC-001",
+    "level": "SYSTEM",
+    "type": "SECURITY",
+    "priority": "P1",
+    "preconditions": "Stack aquacare-qa chạy trên loopback",
+    "data": "Dữ liệu QA cục bộ",
+    "steps": [
+      "Trong Bruno mở TC-OOP27-03B identity, bấm Send, đọc mã HTTP và body. Mở Headers phản hồi và đối chiếu cùng correlationId trong JSON.",
+      "Trong Bruno mở TC-OOP27-03B pond-config, bấm Send, đọc mã HTTP và body. Mở Headers phản hồi và đối chiếu cùng correlationId trong JSON.",
+      "Trong Bruno mở TC-OOP27-03B iot-device, bấm Send, đọc mã HTTP và body. Mở Headers phản hồi và đối chiếu cùng correlationId trong JSON.",
+      "Trong Bruno mở TC-OOP27-03B feeding-vision, bấm Send, đọc mã HTTP và body. Mở Headers phản hồi và đối chiếu cùng correlationId trong JSON.",
+      "Trong Bruno mở TC-OOP27-03B ai-rag, bấm Send, đọc mã HTTP và body. Mở Headers phản hồi và đối chiếu cùng correlationId trong JSON.",
+      "Trong Bruno mở TC-OOP27-03B commerce-ops, bấm Send, đọc mã HTTP và body. Mở Headers phản hồi và đối chiếu cùng correlationId trong JSON.",
+      "Trong Bruno mở TC-OOP27-03B notification, bấm Send, đọc mã HTTP và body. Mở Headers phản hồi và đối chiếu cùng correlationId trong JSON."
+    ],
+    "expected": "Cả 7 service trả 401. X-Correlation-ID và correlationId khớp ID đã gửi. Ghi trạng thái handler riêng."
+  },
+  {
+    "id": "TC-OOP27-03C",
+    "title": "Bảy service tự xác thực khi JWT sai chữ ký",
+    "requirements": "NFR-SEC-001",
+    "level": "SYSTEM",
+    "type": "SECURITY",
+    "priority": "P1",
+    "preconditions": "Stack aquacare-qa chạy trên loopback",
+    "data": "Dữ liệu QA cục bộ",
+    "steps": [
+      "Trong Bruno mở TC-OOP27-03C identity, bấm Send, đọc mã HTTP và body. Mở Headers phản hồi và đối chiếu cùng correlationId trong JSON.",
+      "Trong Bruno mở TC-OOP27-03C pond-config, bấm Send, đọc mã HTTP và body. Mở Headers phản hồi và đối chiếu cùng correlationId trong JSON.",
+      "Trong Bruno mở TC-OOP27-03C iot-device, bấm Send, đọc mã HTTP và body. Mở Headers phản hồi và đối chiếu cùng correlationId trong JSON.",
+      "Trong Bruno mở TC-OOP27-03C feeding-vision, bấm Send, đọc mã HTTP và body. Mở Headers phản hồi và đối chiếu cùng correlationId trong JSON.",
+      "Trong Bruno mở TC-OOP27-03C ai-rag, bấm Send, đọc mã HTTP và body. Mở Headers phản hồi và đối chiếu cùng correlationId trong JSON.",
+      "Trong Bruno mở TC-OOP27-03C commerce-ops, bấm Send, đọc mã HTTP và body. Mở Headers phản hồi và đối chiếu cùng correlationId trong JSON.",
+      "Trong Bruno mở TC-OOP27-03C notification, bấm Send, đọc mã HTTP và body. Mở Headers phản hồi và đối chiếu cùng correlationId trong JSON."
+    ],
+    "expected": "Cả 7 service trả 401. X-Correlation-ID và correlationId khớp ID đã gửi. Ghi trạng thái handler riêng."
+  },
+  {
+    "id": "TC-OOP27-04A",
+    "title": "Ma trận quyền được cấp",
+    "requirements": "FR-AUTH-001;NFR-SEC-002",
+    "level": "SYSTEM",
+    "type": "SECURITY",
+    "priority": "P1",
+    "preconditions": "Stack aquacare-qa chạy trên loopback",
+    "data": "Dữ liệu QA cục bộ",
+    "steps": [
+      "Trong Bruno mở TC-OOP27-04A CUSTOMER role CUSTOMER, bấm Send, đọc mã HTTP và body.",
+      "Trong Bruno mở TC-OOP27-04A ADMIN role ADMIN, bấm Send, đọc mã HTTP và body.",
+      "Trong Bruno mở TC-OOP27-04A WAREHOUSE role WAREHOUSE, bấm Send, đọc mã HTTP và body.",
+      "Trong Bruno mở TC-OOP27-04A DELIVERY role DELIVERY, bấm Send, đọc mã HTTP và body.",
+      "Trong Bruno mở TC-OOP27-04A SUPPORT role SUPPORT, bấm Send, đọc mã HTTP và body.",
+      "Trong Bruno mở TC-OOP27-04A MAINTENANCE role MAINTENANCE, bấm Send, đọc mã HTTP và body."
+    ],
+    "expected": "Vai trò được cấp đi qua rule. Đối chiếu handler và ghi riêng phần nghiệp vụ thiếu handler."
+  },
+  {
+    "id": "TC-OOP27-04B",
+    "title": "Ma trận vai trò ngoài quyền",
+    "requirements": "FR-AUTH-001;NFR-SEC-002",
+    "level": "SYSTEM",
+    "type": "SECURITY",
+    "priority": "P1",
+    "preconditions": "Stack aquacare-qa chạy trên loopback",
+    "data": "Dữ liệu QA cục bộ. DELIVERY dùng cho phép thử đọc phiếu ngoài quyền theo FR-COM-002.",
+    "steps": [
+      "Trong Bruno mở TC-OOP27-04B CUSTOMER role ADMIN, bấm Send, đọc mã HTTP và body.",
+      "Trong Bruno mở TC-OOP27-04B ADMIN role WAREHOUSE, bấm Send, đọc mã HTTP và body.",
+      "Trong Bruno mở TC-OOP27-04B WAREHOUSE role DELIVERY, bấm Send, đọc mã HTTP và body.",
+      "Trong Bruno mở TC-OOP27-04B DELIVERY role SUPPORT, bấm Send, đọc mã HTTP và body.",
+      "Trong Bruno mở TC-OOP27-04B SUPPORT role MAINTENANCE, bấm Send, đọc mã HTTP và body.",
+      "Trong Bruno mở TC-OOP27-04B MAINTENANCE role DELIVERY, bấm Send, đọc mã HTTP và body."
+    ],
+    "expected": "Tất cả tổ hợp ngoài quyền trả HTTP 403."
+  },
+  {
+    "id": "TC-OOP27-04C",
+    "title": "Nghiệp vụ các route Commerce Ops trong ma trận",
+    "requirements": "FR-AUTH-001;NFR-SEC-002",
+    "level": "SYSTEM",
+    "type": "SECURITY",
+    "priority": "P1",
+    "preconditions": "Đủ handler Commerce Ops và dữ liệu mẫu",
+    "data": "Dữ liệu QA cục bộ",
+    "steps": [
+      "Chạy lại năm request Commerce Ops TC-OOP27-04A trong Bruno với đơn, thiết bị và phiếu QA tương ứng.",
+      "Đối chiếu kết quả handler với hợp đồng. Hai tuyến giao hàng và ticket theo mã đối chiếu rule Sprint 2 nếu hợp đồng chưa có operation."
+    ],
+    "expected": "Handler thực hiện hành vi hợp đồng khi có đủ dữ liệu."
+  },
+  {
+    "id": "TC-OOP27-05A",
+    "title": "Chủ ao đọc hồ sơ và telemetry",
+    "requirements": "FR-AUTH-001;NFR-SEC-002",
+    "level": "SYSTEM",
+    "type": "SECURITY",
+    "priority": "P1",
+    "preconditions": "Stack và hai tài khoản CUSTOMER có hai ao riêng với telemetry QA",
+    "data": "Dữ liệu QA cục bộ",
+    "steps": [
+      "Trong Bruno mở TC-OOP27-05A pond, bấm Send, đọc mã HTTP và body.",
+      "Trong Bruno mở TC-OOP27-05A telemetry, bấm Send, đọc mã HTTP và body."
+    ],
+    "expected": "Cả hai HTTP 200 và dữ liệu thuộc ao mẫu."
+  },
+  {
+    "id": "TC-OOP27-05B",
+    "title": "Tài khoản khác đọc cùng ao",
+    "requirements": "FR-AUTH-001;NFR-SEC-002",
+    "level": "SYSTEM",
+    "type": "SECURITY",
+    "priority": "P1",
+    "preconditions": "Stack và hai tài khoản CUSTOMER có hai ao riêng với telemetry QA",
+    "data": "Dữ liệu QA cục bộ",
+    "steps": [
+      "Trong Bruno mở TC-OOP27-05B pond, bấm Send, đọc mã HTTP và body.",
+      "Trong Bruno mở TC-OOP27-05B telemetry, bấm Send, đọc mã HTTP và body."
+    ],
+    "expected": "Cả hai HTTP 403, không có dữ liệu ao."
+  },
+  {
+    "id": "TC-OOP27-05C",
+    "title": "Middleware Python kiểm chủ ao",
+    "requirements": "FR-AUTH-001;NFR-SEC-002",
+    "level": "SYSTEM",
+    "type": "SECURITY",
+    "priority": "P1",
+    "preconditions": "Stack aquacare-qa chạy trên loopback",
+    "data": "Dữ liệu QA cục bộ",
+    "steps": [
+      "Trong Bruno mở TC-OOP27-05C owner, bấm Send, đọc mã HTTP và body.",
+      "Trong Bruno mở TC-OOP27-05C other, bấm Send, đọc mã HTTP và body."
+    ],
+    "expected": "Chủ ao đi qua middleware. Tài khoản còn lại nhận 403."
+  },
+  {
+    "id": "TC-OOP27-05D",
+    "title": "Mất dịch vụ kiểm chủ ao và phục hồi",
+    "requirements": "FR-AUTH-001;NFR-SEC-002",
+    "level": "SYSTEM",
+    "type": "SECURITY",
+    "priority": "P1",
+    "preconditions": "Chủ ao đã nhận 200 có telemetry",
+    "data": "Dữ liệu QA cục bộ",
+    "steps": [
+      "Trong Bruno mở TC-OOP27-05D baseline, bấm Send, đọc mã HTTP và body.",
+      "Trong terminal dừng duy nhất svc-pond-config thuộc Compose aquacare-qa và xác nhận trạng thái.",
+      "Trong Bruno mở TC-OOP27-05D unavailable, bấm Send, đọc mã HTTP và body.",
+      "Khởi động lại svc-pond-config và chờ sẵn sàng.",
+      "Trong Bruno mở TC-OOP27-05D recovered, bấm Send, đọc mã HTTP và body."
+    ],
+    "expected": "Theo thứ tự 200, 403, 200."
+  },
+  {
+    "id": "TC-OOP27-06A",
+    "title": "Ngưỡng 20 request mỗi phút tại Kong",
+    "requirements": "NFR-SEC-001",
+    "level": "SYSTEM",
+    "type": "PERFORMANCE",
+    "priority": "P1",
+    "preconditions": "Stack aquacare-qa chạy trên loopback",
+    "data": "Dữ liệu QA cục bộ",
+    "steps": [
+      "Trong cửa sổ terminal đo 21 lượt POST /api/v1/auth/login từ 127.0.0.1 trong một cửa sổ phút, với bộ đếm sạch.",
+      "Đối chiếu thứ tự, mã và header giới hạn. Khi sang phút mới, gửi lại một yêu cầu và đối chiếu upstream."
+    ],
+    "expected": "Yêu cầu thứ 21 trả 429 từ Kong. Yêu cầu sau khi đổi cửa sổ đến upstream."
+  },
+  {
+    "id": "TC-OOP27-06B",
+    "title": "Ngưỡng 120 request mỗi phút tại Kong",
+    "requirements": "NFR-SEC-001",
+    "level": "SYSTEM",
+    "type": "PERFORMANCE",
+    "priority": "P1",
+    "preconditions": "Stack aquacare-qa chạy trên loopback",
+    "data": "Dữ liệu QA cục bộ",
+    "steps": [
+      "Trong cửa sổ terminal đo 121 lượt GET /api/v1/auth/me từ 127.0.0.1 trong một cửa sổ phút, với bộ đếm sạch.",
+      "Đối chiếu thứ tự, mã và header giới hạn. Khi sang phút mới, gửi lại một yêu cầu và đối chiếu upstream."
+    ],
+    "expected": "Yêu cầu thứ 121 trả 429 từ Kong. Yêu cầu sau khi đổi cửa sổ đến upstream."
+  },
+  {
+    "id": "TC-OOP27-07A",
+    "title": "Preflight từ http://localhost:5173",
+    "requirements": "NFR-SEC-001",
+    "level": "SYSTEM",
+    "type": "SECURITY",
+    "priority": "P1",
+    "preconditions": "Stack aquacare-qa chạy trên loopback",
+    "data": "Dữ liệu QA cục bộ",
+    "steps": [
+      "Trong Bruno mở TC-OOP27-07A localhost-5173, bấm Send, đọc mã HTTP và body.",
+      "Mở Headers ở phản hồi và đọc Access-Control-Allow-Origin."
+    ],
+    "expected": "Access-Control-Allow-Origin bằng http://localhost:5173."
+  },
+  {
+    "id": "TC-OOP27-07B",
+    "title": "Preflight từ http://127.0.0.1:5173",
+    "requirements": "NFR-SEC-001",
+    "level": "SYSTEM",
+    "type": "SECURITY",
+    "priority": "P1",
+    "preconditions": "Stack aquacare-qa chạy trên loopback",
+    "data": "Dữ liệu QA cục bộ",
+    "steps": [
+      "Trong Bruno mở TC-OOP27-07B 127.0.0.1-5173, bấm Send, đọc mã HTTP và body.",
+      "Mở Headers ở phản hồi và đọc Access-Control-Allow-Origin."
+    ],
+    "expected": "Access-Control-Allow-Origin bằng http://127.0.0.1:5173."
+  },
+  {
+    "id": "TC-OOP27-07C",
+    "title": "Preflight từ https://ngoai-danh-sach.invalid",
+    "requirements": "NFR-SEC-001",
+    "level": "SYSTEM",
+    "type": "SECURITY",
+    "priority": "P1",
+    "preconditions": "Stack aquacare-qa chạy trên loopback",
+    "data": "Dữ liệu QA cục bộ",
+    "steps": [
+      "Trong Bruno mở TC-OOP27-07C ngoai-danh-sach.invalid, bấm Send, đọc mã HTTP và body.",
+      "Mở Headers ở phản hồi và đọc Access-Control-Allow-Origin."
+    ],
+    "expected": "Không có Access-Control-Allow-Origin."
+  },
+  {
+    "id": "TC-OOP27-07D",
+    "title": "Từ chối cấu hình CORS wildcard",
+    "requirements": "NFR-SEC-001",
+    "level": "SYSTEM",
+    "type": "SECURITY",
+    "priority": "P1",
+    "preconditions": "Stack aquacare-qa chạy trên loopback",
+    "data": "Dữ liệu QA cục bộ",
+    "steps": [
+      "Trong terminal chạy một container Kong riêng cùng template và cấu hình QA, đặt KONG_CORS_ORIGINS=* và không publish cổng.",
+      "Đọc mã thoát và thông báo entrypoint trong terminal."
+    ],
+    "expected": "Entrypoint thoát khác 0. Kong không sẵn sàng."
+  },
+  {
+    "id": "TC-OOP27-08A",
+    "title": "WebSocket với chủ ao hợp lệ",
+    "requirements": "FR-AUTH-001;NFR-SEC-001;NFR-SEC-002",
+    "level": "SYSTEM",
+    "type": "SECURITY",
+    "priority": "P1",
+    "preconditions": "Stack aquacare-qa chạy trên loopback",
+    "data": "Dữ liệu QA cục bộ",
+    "steps": [
+      "Trong Firefox mở http://localhost:5173/farmer/ponds, chọn Ao 01 và nhập token QA qua ô mật khẩu.",
+      "Bấm Kết nối với ao để thử chủ ao hợp lệ. Xem thẻ pH, mở Network > WS để kiểm tra kết nối và khung đóng. Chỉ chụp phần đã che token."
+    ],
+    "expected": "Upgrade HTTP 101, kết nối duy trì và hiện telemetry đúng ao."
+  },
+  {
+    "id": "TC-OOP27-08B",
+    "title": "WebSocket với không gửi bản tin xác thực",
+    "requirements": "FR-AUTH-001;NFR-SEC-001;NFR-SEC-002",
+    "level": "SYSTEM",
+    "type": "SECURITY",
+    "priority": "P1",
+    "preconditions": "Stack aquacare-qa chạy trên loopback",
+    "data": "Dữ liệu QA cục bộ",
+    "steps": [
+      "Dùng client WebSocket tương tác mở ws://127.0.0.1:8000/ws/v1/ponds/11111111-1111-4111-8111-111111111111/live với Origin http://localhost:5173.",
+      "Thử không gửi bản tin xác thực. Đọc mã đóng, thời gian chờ và số bản tin telemetry nhận được."
+    ],
+    "expected": "Đóng 1008 sau khoảng 10 giây, không nhận telemetry."
+  },
+  {
+    "id": "TC-OOP27-08C",
+    "title": "WebSocket với bản tin đầu thiếu token",
+    "requirements": "FR-AUTH-001;NFR-SEC-001;NFR-SEC-002",
+    "level": "SYSTEM",
+    "type": "SECURITY",
+    "priority": "P1",
+    "preconditions": "Stack aquacare-qa chạy trên loopback",
+    "data": "Dữ liệu QA cục bộ",
+    "steps": [
+      "Dùng client WebSocket tương tác mở ws://127.0.0.1:8000/ws/v1/ponds/11111111-1111-4111-8111-111111111111/live với Origin http://localhost:5173.",
+      "Thử bản tin đầu thiếu token. Đọc mã đóng, thời gian chờ và số bản tin telemetry nhận được."
+    ],
+    "expected": "Đóng 1008, không nhận telemetry."
+  },
+  {
+    "id": "TC-OOP27-08D",
+    "title": "WebSocket với JWT hết hạn",
+    "requirements": "FR-AUTH-001;NFR-SEC-001;NFR-SEC-002",
+    "level": "SYSTEM",
+    "type": "SECURITY",
+    "priority": "P1",
+    "preconditions": "Stack aquacare-qa chạy trên loopback",
+    "data": "Dữ liệu QA cục bộ",
+    "steps": [
+      "Trong Firefox mở http://localhost:5173/farmer/ponds, chọn Ao 01 và nhập token QA qua ô mật khẩu.",
+      "Bấm Kết nối với ao để thử JWT hết hạn. Xem thẻ pH, mở Network > WS để kiểm tra kết nối và khung đóng. Chỉ chụp phần đã che token."
+    ],
+    "expected": "Đóng 1008, không nhận telemetry."
+  },
+  {
+    "id": "TC-OOP27-08E",
+    "title": "WebSocket với JWT sai chữ ký",
+    "requirements": "FR-AUTH-001;NFR-SEC-001;NFR-SEC-002",
+    "level": "SYSTEM",
+    "type": "SECURITY",
+    "priority": "P1",
+    "preconditions": "Stack aquacare-qa chạy trên loopback",
+    "data": "Dữ liệu QA cục bộ",
+    "steps": [
+      "Trong Firefox mở http://localhost:5173/farmer/ponds, chọn Ao 01 và nhập token QA qua ô mật khẩu.",
+      "Bấm Kết nối với ao để thử JWT sai chữ ký. Xem thẻ pH, mở Network > WS để kiểm tra kết nối và khung đóng. Chỉ chụp phần đã che token."
+    ],
+    "expected": "Đóng 1008, không nhận telemetry."
+  },
+  {
+    "id": "TC-OOP27-08F",
+    "title": "WebSocket với vai trò khác CUSTOMER",
+    "requirements": "FR-AUTH-001;NFR-SEC-001;NFR-SEC-002",
+    "level": "SYSTEM",
+    "type": "SECURITY",
+    "priority": "P1",
+    "preconditions": "Stack aquacare-qa chạy trên loopback",
+    "data": "Dữ liệu QA cục bộ",
+    "steps": [
+      "Trong Firefox mở http://localhost:5173/farmer/ponds, chọn Ao 01 và nhập token QA qua ô mật khẩu.",
+      "Bấm Kết nối với ao để thử vai trò khác CUSTOMER. Xem thẻ pH, mở Network > WS để kiểm tra kết nối và khung đóng. Chỉ chụp phần đã che token."
+    ],
+    "expected": "Đóng 1008, không nhận telemetry."
+  },
+  {
+    "id": "TC-OOP27-08G",
+    "title": "WebSocket với CUSTOMER không sở hữu ao",
+    "requirements": "FR-AUTH-001;NFR-SEC-001;NFR-SEC-002",
+    "level": "SYSTEM",
+    "type": "SECURITY",
+    "priority": "P1",
+    "preconditions": "Stack aquacare-qa chạy trên loopback",
+    "data": "Dữ liệu QA cục bộ",
+    "steps": [
+      "Trong Firefox mở http://localhost:5173/farmer/ponds, chọn Ao 01 và nhập token QA qua ô mật khẩu.",
+      "Bấm Kết nối với ao để thử CUSTOMER không sở hữu ao. Xem thẻ pH, mở Network > WS để kiểm tra kết nối và khung đóng. Chỉ chụp phần đã che token."
+    ],
+    "expected": "Đóng 1008, không nhận telemetry."
+  },
+  {
+    "id": "TC-OOP27-09A",
+    "title": "Nguồn bắt tay WebSocket ngoài danh sách",
+    "requirements": "NFR-SEC-001",
+    "level": "SYSTEM",
+    "type": "SECURITY",
+    "priority": "P1",
+    "preconditions": "Stack aquacare-qa chạy trên loopback",
+    "data": "Dữ liệu QA cục bộ",
+    "steps": [
+      "Trong Firefox mở trang theo dõi ao từ origin ngoài danh sách, mở Network > WS, chọn Ao 01 và nhập token QA qua ô mật khẩu.",
+      "Bấm Kết nối với ao. Đọc mã HTTP của handshake trong Network, chụp phần Headers trước khi mở Messages."
+    ],
+    "expected": "Handshake HTTP 403, không upgrade."
+  },
+  {
+    "id": "TC-OOP27-09B",
+    "title": "Nguồn bắt tay WebSocket http://localhost:5173",
+    "requirements": "NFR-SEC-001",
+    "level": "SYSTEM",
+    "type": "SECURITY",
+    "priority": "P1",
+    "preconditions": "Stack aquacare-qa chạy trên loopback",
+    "data": "Dữ liệu QA cục bộ",
+    "steps": [
+      "Trong Firefox mở trang theo dõi ao từ origin http://localhost:5173, mở Network > WS, chọn Ao 01 và nhập token QA qua ô mật khẩu.",
+      "Bấm Kết nối với ao. Đọc mã HTTP của handshake trong Network, chụp phần Headers trước khi mở Messages."
+    ],
+    "expected": "Handshake HTTP 101 trước bước xác thực."
+  }
+]

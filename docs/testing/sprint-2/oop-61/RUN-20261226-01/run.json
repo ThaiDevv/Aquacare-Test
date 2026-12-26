@@ -1,0 +1,12 @@
+{
+  "run": "RUN-20261226-01",
+  "task": "OOP-61",
+  "source": "OOP-27",
+  "sprint": "2",
+  "build": "ac557bac3e36b2b7724b5deb1b6dfb44fa96d7f5647cfb91e86fc295c43b17d1",
+  "tester": "Trần Văn Thái",
+  "title": "Kong kiểm JWT, giới hạn tần suất và kiểm vai trò trong service",
+  "platform": "Fedora 44, GNOME Shell 50.6 Wayland, Firefox 162.0, Bruno 4.3.0, Docker Engine 29.10.1, Docker Compose 5.8.1",
+  "environment": "LOCAL",
+  "created_at": "2026-12-26T11:13:34.385+07:00"
+}
