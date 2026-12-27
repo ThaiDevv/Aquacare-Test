@@ -1,0 +1,16 @@
+# ACL của mqtt-broker (contracts/asyncapi.yaml, CON-MICRO-003).
+
+# svc-iot-device: đọc mọi bản tin bo mạch gửi lên và là bên duy nhất được gửi lệnh xuống.
+user svc-iot-device
+topic read aquacare/nodes/+/telemetry
+topic read aquacare/nodes/+/heartbeat
+topic read aquacare/nodes/+/offline-sync
+topic read aquacare/nodes/+/ack
+topic write aquacare/nodes/+/commands
+
+# Bo mạch: username là MAC (%u). Chỉ publish vào topic có MAC của mình và chỉ nhận lệnh của mình.
+pattern write aquacare/nodes/%u/telemetry
+pattern write aquacare/nodes/%u/heartbeat
+pattern write aquacare/nodes/%u/offline-sync
+pattern write aquacare/nodes/%u/ack
+pattern read aquacare/nodes/%u/commands

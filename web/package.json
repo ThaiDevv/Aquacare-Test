@@ -1,0 +1,35 @@
+{
+  "name": "web",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:mock": "node scripts/pond-demo.mjs",
+    "build": "tsc -b && vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "gen:api": "openapi-generator-cli generate -i ../contracts/openapi.yaml -g typescript-fetch -o src/api/generated --additional-properties=useSingleRequestParameter=true,supportsES6=true,hideGenerationTimestamp=true",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "7.18.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.25.0",
+    "@openapitools/openapi-generator-cli": "2.44.1",
+    "@types/react": "18.3.18",
+    "@types/react-dom": "18.3.5",
+    "@vitejs/plugin-react": "4.3.4",
+    "eslint": "^9.25.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.19",
+    "globals": "^16.0.0",
+    "typescript": "5.7.3",
+    "typescript-eslint": "^8.30.1",
+    "vite": "^6.3.5",
+    "ws": "8.23.3"
+  }
+}

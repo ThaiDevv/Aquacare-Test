@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="288.75mm" viewBox="0 0 1600 1100" font-family="Inter, sans-serif">
+ <defs>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="#dff8fc"/><stop offset="1" stop-color="#a7dfe3"/></linearGradient>
+ <linearGradient id="plastic"><stop stop-color="#d0dee6"/><stop offset=".36" stop-color="#ffffff"/><stop offset="1" stop-color="#d4e4eb"/></linearGradient>
+ <linearGradient id="metal"><stop stop-color="#7796a7"/><stop offset=".4" stop-color="#f6fdff"/><stop offset=".8" stop-color="#99b1bd"/><stop offset="1" stop-color="#64889b"/></linearGradient>
+ <pattern id="holes" width="12" height="12" patternUnits="userSpaceOnUse"><circle fill="#b6d4c6" cx="6" cy="6" r="1.75"/></pattern>
+ <pattern id="foam" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#2c4857"/><circle fill="#59717a" cx="3" cy="4" r="1.5"/></pattern>
+ </defs>
+<rect x="0" y="0" width="1600" height="1100" fill="#ffffff" stroke="none" stroke-width="1.5" rx="0"/>
+<rect x="0" y="0" width="1600" height="9" fill="#007e7b" stroke="none" stroke-width="1.5" rx="0"/>
+<text x="46" y="53" font-size="28" font-weight="800" fill="#007e7b" text-anchor="start" letter-spacing="0">AquaCare</text>
+<text x="240" y="51" font-size="16" font-weight="650" fill="#557181" text-anchor="start" letter-spacing="1.6">PHẦN CỨNG  /  OOP-10</text>
+<text x="1554" y="51" font-size="17" font-weight="700" fill="#b3261e" text-anchor="end" letter-spacing="1">BẢN NHÁP 02/03. SỐ LIỆU ĐÚNG NẰM Ở SƠ ĐỒ KICAD</text>
+<text x="46" y="110" font-size="43" font-weight="740" fill="#10354a" text-anchor="start" letter-spacing="0">Từ cảm biến đến màn hình và máy cho ăn</text>
+<text x="47" y="147" font-size="21" font-weight="440" fill="#426175" text-anchor="start" letter-spacing="0">Đọc theo chiều mũi tên. Khi nhấn “Cho ăn” trên web, lần theo đường tím về STM32 rồi qua K3 đến động cơ.</text>
+<path d="M46 171L1554 171" fill="none" stroke="#bed3d9" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="47" y="206" font-size="16" font-weight="740" fill="#2570aa" text-anchor="start" letter-spacing="1.1">VIDEO QUA MẠNG</text>
+<rect x="48" y="226" width="302" height="91" fill="#eaf4fc" stroke="#2570aa" stroke-width="1.7" rx="10"/>
+<text x="199.0" y="267.5" font-size="22" font-weight="710" fill="#2570aa" text-anchor="middle" letter-spacing="0">Camera Tapo</text>
+<text x="199.0" y="292.5" font-size="17" font-weight="470" fill="#10354a" text-anchor="middle" letter-spacing="0">Wi-Fi 2,4 GHz • 1080p</text>
+<path d="M350 272L506 272" fill="none" stroke="#2570aa" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M506 272L494.2470621537782 277.5559384430398L494.2294244367648 266.48152639671343Z" fill="#2570aa" stroke="#2570aa" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="428.0" y="260" font-size="17" font-weight="640" fill="#2570aa" text-anchor="middle" letter-spacing="0">RTSP</text>
+<rect x="506" y="226" width="342" height="91" fill="#eaf4fc" stroke="#2570aa" stroke-width="1.7" rx="10"/>
+<text x="677.0" y="267.5" font-size="22" font-weight="710" fill="#2570aa" text-anchor="middle" letter-spacing="0">MediaMTX</text>
+<text x="677.0" y="292.5" font-size="17" font-weight="470" fill="#10354a" text-anchor="middle" letter-spacing="0">Cấp hình cho web và AI</text>
+<path d="M848 272L1125 272" fill="none" stroke="#2570aa" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M1125 272L1113.2470621537782 277.5559384430398L1113.2294244367647 266.48152639671343Z" fill="#2570aa" stroke="#2570aa" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="986.5" y="260" font-size="17" font-weight="640" fill="#2570aa" text-anchor="middle" letter-spacing="0">WebRTC / LL-HLS</text>
+<rect x="1125" y="226" width="425" height="91" fill="#eaf4fc" stroke="#2570aa" stroke-width="1.7" rx="10"/>
+<text x="1337.5" y="267.5" font-size="22" font-weight="710" fill="#2570aa" text-anchor="middle" letter-spacing="0">Web và máy chủ AquaCare</text>
+<text x="1337.5" y="292.5" font-size="17" font-weight="470" fill="#10354a" text-anchor="middle" letter-spacing="0">Xem video, số đo và gửi lệnh</text>
+<path d="M1338 318L1338 384" fill="none" stroke="#7551a0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M1338 384L1332.4440615569602 372.2470621537782L1343.5184736032866 372.2294244367648Z" fill="#7551a0" stroke="#7551a0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M1338 318L1343.5559384430398 329.7529378462218L1332.4815263967134 329.7705755632352Z" fill="#7551a0" stroke="#7551a0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="1355" y="358" font-size="17" font-weight="610" fill="#7551a0" text-anchor="start" letter-spacing="0">Qua dịch vụ IoT</text>
+<rect x="1125" y="385" width="425" height="89" fill="#f3effa" stroke="#7551a0" stroke-width="1.7" rx="10"/>
+<text x="1337.5" y="425.5" font-size="22" font-weight="710" fill="#7551a0" text-anchor="middle" letter-spacing="0">Mosquitto</text>
+<text x="1337.5" y="450.5" font-size="17" font-weight="470" fill="#10354a" text-anchor="middle" letter-spacing="0">Chuyển tiếp số đo và lệnh</text>
+<path d="M848 429L1125 429" fill="none" stroke="#7551a0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M1125 429L1113.2470621537782 434.5559384430398L1113.2294244367647 423.48152639671343Z" fill="#7551a0" stroke="#7551a0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M848 429L859.7529378462218 423.4440615569602L859.7705755632352 434.51847360328657Z" fill="#7551a0" stroke="#7551a0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="986.5" y="417" font-size="17" font-weight="640" fill="#7551a0" text-anchor="middle" letter-spacing="0">MQTT qua Wi-Fi</text>
+<rect x="506" y="385" width="342" height="89" fill="#f3effa" stroke="#7551a0" stroke-width="1.7" rx="10"/>
+<text x="677.0" y="425.5" font-size="22" font-weight="710" fill="#7551a0" text-anchor="middle" letter-spacing="0">ESP32-S3 N16R8</text>
+<text x="677.0" y="450.5" font-size="17" font-weight="470" fill="#10354a" text-anchor="middle" letter-spacing="0">Kết nối mạng và lưu tạm</text>
+<path d="M677 475L677 552" fill="none" stroke="#7551a0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M677 552L671.4440615569603 540.2470621537782L682.5184736032866 540.2294244367648Z" fill="#7551a0" stroke="#7551a0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M677 475L682.5559384430397 486.7529378462218L671.4815263967134 486.7705755632352Z" fill="#7551a0" stroke="#7551a0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="698" y="520" font-size="18" font-weight="630" fill="#7551a0" text-anchor="start" letter-spacing="0">UART hai chiều</text>
+<rect x="48" y="355" width="385" height="126" fill="#f7fbfc" stroke="none" stroke-width="0" rx="10"/>
+<text x="66" y="386" font-size="16" font-weight="740" fill="#2570aa" text-anchor="start" letter-spacing="1.1">HAI KẾT NỐI WI-FI</text>
+<text x="66" y="415" font-size="17.5" font-weight="470" fill="#426175" text-anchor="start" letter-spacing="0">Camera gửi video thẳng qua mạng.</text>
+<text x="66" y="439" font-size="17.5" font-weight="470" fill="#426175" text-anchor="start" letter-spacing="0">ESP32 chỉ chuyển dữ liệu và lệnh</text>
+<text x="66" y="463" font-size="17.5" font-weight="470" fill="#426175" text-anchor="start" letter-spacing="0">giữa STM32 và máy chủ.</text>
+<text x="48" y="531" font-size="16" font-weight="740" fill="#007e7b" text-anchor="start" letter-spacing="1.1">BỐN CẢM BIẾN  /  DÒNG 12–15</text>
+<text x="1014" y="531" font-size="16" font-weight="740" fill="#cc6318" text-anchor="start" letter-spacing="1.1">RƠ-LE  /  16</text>
+<text x="1260" y="531" font-size="16" font-weight="740" fill="#cc6318" text-anchor="start" letter-spacing="1.1">THIẾT BỊ  /  17–19</text>
+<rect x="48" y="553" width="302" height="68" fill="#e5f6f3" stroke="#007e7b" stroke-width="1.7" rx="10"/>
+<text x="199.0" y="583.0" font-size="20" font-weight="710" fill="#007e7b" text-anchor="middle" letter-spacing="0">pH</text>
+<text x="199.0" y="608.0" font-size="17" font-weight="470" fill="#10354a" text-anchor="middle" letter-spacing="0">Điện cực và mạch BNC</text>
+<path d="M350 589L506 589" fill="none" stroke="#007e7b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M506 589L494.2470621537782 594.5559384430397L494.2294244367648 583.4815263967134Z" fill="#007e7b" stroke="#007e7b" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="428.0" y="577" font-size="17" font-weight="640" fill="#007e7b" text-anchor="middle" letter-spacing="0">ADC</text>
+<rect x="48" y="631" width="302" height="68" fill="#e5f6f3" stroke="#007e7b" stroke-width="1.7" rx="10"/>
+<text x="199.0" y="661.0" font-size="20" font-weight="710" fill="#007e7b" text-anchor="middle" letter-spacing="0">TDS</text>
+<text x="199.0" y="686.0" font-size="17" font-weight="470" fill="#10354a" text-anchor="middle" letter-spacing="0">Đầu dò và mạch TDS</text>
+<path d="M350 667L506 667" fill="none" stroke="#007e7b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M506 667L494.2470621537782 672.5559384430397L494.2294244367648 661.4815263967134Z" fill="#007e7b" stroke="#007e7b" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="428.0" y="655" font-size="17" font-weight="640" fill="#007e7b" text-anchor="middle" letter-spacing="0">ADC</text>
+<rect x="48" y="709" width="302" height="68" fill="#e5f6f3" stroke="#007e7b" stroke-width="1.7" rx="10"/>
+<text x="199.0" y="739.0" font-size="20" font-weight="710" fill="#007e7b" text-anchor="middle" letter-spacing="0">Nhiệt độ</text>
+<text x="199.0" y="764.0" font-size="17" font-weight="470" fill="#10354a" text-anchor="middle" letter-spacing="0">NTC và điện trở 10 kΩ</text>
+<path d="M350 745L506 745" fill="none" stroke="#007e7b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M506 745L494.2470621537782 750.5559384430397L494.2294244367648 739.4815263967134Z" fill="#007e7b" stroke="#007e7b" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="428.0" y="733" font-size="17" font-weight="640" fill="#007e7b" text-anchor="middle" letter-spacing="0">ADC</text>
+<rect x="48" y="787" width="302" height="68" fill="#e5f6f3" stroke="#007e7b" stroke-width="1.7" rx="10"/>
+<text x="199.0" y="817.0" font-size="20" font-weight="710" fill="#007e7b" text-anchor="middle" letter-spacing="0">Mực nước</text>
+<text x="199.0" y="842.0" font-size="17" font-weight="470" fill="#10354a" text-anchor="middle" letter-spacing="0">Siêu âm TRIG/ECHO</text>
+<path d="M350 823L506 823" fill="none" stroke="#007e7b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M506 823L494.2470621537782 828.5559384430397L494.2294244367648 817.4815263967134Z" fill="#007e7b" stroke="#007e7b" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M350 823L361.7529378462218 817.4440615569603L361.7705755632352 828.5184736032866Z" fill="#007e7b" stroke="#007e7b" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="428.0" y="811" font-size="17" font-weight="640" fill="#007e7b" text-anchor="middle" letter-spacing="0">TRIG / ECHO</text>
+<rect x="506" y="553" width="342" height="302" fill="#10354a" stroke="none" stroke-width="0" rx="12"/>
+<text x="677" y="601" font-size="28" font-weight="710" fill="#ffffff" text-anchor="middle" letter-spacing="0">STM32F411CEU6</text>
+<text x="677" y="629" font-size="17" font-weight="480" fill="#a9e6dc" text-anchor="middle" letter-spacing="0">Black Pill  •  Điều khiển tại bể</text>
+<path d="M534 650L820 650" fill="none" stroke="#527788" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<ellipse cx="538" cy="681" rx="4" ry="4" fill="#79e1cf" stroke="none" stroke-width="1.5"/>
+<text x="554" y="687" font-size="18" font-weight="500" fill="#ffffff" text-anchor="start" letter-spacing="0">Đọc bốn cảm biến</text>
+<ellipse cx="538" cy="714" rx="4" ry="4" fill="#79e1cf" stroke="none" stroke-width="1.5"/>
+<text x="554" y="720" font-size="18" font-weight="500" fill="#ffffff" text-anchor="start" letter-spacing="0">Kiểm tra điều kiện cho ăn</text>
+<ellipse cx="538" cy="747" rx="4" ry="4" fill="#79e1cf" stroke="none" stroke-width="1.5"/>
+<text x="554" y="753" font-size="18" font-weight="500" fill="#ffffff" text-anchor="start" letter-spacing="0">Bật hoặc tắt từng rơ-le</text>
+<rect x="523" y="778" width="308" height="60" fill="#204f60" stroke="none" stroke-width="0" rx="7"/>
+<text x="677" y="802" font-size="16.5" font-weight="540" fill="#ffffff" text-anchor="middle" letter-spacing="0">Bộ định thời giới hạn thời gian</text>
+<text x="677" y="824" font-size="16.5" font-weight="540" fill="#ffffff" text-anchor="middle" letter-spacing="0">chạy động cơ qua K3.</text>
+<path d="M848 595L1014 595" fill="none" stroke="#7551a0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M1014 595L1002.2470621537782 600.5559384430397L1002.2294244367648 589.4815263967134Z" fill="#7551a0" stroke="#7551a0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="931.0" y="583" font-size="17" font-weight="640" fill="#7551a0" text-anchor="middle" letter-spacing="0">Điều khiển</text>
+<rect x="1014" y="553" width="132" height="84" fill="#fff3e7" stroke="#cc6318" stroke-width="1.7" rx="10"/>
+<text x="1080.0" y="591.0" font-size="22" font-weight="710" fill="#cc6318" text-anchor="middle" letter-spacing="0">K1</text>
+<text x="1080.0" y="616.0" font-size="17" font-weight="470" fill="#10354a" text-anchor="middle" letter-spacing="0">PC817 + rơ-le</text>
+<path d="M1146 595L1260 595" fill="none" stroke="#cc6318" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M1260 595L1248.2470621537782 600.5559384430397L1248.2294244367647 589.4815263967134Z" fill="#cc6318" stroke="#cc6318" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="1203.0" y="583" font-size="17" font-weight="640" fill="#cc6318" text-anchor="middle" letter-spacing="0">Đóng/ngắt</text>
+<rect x="1260" y="553" width="290" height="84" fill="#fff3e7" stroke="#cc6318" stroke-width="1.7" rx="10"/>
+<text x="1405.0" y="591.0" font-size="22" font-weight="710" fill="#cc6318" text-anchor="middle" letter-spacing="0">Bơm chìm</text>
+<text x="1405.0" y="616.0" font-size="17" font-weight="470" fill="#10354a" text-anchor="middle" letter-spacing="0">Tuần hoàn nước</text>
+<path d="M848 704L1014 704" fill="none" stroke="#7551a0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M1014 704L1002.2470621537782 709.5559384430397L1002.2294244367648 698.4815263967134Z" fill="#7551a0" stroke="#7551a0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="931.0" y="692" font-size="17" font-weight="640" fill="#7551a0" text-anchor="middle" letter-spacing="0">Điều khiển</text>
+<rect x="1014" y="662" width="132" height="84" fill="#fff3e7" stroke="#cc6318" stroke-width="1.7" rx="10"/>
+<text x="1080.0" y="700.0" font-size="22" font-weight="710" fill="#cc6318" text-anchor="middle" letter-spacing="0">K2</text>
+<text x="1080.0" y="725.0" font-size="17" font-weight="470" fill="#10354a" text-anchor="middle" letter-spacing="0">PC817 + rơ-le</text>
+<path d="M1146 704L1260 704" fill="none" stroke="#cc6318" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M1260 704L1248.2470621537782 709.5559384430397L1248.2294244367647 698.4815263967134Z" fill="#cc6318" stroke="#cc6318" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="1203.0" y="692" font-size="17" font-weight="640" fill="#cc6318" text-anchor="middle" letter-spacing="0">Đóng/ngắt</text>
+<rect x="1260" y="662" width="290" height="84" fill="#fff3e7" stroke="#cc6318" stroke-width="1.7" rx="10"/>
+<text x="1405.0" y="700.0" font-size="22" font-weight="710" fill="#cc6318" text-anchor="middle" letter-spacing="0">Máy sủi USB</text>
+<text x="1405.0" y="725.0" font-size="17" font-weight="470" fill="#10354a" text-anchor="middle" letter-spacing="0">Cấp khí cho lọc mút</text>
+<path d="M848 813L1014 813" fill="none" stroke="#7551a0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M1014 813L1002.2470621537782 818.5559384430397L1002.2294244367648 807.4815263967134Z" fill="#7551a0" stroke="#7551a0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="931.0" y="801" font-size="17" font-weight="640" fill="#7551a0" text-anchor="middle" letter-spacing="0">Xung hẹn giờ</text>
+<rect x="1014" y="771" width="132" height="84" fill="#fff3e7" stroke="#cc6318" stroke-width="1.7" rx="10"/>
+<text x="1080.0" y="809.0" font-size="22" font-weight="710" fill="#cc6318" text-anchor="middle" letter-spacing="0">K3</text>
+<text x="1080.0" y="834.0" font-size="17" font-weight="470" fill="#10354a" text-anchor="middle" letter-spacing="0">PC817 + rơ-le</text>
+<path d="M1146 813L1260 813" fill="none" stroke="#cc6318" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M1260 813L1248.2470621537782 818.5559384430397L1248.2294244367647 807.4815263967134Z" fill="#cc6318" stroke="#cc6318" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="1203.0" y="801" font-size="17" font-weight="640" fill="#cc6318" text-anchor="middle" letter-spacing="0">Đóng/ngắt</text>
+<rect x="1260" y="771" width="290" height="84" fill="#fff3e7" stroke="#cc6318" stroke-width="1.7" rx="10"/>
+<text x="1405.0" y="809.0" font-size="22" font-weight="710" fill="#cc6318" text-anchor="middle" letter-spacing="0">Động cơ TT</text>
+<text x="1405.0" y="834.0" font-size="17" font-weight="470" fill="#10354a" text-anchor="middle" letter-spacing="0">Quay trống chia cám</text>
+<rect x="47" y="889" width="1505" height="112" fill="#f7fbfc" stroke="none" stroke-width="0" rx="12"/>
+<text x="71" y="922" font-size="16" font-weight="740" fill="#007e7b" text-anchor="start" letter-spacing="1.1">A   /   5 V • 3 A</text>
+<text x="71" y="954" font-size="18" font-weight="480" fill="#10354a" text-anchor="start" letter-spacing="0">Hai bo và các mạch cảm biến.</text>
+<text x="71" y="979" font-size="18" font-weight="480" fill="#10354a" text-anchor="start" letter-spacing="0">Kiểm tra điện áp cấp cho từng mạch.</text>
+<path d="M521 908L521 983" fill="none" stroke="#bed3d9" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="549" y="922" font-size="16" font-weight="740" fill="#cc6318" text-anchor="start" letter-spacing="1.1">B   /   5 V • 3 A</text>
+<text x="549" y="954" font-size="18" font-weight="480" fill="#10354a" text-anchor="start" letter-spacing="0">Rơ-le, bơm, máy sủi và động cơ TT.</text>
+<text x="549" y="979" font-size="18" font-weight="480" fill="#10354a" text-anchor="start" letter-spacing="0">Đo dòng khởi động trước khi chạy chung.</text>
+<path d="M1053 908L1053 983" fill="none" stroke="#bed3d9" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="1081" y="922" font-size="16" font-weight="740" fill="#2570aa" text-anchor="start" letter-spacing="1.1">CAMERA   /   ADAPTER ĐI KÈM</text>
+<text x="1081" y="954" font-size="18" font-weight="480" fill="#10354a" text-anchor="start" letter-spacing="0">Camera dùng nguồn riêng và Wi-Fi.</text>
+<text x="1081" y="979" font-size="18" font-weight="480" fill="#10354a" text-anchor="start" letter-spacing="0">Không lấy điện từ A hoặc B.</text>
+<path d="M46 1031L1554 1031" fill="none" stroke="#bed3d9" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="46" y="1069" font-size="17" font-weight="500" fill="#557181" text-anchor="start" letter-spacing="0">Sơ đồ chức năng. ADC đọc điện áp, TRIG phát xung và ECHO trả xung. Các đường nguồn được tóm tắt ở cuối trang.</text>
+<text x="1554" y="1069" font-size="16" font-weight="700" fill="#007e7b" text-anchor="end" letter-spacing="1">AQUACARE    /    21.12.2026</text>
+</svg>

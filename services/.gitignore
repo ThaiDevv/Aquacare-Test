@@ -1,0 +1,17 @@
+# Build outputs
+target/
+**/target/
+
+# Local environment secrets (never commit)
+.env
+.env.*
+!.env.example
+!java.env.example
+!python.env.example
+
+# IDE files
+.idea/
+*.iml
+.classpath
+.project
+.settings/

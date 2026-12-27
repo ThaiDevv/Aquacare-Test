@@ -1,0 +1,83 @@
+services:
+  svc-feeding-vision:
+    build:
+      context: ./svc-feeding-vision
+      dockerfile: Dockerfile
+    image: aquacare-svc-feeding-vision:0.1.0
+    container_name: aquacare-svc-feeding-vision
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      SERVICE_NAME: svc-feeding-vision
+      SERVER_PORT: "8084"
+      DB_HOST: ${DB_HOST:?Missing DB_HOST in .env}
+      DB_PORT: ${DB_PORT:-5432}
+      DB_NAME: ${DB_NAME:-postgres}
+      DB_SSLMODE: ${DB_SSLMODE:-prefer}
+      DB_USER: ${DB_USER_FEEDING_VISION:-svc_feeding_vision}
+      DB_PASSWORD: ${DB_PASSWORD_FEEDING_VISION:?Missing DB_PASSWORD_FEEDING_VISION in .env}
+      DB_SEARCH_PATH: ${DB_SEARCH_PATH_FEEDING_VISION:-}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    expose:
+      - "8084"
+    ports:
+      - "127.0.0.1:${SVC_FEEDING_VISION_PORT:-8084}:8084"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import sys, urllib.request; r = urllib.request.urlopen('http://127.0.0.1:8084/health/ready', timeout=3); sys.exit(0 if r.status == 200 else 1)"
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+    networks:
+      - aquacare-net
+
+  svc-ai-rag:
+    build:
+      context: ./svc-ai-rag
+      dockerfile: Dockerfile
+    image: aquacare-svc-ai-rag:0.1.0
+    container_name: aquacare-svc-ai-rag
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      SERVICE_NAME: svc-ai-rag
+      SERVER_PORT: "8085"
+      DB_HOST: ${DB_HOST:?Missing DB_HOST in .env}
+      DB_PORT: ${DB_PORT:-5432}
+      DB_NAME: ${DB_NAME:-postgres}
+      DB_SSLMODE: ${DB_SSLMODE:-prefer}
+      DB_USER: ${DB_USER_AI_RAG:-svc_ai_rag}
+      DB_PASSWORD: ${DB_PASSWORD_AI_RAG:?Missing DB_PASSWORD_AI_RAG in .env}
+      DB_SEARCH_PATH: ${DB_SEARCH_PATH_AI_RAG:-}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    expose:
+      - "8085"
+    ports:
+      - "127.0.0.1:${SVC_AI_RAG_PORT:-8085}:8085"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import sys, urllib.request; r = urllib.request.urlopen('http://127.0.0.1:8085/health/ready', timeout=3); sys.exit(0 if r.status == 200 else 1)"
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+    networks:
+      - aquacare-net
+
+networks:
+  aquacare-net:
+    name: aquacare-net
+    driver: bridge

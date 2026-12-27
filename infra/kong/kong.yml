@@ -1,0 +1,185 @@
+_format_version: "3.0"
+_transform: true
+
+# Declarative (DB-less) Kong Gateway 3.x configuration for AquaCare.
+# Routing aligns 1-to-1 with contracts/openapi.yaml (x-service) and WebSocket
+# channel /ws/v1/ponds/{pondId}/live -> svc-iot-device.
+#
+# Out of Scope for Sprint 1 (S1-02):
+# - JWT verification plugin (added in Sprint 2 alongside svc-identity).
+
+plugins:
+  # Auto-generate X-Correlation-ID if missing (OpenAPI contract + NFR-MAINT-003)
+  - name: correlation-id
+    config:
+      header_name: X-Correlation-ID
+      generator: uuid
+      echo_downstream: true
+
+  # CORS for SPA React frontend
+  - name: cors
+    config:
+      origins:
+        - "*"
+      methods:
+        - GET
+        - POST
+        - PUT
+        - PATCH
+        - DELETE
+        - OPTIONS
+      headers:
+        - Authorization
+        - Content-Type
+        - Idempotency-Key
+        - X-Correlation-ID
+        - X-Step-Up-Token
+      exposed_headers:
+        - X-Correlation-ID
+      credentials: false
+      max_age: 3600
+
+services:
+  # 1. svc-identity: Authentication, RBAC & Audit Logs
+  - name: svc-identity
+    url: http://svc-identity:8081
+    retries: 0
+    connect_timeout: 5000
+    read_timeout: 15000
+    write_timeout: 15000
+    routes:
+      - name: identity-auth
+        protocols: [http, https]
+        paths:
+          - ~/api/v1/auth(/.*)?$
+        regex_priority: 100
+        strip_path: false
+
+  # 2. svc-pond-config: Pond profiles, MAC binding, widget layout, Hide/Disable & thresholds
+  - name: svc-pond-config
+    url: http://svc-pond-config:8082
+    retries: 0
+    connect_timeout: 5000
+    read_timeout: 15000
+    write_timeout: 15000
+    routes:
+      - name: pond-config-ponds
+        protocols: [http, https]
+        paths:
+          - ~/api/v1/ponds(/.*)?$
+        regex_priority: 100
+        strip_path: false
+
+  # 3. svc-iot-device: Telemetry history, relay control, OTA jobs (REST)
+  - name: svc-iot-device
+    url: http://svc-iot-device:8083
+    retries: 0
+    connect_timeout: 5000
+    read_timeout: 15000
+    write_timeout: 15000
+    routes:
+      - name: iot-device-pond-telemetry
+        protocols: [http, https]
+        paths:
+          - ~/api/v1/ponds/[^/]+/telemetry(/.*)?$
+        regex_priority: 200
+        strip_path: false
+      - name: iot-device-pond-relays
+        protocols: [http, https]
+        paths:
+          - ~/api/v1/ponds/[^/]+/relays(/.*)?$
+        regex_priority: 200
+        strip_path: false
+      - name: iot-device-devices
+        protocols: [http, https]
+        paths:
+          - ~/api/v1/devices(/.*)?$
+        regex_priority: 100
+        strip_path: false
+
+  # 3b. svc-iot-device (WebSocket live stream: /ws/v1/ponds/{pondId}/live)
+  - name: svc-iot-device-ws
+    url: http://svc-iot-device:8083
+    retries: 0
+    connect_timeout: 5000
+    read_timeout: 60000
+    write_timeout: 60000
+    routes:
+      - name: iot-device-ws-live
+        protocols: [http, https]
+        paths:
+          - ~/ws/v1/ponds/[^/]+/live$
+        regex_priority: 200
+        strip_path: false
+
+  # 4. svc-feeding-vision: Adaptive feeding profile, manual pulses, emergency feed & sessions
+  - name: svc-feeding-vision
+    url: http://svc-feeding-vision:8084
+    retries: 0
+    connect_timeout: 5000
+    read_timeout: 15000
+    write_timeout: 15000
+    routes:
+      - name: feeding-vision-pond-feeding
+        protocols: [http, https]
+        paths:
+          - ~/api/v1/ponds/[^/]+/feeding(/.*)?$
+        regex_priority: 200
+        strip_path: false
+
+  # 5. svc-ai-rag: Time-series ML forecasting & contextual RAG chatbot
+  - name: svc-ai-rag
+    url: http://svc-ai-rag:8085
+    retries: 0
+    connect_timeout: 5000
+    read_timeout: 60000
+    write_timeout: 15000
+    routes:
+      - name: ai-rag-ai
+        protocols: [http, https]
+        paths:
+          - ~/api/v1/ai(/.*)?$
+        regex_priority: 100
+        strip_path: false
+
+  # 6. svc-commerce-ops: Storefront orders, warehouse barcode scan, maintenance/warranty tickets
+  - name: svc-commerce-ops
+    url: http://svc-commerce-ops:8086
+    retries: 0
+    connect_timeout: 5000
+    read_timeout: 15000
+    write_timeout: 15000
+    routes:
+      - name: commerce-ops-orders
+        protocols: [http, https]
+        paths:
+          - ~/api/v1/orders(/.*)?$
+        regex_priority: 100
+        strip_path: false
+      - name: commerce-ops-warehouse
+        protocols: [http, https]
+        paths:
+          - ~/api/v1/warehouse(/.*)?$
+        regex_priority: 100
+        strip_path: false
+      - name: commerce-ops-tickets
+        protocols: [http, https]
+        paths:
+          - ~/api/v1/tickets(/.*)?$
+        regex_priority: 100
+        strip_path: false
+
+  # 7. svc-notification: Multi-channel alert history
+  - name: svc-notification
+    url: http://svc-notification:8087
+    retries: 0
+    connect_timeout: 5000
+    read_timeout: 15000
+    write_timeout: 15000
+    routes:
+      - name: notification-alerts
+        protocols: [http, https]
+        paths:
+          - ~/api/v1/alerts(/.*)?$
+        regex_priority: 100
+        strip_path: false
