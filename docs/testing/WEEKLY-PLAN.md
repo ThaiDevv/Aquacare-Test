@@ -75,7 +75,7 @@ Phân vai do Test Lead đề xuất, cập nhật ngày 27/12/2026. Trưởng nh
 | Vai trò | Trách nhiệm | Người chính | Dự phòng |
 |---|---|---|---|
 | **Test Lead** | Chia ca, giữ lịch, đóng sổ, viết báo cáo tuần, chủ trì họp, đề nghị go/no-go | Trần Văn Thái | Trần Duy Tân |
-| **CI/CD và môi trường** | Jenkins, SonarQube, GitHub Actions, môi trường chung, deploy, quay lui | Nguyễn Sun Sin | Trần Văn Thái |
+| **CI/CD và môi trường** | Jenkins, SonarQube, pipeline, máy CI: Trần Văn Thái. VPS, GitHub Actions: Nguyễn Sun Sin | Trần Văn Thái, Nguyễn Sun Sin | Hai người thay cho nhau |
 | **Tester backend** | Unit test Java, ca API, phân quyền, đơn hàng | Trần Hồng Sơn | Trần Văn Ngọc Thắng |
 | **Tester dữ liệu và IoT** | CSDL, RabbitMQ, MQTT, thiết bị, service Python | Trần Văn Ngọc Thắng | Trần Hồng Sơn |
 | **Tester web** | Vitest, Playwright, trình duyệt, khả dụng | Trần Duy Tân | Trần Văn Thái |
@@ -95,11 +95,13 @@ Quy tắc:
 | Viết test case, unit test | H | | C | D | H |
 | Chạy ca, thu bằng chứng, ghi CSV | | H | C | D | |
 | Dựng và giữ môi trường chung | | C | H | | |
-| Chạy pipeline, deploy, quay lui | D | C | | | |
+| Chạy pipeline, deploy, quay lui | | C | | D | |
 | Tạo task sửa lỗi đầu sprint sau | C | | H | | |
 | Sửa lỗi ở repo OOSD | | | | | C |
 | Chạy lại sau khi sửa | | | C | D | |
 | Báo cáo và họp tuần | C | H | H | H | |
+
+Trần Văn Thái vừa là Test Lead vừa dựng Jenkins, nên phần Jenkins và SonarQube do Nguyễn Sun Sin duyệt.
 
 ## 3. Nhịp mỗi tuần
 
@@ -180,8 +182,8 @@ Máy không đạt sau hai ngày thì người đó dùng môi trường chung t
 
 | Mục | Yêu cầu |
 |---|---|
-| Máy | Máy của Nguyễn Sun Sin, chốt ngày 27/12/2026 |
-| Phần cứng (đề xuất) | RAM 16 GB, trống 60 GB đĩa, bật được suốt thứ 4 đến thứ 6 |
+| Máy | Máy của Trần Văn Thái, chốt ngày 27/12/2026 |
+| Phần cứng (đề xuất) | RAM 16 GB, trống 60 GB đĩa, bật được suốt từ 12:00 thứ 5 đến 17:00 thứ 6 |
 | Jenkins | Image `jenkins/jenkins:lts-jdk21`. Khuyến nghị của Jenkins cho nhóm nhỏ: 4 GB RAM |
 | SonarQube | Tối thiểu 4 GB RAM, khuyến nghị 8 GB, 30 GB đĩa. Dùng PostgreSQL riêng, không chung với AquaCare |
 | Cấu hình | Đặt ở `tests/ci/` của repo này: `Jenkinsfile`, `compose.yml` cho Jenkins và SonarQube, `compose.ci.yml` ghi đè cho AquaCare |
@@ -192,7 +194,7 @@ An toàn:
 
 - Không mở cổng Jenkins và SonarQube ra Internet. Thành viên vào qua mạng riêng.
 - Mật khẩu, khóa SSH và token để trong Jenkins Credentials, không để trong repo.
-- Jenkins điều khiển được Docker nghĩa là có quyền gần như root trên máy đó. Không dùng máy có dữ liệu riêng.
+- Jenkins điều khiển được Docker nghĩa là có quyền gần như root trên máy đó. Máy CI là máy cá nhân, nên chỉ thành viên nhóm có tài khoản Jenkins, và tắt Jenkins khi không dùng.
 - Chỉ build nhánh `sprint-N` và `main` của repo này.
 
 ## 5. Pipeline Jenkins
@@ -217,7 +219,7 @@ Jenkins hỏi GitHub 5 phút một lần, vì máy trong mạng riêng không nh
 | Từ | Nơi | Cách kích hoạt |
 |---|---|---|
 | Sprint 3 | Bản dùng thử trên máy CI | Tự động khi bước 1–7 đạt trên `sprint-N` |
-| Khi OOP-51 xong | VPS, qua SSH | Chỉ từ `main`, CI/CD bấm duyệt trong Jenkins. Không chạy ca gây lỗi hoặc tải trên VPS đang có người dùng |
+| Khi OOP-51 xong | VPS, qua SSH | Chỉ từ `main`, Nguyễn Sun Sin bấm duyệt trong Jenkins. Không chạy ca gây lỗi hoặc tải trên VPS đang có người dùng |
 
 **Quay lui:** giữ 3 thẻ image gần nhất, chạy lại Compose với thẻ trước. Cấu trúc CSDL đã nâng thì phải khôi phục từ bản sao lưu ở bước 8. Diễn tập một lần ở Sprint 4.
 
@@ -253,20 +255,20 @@ Sprint 2 không phải chạy lại từ đầu. Trong 59 ca thiết kế, nhóm
 |---:|---|---|---|
 | 1 | Merge `sprint-2` vào `main` ở OOSD, chạy tay đồng bộ, tạo nhánh `sprint-3` | Trưởng nhóm | CN 27/12 |
 | 2 | Tạo 12 task `kiem-chung` cho OOP-32, OOP-33, OOP-36 đến OOP-39, OOP-41 đến OOP-45, OOP-51. Giao người cho các task tính năng đang trống | Test Lead | CN 27/12 |
-| 3 | Kiểm máy của Nguyễn Sun Sin đủ yêu cầu ở [mục 4](#máy-ci) | CI/CD | CN 27/12 |
+| 3 | Cài Jenkins, SonarQube trên [máy CI](#máy-ci) (OOP-74) | Trần Văn Thái | T2 28/12 |
 | 4 | PR ở OOSD thêm `spring-boot-starter-test` | Người viết tính năng | T2 28/12 |
 
 [V-07](TEST-PLAN.md#v-07), [V-14](TEST-PLAN.md#v-14), [V-15](TEST-PLAN.md#v-15), [V-57](TEST-PLAN.md#v-57) đã chốt ngày 27/12/2026.
 
 **Theo ngày**
 
-| Ngày | CI/CD | Tester backend | Tester dữ liệu và IoT | Tester web | Test Lead |
+| Ngày | CI/CD (Nguyễn Sun Sin) | Tester backend | Tester dữ liệu và IoT | Tester web | Test Lead (Trần Văn Thái) |
 |---|---|---|---|---|---|
-| CN 27/12 | Dựng Jenkins, SonarQube | Kiểm môi trường | Kiểm môi trường | Kiểm môi trường | Chia ca, chuyển OOP-61 sang `Done` |
-| T2 28/12 | Bước 1–4 của pipeline, `unit-tests.yml` | [UT-PND](UNIT-TESTS.md#ut-pnd) | [UT-IOT](UNIT-TESTS.md#ut-iot) | [UT-WEB](UNIT-TESTS.md#ut-web), khung `tests/unit/web/` | [UT-IDN](UNIT-TESTS.md#ut-idn) |
-| T3 29/12 | Bước 5, 6, lượt quét đầu | [UT-LIB](UNIT-TESTS.md#ut-lib), ca POND-05 đến 10 | [UT-PY](UNIT-TESTS.md#ut-py), ca MON-02, 03 | Ca POND-03, 04, 05 trên web | Rà ca, 8 ca AUTH còn thiếu của Sprint 2 |
-| T4 30/12 | Bước 7–10 của pipeline | 2 ca POND còn thiếu của Sprint 2, chạy lại `TC-OOP28-04A` sau khi PR #38 merge | 4 ca DEV, INFRA còn thiếu của Sprint 2 | Chạy lại hồ sơ OOP-49 trên bản đã merge | Nhắc giờ chốt code |
-| T5 31/12 | **12:00 chốt code**, deploy lượt đầu, nghiệm thu pipeline, ca INFRA-01, 04 | Mọi ca P1 POND | Mọi ca P1 MON | Mọi ca P1 trên web, ca INFRA-03, 05, 09.01 | 21:00 rà nguy cơ trễ |
+| CN 27/12 | Kiểm môi trường | Kiểm môi trường | Kiểm môi trường | Kiểm môi trường | Chia ca, chuyển OOP-61 sang `Done` |
+| T2 28/12 | VPS (OOP-51), `unit-tests.yml` | [UT-PND](UNIT-TESTS.md#ut-pnd) | [UT-IOT](UNIT-TESTS.md#ut-iot) | [UT-WEB](UNIT-TESTS.md#ut-web), khung `tests/unit/web/` | Cài Jenkins, SonarQube, bước 1–3 của pipeline |
+| T3 29/12 | VPS (OOP-51), [UT-IDN](UNIT-TESTS.md#ut-idn) | [UT-LIB](UNIT-TESTS.md#ut-lib), ca POND-05 đến 10 | [UT-PY](UNIT-TESTS.md#ut-py), ca MON-02, 03 | Ca POND-03, 04, 05 trên web | Bước 4–6, lượt quét SonarQube đầu, rà ca |
+| T4 30/12 | VPS (OOP-51), 8 ca AUTH còn thiếu của Sprint 2 | 2 ca POND còn thiếu của Sprint 2, chạy lại `TC-OOP28-04A` sau khi PR #38 merge | 4 ca DEV, INFRA còn thiếu của Sprint 2 | Chạy lại hồ sơ OOP-49 trên bản đã merge | Bước 7–10 của pipeline, nhắc giờ chốt code |
+| T5 31/12 | **12:00 chốt code**, chạy tay đồng bộ, ca INFRA-01, 04, nghiệm thu pipeline | Mọi ca P1 POND | Mọi ca P1 MON | Mọi ca P1 trên web, ca INFRA-03, 05, 09.01 | Deploy lượt đầu sau 12:00, 21:00 rà nguy cơ trễ |
 | T6 01/01 | Hồi quy HQ-H | P2, chạy lại | P2, chạy lại | P2, chạy lại | 17:00 đóng sổ, 20:00 họp trực tuyến |
 
 - Theo quy tắc người viết không tự test:
