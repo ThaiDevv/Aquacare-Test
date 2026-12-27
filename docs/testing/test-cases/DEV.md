@@ -52,10 +52,10 @@ Hiện `svc-iot-device` trong repo này mới nhận telemetry. Phần phát hi�
 |---|---|---|---|---|---|---|
 | [TC-DEV-01.01](#tc-dev-0101) | Bật bơm: đúng một lệnh, có ACK, trạng thái về web | INTEGRATION | AUTOMATED | P1 | 4 | Chờ tính năng |
 | [TC-DEV-01.02](#tc-dev-0102) | Công tắc trên web có trạng thái chờ rồi mới đổi | SYSTEM | MANUAL | P1 | 4 | Chờ tính năng |
-| [TC-DEV-01.03](#tc-dev-0103) | Bo không trả lời trong 3 giây | SYSTEM | HYBRID | P1 | 4 | Chờ tính năng;Chờ chốt yêu cầu |
+| [TC-DEV-01.03](#tc-dev-0103) | Bo không trả lời trong 3 giây | SYSTEM | HYBRID | P1 | 4 | Chờ tính năng |
 | [TC-DEV-01.04](#tc-dev-0104) | ACK đến muộn sau khi đã báo không phản hồi | INTEGRATION | AUTOMATED | P1 | 4 | Chờ tính năng |
 | [TC-DEV-01.05](#tc-dev-0105) | Gửi lại cùng Idempotency-Key | INTEGRATION | AUTOMATED | P1 | 4 | Chờ tính năng |
-| [TC-DEV-01.06](#tc-dev-0106) | Bật bơm khi thiết bị offline | INTEGRATION | AUTOMATED | P1 | 4 | Chờ tính năng;Chờ chốt yêu cầu |
+| [TC-DEV-01.06](#tc-dev-0106) | Bật bơm khi thiết bị offline | INTEGRATION | AUTOMATED | P1 | 4 | Chờ tính năng |
 | [TC-DEV-01.07](#tc-dev-0107) | Từ chối rơ-le và thân yêu cầu sai | INTEGRATION | AUTOMATED | P1 | 4 | Chờ tính năng |
 | [TC-DEV-01.08](#tc-dev-0108) | Quyền điều khiển rơ-le | INTEGRATION | AUTOMATED | P1 | 4 | Chờ tính năng |
 | [TC-DEV-01.09](#tc-dev-0109) | Rơ-le thật đóng cắt đúng với tải giả | SYSTEM | MANUAL | P1 | 4 | Chờ tính năng;Chờ thiết bị |
@@ -84,12 +84,12 @@ Hiện `svc-iot-device` trong repo này mới nhận telemetry. Phần phát hi�
 | [TC-DEV-03.07](#tc-dev-0307) | Mất điện khi đang ghi bộ đệm | SYSTEM | MANUAL | P1 | 4 | Chờ tính năng;Chờ thiết bị |
 | [TC-DEV-03.08](#tc-dev-0308) | Rớt mạng lại khi đang đồng bộ | INTEGRATION | AUTOMATED | P2 | 4 | Chờ tính năng |
 | [TC-DEV-03.09](#tc-dev-0309) | Kênh đã tắt không được lưu đệm | INTEGRATION | AUTOMATED | P2 | 4 | Chờ tính năng |
-| [TC-DEV-04.01](#tc-dev-0401) | Ngừng heartbeat thì báo Offline sau 90 giây | INTEGRATION | AUTOMATED | P1 | 2 | Chờ chốt yêu cầu;Chờ đồng bộ |
-| [TC-DEV-04.02](#tc-dev-0402) | Rút nguồn bo thật | SYSTEM | MANUAL | P1 | 4 | Chờ tính năng;Chờ thiết bị;Chờ chốt yêu cầu |
+| [TC-DEV-04.01](#tc-dev-0401) | Ngừng heartbeat thì báo Offline sau 90 giây | INTEGRATION | AUTOMATED | P1 | 2 | Chờ đồng bộ |
+| [TC-DEV-04.02](#tc-dev-0402) | Rút nguồn bo thật | SYSTEM | MANUAL | P1 | 4 | Chờ tính năng;Chờ thiết bị |
 | [TC-DEV-04.03](#tc-dev-0403) | Heartbeat chập chờn không báo Offline nhầm | INTEGRATION | AUTOMATED | P2 | 2 | Chờ đồng bộ |
 | [TC-DEV-04.04](#tc-dev-0404) | Bo có lại tín hiệu thì về Online | INTEGRATION | AUTOMATED | P1 | 2 | Chờ đồng bộ |
 | [TC-DEV-04.05](#tc-dev-0405) | Service khởi động lại không làm mất trạng thái theo dõi | INTEGRATION | AUTOMATED | P2 | 2 | Chờ đồng bộ |
-| [TC-DEV-04.06](#tc-dev-0406) | Bo thiếu heartbeat nhưng vẫn gửi số đo | INTEGRATION | AUTOMATED | P3 | 4 | Chờ chốt yêu cầu;Chờ đồng bộ |
+| [TC-DEV-04.06](#tc-dev-0406) | Bo thiếu heartbeat nhưng vẫn gửi số đo | INTEGRATION | AUTOMATED | P3 | 4 | Chờ đồng bộ |
 | [TC-DEV-05.01](#tc-dev-0501) | Admin phát hành firmware | INTEGRATION | AUTOMATED | P1 | 4 | Chờ tính năng |
 | [TC-DEV-05.02](#tc-dev-0502) | Từ chối phát hành sai quyền hoặc sai dữ liệu | INTEGRATION | AUTOMATED | P1 | 4 | Chờ tính năng |
 | [TC-DEV-05.03](#tc-dev-0503) | Người nuôi cập nhật bo thật từ web | SYSTEM | MANUAL | P1 | 4 | Chờ tính năng;Chờ thiết bị |
@@ -133,7 +133,7 @@ Yêu cầu: `FR-DEV-001`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | TC-DEV-01 |
+| Test_Case_Version | 1.1 | Ca gốc SRS | TC-DEV-01 |
 | Requirement_IDs | FR-DEV-001 | Acceptance Criteria | FR-DEV-001: AC1 |
 | Test_Level | INTEGRATION | Test_Type | FUNCTIONAL;CONTRACT |
 | Execution_Mode | AUTOMATED | Priority | P1 |
@@ -165,7 +165,7 @@ Yêu cầu: `FR-DEV-001`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 **Dọn dẹp:** Tắt cả hai rơ-le.
 
-**Ghi chú:** Định dạng bản tin trạng thái rơ-le trên WebSocket chưa có trong hợp đồng ([V-37](../TEST-PLAN.md#v-37)). `202` và `504` khi nào ở [V-15](../TEST-PLAN.md#v-15).
+**Ghi chú:** Định dạng bản tin trạng thái rơ-le trên WebSocket chưa có trong hợp đồng ([V-37](../TEST-PLAN.md#v-37)). API trả `202` ngay, không chờ ACK ([V-15](../TEST-PLAN.md#v-15)).
 
 <a id="tc-dev-0102"></a>
 
@@ -209,12 +209,12 @@ Yêu cầu: `FR-DEV-001`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | TC-DEV-01 |
+| Test_Case_Version | 1.1 | Ca gốc SRS | TC-DEV-01 |
 | Requirement_IDs | FR-DEV-001;UI-007 | Acceptance Criteria | FR-DEV-001: Quy tắc |
 | Test_Level | SYSTEM | Test_Type | RELIABILITY |
 | Execution_Mode | HYBRID | Priority | P1 |
 | Sprint | Sprint 4 | Environment | LOCAL (MT-2) |
-| Mức sẵn sàng | Chờ tính năng;Chờ chốt yêu cầu | Kỹ thuật thiết kế | Giá trị biên |
+| Mức sẵn sàng | Chờ tính năng | Kỹ thuật thiết kế | Giá trị biên |
 
 **Preconditions**
 
@@ -232,13 +232,13 @@ Yêu cầu: `FR-DEV-001`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 **Expected_Result**
 
 - Sau 3 đến 4 giây, công tắc trở về trạng thái thật (tắt) và có câu `Thiết bị không phản hồi lệnh`.
-- API trả `504` hoặc trả `202` rồi báo qua WebSocket: CHƯA XÁC ĐỊNH.
+- API trả `202` ngay. Sau 3 đến 4 giây WebSocket báo lệnh hết giờ. Không có mã `504`.
 
 **Bằng chứng:** Video có đồng hồ, tab Network.
 
 **Dọn dẹp:** Trả `GL-NODE` về chế độ thường.
 
-**Ghi chú:** [V-15](../TEST-PLAN.md#v-15). Mốc 3 giây ở [SRS:975](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/docs/SRS.md?plain=1#L975).
+**Ghi chú:** [V-15](../TEST-PLAN.md#v-15) đã chốt. Tên trường báo hết giờ trên WebSocket lấy theo hợp đồng OOP-41 cập nhật. Mốc 3 giây ở [SRS:975](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/docs/SRS.md?plain=1#L975).
 
 <a id="tc-dev-0104"></a>
 
@@ -319,12 +319,12 @@ Yêu cầu: `FR-DEV-001`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | TC-DEV-01 |
+| Test_Case_Version | 1.1 | Ca gốc SRS | TC-DEV-01 |
 | Requirement_IDs | FR-DEV-001 | Acceptance Criteria | FR-DEV-001: Quy tắc |
 | Test_Level | INTEGRATION | Test_Type | FUNCTIONAL |
 | Execution_Mode | AUTOMATED | Priority | P1 |
 | Sprint | Sprint 4 | Environment | LOCAL (MT-2) |
-| Mức sẵn sàng | Chờ tính năng;Chờ chốt yêu cầu | Kỹ thuật thiết kế | Chuyển trạng thái |
+| Mức sẵn sàng | Chờ tính năng | Kỹ thuật thiết kế | Chuyển trạng thái |
 
 **Preconditions**
 
@@ -341,14 +341,14 @@ Yêu cầu: `FR-DEV-001`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 **Expected_Result**
 
-- Bước 1 không báo thành công. Mã cụ thể: CHƯA XÁC ĐỊNH (`504` là gần nhất trong hợp đồng).
+- Bước 1 bị từ chối ngay bằng mã lỗi 4xx hoặc 5xx ghi trong `openapi.yaml`, không phải `202` và không phải `504`. Không có lệnh `RELAY` nào được gửi vào MQTT.
 - Bước 2: `GL-NODE` không nhận lệnh `RELAY` cũ. Bơm không tự bật sau 5 phút.
 
 **Bằng chứng:** Phản hồi HTTP, nhật ký MQTT.
 
 **Dọn dẹp:** Không cần.
 
-**Ghi chú:** [V-15](../TEST-PLAN.md#v-15). Lệnh cũ tới muộn là nguy hiểm, nên phiên MQTT không được giữ lệnh `RELAY` hết hạn.
+**Ghi chú:** [V-15](../TEST-PLAN.md#v-15) đã chốt. Mã cụ thể lấy theo hợp đồng OOP-41 cập nhật. Lệnh cũ tới muộn là nguy hiểm, nên phiên MQTT không được giữ lệnh `RELAY` hết hạn.
 
 <a id="tc-dev-0107"></a>
 
@@ -1390,12 +1390,12 @@ Yêu cầu: `FR-DEV-002`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | TC-DEV-04 |
+| Test_Case_Version | 1.1 | Ca gốc SRS | TC-DEV-04 |
 | Requirement_IDs | FR-DEV-002;NFR-REL-003 | Acceptance Criteria | FR-DEV-002: AC2 |
 | Test_Level | INTEGRATION | Test_Type | RELIABILITY |
 | Execution_Mode | AUTOMATED | Priority | P1 |
 | Sprint | Sprint 2 | Environment | LOCAL (MT-2) |
-| Mức sẵn sàng | Chờ chốt yêu cầu;Chờ đồng bộ | Kỹ thuật thiết kế | Giá trị biên |
+| Mức sẵn sàng | Chờ đồng bộ | Kỹ thuật thiết kế | Giá trị biên |
 
 **Preconditions**
 
@@ -1416,13 +1416,13 @@ Yêu cầu: `FR-DEV-002`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 - Tại `H + 85` giây: vẫn Online.
 - Đúng 1 sự kiện `DeviceOffline`, `lastHeartbeatAt` = `H` (sai không quá 1 giây).
 - `is_online` trong `device_runtime_states` = `false`.
-- Giờ phát so với `H`: CHƯA XÁC ĐỊNH là phải trước hay sau mốc 90 giây. Ghi số đo được.
+- Giờ phát trong khoảng `H + 90` đến `H + 95` giây. Ghi số đo được.
 
 **Bằng chứng:** Sự kiện có giờ, kết quả truy vấn.
 
 **Dọn dẹp:** Chạy lại bộ giả lập.
 
-**Ghi chú:** [V-14](../TEST-PLAN.md#v-14). AC2 nói Offline "ngay khi vượt quá" 90 giây, còn C.2 và NFR-REL-003 nói trong vòng 90 giây.
+**Ghi chú:** [V-14](../TEST-PLAN.md#v-14) đã chốt: mốc 90 giây giữ như SRS, chấp nhận báo chậm tối đa 5 giây do chu kỳ quét.
 
 <a id="tc-dev-0402"></a>
 
@@ -1430,12 +1430,12 @@ Yêu cầu: `FR-DEV-002`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | TC-DEV-04 |
+| Test_Case_Version | 1.1 | Ca gốc SRS | TC-DEV-04 |
 | Requirement_IDs | FR-DEV-002;NFR-REL-003;FR-MON-002 | Acceptance Criteria | FR-DEV-002: AC2 |
 | Test_Level | SYSTEM | Test_Type | RELIABILITY |
 | Execution_Mode | MANUAL | Priority | P1 |
 | Sprint | Sprint 4 | Environment | QA (MT-3) |
-| Mức sẵn sàng | Chờ tính năng;Chờ thiết bị;Chờ chốt yêu cầu | Kỹ thuật thiết kế | Chuyển trạng thái |
+| Mức sẵn sàng | Chờ tính năng;Chờ thiết bị | Kỹ thuật thiết kế | Chuyển trạng thái |
 
 > **Cảnh báo an toàn.** Chỉ rút adapter 1, không nối tải. Đọc [TT-12](README.md#tt-12) trước khi chạy. Dừng khẩn cấp: rút adapter 2 (nhãn TẢI, `J11`).
 
@@ -1455,13 +1455,13 @@ Yêu cầu: `FR-DEV-002`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 **Expected_Result**
 
 - Web chuyển `Offline` cả 3 lần và có cảnh báo mất kết nối.
-- Ghi thời gian từng lần. Đạt khi thời gian đúng mức đã chốt ở [V-14](../TEST-PLAN.md#v-14).
+- Ghi thời gian từng lần. Đạt khi cả 3 lần không quá 95 giây kể từ lúc rút nguồn.
 
 **Bằng chứng:** Video có đồng hồ, bảng 3 dòng.
 
 **Dọn dẹp:** Cắm lại adapter 1.
 
-**Ghi chú:** [V-14](../TEST-PLAN.md#v-14). Bản đo đủ 10 lần nằm ở `TC-NFR-11`.
+**Ghi chú:** Mức 95 giây theo [V-14](../TEST-PLAN.md#v-14). Bản đo đủ 10 lần nằm ở `TC-NFR-11`.
 
 <a id="tc-dev-0403"></a>
 
@@ -1570,16 +1570,16 @@ Yêu cầu: `FR-DEV-002`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | TC-DEV-04 |
+| Test_Case_Version | 1.1 | Ca gốc SRS | TC-DEV-04 |
 | Requirement_IDs | FR-DEV-002 | Acceptance Criteria | FR-DEV-002: AC2 |
 | Test_Level | INTEGRATION | Test_Type | FUNCTIONAL |
 | Execution_Mode | AUTOMATED | Priority | P3 |
 | Sprint | Sprint 4 | Environment | LOCAL (MT-2) |
-| Mức sẵn sàng | Chờ chốt yêu cầu;Chờ đồng bộ | Kỹ thuật thiết kế | Đoán lỗi |
+| Mức sẵn sàng | Chờ đồng bộ | Kỹ thuật thiết kế | Đoán lỗi |
 
 **Preconditions**
 
-- [V-14](../TEST-PLAN.md#v-14) đã chốt trạng thái Online dựa trên heartbeat hay cả telemetry.
+- `AO-A` online, bộ giả lập đang gửi cả heartbeat và telemetry.
 
 **Test_Data**
 
@@ -1591,13 +1591,14 @@ Yêu cầu: `FR-DEV-002`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 **Expected_Result**
 
-- CHƯA XÁC ĐỊNH. Theo câu chữ SRS, trạng thái dựa trên heartbeat nên sẽ Offline.
+- Trạng thái chuyển Offline trong khoảng 90 đến 95 giây kể từ heartbeat cuối, dù số đo vẫn tới.
+- Đúng 1 sự kiện `DeviceOffline`.
 
 **Bằng chứng:** Sự kiện, ảnh web.
 
 **Dọn dẹp:** Trả bộ giả lập về chế độ thường.
 
-**Ghi chú:** [V-14](../TEST-PLAN.md#v-14).
+**Ghi chú:** [V-14](../TEST-PLAN.md#v-14) đã chốt: trạng thái chỉ dựa vào heartbeat.
 
 <a id="tc-dev-05"></a>
 

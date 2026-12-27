@@ -79,7 +79,7 @@ Phân vai do Test Lead đề xuất, cập nhật ngày 27/12/2026. Trưởng nh
 | **Tester backend** | Unit test Java, ca API, phân quyền, đơn hàng | Trần Hồng Sơn | Trần Văn Ngọc Thắng |
 | **Tester dữ liệu và IoT** | CSDL, RabbitMQ, MQTT, thiết bị, service Python | Trần Văn Ngọc Thắng | Trần Hồng Sơn |
 | **Tester web** | Vitest, Playwright, trình duyệt, khả dụng | Trần Duy Tân | Trần Văn Thái |
-| **Người rà soát** | Đọc ca trước khi chạy, xem bằng chứng, duyệt PR | Xoay vòng mỗi tuần | – |
+| **Người rà soát** | Đọc ca trước khi chạy, xem bằng chứng, duyệt PR | Xoay vòng mỗi tuần. Tuần 3: Trần Văn Thái | – |
 
 Quy tắc:
 
@@ -179,6 +179,7 @@ Máy không đạt sau hai ngày thì người đó dùng môi trường chung t
 
 | Mục | Yêu cầu |
 |---|---|
+| Máy | Máy của Nguyễn Sun Sin, chốt ngày 27/12/2026 |
 | Phần cứng (đề xuất) | RAM 16 GB, trống 60 GB đĩa, bật được suốt thứ 4 đến thứ 6 |
 | Jenkins | Image `jenkins/jenkins:lts-jdk21`. Khuyến nghị của Jenkins cho nhóm nhỏ: 4 GB RAM |
 | SonarQube | Tối thiểu 4 GB RAM, khuyến nghị 8 GB, 30 GB đĩa. Dùng PostgreSQL riêng, không chung với AquaCare |
@@ -234,26 +235,27 @@ Jenkins hỏi GitHub 5 phút một lần, vì máy trong mạng riêng không nh
 
 | Tuần | Ngày | Ca mới | P1 | P1 chạy được | Chờ chốt | Chờ thiết bị | Trọng tâm |
 |---:|---|---:|---:|---:|---:|---:|---|
-| 3 | 26/12 – 01/01 | 86 | 65 | 57 | 9 | 4 | Jenkins, SonarQube, 50 unit test, ngưỡng, `Hide`/`Disable` |
-| 4 | 02/01 – 08/01 | 84 | 51 | 29 | 18 | 17 | Rơ-le, đồng bộ bù, OTA, cửa hàng |
-| 5 | 09/01 – 15/01 | 112 | 80 | 61 | 18 | 12 | Khóa an toàn cho ăn 128 dòng × 2 bản |
+| 3 | 26/12 – 01/01 | 86 | 65 | 60 | 6 | 4 | Jenkins, SonarQube, 50 unit test, ngưỡng, `Hide`/`Disable` |
+| 4 | 02/01 – 08/01 | 84 | 51 | 31 | 14 | 17 | Rơ-le, đồng bộ bù, OTA, cửa hàng |
+| 5 | 09/01 – 15/01 | 112 | 80 | 62 | 16 | 12 | Khóa an toàn cho ăn 128 dòng × 2 bản |
 | 6 | 16/01 – 22/01 | 134 | 78 | 49 | 54 | 2 | Cho ăn thích ứng, khẩn cấp, dự báo, trợ lý |
-| 7 | 23/01 – 29/01 | 80 | 61 | 40 | 19 | 18 | Đầu-cuối, tải, chịu lỗi, bể thật |
+| 7 | 23/01 – 29/01 | 80 | 61 | 40 | 18 | 18 | Đầu-cuối, tải, chịu lỗi, bể thật |
 | 8 | 30/01 – 03/02 | – | – | – | – | – | Chạy lại toàn bộ, go/no-go |
 
-Sprint 2 không phải chạy lại từ đầu. Trong 59 ca thiết kế, nhóm đã chạy 36 ca, 9 ca chạy một phần. Tuần 3 chỉ chạy thêm [14 ca còn thiếu](TRACEABILITY.md#ca-sprint-2-đã-có-kết-quả), trong đó 4 ca P1. Cộng 57 ca P1 mới và 50 unit test, khối lượng vẫn lớn nên phải tự động hóa ngay từ lúc viết ca.
+Sprint 2 không phải chạy lại từ đầu. Trong 59 ca thiết kế, nhóm đã chạy 36 ca, 9 ca chạy một phần. Tuần 3 chỉ chạy thêm [14 ca còn thiếu](TRACEABILITY.md#ca-sprint-2-đã-có-kết-quả), trong đó 4 ca P1. Cộng 60 ca P1 mới và 50 unit test, khối lượng vẫn lớn nên phải tự động hóa ngay từ lúc viết ca.
 
 ### Tuần 3 (26/12 – 01/01)
 
-**Việc chặn.** Chưa xong năm việc này thì kế hoạch tuần 3 không chạy được:
+**Việc chặn.** Chưa xong bốn việc này thì kế hoạch tuần 3 không chạy được:
 
 | # | Việc | Vai trò | Hạn |
 |---:|---|---|---|
 | 1 | Merge `sprint-2` vào `main` ở OOSD, chạy tay đồng bộ, tạo nhánh `sprint-3` | Trưởng nhóm | CN 27/12 |
 | 2 | Tạo 12 task `kiem-chung` cho OOP-32, OOP-33, OOP-36 đến OOP-39, OOP-41 đến OOP-45, OOP-51. Giao người cho các task tính năng đang trống | Test Lead | CN 27/12 |
-| 3 | Chọn máy CI đủ yêu cầu ở [mục 4](#máy-ci) | Trưởng nhóm | CN 27/12 |
+| 3 | Kiểm máy của Nguyễn Sun Sin đủ yêu cầu ở [mục 4](#máy-ci) | CI/CD | CN 27/12 |
 | 4 | PR ở OOSD thêm `spring-boot-starter-test` | Người viết tính năng | T2 28/12 |
-| 5 | Chốt [V-07](TEST-PLAN.md#v-07), [V-14](TEST-PLAN.md#v-14), [V-15](TEST-PLAN.md#v-15), [V-25](TEST-PLAN.md#v-25) | Cả nhóm | T2 28/12 |
+
+[V-07](TEST-PLAN.md#v-07), [V-14](TEST-PLAN.md#v-14), [V-15](TEST-PLAN.md#v-15), [V-57](TEST-PLAN.md#v-57) đã chốt ngày 27/12/2026.
 
 **Theo ngày**
 

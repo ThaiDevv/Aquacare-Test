@@ -106,7 +106,7 @@ Danh mục này gồm 50 mục cho phần mã đã có. Viết ở Sprint 3. Uni
 | UT-IOT-07 | `DeviceRuntimeState.isStaleHeartbeat` | Bản tin đầu tiên; đến trễ; trùng; `uptimeSec` tăng; bo vừa khởi động lại | Chỉ bản tin trễ và trùng bị coi là cũ | OOP-29, ca `TC-OOP29-05A` đến `05C` | Bảng quyết định | P1 |
 | UT-IOT-08 | `TelemetryIngestor.onTelemetry` | MAC chưa gắn ao; MAC đã gắn; bản tin trùng | Chỉ dòng 2 được lưu, đẩy WebSocket và phát sự kiện, mỗi việc đúng 1 lần | FR-MON-001 | Bảng quyết định | P1 |
 | UT-IOT-09 | `LiveTelemetryHub.publish` | 2 người xem ao A, 1 người xem ao B, 1 kết nối bị hỏng | Số đo ao A chỉ tới người xem ao A. Kết nối hỏng không chặn người còn lại | [SRS:466](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/docs/SRS.md?plain=1#L466) | Đoán lỗi | P1 |
-| UT-IOT-10 | `DeviceRuntimeService.detectAndMarkOfflineDevices` | 2 bo quá hạn, trong đó 1 bo chưa gắn ao | Ghi đúng 2 sự kiện `DeviceOffline` vào Outbox. Mốc thời gian 90 giây: chờ [V-14](TEST-PLAN.md#v-14) | [SRS:1407](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/docs/SRS.md?plain=1#L1407) | Phân vùng | P1 |
+| UT-IOT-10 | `DeviceRuntimeService.detectAndMarkOfflineDevices` | 2 bo quá hạn, trong đó 1 bo chưa gắn ao | Ghi đúng 2 sự kiện `DeviceOffline` vào Outbox. Bo có heartbeat cách đây hơn 90 giây là quá hạn ([V-14](TEST-PLAN.md#v-14)) | [SRS:1407](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/docs/SRS.md?plain=1#L1407) | Phân vùng | P1 |
 
 <a id="ut-py"></a>
 
@@ -161,7 +161,7 @@ Bảng chân trị 128 dòng chạy trên cả bản Python và bản C. Một d
 | 6 | ≥ 75% | ≥ 80% |
 | 7, 8 | ≥ 80% | ≥ 80% |
 
-Đích 80% là yêu cầu của NFR-MAINT-002 ([SRS:1465](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/docs/SRS.md?plain=1#L1465)). Các mức giữa chừng là đề xuất. Danh sách service cốt lõi chờ chốt ở [V-25](TEST-PLAN.md#v-25). Mức 80% cho mã mới là mặc định của SonarQube.
+Đích 80% là yêu cầu của NFR-MAINT-002 ([SRS:1465](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/docs/SRS.md?plain=1#L1465)). Các mức giữa chừng là đề xuất. Danh sách service cốt lõi đã chốt ở [V-25](TEST-PLAN.md#v-25). Mức 80% cho mã mới là mặc định của SonarQube.
 
 Báo cáo của Vitest chỉ liệt kê file đã được test nạp, nên phần trăm nhìn cao hơn thật. Dùng số trên SonarQube để so mục tiêu và đối chiếu với danh sách file ở lượt quét đầu.
 

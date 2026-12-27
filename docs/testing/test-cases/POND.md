@@ -101,8 +101,8 @@ Tên `widgetType` và số cột của lưới không có trong SRS hay hợp đ
 | [TC-POND-09.05](#tc-pond-0905) | Form ngưỡng báo lỗi ngay tại ô nhập | SYSTEM | MANUAL | P2 | 3 | Chờ tính năng |
 | [TC-POND-10.01](#tc-pond-1001) | Hộp thoại nêu đúng rủi ro | SYSTEM | MANUAL | P1 | 3 | Chờ tính năng |
 | [TC-POND-10.02](#tc-pond-1002) | Hủy hộp thoại thì không có gì thay đổi | INTEGRATION | HYBRID | P1 | 3 | Chờ tính năng |
-| [TC-POND-10.03](#tc-pond-1003) | Gọi API tắt TEMP mà chưa xác nhận | INTEGRATION | AUTOMATED | P1 | 3 | Chờ tính năng;Chờ chốt yêu cầu |
-| [TC-POND-10.04](#tc-pond-1004) | Xác nhận tắt PH thì ghi nhật ký kiểm toán | INTEGRATION | AUTOMATED | P1 | 3 | Chờ tính năng;Chờ chốt yêu cầu |
+| [TC-POND-10.03](#tc-pond-1003) | Gọi API tắt TEMP mà chưa xác nhận | INTEGRATION | AUTOMATED | P1 | 3 | Chờ tính năng |
+| [TC-POND-10.04](#tc-pond-1004) | Xác nhận tắt PH thì ghi nhật ký kiểm toán | INTEGRATION | AUTOMATED | P1 | 3 | Chờ tính năng |
 
 ## 3. Test case
 
@@ -2181,12 +2181,12 @@ Yêu cầu: `FR-POND-003`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | TC-POND-10 |
+| Test_Case_Version | 1.1 | Ca gốc SRS | TC-POND-10 |
 | Requirement_IDs | FR-POND-003;FR-FEED-002 | Acceptance Criteria | FR-POND-003: Quy tắc |
 | Test_Level | INTEGRATION | Test_Type | CONTRACT |
 | Execution_Mode | AUTOMATED | Priority | P1 |
 | Sprint | Sprint 3 | Environment | LOCAL (MT-2) |
-| Mức sẵn sàng | Chờ tính năng;Chờ chốt yêu cầu | Kỹ thuật thiết kế | Bảng quyết định |
+| Mức sẵn sàng | Chờ tính năng | Kỹ thuật thiết kế | Bảng quyết định |
 
 **Preconditions**
 
@@ -2200,18 +2200,18 @@ Yêu cầu: `FR-POND-003`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 1. Gửi `PATCH .../sensors/TEMP`.
 2. Đọc lại kênh.
-3. Gửi lại kèm xác nhận.
+3. Gửi lại, thân yêu cầu có thêm trường xác nhận.
 
 **Expected_Result**
 
 - Bước 1 trả `409`. Bước 2: kênh vẫn bật.
-- Bước 3: CHƯA XÁC ĐỊNH cách gửi xác nhận trong thân hoặc header.
+- Bước 3 trả `200`, kênh `TEMP` tắt.
 
 **Bằng chứng:** Phản hồi HTTP.
 
 **Dọn dẹp:** Bật lại kênh.
 
-**Ghi chú:** [V-07](../TEST-PLAN.md#v-07). Hợp đồng có `409` nhưng không có trường xác nhận ([openapi:412](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/contracts/openapi.yaml#L412)).
+**Ghi chú:** [V-07](../TEST-PLAN.md#v-07) đã chốt. Tên trường lấy theo `openapi.yaml` do OOP-37 cập nhật. Bản hợp đồng cũ có `409` nhưng chưa có trường này ([openapi:412](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/contracts/openapi.yaml#L412)).
 
 <a id="tc-pond-1004"></a>
 
@@ -2219,12 +2219,12 @@ Yêu cầu: `FR-POND-003`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | TC-POND-10 |
+| Test_Case_Version | 1.1 | Ca gốc SRS | TC-POND-10 |
 | Requirement_IDs | FR-POND-003;NFR-SEC-004;FR-FEED-002 | Acceptance Criteria | FR-POND-003: Quy tắc |
 | Test_Level | INTEGRATION | Test_Type | SECURITY |
 | Execution_Mode | AUTOMATED | Priority | P1 |
 | Sprint | Sprint 3 | Environment | LOCAL (MT-2) |
-| Mức sẵn sàng | Chờ tính năng;Chờ chốt yêu cầu | Kỹ thuật thiết kế | Chuyển trạng thái |
+| Mức sẵn sàng | Chờ tính năng | Kỹ thuật thiết kế | Chuyển trạng thái |
 
 **Preconditions**
 
@@ -2232,7 +2232,7 @@ Yêu cầu: `FR-POND-003`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 **Test_Data**
 
-- Tắt `PH`, có xác nhận (cách gửi theo [V-07](../TEST-PLAN.md#v-07)).
+- Tắt `PH`, thân yêu cầu có trường xác nhận.
 
 **Test_Steps**
 
@@ -2249,4 +2249,4 @@ Yêu cầu: `FR-POND-003`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 **Dọn dẹp:** Bật lại `PH`, hồ sơ phải về `FULL`.
 
-**Ghi chú:** [V-07](../TEST-PLAN.md#v-07).
+**Ghi chú:** [V-07](../TEST-PLAN.md#v-07) đã chốt. Tên trường lấy theo `openapi.yaml` do OOP-37 cập nhật.

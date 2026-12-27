@@ -152,7 +152,7 @@ Quay từ trên xuống bằng camera Tapo C222, cám chìm, thấy đáy vùng 
 | [TC-FEED-14.04](#tc-feed-1404) | Chuyển qua đủ bốn hồ sơ rồi về FULL | INTEGRATION | AUTOMATED | P2 | 5 | Chờ tính năng |
 | [TC-FEED-14.05](#tc-feed-1405) | Disable kênh TDS hoặc LEVEL không đổi hồ sơ | INTEGRATION | AUTOMATED | P2 | 5 | Chờ tính năng |
 | [TC-FEED-14.06](#tc-feed-1406) | Ẩn thẻ TEMP không đổi hồ sơ | INTEGRATION | AUTOMATED | P2 | 5 | Chờ tính năng |
-| [TC-FEED-14.07](#tc-feed-1407) | Tổ hợp m15 được xả ở NO_TEMP và bị chặn ở FULL | SYSTEM | AUTOMATED | P1 | 5 | Chờ tính năng;Chờ chốt yêu cầu |
+| [TC-FEED-14.07](#tc-feed-1407) | Tổ hợp m15 được xả ở NO_TEMP và bị chặn ở FULL | SYSTEM | AUTOMATED | P1 | 5 | Chờ tính năng |
 | [TC-FEED-14.08](#tc-feed-1408) | Cloud từ chối mặt nạ có bit ngoài 0x80808080 | UNIT | AUTOMATED | P1 | 5 | Chờ tính năng |
 | [TC-FEED-14.09](#tc-feed-1409) | STM32 từ chối mặt nạ sai và giữ mặt nạ cũ | UNIT | AUTOMATED | P1 | 5 | Chờ tính năng |
 | [TC-FEED-14.10](#tc-feed-1410) | Mặt nạ là tập con nhưng không thuộc bốn hồ sơ | UNIT | AUTOMATED | P2 | 5 | Chờ tính năng;Chờ chốt yêu cầu |
@@ -2245,7 +2245,7 @@ Yêu cầu: `FR-FEED-002`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | TC-FEED-14 |
+| Test_Case_Version | 1.1 | Ca gốc SRS | TC-FEED-14 |
 | Requirement_IDs | FR-FEED-002;FR-POND-003 | Acceptance Criteria | FR-FEED-002: AC2 |
 | Test_Level | SYSTEM | Test_Type | FUNCTIONAL |
 | Execution_Mode | HYBRID | Priority | P1 |
@@ -2254,7 +2254,7 @@ Yêu cầu: `FR-FEED-002`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 **Preconditions**
 
-- Hồ sơ `FULL`. `GL-NODE` đang trực tuyến. [V-05](../TEST-PLAN.md#v-05) và [V-07](../TEST-PLAN.md#v-07) đã được chốt.
+- Hồ sơ `FULL`. `GL-NODE` đang trực tuyến. [V-05](../TEST-PLAN.md#v-05) đã được chốt.
 
 **Test_Data**
 
@@ -2318,7 +2318,7 @@ Yêu cầu: `FR-FEED-002`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | TC-FEED-14 |
+| Test_Case_Version | 1.1 | Ca gốc SRS | TC-FEED-14 |
 | Requirement_IDs | FR-FEED-002;FR-POND-003 | Acceptance Criteria | FR-FEED-002: AC2 |
 | Test_Level | INTEGRATION | Test_Type | SECURITY;CONTRACT |
 | Execution_Mode | AUTOMATED | Priority | P1 |
@@ -2347,7 +2347,7 @@ Yêu cầu: `FR-FEED-002`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 **Dọn dẹp:** [TT-11](README.md#tt-11).
 
-**Ghi chú:** Hợp đồng chưa có trường để gửi xác nhận ([V-07](../TEST-PLAN.md#v-07)). Ca này chỉ kiểm nhánh chưa xác nhận.
+**Ghi chú:** [V-07](../TEST-PLAN.md#v-07) đã chốt: thiếu trường xác nhận thì trả `409`. Ca này chỉ kiểm nhánh chưa xác nhận.
 
 <a id="tc-feed-1404"></a>
 
@@ -2461,16 +2461,16 @@ Yêu cầu: `FR-FEED-002`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | TC-FEED-14 |
+| Test_Case_Version | 1.1 | Ca gốc SRS | TC-FEED-14 |
 | Requirement_IDs | FR-FEED-002 | Acceptance Criteria | FR-FEED-002: AC2 |
 | Test_Level | SYSTEM | Test_Type | FUNCTIONAL |
 | Execution_Mode | AUTOMATED | Priority | P1 |
 | Sprint | Sprint 5 | Environment | LOCAL (MT-2) |
-| Mức sẵn sàng | Chờ tính năng;Chờ chốt yêu cầu | Kỹ thuật thiết kế | Bảng quyết định |
+| Mức sẵn sàng | Chờ tính năng | Kỹ thuật thiết kế | Bảng quyết định |
 
 **Preconditions**
 
-- `TS-ALLOW`, nhiệt độ ép 35,0 °C. [V-07](../TEST-PLAN.md#v-07) đã được chốt để đổi được hồ sơ qua API.
+- `TS-ALLOW`, nhiệt độ ép 35,0 °C.
 
 **Test_Data**
 
@@ -2479,7 +2479,7 @@ Yêu cầu: `FR-FEED-002`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 **Test_Steps**
 
 1. Lượt 1: gửi lệnh xả tay.
-2. Chuyển hồ sơ sang `NO_TEMP` có xác nhận.
+2. Tắt kênh `TEMP` có xác nhận để chuyển hồ sơ sang `NO_TEMP` ([V-07](../TEST-PLAN.md#v-07)).
 3. Lượt 2: gửi lệnh xả tay với `Idempotency-Key` mới.
 
 **Expected_Result**

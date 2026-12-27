@@ -74,8 +74,8 @@ Mã `TC-INFRA-*` do bộ test đặt, không có trong Phụ lục C.2 của SRS
 | [TC-INFRA-10.02](#tc-infra-1002) | Cổng mở trên VPS đúng danh sách | SYSTEM | MANUAL | P1 | 3 | Chờ tính năng |
 | [TC-INFRA-10.03](#tc-infra-1003) | Chứng chỉ tự gia hạn | SYSTEM | MANUAL | P2 | 4 | Chờ tính năng |
 | [TC-INFRA-10.04](#tc-infra-1004) | Luồng camera từ trại lên VPS qua trạm chuyển tiếp | SYSTEM | MANUAL | P1 | 4 | Chờ tính năng;Chờ thiết bị;Chờ chốt yêu cầu |
-| [TC-INFRA-11.01](#tc-infra-1101) | Bộ giải mã khung bỏ mọi khung hỏng | UNIT | AUTOMATED | P1 | 3 | Chờ tính năng;Chờ chốt yêu cầu |
-| [TC-INFRA-11.02](#tc-infra-1102) | Lệnh rơ-le bị nhiễu trên UART không đóng rơ-le | SYSTEM | MANUAL | P1 | 5 | Chờ tính năng;Chờ thiết bị;Chờ chốt yêu cầu |
+| [TC-INFRA-11.01](#tc-infra-1101) | Bộ giải mã khung bỏ mọi khung hỏng | UNIT | AUTOMATED | P1 | 3 | Chờ tính năng |
+| [TC-INFRA-11.02](#tc-infra-1102) | Lệnh rơ-le bị nhiễu trên UART không đóng rơ-le | SYSTEM | MANUAL | P1 | 5 | Chờ tính năng;Chờ thiết bị |
 | [TC-INFRA-11.03](#tc-infra-1103) | Rút dây UART thì không gửi số cũ như số đo mới | SYSTEM | MANUAL | P1 | 3 | Chờ tính năng;Chờ thiết bị |
 | [TC-INFRA-12.01](#tc-infra-1201) | Người ngoài nhóm đưa bo lên Online chỉ bằng nhãn và điện thoại | ACCEPTANCE | MANUAL | P1 | 5 | Chờ tính năng;Chờ thiết bị |
 | [TC-INFRA-12.02](#tc-infra-1202) | Nhập sai mật khẩu WiFi và WiFi không có Internet | SYSTEM | MANUAL | P2 | 4 | Chờ tính năng;Chờ thiết bị |
@@ -1384,22 +1384,22 @@ Yêu cầu: `HW-006`, `FR-MON-001`, `FR-DEV-004`. Nguồn ca gốc: Mã do nhóm
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | Không có |
+| Test_Case_Version | 1.1 | Ca gốc SRS | Không có |
 | Requirement_IDs | HW-006;FR-MON-001;FR-DEV-004 | Acceptance Criteria | HW-006: Quy tắc |
 | Test_Level | UNIT | Test_Type | RELIABILITY |
 | Execution_Mode | AUTOMATED | Priority | P1 |
 | Sprint | Sprint 3 | Environment | LOCAL (MT-1) |
-| Mức sẵn sàng | Chờ tính năng;Chờ chốt yêu cầu | Kỹ thuật thiết kế | Phân vùng tương đương |
+| Mức sẵn sàng | Chờ tính năng | Kỹ thuật thiết kế | Phân vùng tương đương |
 
 **Preconditions**
 
 - Hàm mã hóa và giải mã khung của OOP-39 biên dịch được trên máy tính, không cần bo.
-- Tài liệu khung tin trong `hardware/` đã ghi loại CRC, độ dài tối đa và cách gửi lại ([V-57](../TEST-PLAN.md#v-57)).
+- Khung tin theo [V-57](../TEST-PLAN.md#v-57): `<json>*<4 ký tự hex CRC>` kết thúc bằng `\n`, CRC-16/CCITT-FALSE, mỗi dòng tối đa 2048 byte.
 
 **Test_Data**
 
 - 1 khung số đo và 1 khung lệnh rơ-le đúng.
-- Bản hỏng của mỗi khung: đổi lần lượt từng bit, cắt cụt ở từng byte, chèn 1 byte `0x00` ở giữa, khai độ dài lớn hơn mức tối đa.
+- Bản hỏng của mỗi khung: đổi lần lượt từng bit, cắt cụt ở từng byte, chèn 1 byte `0x00` ở giữa, dòng dài hơn 2048 byte.
 
 **Test_Steps**
 
@@ -1410,14 +1410,14 @@ Yêu cầu: `HW-006`, `FR-MON-001`, `FR-DEV-004`. Nguồn ca gốc: Mã do nhóm
 **Expected_Result**
 
 - Khung đúng: các trường ra bằng các trường vào.
-- 100% bản đổi 1 bit, bản cắt cụt, bản chèn byte và bản sai độ dài bị bỏ. Không bản nào sinh ra lệnh hay số đo.
+- 100% bản đổi 1 bit, bản cắt cụt, bản chèn byte và bản quá dài bị bỏ. Không bản nào sinh ra lệnh hay số đo.
 - Chuỗi có rác: nhận đúng 1 khung, là khung cuối.
 
 **Bằng chứng:** Báo cáo test: số bản hỏng đã thử và số bản lọt, phải bằng 0.
 
 **Dọn dẹp:** Không cần.
 
-**Ghi chú:** SRS chỉ yêu cầu có mã kiểm lỗi ([SRS:402](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/docs/SRS.md?plain=1#L402)), chưa chọn CRC16 hay CRC32. Giá trị CRC mong đợi phải tính bằng công cụ khác với mã đang kiểm.
+**Ghi chú:** SRS chỉ yêu cầu có mã kiểm lỗi ([SRS:402](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/docs/SRS.md?plain=1#L402)). ESP32 hiện còn nhận dòng JSON không có CRC để tiện chạy thử ([uart_bridge.cpp:65](https://github.com/ngnsusinn/aquacare-oosd/blob/7b1d2d4/firmware/esp32-iot/uart_bridge.cpp#L65)), nên bản mất hoặc hỏng phần CRC sẽ lọt. OOP-39 phải tắt chế độ này thì ca mới đạt. Giá trị CRC mong đợi phải tính bằng công cụ khác với mã đang kiểm.
 
 <a id="tc-infra-1102"></a>
 
@@ -1425,19 +1425,19 @@ Yêu cầu: `HW-006`, `FR-MON-001`, `FR-DEV-004`. Nguồn ca gốc: Mã do nhóm
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | Không có |
+| Test_Case_Version | 1.1 | Ca gốc SRS | Không có |
 | Requirement_IDs | HW-006;FR-MON-001;FR-DEV-004 | Acceptance Criteria | HW-006: Quy tắc |
 | Test_Level | SYSTEM | Test_Type | RELIABILITY |
 | Execution_Mode | MANUAL | Priority | P1 |
 | Sprint | Sprint 5 | Environment | QA (MT-3) |
-| Mức sẵn sàng | Chờ tính năng;Chờ thiết bị;Chờ chốt yêu cầu | Kỹ thuật thiết kế | Đoán lỗi |
+| Mức sẵn sàng | Chờ tính năng;Chờ thiết bị | Kỹ thuật thiết kế | Đoán lỗi |
 
 > **Cảnh báo an toàn.** Chỉ dùng tải giả. Không cắm cổng USB của bo cùng lúc với adapter 1. Bộ chuyển phải là loại 3,3 V, loại 5 V có thể làm hỏng chân. Rơ-le đóng ngoài ý muốn thì rút adapter 2 ngay và ghi lỗi mức S1. Đọc [TT-12](README.md#tt-12) trước khi chạy. Dừng khẩn cấp: rút adapter 2 (nhãn TẢI, `J11`).
 
 **Preconditions**
 
 - STM32 đã có phần đóng rơ-le và khóa an toàn. `TAI-GIA`, `DO-XUNG` đã nối.
-- Đã rút cả hai adapter, tháo ESP32 khỏi đế J22. Bộ chuyển USB-UART mức 3,3 V nối TX vào `J22.10`, RX vào `J22.11`, GND chung. [V-57](../TEST-PLAN.md#v-57) đã chốt.
+- Đã rút cả hai adapter, tháo ESP32 khỏi đế J22. Bộ chuyển USB-UART mức 3,3 V nối TX vào `J22.10`, RX vào `J22.11`, GND chung. Khung lệnh theo [V-57](../TEST-PLAN.md#v-57).
 
 **Test_Data**
 

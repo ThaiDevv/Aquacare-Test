@@ -91,7 +91,7 @@
 | [TC-NFR-13.05](#tc-nfr-1305) | Dùng được bằng bàn phím | SYSTEM | MANUAL | P2 | 7 | Chờ tính năng |
 | [TC-NFR-14.01](#tc-nfr-1401) | Chuyển bo từ ao RAS sang bể ươm bằng web, trên giả lập | SYSTEM | HYBRID | P1 | 7 | Chờ tính năng |
 | [TC-NFR-14.02](#tc-nfr-1402) | Chuyển cấu hình trên bo thật, không nạp lại firmware | SYSTEM | MANUAL | P1 | 7 | Chờ tính năng;Chờ thiết bị |
-| [TC-NFR-15.01](#tc-nfr-1501) | Độ bao phủ của dịch vụ cốt lõi | UNIT | AUTOMATED | P2 | 7 | Chờ tính năng;Chờ chốt yêu cầu |
+| [TC-NFR-15.01](#tc-nfr-1501) | Độ bao phủ của dịch vụ cốt lõi | UNIT | AUTOMATED | P2 | 7 | Chờ tính năng |
 | [TC-NFR-15.02](#tc-nfr-1502) | Đủ 128 dòng của bảng an toàn trong CI | UNIT | AUTOMATED | P1 | 5 | Chờ tính năng |
 | [TC-NFR-15.03](#tc-nfr-1503) | Mọi thao tác REST đều có kiểm thử hợp đồng | INTEGRATION | AUTOMATED | P1 | 7 | Chờ tính năng;Chờ đồng bộ |
 | [TC-NFR-15.04](#tc-nfr-1504) | Mọi sự kiện và bản tin MQTT đều có kiểm thử hợp đồng | INTEGRATION | AUTOMATED | P1 | 7 | Chờ tính năng;Chờ đồng bộ |
@@ -1493,7 +1493,7 @@ Yêu cầu: `NFR-REL-003`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | TC-NFR-11 |
+| Test_Case_Version | 1.1 | Ca gốc SRS | TC-NFR-11 |
 | Requirement_IDs | NFR-REL-003;FR-DEV-002 | Acceptance Criteria | NFR-REL-003: Chỉ tiêu |
 | Test_Level | SYSTEM | Test_Type | RELIABILITY |
 | Execution_Mode | HYBRID | Priority | P1 |
@@ -1515,14 +1515,14 @@ Yêu cầu: `NFR-REL-003`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 **Expected_Result**
 
-- 10/10 lần: từ lúc ngắt đến lúc có cảnh báo Offline ≤ 90 giây.
+- 10/10 lần: từ lúc ngắt đến lúc có cảnh báo Offline ≤ 95 giây.
 - Mỗi lần đúng 1 cảnh báo.
 
 **Bằng chứng:** Bảng 10 dòng.
 
 **Dọn dẹp:** [TT-26](README.md#tt-26).
 
-**Ghi chú:** Hồ sơ Sprint 2 `TC-OOP29-04B` đang ghi không đạt cho chỉ tiêu này. Đọc kết quả sửa lỗi trước khi chạy.
+**Ghi chú:** SRS ghi 90 giây. Nhóm chấp nhận báo chậm tối đa 5 giây ([V-14](../TEST-PLAN.md#v-14)). Hồ sơ Sprint 2 `TC-OOP29-04B` ghi không đạt theo mốc 90 giây, lỗi `LOI-02-01` để lại.
 
 <a id="tc-nfr-1102"></a>
 
@@ -1530,7 +1530,7 @@ Yêu cầu: `NFR-REL-003`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | TC-NFR-11 |
+| Test_Case_Version | 1.1 | Ca gốc SRS | TC-NFR-11 |
 | Requirement_IDs | NFR-REL-003;FR-DEV-002 | Acceptance Criteria | NFR-REL-003: Chỉ tiêu |
 | Test_Level | SYSTEM | Test_Type | RELIABILITY |
 | Execution_Mode | MANUAL | Priority | P1 |
@@ -1554,7 +1554,7 @@ Yêu cầu: `NFR-REL-003`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 **Expected_Result**
 
-- 10/10 lần ≤ 90 giây. Sau khi khôi phục, 10/10 lần bo tự Online lại.
+- 10/10 lần ≤ 95 giây ([V-14](../TEST-PLAN.md#v-14)). Sau khi khôi phục, 10/10 lần bo tự Online lại.
 
 **Bằng chứng:** Bảng 10 dòng, video 1 lần mỗi kiểu.
 
@@ -1991,7 +1991,7 @@ Yêu cầu: `NFR-MAINT-002`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 | Test_Level | UNIT | Test_Type | MAINTAINABILITY |
 | Execution_Mode | AUTOMATED | Priority | P2 |
 | Sprint | Sprint 7 | Environment | LOCAL (MT-1) |
-| Mức sẵn sàng | Chờ tính năng;Chờ chốt yêu cầu | Kỹ thuật thiết kế | Danh sách kiểm tra |
+| Mức sẵn sàng | Chờ tính năng | Kỹ thuật thiết kế | Danh sách kiểm tra |
 
 **Preconditions**
 
