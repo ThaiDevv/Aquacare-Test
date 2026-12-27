@@ -36,7 +36,7 @@ Xem [danh sách task Sprint 1](tests/sprint-1/README.md). Mỗi sprint kéo dài
 
 ## Xử lý lỗi phát hiện khi kiểm thử
 
-Trong **sprint phát hiện lỗi**, người kiểm thử ghi ca `FAILED` vào `test-results.csv` và mô tả lỗi trong `REPORT.docx`. Nhóm không tạo Bug Jira trong sprint này. Khi chốt sprint, mọi lỗi được gom vào [báo cáo tuần](docs/testing/weekly/TEMPLATE.md) và cuộc họp tuần xác nhận người phụ trách từng lỗi.
+Trong **sprint phát hiện lỗi**, người kiểm thử ghi ca `FAILED` vào `test-results.csv` và mô tả lỗi trong `REPORT.docx`. Nhóm không tạo Bug Jira trong sprint này. Khi chốt sprint, mọi lỗi được gom vào [báo cáo tuần](docs/testing/templates/WEEKLY-REPORT-TEMPLATE.docx) và cuộc họp tuần xác nhận người phụ trách từng lỗi.
 
 Đầu **sprint kế tiếp**, Trần Văn Thái (`ThaiDevv`) dựa vào danh sách lỗi trong báo cáo tuần và `REPORT.docx` để tạo task sửa lỗi trên Jira, gắn nhãn `kiem-chung` và liên kết với task tính năng. Người triển khai sửa lỗi trong repo OOSD ngay trong sprint đó. Người kiểm thử chạy lại ca lỗi sau khi đồng bộ bản sửa.
 

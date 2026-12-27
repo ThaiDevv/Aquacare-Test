@@ -4,7 +4,7 @@
 |---|---|
 | Phiên bản | 0.1 (bản nháp chờ duyệt) |
 | Ngày soạn | 26/12/2026 |
-| Phạm vi | Sprint 3 đến Sprint 8, mỗi sprint một tuần. Kết quả Sprint 1 và 2 ở [báo cáo tuần 2](weekly/week-02.md) |
+| Phạm vi | Sprint 3 đến Sprint 8, mỗi sprint một tuần. Kết quả Sprint 1 và 2 ở [báo cáo tuần 2](weekly/week-02.docx) |
 | Người duyệt, ngày duyệt | Để trống tới khi nhóm duyệt |
 
 Tài liệu này nói ai làm gì, lúc nào, bằng công cụ nào. Chiến lược và điều kiện phát hành ở [TEST-PLAN.md](TEST-PLAN.md), các bước của từng ca ở [test-cases](test-cases/README.md).
@@ -16,7 +16,7 @@ Tài liệu này nói ai làm gì, lúc nào, bằng công cụ nào. Chiến l�
 | Chọn SonarQube hoặc CodeceptJS | **SonarQube** | [1](#1-công-cụ) |
 | Dùng Jenkins để deploy | Pipeline 10 bước, chỉ deploy khi mọi bước trước đạt | [5](#5-pipeline-jenkins) |
 | Plan test cho mỗi tuần | Tuần 3 theo từng ngày, tuần 4–8 theo mục tiêu | [6](#6-kế-hoạch-từng-tuần) |
-| Báo cáo tuần này và tuần trước | Một file mỗi tuần theo [mẫu](weekly/TEMPLATE.md). Đã có [tuần 2](weekly/week-02.md) | [7](#7-báo-cáo-và-họp-tuần) |
+| Báo cáo tuần này và tuần trước | Một file mỗi tuần theo [mẫu](templates/WEEKLY-REPORT-TEMPLATE.docx). Đã có [tuần 2](weekly/week-02.docx) | [7](#7-báo-cáo-và-họp-tuần) |
 | Sprint xong trước tối thứ 6 | Chốt code tối thứ 4, đóng sổ 17:00 thứ 6 | [3](#3-nhịp-mỗi-tuần) |
 | Thiết kế test case và unit test | 555 ca trong [test-cases](test-cases/README.md), 50 mục trong [UNIT-TESTS.md](UNIT-TESTS.md) | [6](#6-kế-hoạch-từng-tuần) |
 | Họp tổng kết cuối tuần | 20:00 thứ 6, 45 phút, có biên bản | [7](#7-báo-cáo-và-họp-tuần) |
@@ -66,7 +66,7 @@ Vấn đề SonarQube tìm ra thì người test ghi vào báo cáo tuần. Ngư
 | E2E web | Playwright |
 | Pipeline, deploy | Jenkins |
 | Kiểm nhanh mỗi PR | GitHub Actions |
-| Kết quả từng ca | CSV theo [README](README.md), [báo cáo tuần](weekly/TEMPLATE.md), Jira nhãn `kiem-chung` |
+| Kết quả từng ca | CSV theo [README](README.md), [báo cáo tuần](templates/WEEKLY-REPORT-TEMPLATE.docx), Jira nhãn `kiem-chung` |
 
 ## 2. Vai trò
 
@@ -111,10 +111,10 @@ Quy tắc:
 | Thứ 5 | Chạy mọi ca P1 | Tester | 21:00 Test Lead rà ca chưa chạy, chuyển người nếu cần |
 | Thứ 6, 12:00 | Ca P2, chạy lại ca lỗi, hồi quy | Tester | Mọi PR test đã mở |
 | **Thứ 6, 17:00** | **Đóng sổ.** | Test Lead | PR đã duyệt và merge vào `sprint-N`, CSV tổng hợp và Jira đã cập nhật |
-| Thứ 6, 18:00 | Báo cáo tuần, gom lỗi từ mọi `REPORT.docx` | Test Lead | File `weekly/week-NN.md` có đủ số, đủ lỗi |
+| Thứ 6, 18:00 | Báo cáo tuần, gom lỗi từ mọi `REPORT.docx` | Test Lead | File `weekly/week-NN.docx` có đủ số, đủ lỗi |
 | Thứ 6, 20:00 | Họp tổng kết | Test Lead | Có biên bản, mở PR `sprint-N` → `main` |
 
-**Vì sao đổi giờ chốt code.** Áp dụng từ Sprint 3. Giờ cũ trong [workflow.md](../workflow.md) là 12:00 thứ 5, chỉ còn một ngày rưỡi để test. Hai tuần qua đều trễ, số liệu ở [báo cáo tuần 2](weekly/week-02.md). Lịch đồng bộ tự động đặt 12:00 thứ 5 nhưng hai lần gần nhất chạy lúc 18:32 và 19:16, nên phải chạy tay. Chốt sớm hơn 16 giờ thì có trọn hai ngày. Phải báo cho người viết tính năng và sửa giờ trong workflow.md ở repo OOSD.
+**Vì sao đổi giờ chốt code.** Áp dụng từ Sprint 3. Giờ cũ trong [workflow.md](../workflow.md) là 12:00 thứ 5, chỉ còn một ngày rưỡi để test. Hai tuần qua đều trễ, số liệu ở [báo cáo tuần 2](weekly/week-02.docx). Lịch đồng bộ tự động đặt 12:00 thứ 5 nhưng hai lần gần nhất chạy lúc 18:32 và 19:16, nên phải chạy tay. Chốt sớm hơn 16 giờ thì có trọn hai ngày. Phải báo cho người viết tính năng và sửa giờ trong workflow.md ở repo OOSD.
 
 **Khi có nguy cơ trễ**
 
@@ -336,7 +336,7 @@ Không thêm tính năng. Thứ 5 04/02 để dự phòng.
 
 ### Báo cáo
 
-Mỗi tuần một file `weekly/week-NN.md`, chép từ [mẫu](weekly/TEMPLATE.md). Có số của tuần này cạnh tuần trước, việc đã làm, lỗi, việc trễ và kế hoạch tuần sau.
+Mỗi tuần một file `weekly/week-NN.docx`, chép từ [mẫu](templates/WEEKLY-REPORT-TEMPLATE.docx). Báo cáo soạn bằng Word, chữ Times New Roman, cùng kiểu với `REPORT.docx`. Có số của tuần này cạnh tuần trước, việc đã làm, lỗi, việc trễ và kế hoạch tuần sau.
 
 | Số liệu | Lấy từ đâu | Ai gửi |
 |---|---|---|
@@ -354,7 +354,7 @@ Không ghi `Done` khi PR chưa merge. Không gộp ca bị chặn vào ca đạt
 | Bước | Lúc | Việc | Ai | Ghi ở đâu |
 |---:|---|---|---|---|
 | 1 | Khi ca không đạt | Ghi `FAILED`, kết quả thực tế, bằng chứng. Mô tả lỗi trong report | Tester | CSV và `REPORT.docx` của task |
-| 2 | Thứ 6, 18:00 | Gom lỗi của mọi task, đặt mã `LOI-<tuần>-<số>` | Test Lead | Mục 5 của `weekly/week-NN.md` |
+| 2 | Thứ 6, 18:00 | Gom lỗi của mọi task, đặt mã `LOI-<tuần>-<số>` | Test Lead | Mục 5 của `weekly/week-NN.docx` |
 | 3 | Thứ 6, 20:00 | Duyệt từng lỗi: mức độ, người sửa, sửa sprint sau hay để lại kèm lý do | Cả nhóm | Biên bản họp |
 | 4 | Thứ 7, 09:00 | Tạo task sửa lỗi **trong sprint kế tiếp**, nhãn `kiem-chung`, nối với task tính năng, ghi mã `LOI-*` | Test Lead | Jira, rồi ghi mã task trở lại mục 5 |
 | 5 | Trong sprint kế tiếp | Sửa ở repo OOSD, đồng bộ, chạy lại ca lỗi | Người viết tính năng, Tester | Dòng CSV mới, ghi `Execution_ID` cũ |

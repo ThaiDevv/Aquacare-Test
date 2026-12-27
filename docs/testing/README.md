@@ -87,7 +87,7 @@ Mỗi PR task cần được một thành viên khác rà soát trước khi mer
 1. Người kiểm thử giữ `Status=FAILED` cho ca không đạt. Ghi kết quả thực tế vào `Actual_Result`, dẫn bằng chứng ở `Evidence_URLs` và ghi sprint dự kiến xử lý vào `Notes`.
 2. Trong mục lỗi còn mở của `REPORT.docx`, ghi mã task tính năng, mã ca và `Execution_ID`, ảnh hưởng, người theo dõi và sprint xử lý. Dẫn đến dòng CSV tương ứng để tra build, môi trường, bước tái hiện, kết quả mong đợi, kết quả thực tế và bằng chứng.
 3. Nếu lỗi chặn kiểm thử hoặc có nguy cơ gây mất dữ liệu, mất an toàn hay lộ thông tin, báo ngay cho nhóm để quyết định có dừng phần việc bị ảnh hưởng hay không.
-4. Khi chốt sprint, Test Lead đối chiếu các dòng `FAILED` với `REPORT.docx` của từng task, rồi gom mọi lỗi vào mục 5 của [báo cáo tuần](weekly/TEMPLATE.md). Mỗi lỗi có mã `LOI-<tuần>-<số>`, ví dụ `LOI-02-01`. Có thể gộp nhiều ca cùng một lỗi nếu liệt kê đủ mã ca.
+4. Khi chốt sprint, Test Lead đối chiếu các dòng `FAILED` với `REPORT.docx` của từng task, rồi gom mọi lỗi vào mục 5 của [báo cáo tuần](templates/WEEKLY-REPORT-TEMPLATE.docx). Mỗi lỗi có mã `LOI-<tuần>-<số>`, ví dụ `LOI-02-01`. Có thể gộp nhiều ca cùng một lỗi nếu liệt kê đủ mã ca.
 5. Cuộc họp tuần duyệt danh sách này: mức độ, người sửa, sửa ở sprint kế tiếp hay để lại kèm lý do.
 
 Trong sprint phát hiện lỗi, **không tạo Bug Jira và không yêu cầu mã Bug để merge PR kiểm thử**. Người rà soát kiểm tra hồ sơ, bằng chứng, CI và các điều kiện duyệt PR như thường lệ. Ca kiểm thử vẫn giữ kết quả `FAILED` khi hồ sơ được duyệt.

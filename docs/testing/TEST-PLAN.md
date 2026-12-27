@@ -12,7 +12,7 @@ Cấu trúc tham khảo ISO/IEC/IEEE 29119-3. Tài liệu này không tuyên b�
 
 **Cách ghi nguồn.** Mỗi nguồn SRS và hợp đồng, ví dụ [SRS:754](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/docs/SRS.md?plain=1#L754), là liên kết tới đúng dòng đó trên repo OOSD ở commit mốc. Bản trong repo này còn cũ (SRS v1.4, hợp đồng 0.1.0) nên số dòng không khớp. `WBS:269` là dòng 269 của [docs/WBS.md](../WBS.md), `workflow:93` là dòng 93 của [docs/workflow.md](../workflow.md).
 
-**Tài liệu đi kèm:** [kế hoạch theo tuần, Jenkins, SonarQube, vai trò](WEEKLY-PLAN.md) · [thiết kế unit test](UNIT-TESTS.md) · [báo cáo tuần 2](weekly/week-02.md) · [cách đọc, dữ liệu và thủ tục chung](test-cases/README.md) · [ma trận truy vết](TRACEABILITY.md) · [quy ước hồ sơ và CSV](README.md). Sau mỗi lần sửa, chạy `python3 tests/tools/check_test_cases.py`.
+**Tài liệu đi kèm:** [kế hoạch theo tuần, Jenkins, SonarQube, vai trò](WEEKLY-PLAN.md) · [thiết kế unit test](UNIT-TESTS.md) · [báo cáo tuần 2](weekly/week-02.docx) · [cách đọc, dữ liệu và thủ tục chung](test-cases/README.md) · [ma trận truy vết](TRACEABILITY.md) · [quy ước hồ sơ và CSV](README.md). Sau mỗi lần sửa, chạy `python3 tests/tools/check_test_cases.py`.
 
 **Khác với bản 0.2:** chọn SonarQube và Jenkins; đổi nhịp tuần; thêm kế hoạch tuần, danh mục unit test và báo cáo tuần.
 
@@ -347,7 +347,7 @@ stateDiagram-v2
     Dong --> [*]
 ```
 
-Theo quy tắc hiện hành, sprint phát hiện lỗi **không** tạo Bug trên Jira. "Bug" trong tài liệu này là lỗi ghi ở `REPORT.docx`, được gom vào [báo cáo tuần](weekly/TEMPLATE.md), rồi thành task sửa lỗi ở sprint kế tiếp. Các bước ở [WEEKLY-PLAN](WEEKLY-PLAN.md#lỗi-đi-từ-ca-test-tới-task-sửa).
+Theo quy tắc hiện hành, sprint phát hiện lỗi **không** tạo Bug trên Jira. "Bug" trong tài liệu này là lỗi ghi ở `REPORT.docx`, được gom vào [báo cáo tuần](templates/WEEKLY-REPORT-TEMPLATE.docx), rồi thành task sửa lỗi ở sprint kế tiếp. Các bước ở [WEEKLY-PLAN](WEEKLY-PLAN.md#lỗi-đi-từ-ca-test-tới-task-sửa).
 
 Mỗi lỗi ghi: mã ca và `Execution_ID`, mức S, commit và môi trường, bước tái hiện, mong đợi, thực tế, bằng chứng, task tính năng liên quan. Không sửa code tính năng trong repo test (`workflow:131`).
 
