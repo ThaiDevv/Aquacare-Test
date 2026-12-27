@@ -356,7 +356,7 @@ Không ghi `Done` khi PR chưa merge. Không gộp ca bị chặn vào ca đạt
 | 1 | Khi ca không đạt | Ghi `FAILED`, kết quả thực tế, bằng chứng. Mô tả lỗi trong report | Tester | CSV và `REPORT.docx` của task |
 | 2 | Thứ 6, 18:00 | Gom lỗi của mọi task, đặt mã `LOI-<tuần>-<số>` | Test Lead | Mục 5 của `weekly/week-NN.docx` |
 | 3 | Thứ 6, 20:00 | Duyệt từng lỗi: mức độ, người sửa, sửa sprint sau hay để lại kèm lý do | Cả nhóm | Biên bản họp |
-| 4 | Thứ 7, 09:00 | Tạo task sửa lỗi **trong sprint kế tiếp**, nhãn `kiem-chung`, nối với task tính năng, ghi mã `LOI-*` | Test Lead | Jira, rồi ghi mã task trở lại mục 5 |
+| 4 | Thứ 7, 09:00 | Tạo task sửa lỗi **trong sprint kế tiếp**, nhãn `kiem-chung`, nối với task tính năng, ghi mã `LOI-*` | Test Lead | Jira, rồi ghi mã task vào mục 5.2 của báo cáo tuần kế tiếp |
 | 5 | Trong sprint kế tiếp | Sửa ở repo OOSD, đồng bộ, chạy lại ca lỗi | Người viết tính năng, Tester | Dòng CSV mới, ghi `Execution_ID` cũ |
 
 - Task test vẫn được `Done` khi có ca `FAILED`, nếu hồ sơ đầy đủ và đã duyệt.

@@ -94,7 +94,7 @@ Trong sprint phát hiện lỗi, **không tạo Bug Jira và không yêu cầu m
 
 ### Trong sprint kế tiếp
 
-1. Khi lập kế hoạch, Trần Văn Thái (`ThaiDevv`) lấy danh sách lỗi trong báo cáo tuần trước và kiểm tra các task Jira hiện có để tránh trùng. Với mỗi lỗi mới, Thái tạo task sửa lỗi trên Jira, gắn nhãn `kiem-chung`, liên kết với task tính năng, dẫn tới báo cáo và bằng chứng, rồi giao người triển khai sửa trong sprint này. Ghi mã `LOI-*` vào mô tả task, và ghi mã task Jira trở lại dòng lỗi trong báo cáo tuần.
+1. Khi lập kế hoạch, Trần Văn Thái (`ThaiDevv`) lấy danh sách lỗi trong báo cáo tuần trước và kiểm tra các task Jira hiện có để tránh trùng. Với mỗi lỗi mới, Thái tạo task sửa lỗi trên Jira, gắn nhãn `kiem-chung`, liên kết với task tính năng, dẫn tới báo cáo và bằng chứng, rồi giao người triển khai sửa trong sprint này. Ghi mã `LOI-*` vào mô tả task, và ghi mã task Jira vào mục 5.2 của báo cáo tuần kế tiếp.
 2. Người kiểm thử giữ nguyên hồ sơ của lượt chạy ban đầu. Người triển khai sửa lỗi trong repo OOSD.
 3. Sau khi đồng bộ bản sửa, người kiểm thử chạy lại và ghi dòng mới với `Execution_ID` mới. Trong `Notes` của dòng mới, ghi mã task sửa lỗi cùng `Execution_ID` cũ. Chỉ đóng task sửa lỗi khi các ca liên quan đã đạt.
 
