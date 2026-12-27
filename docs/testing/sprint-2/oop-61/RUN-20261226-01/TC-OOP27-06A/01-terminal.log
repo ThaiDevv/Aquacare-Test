@@ -1,0 +1,19 @@
+=== TC-OOP27-06A ===
+
+[2026-12-26 23:46:03 exit=0 ~/orca/workspaces/Aquacare-Test/Tạo-test-OOP-27/docs/testing/sprint-2/oop-61/RUN-20261226-01/TC-OOP27-06A]
+$ date -Is; for n in $(seq 21); do printf "%03d " "$n"; curl -sS --max-time 4 -o /dev/null -w '%{http_code} limit=%header{ratelimit-limit} left=%header{ratelimit-remaining} retry=%header{retry-after} upstream_ms=%header{x-kong-upstream-latency}\n' -H 'Content-Type: application/json' -d '{}' http://127.0.0.1:8000/api/v1/auth/login; done | tee 02-requests.log | awk 'NR==1 || NR>=18 {print} END {print "Total:",NR}'; date -Is
+2026-12-26T23:46:17+07:00
+001 422 limit=20 left=19 retry= upstream_ms=16
+018 422 limit=20 left=2 retry= upstream_ms=2
+019 422 limit=20 left=1 retry= upstream_ms=2
+020 422 limit=20 left=0 retry= upstream_ms=3
+021 429 limit=20 left=0 retry=42 upstream_ms=
+Total: 21
+2026-12-26T23:46:18+07:00
+
+[2026-12-26 23:46:18 exit=0 ~/orca/workspaces/Aquacare-Test/Tạo-test-OOP-27/docs/testing/sprint-2/oop-61/RUN-20261226-01/TC-OOP27-06A]
+$ date -Is; curl -sS --max-time 4 -o /dev/null -w '%{http_code} limit=%header{ratelimit-limit} left=%header{ratelimit-remaining} retry=%header{retry-after} upstream_ms=%header{x-kong-upstream-latency}\n' -H 'Content-Type: application/json' -d '{}' http://127.0.0.1:8000/api/v1/auth/login
+2026-12-26T23:47:14+07:00
+422 limit=20 left=19 retry= upstream_ms=3
+
+[2026-12-26 23:47:14 exit=0 ~/orca/workspaces/Aquacare-Test/Tạo-test-OOP-27/docs/testing/sprint-2/oop-61/RUN-20261226-01/TC-OOP27-06A]

@@ -1,0 +1,80 @@
+=== TC-OOP26-03 ===
+
+[2026-12-25 11:53:04 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ TPASS="QaTestHash2026!"; curl -sS -w " [REG HTTP=%{http_code}]\n" -X POST http://127.0.0.1:8081/api/v1/auth/register -H "Content-Type: application/json" -d "{\"email\":\"tc03-hash@aquacare.test\",\"password\":\"$TPASS\",\"fullName\":\"TC03 Hash User\"}"
+{"id":"3e63d7b6-cffd-438a-8687-734a67554a9b","email":"tc03-hash@aquacare.test","fullName":"TC03 Hash User","role":"CUSTOMER"} [REG HTTP=201]
+
+[2026-12-25 11:53:17 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ RTOK=$(curl -sS -X POST http://127.0.0.1:8081/api/v1/auth/login -H "Content-Type: application/json" -d "{\"email\":\"tc03-hash@aquacare.test\",\"password\":\"$TPASS\"}" | jq -r ".refreshToken")
+
+[2026-12-25 11:53:17 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ RHASH=$(printf "%s" "$RTOK" | sha256sum | awk "{print \$1}")
+
+[2026-12-25 11:53:17 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ echo "Refresh token length=${#RTOK}, SHA-256 len=${#RHASH} (hex lowercase)"
+Refresh token length=43, SHA-256 len=64 (hex lowercase)
+
+[2026-12-25 11:53:17 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ docker exec aquacare-postgres psql -U postgres -d postgres -v exp_hash="$RHASH" -v raw_pw="$TPASS" -c "
+> SELECT email,
+>        left(password_hash, 10) AS pw_prefix,
+>        (password_hash LIKE '\$argon2id\$%') AS is_argon2id,
+>        (position(:'raw_pw' in password_hash) = 0) AS no_plaintext_pw
+> FROM identity_schema.users WHERE email = 'tc03-hash@aquacare.test';
+> SELECT (token_hash = :'exp_hash') AS sha256_exact_match,
+>        (token_hash ~ '^[0-9a-f]{64}\$') AS is_64_lower_hex,
+>        length(token_hash) AS hash_len,
+>        round(extract(epoch from (expires_at - created_at))) AS ttl_seconds,
+>        (expires_at - created_at) AS ttl_interval
+> FROM identity_schema.refresh_tokens rt
+> JOIN identity_schema.users u ON u.id = rt.user_id
+> WHERE u.email = 'tc03-hash@aquacare.test';"
+ERROR:  syntax error at or near ":"
+LINE 5:        (position(:'raw_pw' in password_hash) = 0) AS no_plai...
+                         ^
+
+[2026-12-25 11:53:17 exit=1 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ docker exec -i aquacare-postgres psql -U postgres -d postgres -v exp_hash="$RHASH" -v raw_pw="$TPASS" -v raw_rt="$RTOK" <<'SQL'
+> SELECT email,
+>        left(password_hash, 10) AS pw_prefix,
+>        (password_hash LIKE '$argon2id$%') AS is_argon2id,
+>        (position(:'raw_pw' in password_hash) = 0) AS no_plaintext_pw
+> FROM identity_schema.users WHERE email = 'tc03-hash@aquacare.test';
+> SELECT (token_hash = :'exp_hash') AS sha256_exact_match,
+>        (token_hash ~ '^[0-9a-f]{64}$') AS is_64_lower_hex,
+>        (token_hash <> :'raw_rt') AS no_plaintext_rt,
+>        round(extract(epoch from (expires_at - created_at))) AS ttl_seconds,
+>        (expires_at - created_at) AS ttl_interval
+> FROM identity_schema.refresh_tokens rt
+> JOIN identity_schema.users u ON u.id = rt.user_id
+> WHERE u.email = 'tc03-hash@aquacare.test';
+> SQL
+          email          | pw_prefix  | is_argon2id | no_plaintext_pw 
+-------------------------+------------+-------------+-----------------
+ tc03-hash@aquacare.test | $argon2id$ | t           | t
+(1 row)
+
+ERROR:  column reference "created_at" is ambiguous
+LINE 4:        round(extract(epoch from (expires_at - created_at))) ...
+                                                      ^
+
+[2026-12-25 11:53:36 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ docker exec -i aquacare-postgres psql -U postgres -d postgres -v exp_hash="$RHASH" -v raw_rt="$RTOK" <<'SQL'
+> SELECT (rt.token_hash = :'exp_hash') AS sha256_exact_match,
+>        (rt.token_hash ~ '^[0-9a-f]{64}$') AS is_64_lower_hex,
+>        (rt.token_hash <> :'raw_rt') AS no_plaintext_rt,
+>        round(extract(epoch from (rt.expires_at - rt.created_at))) AS ttl_seconds,
+>        (rt.expires_at - rt.created_at) AS ttl_interval
+> FROM identity_schema.refresh_tokens rt
+> JOIN identity_schema.users u ON u.id = rt.user_id
+> WHERE u.email = 'tc03-hash@aquacare.test';
+> SQL
+ sha256_exact_match | is_64_lower_hex | no_plaintext_rt | ttl_seconds | ttl_interval 
+--------------------+-----------------+-----------------+-------------+--------------
+ t                  | t               | t               |      604800 | 7 days
+(1 row)
+
+
+[2026-12-25 11:54:16 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ exit
+exit

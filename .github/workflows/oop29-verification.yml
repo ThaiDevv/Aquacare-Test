@@ -1,0 +1,100 @@
+name: OOP-29 svc-iot-device verification (OOP-47)
+
+on:
+  pull_request:
+    paths:
+      - 'tests/sprint-2/oop-47/**'
+      - '.github/workflows/oop29-verification.yml'
+  workflow_dispatch:
+    inputs:
+      implementation_ref:
+        description: Ref in ngnsusinn/aquacare-oosd for OOP-29 svc-iot-device (branch, tag, or PR ref)
+        required: true
+        default: refs/pull/34/head
+      pond_config_ref:
+        description: Optional ref in ngnsusinn/aquacare-oosd for OOP-28 svc-pond-config (leave empty to skip TC-OOP29-09)
+        required: false
+        default: refs/pull/33/head
+
+permissions:
+  contents: read
+
+jobs:
+  oop29-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Checkout ngnsusinn/aquacare-oosd target ref (SHA-256 repo)
+        shell: bash
+        run: |
+          target_ref="${{ inputs.implementation_ref || 'refs/pull/34/head' }}"
+          git init --object-format=sha256 .qa-ci-source
+          git -C .qa-ci-source remote add origin https://github.com/ngnsusinn/aquacare-oosd.git
+          git -C .qa-ci-source fetch --depth 1 origin "$target_ref"
+          git -C .qa-ci-source checkout FETCH_HEAD
+          echo "Verifying svc-iot-device $(git -C .qa-ci-source rev-parse HEAD)"
+
+      - name: Checkout optional svc-pond-config ref for TC-OOP29-09 (SHA-256 repo)
+        shell: bash
+        run: |
+          pond_ref="${{ inputs.pond_config_ref || 'refs/pull/33/head' }}"
+          if [ -n "$pond_ref" ]; then
+            git init --object-format=sha256 .qa-ci-pond-config
+            git -C .qa-ci-pond-config remote add origin https://github.com/ngnsusinn/aquacare-oosd.git
+            git -C .qa-ci-pond-config fetch --depth 1 origin "$pond_ref"
+            git -C .qa-ci-pond-config checkout FETCH_HEAD
+            echo "Verifying svc-pond-config $(git -C .qa-ci-pond-config rev-parse HEAD)"
+          fi
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build svc-iot-device (and optional svc-pond-config)
+        shell: bash
+        run: |
+          mvn -B -f .qa-ci-source/services/pom.xml -pl svc-iot-device -am verify
+          if [ -d .qa-ci-pond-config/services/svc-pond-config ]; then
+            mvn -B -f .qa-ci-pond-config/services/pom.xml -pl svc-pond-config -am -DskipTests package
+          fi
+
+      - name: Install Python test dependencies
+        shell: bash
+        run: python -m pip install -r tests/sprint-2/oop-47/requirements.txt
+
+      - name: Run OOP-29 automated verification suite
+        shell: bash
+        run: |
+          mkdir -p qa-evidence/oop47
+          git -C .qa-ci-source rev-parse HEAD > qa-evidence/oop47/source-sha.txt
+          if [ -d .qa-ci-pond-config ]; then
+            git -C .qa-ci-pond-config rev-parse HEAD > qa-evidence/oop47/pond-config-sha.txt
+          fi
+          AQUACARE_SRC="$PWD/.qa-ci-source" \
+          AQUACARE_POND_CONFIG_SRC="$PWD/.qa-ci-pond-config" \
+          QA_OFFLINE_TIMEOUT_SEC=10 \
+          QA_OFFLINE_CHECK_MS=500 \
+          QA_REBOOT_TOLERANCE_SEC=2 \
+          python -m unittest discover -s tests/sprint-2/oop-47 -v 2>&1 \
+            | tee qa-evidence/oop47/unittest.log
+          status=${PIPESTATUS[0]}
+          if grep -q 'skipped=' qa-evidence/oop47/unittest.log; then
+            echo "::error::Test bị skip trên CI"
+            exit 1
+          fi
+          exit "$status"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oop29-verification-evidence
+          path: qa-evidence/oop47

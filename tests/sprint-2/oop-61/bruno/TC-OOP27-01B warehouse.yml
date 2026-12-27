@@ -1,0 +1,17 @@
+{
+  "info": {
+    "name": "TC-OOP27-01B warehouse",
+    "type": "http",
+    "seq": 18
+  },
+  "http": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8000/api/v1/warehouse/orders/00000000-0000-4000-8000-000000000061/scan",
+    "headers": [
+      {
+        "name": "X-Correlation-ID",
+        "value": "oop61-protected-warehouse"
+      }
+    ]
+  }
+}

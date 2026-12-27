@@ -1,0 +1,17 @@
+{
+  "info": {
+    "name": "TC-OOP27-01B auth-me",
+    "type": "http",
+    "seq": 9
+  },
+  "http": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8000/api/v1/auth/me",
+    "headers": [
+      {
+        "name": "X-Correlation-ID",
+        "value": "oop61-protected-auth-me"
+      }
+    ]
+  }
+}

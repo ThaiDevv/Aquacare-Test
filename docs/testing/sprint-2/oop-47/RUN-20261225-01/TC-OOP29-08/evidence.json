@@ -1,0 +1,111 @@
+{
+  "tc_id": "TC-OOP29-08",
+  "flyway_history": [
+    {
+      "installed_rank": 1,
+      "version": "1",
+      "description": "create telemetry logs",
+      "script": "V1__create_telemetry_logs.sql",
+      "success": true
+    },
+    {
+      "installed_rank": 2,
+      "version": "2",
+      "description": "create device runtime states",
+      "script": "V2__create_device_runtime_states.sql",
+      "success": true
+    }
+  ],
+  "table_privileges": {
+    "device_runtime_states": {
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true,
+      "can_truncate": false,
+      "can_references": false,
+      "can_trigger": false
+    },
+    "processed_events": {
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true,
+      "can_truncate": false,
+      "can_references": false,
+      "can_trigger": false
+    },
+    "outbox_events": {
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true,
+      "can_truncate": false,
+      "can_references": false,
+      "can_trigger": false
+    },
+    "telemetry_logs": {
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true,
+      "can_truncate": false,
+      "can_references": false,
+      "can_trigger": false
+    }
+  },
+  "schema_privileges": {
+    "iot_usage": true,
+    "iot_create": false,
+    "flyway_usage": false,
+    "pond_usage": false
+  },
+  "permission_denied_proofs": {
+    "ddl_create_table_in_iot": "permission denied for schema iot_device_schema\nLINE 1: CREATE TABLE iot_device_schema.qa_forbidden_ddl (id INT)\n                     ^",
+    "select_flyway_history": "permission denied for schema flyway_admin\nLINE 1: SELECT * FROM flyway_admin.flyway_history_svc_iot_device LIM...\n                      ^",
+    "select_pond_config_schema": "permission denied for schema pond_config_schema\nLINE 1: SELECT table_name FROM pond_config_schema.ponds LIMIT 1\n                               ^"
+  },
+  "pond_config_schema_source_references": [],
+  "http_health": {
+    "/health/live": {
+      "status": 200,
+      "body": "{\"status\":\"UP\"}"
+    },
+    "/health/ready": {
+      "status": 200,
+      "body": "{\"status\":\"UP\"}"
+    }
+  },
+  "out_of_contract_rest": {
+    "/api/v1/devices/status": {
+      "status": 404,
+      "body": "{\"timestamp\":\"2026-12-25T08:36:38.856+00:00\",\"status\":404,\"error\":\"Not Found\",\"path\":\"/api/v1/devices/status\"}"
+    },
+    "/api/v1/devices/A1:B2:C3:D4:E5:F6/status": {
+      "status": 404,
+      "body": "{\"timestamp\":\"2026-12-25T08:36:38.877+00:00\",\"status\":404,\"error\":\"Not Found\",\"path\":\"/api/v1/devices/A1:B2:C3:D4:E5:F6/status\"}"
+    },
+    "/api/v1/devices/A1B2C3D4E5F6/status": {
+      "status": 404,
+      "body": "{\"timestamp\":\"2026-12-25T08:36:38.892+00:00\",\"status\":404,\"error\":\"Not Found\",\"path\":\"/api/v1/devices/A1B2C3D4E5F6/status\"}"
+    },
+    "/api/v1/ponds/11111111-1111-4111-8111-111111111101/status": {
+      "status": 404,
+      "body": "{\"timestamp\":\"2026-12-25T08:36:38.909+00:00\",\"status\":404,\"error\":\"Not Found\",\"path\":\"/api/v1/ponds/11111111-1111-4111-8111-111111111101/status\"}"
+    }
+  },
+  "status": "PASSED",
+  "actual_result": "Role svc_iot_device chỉ có quyền DML (SELECT/INSERT/UPDATE/DELETE) trên device_runtime_states, processed_events, outbox_events, telemetry_logs (không có CREATE/TRUNCATE/REFERENCES/TRIGGER); truy vấn flyway_admin, pond_config_schema và DDL đều bị PostgreSQL từ chối (permission denied); mã nguồn không tham chiếu pond_config_schema; GET /health/live và /health/ready trả 200 OK; 4 đường dẫn REST trạng thái thiết bị ngoài contracts/openapi.yaml đều trả 404.",
+  "started_at": "2026-12-25T15:36:38.685+07:00",
+  "finished_at": "2026-12-25T15:36:38.911+07:00",
+  "duration_seconds": 0.226,
+  "notes": "OOP-47 / OOP-29, truy vết SRS SW-002 và contracts/openapi.yaml.",
+  "service_log_excerpt": [
+    "2026-12-25T15:36:38.814+07:00  INFO 26948 --- [svc-iot-device] [http-nio-8083-exec-9] c.a.common.web.CorrelationIdFilter       : HTTP GET /health/live -> 200 (1 ms)",
+    "2026-12-25T15:36:38.831+07:00  INFO 26948 --- [svc-iot-device] [http-nio-8083-exec-10] c.a.common.web.CorrelationIdFilter       : HTTP GET /health/ready -> 200 (2 ms)",
+    "2026-12-25T15:36:38.849+07:00  INFO 26948 --- [svc-iot-device] [http-nio-8083-exec-3] c.a.common.web.CorrelationIdFilter       : HTTP GET /api/v1/devices/status -> 404 (4 ms)",
+    "2026-12-25T15:36:38.875+07:00  INFO 26948 --- [svc-iot-device] [http-nio-8083-exec-1] c.a.common.web.CorrelationIdFilter       : HTTP GET /api/v1/devices/A1:B2:C3:D4:E5:F6/status -> 404 (1 ms)",
+    "2026-12-25T15:36:38.891+07:00  INFO 26948 --- [svc-iot-device] [http-nio-8083-exec-4] c.a.common.web.CorrelationIdFilter       : HTTP GET /api/v1/devices/A1B2C3D4E5F6/status -> 404 (1 ms)",
+    "2026-12-25T15:36:38.908+07:00  INFO 26948 --- [svc-iot-device] [http-nio-8083-exec-5] c.a.common.web.CorrelationIdFilter       : HTTP GET /api/v1/ponds/11111111-1111-4111-8111-111111111101/status -> 404 (1 ms)"
+  ]
+}

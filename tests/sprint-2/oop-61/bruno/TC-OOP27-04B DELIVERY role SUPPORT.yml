@@ -1,0 +1,19 @@
+{
+  "info": {
+    "name": "TC-OOP27-04B DELIVERY role SUPPORT",
+    "type": "http",
+    "seq": 55
+  },
+  "http": {
+    "method": "PATCH",
+    "url": "http://127.0.0.1:8000/api/v1/orders/00000000-0000-4000-8000-000000000061/status",
+    "auth": {
+      "type": "bearer",
+      "token": "{{token_support}}"
+    },
+    "body": {
+      "type": "json",
+      "data": "{\"status\": \"DELIVERED\"}"
+    }
+  }
+}

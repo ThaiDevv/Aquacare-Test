@@ -1,0 +1,59 @@
+{
+  "tc_id": "TC-OOP29-06B",
+  "ev_unbind_newer": {
+    "eventId": "4a7cbc26-f198-4d16-a533-87813b5ceb22",
+    "eventType": "MacUnbound",
+    "occurredAt": "2026-12-25T08:36:34.143993Z",
+    "correlationId": "qa-corr-4a7cbc26",
+    "pondId": "66666666-6666-4666-8666-666666666602",
+    "deviceMac": "33:44:55:66:77:88"
+  },
+  "ev_bind_older": {
+    "eventId": "6e6c850c-4916-4280-afe8-055b152146a9",
+    "eventType": "MacBound",
+    "occurredAt": "2026-12-25T08:36:29.143993Z",
+    "correlationId": "qa-corr-6e6c850c",
+    "pondId": "66666666-6666-4666-8666-666666666602",
+    "deviceMac": "33:44:55:66:77:88"
+  },
+  "state_after_unbind": [
+    {
+      "device_mac": "334455667788",
+      "logical_pond_id": null,
+      "binding_updated_at": "2026-12-25T08:36:34.143993+00:00"
+    }
+  ],
+  "state_after_older_bind": [
+    {
+      "device_mac": "334455667788",
+      "logical_pond_id": null,
+      "binding_updated_at": "2026-12-25T08:36:34.143993+00:00"
+    }
+  ],
+  "ev_mismatch": {
+    "eventId": "8787ac3b-0c42-4a1f-9a9c-eea8d73d21f8",
+    "eventType": "MacUnbound",
+    "occurredAt": "2026-12-25T08:36:39.213207Z",
+    "correlationId": "qa-corr-8787ac3b",
+    "pondId": "66666666-6666-4666-8666-6666666666ff",
+    "deviceMac": "22:33:44:55:66:77"
+  },
+  "state_after_mismatch": [
+    {
+      "device_mac": "223344556677",
+      "logical_pond_id": "66666666-6666-4666-8666-666666666601",
+      "binding_updated_at": "2026-12-25T08:36:26.922032+00:00"
+    }
+  ],
+  "status": "PASSED",
+  "actual_result": "MacUnbound(T+5s) ghi nhận binding_updated_at kèm logical_pond_id=NULL nên MacBound(T) cũ hơn bị bỏ qua (không gắn lại ao cũ); MacUnbound lệch pondId cho MAC 22:33:44:55:66:77 bị bỏ qua và không gỡ liên kết đang khớp.",
+  "started_at": "2026-12-25T15:36:29.143+07:00",
+  "finished_at": "2026-12-25T15:36:29.248+07:00",
+  "duration_seconds": 0.104,
+  "notes": "OOP-47 / OOP-29 AC #3 (biến thể 06B — đảo thứ tự và lệch ao).",
+  "service_log_excerpt": [
+    "2026-12-25T15:36:29.158+07:00  INFO 26948 --- [svc-iot-device] [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-1] c.a.i.application.DeviceRuntimeService   : Ghi nhận mốc gỡ ánh xạ MacUnbound cho MAC 33:44:55:66:77:88 (chưa gắn ao) tại occurredAt=2026-12-25T08:36:34.143993Z (eventId=4a7cbc26-f198-4d16-a533-87813b5ceb22)",
+    "2026-12-25T15:36:29.187+07:00  INFO 26948 --- [svc-iot-device] [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-1] c.a.i.application.DeviceRuntimeService   : Bỏ sự kiện MacBound cũ hơn trạng thái hiện tại eventId=6e6c850c-4916-4280-afe8-055b152146a9 mac=33:44:55:66:77:88",
+    "2026-12-25T15:36:29.224+07:00  INFO 26948 --- [svc-iot-device] [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-1] c.a.i.application.DeviceRuntimeService   : Bỏ sự kiện MacUnbound vì cặp (pondId=66666666-6666-4666-8666-6666666666ff, mac=22:33:44:55:66:77) không khớp ao hiện tại (66666666-6666-4666-8666-666666666601)"
+  ]
+}

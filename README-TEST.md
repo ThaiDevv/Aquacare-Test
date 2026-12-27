@@ -38,8 +38,8 @@ Lịch chi tiết, nhãn Jira `kiem-chung` và cách xử lý bug được ghi t
 
 ## Xử lý lỗi phát hiện khi kiểm thử
 
-Trong **sprint phát hiện lỗi**, người kiểm thử ghi ca `FAILED` vào `test-results.csv` và mô tả lỗi trong `REPORT.docx`. Nhóm không tạo Bug Jira trong sprint này. Khi chốt sprint, nhóm đối chiếu các ca lỗi với báo cáo và xác nhận người phụ trách từng lỗi.
+Trong **sprint phát hiện lỗi**, người kiểm thử ghi ca `FAILED` vào `test-results.csv` và mô tả lỗi trong `REPORT.docx`. Nhóm không tạo Bug Jira trong sprint này. Khi chốt sprint, mọi lỗi được gom vào [báo cáo tuần](docs/testing/templates/WEEKLY-REPORT-TEMPLATE.docx) và cuộc họp tuần xác nhận người phụ trách từng lỗi.
 
-Đầu **sprint kế tiếp**, Trần Văn Thái (`ThaiDevv`) dựa vào `REPORT.docx` để tạo task sửa lỗi trên Jira, gắn nhãn `kiem-chung` và liên kết với task tính năng. Người triển khai sửa lỗi trong repo OOSD ngay trong sprint đó. Người kiểm thử chạy lại ca lỗi sau khi đồng bộ bản sửa.
+Đầu **sprint kế tiếp**, Trần Văn Thái (`ThaiDevv`) dựa vào danh sách lỗi trong báo cáo tuần và `REPORT.docx` để tạo task sửa lỗi trên Jira, gắn nhãn `kiem-chung` và liên kết với task tính năng. Người triển khai sửa lỗi trong repo OOSD ngay trong sprint đó. Người kiểm thử chạy lại ca lỗi sau khi đồng bộ bản sửa.
 
 Khi review PR kiểm thử, ưu tiên [quy tắc ghi nhận và bàn giao lỗi](docs/testing/README.md#ghi-nhận-và-bàn-giao-lỗi) nếu mô tả task Jira hoặc [quy trình hai repo](docs/workflow.md) quy định khác về người phụ trách hoặc thời điểm tạo task sửa lỗi.

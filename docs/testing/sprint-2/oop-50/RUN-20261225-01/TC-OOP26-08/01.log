@@ -1,0 +1,51 @@
+=== TC-OOP26-08 ===
+
+[2026-12-25 11:58:56 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ PASS=$(grep "^SEED_USER_PASSWORD=" .env | cut -d= -f2-)
+
+[2026-12-25 11:59:09 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ CUST_TOK=$(cat /tmp/qa_tok_CUSTOMER.txt); ADM_TOK=$(cat /tmp/qa_tok_ADMIN.txt)                                                                               )
+
+[2026-12-25 11:59:09 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ check_stepup() {
+>   local label="$1" tok="$2" purp="$3"
+>   local body=$(jq -nc --arg p "$PASS" --arg u "$purp" "{password:\$p,purpose:\$u}")
+>   local resp=$(curl -sS -w "\nHTTP:%{http_code}" -X POST http://127.0.0.1:8081/api/v1/auth/step-up -H "Authorization: Bearer $tok" -H "Content-Type: application/json" -d "$body")
+>   local code=$(echo "$resp" | tail -n1); local json=$(echo "$resp" | sed "\$d")
+>   local st=$(echo "$json" | jq -r ".stepUpToken"); local expin=$(echo "$json" | jq -r ".expiresInSeconds")
+>   printf "%s" "$st" > "/tmp/qa_stepup_${label}.txt"
+>   local claims=$(python3 -c "import base64,json,sys; p=sys.argv[1].split(\".\")[1]; d=json.loads(base64.urlsafe_b64decode(p+\"=\"*(-len(p)%4))); print(f\"token_type={d.get('token_type')} purpose={d.get('purpose')} role={d.get('role')} ttl={d.get('exp',0)-d.get('iat',0)}\")" "$st")
+>   echo "[$label] $code | expiresInSeconds=$expin | $claims"
+> }
+
+[2026-12-25 11:59:10 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ check_stepup CUSTOMER_EF "$CUST_TOK" EMERGENCY_FEED
+[CUSTOMER_EF] HTTP:200 | expiresInSeconds=120 | token_type=STEP_UP purpose=EMERGENCY_FEED role=CUSTOMER ttl=120
+
+[2026-12-25 11:59:11 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ check_stepup ADMIN_OTA "$ADM_TOK" OTA_RELEASE
+[ADMIN_OTA] HTTP:200 | expiresInSeconds=120 | token_type=STEP_UP purpose=OTA_RELEASE role=ADMIN ttl=120
+
+[2026-12-25 11:59:14 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ echo "=== Step-up wrong password ==="; curl -sS -w " [HTTP=%{http_code}]\n" -X POST http://127.0.0.1:8081/api/v1/auth/step-up -H "Authorization: Bearer $CUST_TOK" -H "Content-Type: application/json" -d '{"password":"WrongPassword!","purpose":"EMERGENCY_FEED"}'
+=== Step-up wrong password ===
+{"code":"INVALID_CREDENTIALS","message":"Email hoặc mật khẩu không đúng.","correlationId":"a6259a5a-548f-4d74-9ce5-59969d2ffc44"} [HTTP=401]
+
+[2026-12-25 11:59:28 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ echo "=== Step-up forbidden pair (CUSTOMER + OTA_RELEASE) ==="; curl -sS -w " [HTTP=%{http_code}]\n" -X POST http://127.0.0.1:8081/api/v1/auth/step-up -H "Authorization: Bearer $CUST_TOK" -H "Content-Type: application/json" -d "$(jq -nc --arg p "$PASS" '{password:$p,purpose:"OTA_RELEASE"}')"
+=== Step-up forbidden pair (CUSTOMER + OTA_RELEASE) ===
+{"code":"FORBIDDEN","message":"Vai trò hiện tại không được phép thực hiện thao tác này.","correlationId":"ebea91c1-3fa7-4c7f-a119-2249fc931b96"} [HTTP=403]
+
+[2026-12-25 11:59:30 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ echo "=== Step-up forbidden pair (ADMIN + EMERGENCY_FEED) ==="; curl -sS -w " [HTTP=%{http_code}]\n" -X POST http://127.0.0.1:8081/api/v1/auth/step-up -H "Authorization: Bearer $ADM_TOK" -H "Content-Type: application/json" -d "$(jq -nc --arg p "$PASS" '{password:$p,purpose:"EMERGENCY_FEED"}')"
+=== Step-up forbidden pair (ADMIN + EMERGENCY_FEED) ===
+{"code":"FORBIDDEN","message":"Vai trò hiện tại không được phép thực hiện thao tác này.","correlationId":"d6c22dd6-380a-4bba-8712-52eafa54fa1f"} [HTTP=403]
+
+[2026-12-25 11:59:31 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ echo "=== GET /auth/me with stepUpToken ==="; curl -sS -w " [HTTP=%{http_code}]\n" -H "Authorization: Bearer $(cat /tmp/qa_stepup_CUSTOMER_EF.txt)" http://127.0.0.1:8081/api/v1/auth/me
+=== GET /auth/me with stepUpToken ===
+{"code":"UNAUTHORIZED","message":"Thông tin xác thực thiếu, không hợp lệ hoặc đã hết hạn.","correlationId":"ed90da0a-b883-4d5c-b901-afa9f9de666c"} [HTTP=401]
+
+[2026-12-25 11:59:33 exit=0 ~/.cache/aquacare-test/b760fdd1f1b9]
+$ exit
+exit

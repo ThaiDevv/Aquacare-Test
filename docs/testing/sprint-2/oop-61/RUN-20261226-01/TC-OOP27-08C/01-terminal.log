@@ -1,0 +1,20 @@
+=== TC-OOP27-08C ===
+
+[2026-12-26 23:59:00 exit=0 ~/.cache/aquacare-test/ac557bac3e36]
+$ time "$(cat /tmp/aquacare-oop61-runtime-path)/ws-tool/node_modules/.bin/wscat" -c 'ws://127.0.0.1:8000/ws/v1/ponds/11111111-1111-4111-8111-111111111111/live' -o http://localhost:5173 -x '{"type":"auth"}' -w 12
+
+real	0m0.177s
+user	0m0.155s
+sys	0m0.025s
+
+[2026-12-26 23:59:07 exit=0 ~/.cache/aquacare-test/ac557bac3e36]
+$ time "$(cat /tmp/aquacare-oop61-runtime-path)/ws-tool/node_modules/.bin/wscat" -c 'ws://127.0.0.1:8000/ws/v1/ponds/11111111-1111-4111-8111-111111111111/live' -o http://localhost:5173
+Connected (press CTRL+C to quit)
+> {"type":"auth"}
+Disconnected (code: 1008, reason: "bản tin đầu tiên phải là {"type":"auth","token":...}")
+
+real	0m6.507s
+user	0m0.140s
+sys	0m0.015s
+
+[2026-12-26 23:59:22 exit=0 ~/.cache/aquacare-test/ac557bac3e36]

@@ -1,0 +1,83 @@
+[2026-12-25T23:26:08.426+07:00] [console.debug] [vite] connecting...
+[2026-12-25T23:26:08.428+07:00] [ws.open] ws://127.0.0.1:5173/?token=bmndXIc_hUsH
+[2026-12-25T23:26:08.439+07:00] [ws.recv] {"type":"connected"}
+[2026-12-25T23:26:08.439+07:00] [console.debug] [vite] connected.
+[2026-12-25T23:26:08.474+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-25T23:26:08.916+07:00] [http] POST http://localhost:8000/api/v1/auth/login -> 200
+[2026-12-25T23:26:08.955+07:00] [http] GET http://localhost:8000/api/v1/ponds -> 200
+[2026-12-25T23:26:08.977+07:00] [http] GET http://localhost:8000/api/v1/ponds -> 200
+[2026-12-25T23:26:09.044+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/d9d3a7b4-c6de-49c4-beb3-b9e06da34775/live
+[2026-12-25T23:26:09.056+07:00] [ws.sent] {"type":"auth","token":"<REDACTED>"}
+[2026-12-25T23:26:09.063+07:00] [ws.recv] {"type":"device_status","pondId":"d9d3a7b4-c6de-49c4-beb3-b9e06da34775","deviceMac":"A1:B2:C3:D4:E5:F6","status":"OFFLINE","online":false,"lastHeartbeatAt":null,"fwVersion":null,"rssi":null,"uptimeSec":null,"statusChangedAt":null,"updatedAt":"2026-12-25T16:26:04.913250Z"}
+[2026-12-25T23:26:09.074+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/d88845ac-68ca-4323-bfed-610426ef48ef/live
+[2026-12-25T23:26:09.078+07:00] [ws.sent] {"type":"auth","token":"<REDACTED>"}
+[2026-12-25T23:26:09.084+07:00] [ws.recv] {"type":"device_status","pondId":"d88845ac-68ca-4323-bfed-610426ef48ef","deviceMac":"B1:B2:C3:D4:E5:F6","status":"OFFLINE","online":false,"lastHeartbeatAt":null,"fwVersion":null,"rssi":null,"uptimeSec":null,"statusChangedAt":null,"updatedAt":"2026-12-25T16:26:02.989119Z"}
+[2026-12-25T23:26:10.353+07:00] Started simulator containers oop49-sim-pond1 (7.45) and oop49-sim-pond2 (6.80).
+[2026-12-25T23:26:10.357+07:00] [ws.recv] {"type":"telemetry","pondId":"d9d3a7b4-c6de-49c4-beb3-b9e06da34775","deviceMac":"A1B2C3D4E5F6","seq":1798215067,"recordedAt":"2026-12-25T16:26:09.846Z","readings":{"PH":7.45,"TDS":349.0,"TEMP":28.0,"LEVEL":79.6}}
+[2026-12-25T23:26:10.358+07:00] [ws.recv] {"type":"device_status","pondId":"d9d3a7b4-c6de-49c4-beb3-b9e06da34775","deviceMac":"A1:B2:C3:D4:E5:F6","status":"ONLINE","online":true,"lastHeartbeatAt":"2026-12-25T16:26:09.921928Z","fwVersion":"sim-0.1.0","rssi":-70,"uptimeSec":0,"statusChangedAt":"2026-12-25T16:26:09.921928Z","updatedAt":"2026-12-25T16:26:09.921928Z"}
+[2026-12-25T23:26:10.487+07:00] [ws.recv] {"type":"telemetry","pondId":"d88845ac-68ca-4323-bfed-610426ef48ef","deviceMac":"B1B2C3D4E5F6","seq":1798215970,"recordedAt":"2026-12-25T16:26:10.463Z","readings":{"PH":6.8,"TDS":352.0,"TEMP":27.9,"LEVEL":80.4}}
+[2026-12-25T23:26:10.496+07:00] [ws.recv] {"type":"device_status","pondId":"d88845ac-68ca-4323-bfed-610426ef48ef","deviceMac":"B1:B2:C3:D4:E5:F6","status":"ONLINE","online":true,"lastHeartbeatAt":"2026-12-25T16:26:10.486063Z","fwVersion":"sim-0.1.0","rssi":-61,"uptimeSec":0,"statusChangedAt":"2026-12-25T16:26:10.486063Z","updatedAt":"2026-12-25T16:26:10.486063Z"}
+[2026-12-25T23:26:12.866+07:00] [ws.recv] {"type":"telemetry","pondId":"d9d3a7b4-c6de-49c4-beb3-b9e06da34775","deviceMac":"A1B2C3D4E5F6","seq":1798215068,"recordedAt":"2026-12-25T16:26:12.845Z","readings":{"PH":7.45,"TDS":348.0,"TEMP":27.9,"LEVEL":79.3}}
+[2026-12-25T23:26:13.482+07:00] [ws.recv] {"type":"telemetry","pondId":"d88845ac-68ca-4323-bfed-610426ef48ef","deviceMac":"B1B2C3D4E5F6","seq":1798215971,"recordedAt":"2026-12-25T16:26:13.462Z","readings":{"PH":6.8,"TDS":354.0,"TEMP":28.0,"LEVEL":79.9}}
+[2026-12-25T23:26:13.663+07:00] Stopping oop49-sim-pond1; waiting up to 65s for Offline transition...
+[2026-12-25T23:26:16.480+07:00] [ws.recv] {"type":"telemetry","pondId":"d88845ac-68ca-4323-bfed-610426ef48ef","deviceMac":"B1B2C3D4E5F6","seq":1798215972,"recordedAt":"2026-12-25T16:26:16.462Z","readings":{"PH":6.8,"TDS":358.0,"TEMP":28.0,"LEVEL":79.8}}
+[2026-12-25T23:26:19.479+07:00] [ws.recv] {"type":"telemetry","pondId":"d88845ac-68ca-4323-bfed-610426ef48ef","deviceMac":"B1B2C3D4E5F6","seq":1798215973,"recordedAt":"2026-12-25T16:26:19.462Z","readings":{"PH":6.8,"TDS":360.0,"TEMP":28.1,"LEVEL":80.0}}
+[2026-12-25T23:26:22.485+07:00] [ws.recv] {"type":"telemetry","pondId":"d88845ac-68ca-4323-bfed-610426ef48ef","deviceMac":"B1B2C3D4E5F6","seq":1798215974,"recordedAt":"2026-12-25T16:26:22.462Z","readings":{"PH":6.8,"TDS":354.0,"TEMP":28.0,"LEVEL":79.8}}
+[2026-12-25T23:26:25.481+07:00] [ws.recv] {"type":"telemetry","pondId":"d88845ac-68ca-4323-bfed-610426ef48ef","deviceMac":"B1B2C3D4E5F6","seq":1798215975,"recordedAt":"2026-12-25T16:26:25.462Z","readings":{"PH":6.8,"TDS":351.0,"TEMP":28.1,"LEVEL":79.8}}
+[2026-12-25T23:26:25.488+07:00] [ws.recv] {"type":"device_status","pondId":"d88845ac-68ca-4323-bfed-610426ef48ef","deviceMac":"B1:B2:C3:D4:E5:F6","status":"ONLINE","online":true,"lastHeartbeatAt":"2026-12-25T16:26:25.480640Z","fwVersion":"sim-0.1.0","rssi":-64,"uptimeSec":15,"statusChangedAt":"2026-12-25T16:26:10.486063Z","updatedAt":"2026-12-25T16:26:25.480640Z"}
+[2026-12-25T23:26:28.479+07:00] [ws.recv] {"type":"telemetry","pondId":"d88845ac-68ca-4323-bfed-610426ef48ef","deviceMac":"B1B2C3D4E5F6","seq":1798215976,"recordedAt":"2026-12-25T16:26:28.462Z","readings":{"PH":6.8,"TDS":353.0,"TEMP":28.1,"LEVEL":80.0}}
+[2026-12-25T23:26:31.478+07:00] [ws.recv] {"type":"telemetry","pondId":"d88845ac-68ca-4323-bfed-610426ef48ef","deviceMac":"B1B2C3D4E5F6","seq":1798215977,"recordedAt":"2026-12-25T16:26:31.462Z","readings":{"PH":6.8,"TDS":349.0,"TEMP":28.1,"LEVEL":80.5}}
+[2026-12-25T23:26:34.478+07:00] [ws.recv] {"type":"telemetry","pondId":"d88845ac-68ca-4323-bfed-610426ef48ef","deviceMac":"B1B2C3D4E5F6","seq":1798215978,"recordedAt":"2026-12-25T16:26:34.462Z","readings":{"PH":6.8,"TDS":348.0,"TEMP":28.1,"LEVEL":80.3}}
+[2026-12-25T23:26:37.478+07:00] [ws.recv] {"type":"telemetry","pondId":"d88845ac-68ca-4323-bfed-610426ef48ef","deviceMac":"B1B2C3D4E5F6","seq":1798215979,"recordedAt":"2026-12-25T16:26:37.462Z","readings":{"PH":6.8,"TDS":351.0,"TEMP":28.0,"LEVEL":80.7}}
+[2026-12-25T23:26:38.445+07:00] [ws.sent] {"type":"ping"}
+[2026-12-25T23:26:40.479+07:00] [ws.recv] {"type":"telemetry","pondId":"d88845ac-68ca-4323-bfed-610426ef48ef","deviceMac":"B1B2C3D4E5F6","seq":1798215980,"recordedAt":"2026-12-25T16:26:40.462Z","readings":{"PH":6.8,"TDS":351.0,"TEMP":28.1,"LEVEL":80.5}}
+[2026-12-25T23:26:40.486+07:00] [ws.recv] {"type":"device_status","pondId":"d88845ac-68ca-4323-bfed-610426ef48ef","deviceMac":"B1:B2:C3:D4:E5:F6","status":"ONLINE","online":true,"lastHeartbeatAt":"2026-12-25T16:26:40.478787Z","fwVersion":"sim-0.1.0","rssi":-51,"uptimeSec":30,"statusChangedAt":"2026-12-25T16:26:10.486063Z","updatedAt":"2026-12-25T16:26:40.478787Z"}
+[2026-12-25T23:26:43.479+07:00] [ws.recv] {"type":"telemetry","pondId":"d88845ac-68ca-4323-bfed-610426ef48ef","deviceMac":"B1B2C3D4E5F6","seq":1798215981,"recordedAt":"2026-12-25T16:26:43.462Z","readings":{"PH":6.8,"TDS":356.0,"TEMP":28.2,"LEVEL":80.3}}
+[2026-12-25T23:26:45.068+07:00] [ws.recv] {"type":"device_status","pondId":"d9d3a7b4-c6de-49c4-beb3-b9e06da34775","deviceMac":"A1:B2:C3:D4:E5:F6","status":"OFFLINE","online":false,"lastHeartbeatAt":"2026-12-25T16:26:09.921928Z","fwVersion":"sim-0.1.0","rssi":-70,"uptimeSec":0,"statusChangedAt":"2026-12-25T16:26:45.056607Z","updatedAt":"2026-12-25T16:26:45.056607Z"}
+[2026-12-25T23:26:45.665+07:00] [ws.recv] {"type":"telemetry","pondId":"d9d3a7b4-c6de-49c4-beb3-b9e06da34775","deviceMac":"A1B2C3D4E5F6","seq":1798215069,"recordedAt":"2026-12-25T16:26:45.650Z","readings":{"PH":7.52,"TDS":350.0,"TEMP":28.0,"LEVEL":79.7}}
+[2026-12-25T23:26:45.673+07:00] [ws.recv] {"type":"device_status","pondId":"d9d3a7b4-c6de-49c4-beb3-b9e06da34775","deviceMac":"A1:B2:C3:D4:E5:F6","status":"ONLINE","online":true,"lastHeartbeatAt":"2026-12-25T16:26:45.664971Z","fwVersion":"sim-0.1.0","rssi":-45,"uptimeSec":0,"statusChangedAt":"2026-12-25T16:26:45.664971Z","updatedAt":"2026-12-25T16:26:45.664971Z"}
+[2026-12-25T23:26:46.481+07:00] [ws.recv] {"type":"telemetry","pondId":"d88845ac-68ca-4323-bfed-610426ef48ef","deviceMac":"B1B2C3D4E5F6","seq":1798215982,"recordedAt":"2026-12-25T16:26:46.462Z","readings":{"PH":6.8,"TDS":351.0,"TEMP":28.2,"LEVEL":80.5}}
+[2026-12-25T23:26:48.667+07:00] [ws.recv] {"type":"telemetry","pondId":"d9d3a7b4-c6de-49c4-beb3-b9e06da34775","deviceMac":"A1B2C3D4E5F6","seq":1798215070,"recordedAt":"2026-12-25T16:26:48.650Z","readings":{"PH":7.52,"TDS":352.0,"TEMP":28.0,"LEVEL":79.3}}
+[2026-12-25T23:26:49.234+07:00] Restarting svc-iot-device to verify WebSocket interruption (Chưa rõ) and auto-reconnect...
+[2026-12-25T23:26:53.077+07:00] [ws.recv] {"type":"telemetry","pondId":"d88845ac-68ca-4323-bfed-610426ef48ef","deviceMac":"B1B2C3D4E5F6","seq":1798215983,"recordedAt":"2026-12-25T16:26:49.462Z","readings":{"PH":6.8,"TDS":353.0,"TEMP":28.3,"LEVEL":80.5}}
+[2026-12-25T23:26:53.080+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/d9d3a7b4-c6de-49c4-beb3-b9e06da34775/live
+[2026-12-25T23:26:53.080+07:00] [console.error] WebSocket connection to 'ws://localhost:8000/ws/v1/ponds/d9d3a7b4-c6de-49c4-beb3-b9e06da34775/live' failed: Error during WebSocket handshake: Unexpected response code: 502
+[2026-12-25T23:26:53.081+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/d88845ac-68ca-4323-bfed-610426ef48ef/live
+[2026-12-25T23:26:53.081+07:00] [console.error] WebSocket connection to 'ws://localhost:8000/ws/v1/ponds/d88845ac-68ca-4323-bfed-610426ef48ef/live' failed: Error during WebSocket handshake: Unexpected response code: 502
+[2026-12-25T23:26:53.081+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/d9d3a7b4-c6de-49c4-beb3-b9e06da34775/live
+[2026-12-25T23:26:53.082+07:00] [console.error] WebSocket connection to 'ws://localhost:8000/ws/v1/ponds/d9d3a7b4-c6de-49c4-beb3-b9e06da34775/live' failed: Error during WebSocket handshake: Unexpected response code: 502
+[2026-12-25T23:26:53.082+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/d88845ac-68ca-4323-bfed-610426ef48ef/live
+[2026-12-25T23:26:53.082+07:00] [console.error] WebSocket connection to 'ws://localhost:8000/ws/v1/ponds/d88845ac-68ca-4323-bfed-610426ef48ef/live' failed: Error during WebSocket handshake: Unexpected response code: 502
+[2026-12-25T23:26:53.709+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/d9d3a7b4-c6de-49c4-beb3-b9e06da34775/live
+[2026-12-25T23:26:53.717+07:00] [console.error] WebSocket connection to 'ws://localhost:8000/ws/v1/ponds/d9d3a7b4-c6de-49c4-beb3-b9e06da34775/live' failed: Error during WebSocket handshake: Unexpected response code: 502
+[2026-12-25T23:26:53.739+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/d88845ac-68ca-4323-bfed-610426ef48ef/live
+[2026-12-25T23:26:53.746+07:00] [console.error] WebSocket connection to 'ws://localhost:8000/ws/v1/ponds/d88845ac-68ca-4323-bfed-610426ef48ef/live' failed: Error during WebSocket handshake: Unexpected response code: 502
+[2026-12-25T23:26:57.724+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/d9d3a7b4-c6de-49c4-beb3-b9e06da34775/live
+[2026-12-25T23:26:57.730+07:00] [console.error] WebSocket connection to 'ws://localhost:8000/ws/v1/ponds/d9d3a7b4-c6de-49c4-beb3-b9e06da34775/live' failed: Error during WebSocket handshake: Unexpected response code: 502
+[2026-12-25T23:26:57.755+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/d88845ac-68ca-4323-bfed-610426ef48ef/live
+[2026-12-25T23:26:57.762+07:00] [console.error] WebSocket connection to 'ws://localhost:8000/ws/v1/ponds/d88845ac-68ca-4323-bfed-610426ef48ef/live' failed: Error during WebSocket handshake: Unexpected response code: 502
+[2026-12-25T23:27:01.743+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/d9d3a7b4-c6de-49c4-beb3-b9e06da34775/live
+[2026-12-25T23:27:01.751+07:00] [console.error] WebSocket connection to 'ws://localhost:8000/ws/v1/ponds/d9d3a7b4-c6de-49c4-beb3-b9e06da34775/live' failed: Error during WebSocket handshake: Unexpected response code: 502
+[2026-12-25T23:27:01.773+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/d88845ac-68ca-4323-bfed-610426ef48ef/live
+[2026-12-25T23:27:01.783+07:00] [console.error] WebSocket connection to 'ws://localhost:8000/ws/v1/ponds/d88845ac-68ca-4323-bfed-610426ef48ef/live' failed: Error during WebSocket handshake: Unexpected response code: 502
+[2026-12-25T23:27:05.763+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/d9d3a7b4-c6de-49c4-beb3-b9e06da34775/live
+[2026-12-25T23:27:05.897+07:00] [ws.sent] {"type":"auth","token":"<REDACTED>"}
+[2026-12-25T23:27:05.920+07:00] [ws.open] ws://localhost:8000/ws/v1/ponds/d88845ac-68ca-4323-bfed-610426ef48ef/live
+[2026-12-25T23:27:05.930+07:00] [ws.sent] {"type":"auth","token":"<REDACTED>"}
+[2026-12-25T23:27:05.941+07:00] [ws.recv] {"type":"device_status","pondId":"d88845ac-68ca-4323-bfed-610426ef48ef","deviceMac":"B1:B2:C3:D4:E5:F6","status":"ONLINE","online":true,"lastHeartbeatAt":"2026-12-25T16:26:40.478787Z","fwVersion":"sim-0.1.0","rssi":-51,"uptimeSec":30,"statusChangedAt":"2026-12-25T16:26:10.486063Z","updatedAt":"2026-12-25T16:26:40.478787Z"}
+[2026-12-25T23:27:05.941+07:00] [ws.recv] {"type":"device_status","pondId":"d9d3a7b4-c6de-49c4-beb3-b9e06da34775","deviceMac":"A1:B2:C3:D4:E5:F6","status":"ONLINE","online":true,"lastHeartbeatAt":"2026-12-25T16:26:45.664971Z","fwVersion":"sim-0.1.0","rssi":-45,"uptimeSec":0,"statusChangedAt":"2026-12-25T16:26:45.664971Z","updatedAt":"2026-12-25T16:26:45.664971Z"}
+[2026-12-25T23:27:06.682+07:00] [ws.recv] {"type":"telemetry","pondId":"d9d3a7b4-c6de-49c4-beb3-b9e06da34775","deviceMac":"A1B2C3D4E5F6","seq":1798215076,"recordedAt":"2026-12-25T16:27:06.650Z","readings":{"PH":7.52,"TDS":361.0,"TEMP":27.9,"LEVEL":78.9}}
+[2026-12-25T23:27:06.878+07:00] sim-pond1 logs:
+2026-12-25 16:26:45,649 INFO Giả lập MAC A1B2C3D4E5F6: telemetry mỗi 3.0s, heartbeat mỗi 15.0s, ép {'PH': 7.52}
+2026-12-25 16:26:45,654 INFO Đã kết nối mqtt-broker:1883 với username aquacare_iot
+2026-12-25 16:26:45,657 INFO telemetry seq=1798215069 {'PH': 7.52, 'TDS': 350.0, 'TEMP': 28.0, 'LEVEL': 79.7}
+2026-12-25 16:26:45,657 INFO heartbeat
+2026-12-25 16:26:48,657 INFO telemetry seq=1798215070 {'PH': 7.52, 'TDS': 352.0, 'TEMP': 28.0, 'LEVEL': 79.3}
+2026-12-25 16:26:51,656 INFO telemetry seq=1798215071 {'PH': 7.52, 'TDS': 355.0, 'TEMP': 28.0, 'LEVEL': 79.6}
+2026-12-25 16:26:54,661 INFO telemetry seq=1798215072 {'PH': 7.52, 'TDS': 353.0, 'TEMP': 27.9, 'LEVEL': 79.7}
+2026-12-25 16:26:57,658 INFO telemetry seq=1798215073 {'PH': 7.52, 'TDS': 350.0, 'TEMP': 27.9, 'LEVEL': 80.0}
+2026-12-25 16:27:00,660 INFO telemetry seq=1798215074 {'PH': 7.52, 'TDS': 355.0, 'TEMP': 27.9, 'LEVEL': 79.7}
+2026-12-25 16:27:00,660 INFO heartbeat
+2026-12-25 16:27:03,659 INFO telemetry seq=1798215075 {'PH': 7.52, 'TDS': 358.0, 'TEMP': 28.0, 'LEVEL': 79.3}
+2026-12-25 16:27:06,656 INFO telemetry seq=1798215076 {'PH': 7.52, 'TDS': 361.0, 'TEMP': 27.9, 'LEVEL': 78.9}
+

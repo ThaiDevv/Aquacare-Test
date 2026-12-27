@@ -1,0 +1,13 @@
+{
+  "run": "RUN-20261226-01",
+  "task": "OOP-49",
+  "source": "OOP-30",
+  "sprint": "2",
+  "build": "8c5668b2a77e242e56997c120e85257829654b0c1e583cec7b5e89cffbb29ae4",
+  "tester": "Nguyễn Sun Sin",
+  "title": "Kiểm thử web: đăng nhập, điều hướng vai trò, danh sách ao (OOP-30)",
+  "platform": "Microsoft Windows NT 10.0.26300; Chromium 161.0.8219.4; Desktop 1280x800 / Mobile 390x844; Node v24.24.0; npm 11.21.3; Docker version 29.10.2, build 57d3ebd; Docker Compose version v5.8.1",
+  "environment": "LOCAL",
+  "created_at": "2026-12-26T09:45:18.468+07:00",
+  "notes": "WEB_URL=http://127.0.0.1:5173; KONG_URL=http://localhost:8000; HEARTBEAT_OFFLINE_TIMEOUT_SECONDS=35"
+}

@@ -1,0 +1,17 @@
+{
+  "info": {
+    "name": "TC-OOP27-03A notification",
+    "type": "http",
+    "seq": 31
+  },
+  "http": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8087/api/v1/alerts",
+    "headers": [
+      {
+        "name": "X-Correlation-ID",
+        "value": "oop61-03a-notification"
+      }
+    ]
+  }
+}

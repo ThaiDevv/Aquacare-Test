@@ -1,0 +1,50 @@
+[2026-12-26T09:45:54.068+07:00] [console.debug] [vite] connecting...
+[2026-12-26T09:45:54.071+07:00] [ws.open] ws://127.0.0.1:5173/?token=8FKyqaEqNVY5
+[2026-12-26T09:45:54.084+07:00] [ws.recv] {"type":"connected"}
+[2026-12-26T09:45:54.085+07:00] [console.debug] [vite] connected.
+[2026-12-26T09:45:54.154+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-26T09:45:54.958+07:00] [http] POST http://localhost:8000/api/v1/auth/login -> 200
+[2026-12-26T09:45:55.025+07:00] [http] GET http://localhost:8000/api/v1/ponds -> 200
+[2026-12-26T09:45:55.057+07:00] [http] GET http://localhost:8000/api/v1/ponds -> 200
+[2026-12-26T09:45:55.175+07:00] [console.debug] [vite] connecting...
+[2026-12-26T09:45:55.186+07:00] [ws.open] ws://127.0.0.1:5173/?token=8FKyqaEqNVY5
+[2026-12-26T09:45:55.190+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-26T09:45:55.191+07:00] [ws.recv] {"type":"connected"}
+[2026-12-26T09:45:55.192+07:00] [console.debug] [vite] connected.
+[2026-12-26T09:45:55.557+07:00] [http] POST http://localhost:8000/api/v1/auth/refresh -> 200
+[2026-12-26T09:45:55.616+07:00] [http] GET http://localhost:8000/api/v1/ponds -> 200
+[2026-12-26T09:45:55.637+07:00] [http] GET http://localhost:8000/api/v1/ponds -> 200
+[2026-12-26T09:46:25.182+07:00] [ws.sent] {"type":"ping"}
+[2026-12-26T09:46:28.505+07:00] [console.debug] [vite] connecting...
+[2026-12-26T09:46:28.508+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-26T09:46:28.514+07:00] [ws.open] ws://127.0.0.1:5173/?token=8FKyqaEqNVY5
+[2026-12-26T09:46:28.516+07:00] [ws.recv] {"type":"connected"}
+[2026-12-26T09:46:28.518+07:00] [console.debug] [vite] connected.
+[2026-12-26T09:46:29.527+07:00] [http] POST http://localhost:8000/api/v1/auth/login -> 200
+[2026-12-26T09:46:29.571+07:00] [http] GET http://localhost:8000/api/v1/ponds -> 200
+[2026-12-26T09:46:29.597+07:00] [http] GET http://localhost:8000/api/v1/ponds -> 200
+[2026-12-26T09:46:47.732+07:00] [http] POST http://localhost:8000/api/v1/auth/refresh -> 200
+[2026-12-26T09:46:47.828+07:00] Proactive refresh under JWT_ACCESS_TOKEN_TTL_SECONDS=24 succeeded with HTTP 200.
+[2026-12-26T09:46:47.947+07:00] Invalidated browser refresh_token via out-of-band /auth/refresh + /auth/logout through Kong.
+[2026-12-26T09:46:47.997+07:00] [console.debug] [vite] connecting...
+[2026-12-26T09:46:48.004+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-26T09:46:48.008+07:00] [ws.open] ws://127.0.0.1:5173/?token=8FKyqaEqNVY5
+[2026-12-26T09:46:48.010+07:00] [ws.recv] {"type":"connected"}
+[2026-12-26T09:46:48.010+07:00] [console.debug] [vite] connected.
+[2026-12-26T09:46:48.196+07:00] [http] POST http://localhost:8000/api/v1/auth/refresh -> 401
+[2026-12-26T09:46:48.202+07:00] [console.error] Failed to load resource: the server responded with a status of 401 ()
+[2026-12-26T09:47:18.011+07:00] [ws.sent] {"type":"ping"}
+[2026-12-26T09:47:23.800+07:00] [console.debug] [vite] connecting...
+[2026-12-26T09:47:23.842+07:00] [ws.open] ws://127.0.0.1:5173/?token=8FKyqaEqNVY5
+[2026-12-26T09:47:23.843+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-26T09:47:23.845+07:00] [ws.recv] {"type":"connected"}
+[2026-12-26T09:47:23.845+07:00] [console.debug] [vite] connected.
+[2026-12-26T09:47:24.913+07:00] [http] POST http://localhost:8000/api/v1/auth/login -> 200
+[2026-12-26T09:47:24.953+07:00] [http] GET http://localhost:8000/api/v1/ponds -> 200
+[2026-12-26T09:47:24.975+07:00] [http] GET http://localhost:8000/api/v1/ponds -> 200
+[2026-12-26T09:47:25.307+07:00] [http] POST http://localhost:8000/api/v1/auth/logout -> 204
+[2026-12-26T09:47:25.381+07:00] [console.debug] [vite] connecting...
+[2026-12-26T09:47:25.384+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-26T09:47:25.390+07:00] [ws.open] ws://127.0.0.1:5173/?token=8FKyqaEqNVY5
+[2026-12-26T09:47:25.393+07:00] [ws.recv] {"type":"connected"}
+[2026-12-26T09:47:25.395+07:00] [console.debug] [vite] connected.

@@ -1,0 +1,7 @@
+[2026-12-25T15:44:44.174+07:00] === START TC-OOP29-04 ===
+[2026-12-25T15:44:45.313+07:00] Cycle 1 ONLINE at last_heartbeat_at=2026-12-25T08:44:44.290966+00:00. Stopping heartbeats for 110s...
+[2026-12-25T15:46:05.363+07:00] Pre-90s check at 81.04s: is_online=TRUE, outbox=0, rmq=0
+[2026-12-25T15:46:35.413+07:00] Cycle 1 OFFLINE verified at 93.814s (after 110s wait): outbox=1 PUBLISHED, RMQ=1 DeviceOffline eventId=f999216b-9c65-4b3f-91d6-c33bcdd2e745, WS=OFFLINE
+[2026-12-25T15:46:36.463+07:00] Cycle 2 recovery ONLINE verified at last_heartbeat_at=2026-12-25T08:46:35.444178+00:00. Stopping heartbeats for 100s...
+[2026-12-25T15:48:16.512+07:00] Cycle 2 OFFLINE verified at 92.913s: 1 new DeviceOffline eventId=fdf75f92-d0a8-453a-9e63-4234af9c5b4c != f999216b-9c65-4b3f-91d6-c33bcdd2e745
+[2026-12-25T15:48:16.796+07:00] === PASSED TC-OOP29-04: Trước mốc 90s (đo tại 81.04s): is_online=true, 0 sự kiện DeviceOffline. Lần 1 sau ngưỡng 90s: phát hiện OFFLINE ở 93.814s (cấu hình mặc định timeout=90s + chu kỳ quét 5s → cửa sổ (90s, 95s]), sau 110s vẫn đúng 1 dòng outbox PUBLISHED và 1 sự kiện DeviceOffline khớp schema (eventId=f999216b-9c65-4b3f-91d6-c33bcdd2e745), WS nhận status=OFFLINE. Gửi heartbeat uptimeSec=220 phục hồi ONLINE (DB + WS). Lần 2 mất heartbeat: phát hiện OFFLINE ở 92.913s, phát đúng 1 sự kiện mới với eventId khác (fdf75f92-d0a8-453a-9e63-4234af9c5b4c). ===

@@ -1,0 +1,5 @@
+[2026-12-25T15:38:00.281+07:00] === START TC-OOP29-05A ===
+[2026-12-25T15:38:01.349+07:00] Initial valid heartbeat uptimeSec=300 at 2026-12-25T08:38:00.320581+00:00
+[2026-12-25T15:38:26.413+07:00] Stale/duplicate heartbeats at +20s rejected with 2 WARN logs; last_heartbeat_at unchanged
+[2026-12-25T15:39:39.447+07:00] Verified device went OFFLINE on time at 91.826s from original valid heartbeat
+[2026-12-25T15:39:39.508+07:00] === PASSED TC-OOP29-05A: Khi đang ONLINE ở uptimeSec=300, gửi lại uptimeSec=300 và uptimeSec=250 tại +20s đều bị bỏ qua kèm 2 log WARN; last_heartbeat_at và last_uptime_sec không bị gia hạn/ghi đè; thiết bị chuyển OFFLINE đúng hạn ở 91.826s tính từ gói hợp lệ ban đầu. ===

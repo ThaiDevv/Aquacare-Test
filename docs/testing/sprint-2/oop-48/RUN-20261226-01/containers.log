@@ -1,0 +1,673 @@
+==================== aquacare-svc-pond-config ====================
+{"@timestamp":"2026-12-26T02:46:32.603759232Z","@version":"1","message":"Starting PondConfigApplication v0.1.0-SNAPSHOT using Java 21.0.13.1 with PID 1 (\/app\/app.jar started by aquacare in \/app)","logger_name":"com.aquacare.pondconfig.PondConfigApplication","thread_name":"main","level":"INFO","level_value":20000,"service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:32.61832382Z","@version":"1","message":"No active profile set, falling back to 1 default profile: \"default\"","logger_name":"com.aquacare.pondconfig.PondConfigApplication","thread_name":"main","level":"INFO","level_value":20000,"service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:36.172574902Z","@version":"1","message":"Bootstrapping Spring Data JPA repositories in DEFAULT mode.","logger_name":"org.springframework.data.repository.config.RepositoryConfigurationDelegate","thread_name":"main","level":"INFO","level_value":20000,"service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:36.312027986Z","@version":"1","message":"Finished Spring Data repository scanning in 113 ms. Found 5 JPA repository interfaces.","logger_name":"org.springframework.data.repository.config.RepositoryConfigurationDelegate","thread_name":"main","level":"INFO","level_value":20000,"service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:38.897919025Z","@version":"1","message":"Tomcat initialized with port 8082 (http)","logger_name":"org.springframework.boot.web.embedded.tomcat.TomcatWebServer","thread_name":"main","level":"INFO","level_value":20000,"service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:38.955367614Z","@version":"1","message":"Starting service [Tomcat]","logger_name":"org.apache.catalina.core.StandardService","thread_name":"main","level":"INFO","level_value":20000,"service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:38.956245284Z","@version":"1","message":"Starting Servlet engine: [Apache Tomcat\/10.1.40]","logger_name":"org.apache.catalina.core.StandardEngine","thread_name":"main","level":"INFO","level_value":20000,"service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:39.033802552Z","@version":"1","message":"Initializing Spring embedded WebApplicationContext","logger_name":"org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[\/]","thread_name":"main","level":"INFO","level_value":20000,"service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:39.036640096Z","@version":"1","message":"Root WebApplicationContext: initialization completed in 6295 ms","logger_name":"org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext","thread_name":"main","level":"INFO","level_value":20000,"service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:41.581238571Z","@version":"1","message":"Database: jdbc:postgresql:\/\/postgres:5432\/postgres?currentSchema=pond_config_schema&sslmode=disable&connectTimeout=3&socketTimeout=5 (PostgreSQL 15.20)","logger_name":"org.flywaydb.core.FlywayExecutor","thread_name":"main","level":"INFO","level_value":20000,"service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:41.633705885Z","@version":"1","message":"Schema history table \"flyway_admin\".\"flyway_history_svc_pond_config\" does not exist yet","logger_name":"org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory","thread_name":"main","level":"INFO","level_value":20000,"service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:41.640483222Z","@version":"1","message":"Successfully validated 2 migrations (execution time 00:00.028s)","logger_name":"org.flywaydb.core.internal.command.DbValidate","thread_name":"main","level":"INFO","level_value":20000,"service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:41.678119513Z","@version":"1","message":"Creating Schema History table \"flyway_admin\".\"flyway_history_svc_pond_config\" ...","logger_name":"org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory","thread_name":"main","level":"INFO","level_value":20000,"service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:41.81839787Z","@version":"1","message":"Current version of schema \"flyway_admin\": << Empty Schema >>","logger_name":"org.flywaydb.core.internal.command.DbMigrate","thread_name":"main","level":"INFO","level_value":20000,"service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:41.853002602Z","@version":"1","message":"Migrating schema \"flyway_admin\" to version \"1 - create pond config tables\"","logger_name":"org.flywaydb.core.internal.command.DbMigrate","thread_name":"main","level":"INFO","level_value":20000,"service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:42.016068629Z","@version":"1","message":"Migrating schema \"flyway_admin\" to version \"2 - seed provisioned mac projection\"","logger_name":"org.flywaydb.core.internal.command.DbMigrate","thread_name":"main","level":"INFO","level_value":20000,"service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:42.046875578Z","@version":"1","message":"Successfully applied 2 migrations to schema \"flyway_admin\", now at version v2 (execution time 00:00.132s)","logger_name":"org.flywaydb.core.internal.command.DbMigrate","thread_name":"main","level":"INFO","level_value":20000,"service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:42.436677457Z","@version":"1","message":"HHH000204: Processing PersistenceUnitInfo [name: default]","logger_name":"org.hibernate.jpa.internal.util.LogHelper","thread_name":"main","level":"INFO","level_value":20000,"service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:42.586701873Z","@version":"1","message":"HHH000412: Hibernate ORM core version 6.6.13.Final","logger_name":"org.hibernate.Version","thread_name":"main","level":"INFO","level_value":20000,"service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:42.692807736Z","@version":"1","message":"HHH000026: Second-level cache disabled","logger_name":"org.hibernate.cache.internal.RegionFactoryInitiator","thread_name":"main","level":"INFO","level_value":20000,"service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:43.358716168Z","@version":"1","message":"No LoadTimeWeaver setup: ignoring JPA class transformer","logger_name":"org.springframework.orm.jpa.persistenceunit.SpringPersistenceUnitInfo","thread_name":"main","level":"INFO","level_value":20000,"service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:43.501630993Z","@version":"1","message":"HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)","logger_name":"org.hibernate.orm.deprecation","thread_name":"main","level":"WARN","level_value":30000,"service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:43.556598071Z","@version":"1","message":"HHH10001005: Database info:\n\tDatabase JDBC URL [undefined\/unknown]\n\tDatabase driver: undefined\/unknown\n\tDatabase version: 12.0\n\tAutocommit mode: undefined\/unknown\n\tIsolation level: <unknown>\n\tMinimum pool size: undefined\/unknown\n\tMaximum pool size: undefined\/unknown","logger_name":"org.hibernate.orm.connections.pooling","thread_name":"main","level":"INFO","level_value":20000,"service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:46.23644451Z","@version":"1","message":"HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)","logger_name":"org.hibernate.engine.transaction.jta.platform.internal.JtaPlatformInitiator","thread_name":"main","level":"INFO","level_value":20000,"service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:46.242517216Z","@version":"1","message":"Initialized JPA EntityManagerFactory for persistence unit 'default'","logger_name":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean","thread_name":"main","level":"INFO","level_value":20000,"service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:47.007412002Z","@version":"1","message":"Hibernate is in classpath; If applicable, HQL parser will be used.","logger_name":"org.springframework.data.jpa.repository.query.QueryEnhancerFactory","thread_name":"main","level":"INFO","level_value":20000,"service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:48.858423452Z","@version":"1","message":"Exposing 1 endpoint beneath base path ''","logger_name":"org.springframework.boot.actuate.endpoint.web.EndpointLinksResolver","thread_name":"main","level":"INFO","level_value":20000,"service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:49.809555596Z","@version":"1","message":"Tomcat started on port 8082 (http) with context path '\/'","logger_name":"org.springframework.boot.web.embedded.tomcat.TomcatWebServer","thread_name":"main","level":"INFO","level_value":20000,"service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:49.833186514Z","@version":"1","message":"Started PondConfigApplication in 18.26 seconds (process running for 19.286)","logger_name":"com.aquacare.pondconfig.PondConfigApplication","thread_name":"main","level":"INFO","level_value":20000,"service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:49.861500129Z","@version":"1","message":"HikariPool-1 - Starting...","logger_name":"com.zaxxer.hikari.HikariDataSource","thread_name":"pond-outbox-relay","level":"INFO","level_value":20000,"service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:49.880402983Z","@version":"1","message":"HikariPool-1 - Start completed.","logger_name":"com.zaxxer.hikari.HikariDataSource","thread_name":"pond-outbox-relay","level":"INFO","level_value":20000,"service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:51.217449786Z","@version":"1","message":"Initializing Spring DispatcherServlet 'dispatcherServlet'","logger_name":"org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[\/]","thread_name":"http-nio-8082-exec-1","level":"INFO","level_value":20000,"service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:51.218095321Z","@version":"1","message":"Initializing Servlet 'dispatcherServlet'","logger_name":"org.springframework.web.servlet.DispatcherServlet","thread_name":"http-nio-8082-exec-1","level":"INFO","level_value":20000,"service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:51.221027688Z","@version":"1","message":"Completed initialization in 2 ms","logger_name":"org.springframework.web.servlet.DispatcherServlet","thread_name":"http-nio-8082-exec-1","level":"INFO","level_value":20000,"service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:51.348470497Z","@version":"1","message":"HTTP GET \/health\/ready -> 200 (123 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-1","level":"INFO","level_value":20000,"correlationId":"5fe14f08-282a-46df-987e-1c68d48b9e2b","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:53.875804129Z","@version":"1","message":"HTTP GET \/health\/ready -> 200 (5 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-2","level":"INFO","level_value":20000,"correlationId":"affb5486-4a7d-4c73-87d2-95b3eadf5528","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:55.15210781Z","@version":"1","message":"HTTP GET \/health\/live -> 200 (5 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-4","level":"INFO","level_value":20000,"correlationId":"681c678e-7577-4da9-b045-eaee8b965642","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:55.164343487Z","@version":"1","message":"HTTP GET \/health\/ready -> 200 (8 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-6","level":"INFO","level_value":20000,"correlationId":"6ea47f62-cf24-441b-aa0d-cb044335481c","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:57.096622782Z","@version":"1","message":"Audit recorded: action=MAC_BOUND actorUserId=11111111-1111-4111-8111-111111111111 pondId=f461d820-6912-49c4-aa44-73aed8785303 deviceMac=A1:B2:C3:D4:E5:F6 source=POND_CREATED","logger_name":"com.aquacare.pondconfig.infrastructure.OutboxPublisher","thread_name":"http-nio-8082-exec-8","level":"INFO","level_value":20000,"correlationId":"4f55e8f2-5046-4ce3-b2b9-f7f4cd5b387f","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:57.121379867Z","@version":"1","message":"Attempting to connect to: [event-bus:5672]","logger_name":"org.springframework.amqp.rabbit.connection.CachingConnectionFactory","thread_name":"pond-outbox-relay","level":"INFO","level_value":20000,"correlationId":"4f55e8f2-5046-4ce3-b2b9-f7f4cd5b387f","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:57.146660807Z","@version":"1","message":"HTTP POST \/api\/v1\/ponds -> 201 (323 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-8","level":"INFO","level_value":20000,"correlationId":"4f55e8f2-5046-4ce3-b2b9-f7f4cd5b387f","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:57.205440651Z","@version":"1","message":"Audit recorded: action=MAC_BOUND actorUserId=11111111-1111-4111-8111-111111111111 pondId=0e31adab-2a24-45b4-8114-7467724e2a93 deviceMac=B1:B2:C3:D4:E5:F6 source=POND_CREATED","logger_name":"com.aquacare.pondconfig.infrastructure.OutboxPublisher","thread_name":"http-nio-8082-exec-10","level":"INFO","level_value":20000,"correlationId":"9190beee-0ed9-41c1-b02b-c7833d8b22d8","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:57.214715402Z","@version":"1","message":"Created new connection: rabbitConnectionFactory#716205f9:0\/SimpleConnection@1b6fb667 [delegate=amqp:\/\/qa_aquacare_rmq@172.18.0.3:5672\/, localPort=49076]","logger_name":"org.springframework.amqp.rabbit.connection.CachingConnectionFactory","thread_name":"pond-outbox-relay","level":"INFO","level_value":20000,"correlationId":"4f55e8f2-5046-4ce3-b2b9-f7f4cd5b387f","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:57.248114501Z","@version":"1","message":"HTTP POST \/api\/v1\/ponds -> 201 (89 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-10","level":"INFO","level_value":20000,"correlationId":"9190beee-0ed9-41c1-b02b-c7833d8b22d8","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:57.318392739Z","@version":"1","message":"HTTP GET \/api\/v1\/ponds -> 200 (65 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-2","level":"INFO","level_value":20000,"correlationId":"09be7770-bd6e-4140-9920-24b1f2c15d9a","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:57.3287293Z","@version":"1","message":"Published outbox event id=f3956b85-9282-4e87-ac63-a2cbcfc08a15 type=MacBound routingKey=pond.mac.bound","logger_name":"com.aquacare.pondconfig.infrastructure.OutboxRelayProcessor","thread_name":"pond-outbox-relay","level":"INFO","level_value":20000,"correlationId":"4f55e8f2-5046-4ce3-b2b9-f7f4cd5b387f","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:57.347211426Z","@version":"1","message":"HTTP GET \/api\/v1\/ponds\/f461d820-6912-49c4-aa44-73aed8785303 -> 200 (23 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-4","level":"INFO","level_value":20000,"correlationId":"5682acb9-e200-41bc-883c-c79abc3d418a","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:57.356367618Z","@version":"1","message":"Published outbox event id=fee86666-6f01-423f-a303-b45fc81beb2b type=SensitiveActionPerformed routingKey=audit.sensitive-action.performed","logger_name":"com.aquacare.pondconfig.infrastructure.OutboxRelayProcessor","thread_name":"pond-outbox-relay","level":"INFO","level_value":20000,"correlationId":"4f55e8f2-5046-4ce3-b2b9-f7f4cd5b387f","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:57.362965884Z","@version":"1","message":"Published outbox event id=57958be3-f3a7-4b3a-adaf-b7c7cc8a08cd type=MacBound routingKey=pond.mac.bound","logger_name":"com.aquacare.pondconfig.infrastructure.OutboxRelayProcessor","thread_name":"pond-outbox-relay","level":"INFO","level_value":20000,"correlationId":"9190beee-0ed9-41c1-b02b-c7833d8b22d8","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:57.38043491Z","@version":"1","message":"Published outbox event id=ace87e32-bc34-409d-9e86-e7b8e71029fa type=SensitiveActionPerformed routingKey=audit.sensitive-action.performed","logger_name":"com.aquacare.pondconfig.infrastructure.OutboxRelayProcessor","thread_name":"pond-outbox-relay","level":"INFO","level_value":20000,"correlationId":"9190beee-0ed9-41c1-b02b-c7833d8b22d8","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:46:57.699739045Z","@version":"1","message":"HTTP GET \/api\/v1\/ponds\/0e31adab-2a24-45b4-8114-7467724e2a93 -> 200 (14 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-6","level":"INFO","level_value":20000,"correlationId":"019ad0d7-cc76-4839-b3e2-c6ea911d1086","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:00.796297539Z","@version":"1","message":"Audit recorded: action=MAC_BOUND actorUserId=11111111-1111-4111-8111-111111111111 pondId=1427ec6f-eb77-43f2-86f6-1882deddbe5f deviceMac=D1:B2:C3:D4:E5:F6 source=POND_CREATED","logger_name":"com.aquacare.pondconfig.infrastructure.OutboxPublisher","thread_name":"http-nio-8082-exec-8","level":"INFO","level_value":20000,"correlationId":"c3cdc6e2-fcce-4afe-bc85-6c12d6f7ce9a","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:00.832831778Z","@version":"1","message":"HTTP POST \/api\/v1\/ponds -> 201 (84 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-8","level":"INFO","level_value":20000,"correlationId":"c3cdc6e2-fcce-4afe-bc85-6c12d6f7ce9a","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:00.840127753Z","@version":"1","message":"Published outbox event id=a4595cb6-1adc-4dc7-a1c9-637225e34dee type=MacBound routingKey=pond.mac.bound","logger_name":"com.aquacare.pondconfig.infrastructure.OutboxRelayProcessor","thread_name":"pond-outbox-relay","level":"INFO","level_value":20000,"correlationId":"c3cdc6e2-fcce-4afe-bc85-6c12d6f7ce9a","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:00.869117592Z","@version":"1","message":"Published outbox event id=2be7323a-9737-4463-9395-d16e1f72ab50 type=SensitiveActionPerformed routingKey=audit.sensitive-action.performed","logger_name":"com.aquacare.pondconfig.infrastructure.OutboxRelayProcessor","thread_name":"pond-outbox-relay","level":"INFO","level_value":20000,"correlationId":"c3cdc6e2-fcce-4afe-bc85-6c12d6f7ce9a","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:01.432832784Z","@version":"1","message":"HTTP GET \/health\/ready -> 200 (7 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-10","level":"INFO","level_value":20000,"correlationId":"40a1739f-3abc-4e7f-9f8a-519965ccf181","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:02.923949812Z","@version":"1","message":"HTTP PATCH \/api\/v1\/ponds\/1427ec6f-eb77-43f2-86f6-1882deddbe5f -> 200 (40 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-2","level":"INFO","level_value":20000,"correlationId":"7acab964-d681-415c-9670-a47c9b03f28c","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:03.217193799Z","@version":"1","message":"HTTP PATCH \/api\/v1\/ponds\/1427ec6f-eb77-43f2-86f6-1882deddbe5f -> 200 (37 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-4","level":"INFO","level_value":20000,"correlationId":"4b4d7eaf-d20f-4914-b0f9-58c6cbe4c89c","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:03.449847626Z","@version":"1","message":"HTTP PATCH \/api\/v1\/ponds\/1427ec6f-eb77-43f2-86f6-1882deddbe5f -> 422 (25 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-6","level":"INFO","level_value":20000,"correlationId":"7c0800b4-ffde-4c24-9290-0aff711bed99","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:03.467000648Z","@version":"1","message":"HTTP PATCH \/api\/v1\/ponds\/1427ec6f-eb77-43f2-86f6-1882deddbe5f -> 422 (11 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-8","level":"INFO","level_value":20000,"correlationId":"b22ae9ca-d896-463b-88cc-a8a020ab6ac0","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:03.490300089Z","@version":"1","message":"Audit recorded: action=MAC_UNBOUND actorUserId=11111111-1111-4111-8111-111111111111 pondId=1427ec6f-eb77-43f2-86f6-1882deddbe5f deviceMac=D1:B2:C3:D4:E5:F6 source=POND_DELETED","logger_name":"com.aquacare.pondconfig.infrastructure.OutboxPublisher","thread_name":"http-nio-8082-exec-10","level":"INFO","level_value":20000,"correlationId":"corr-oop48-del-3d2ff8ed-2741-467f-b806-9e8e2bbe10dc","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:03.511521436Z","@version":"1","message":"HTTP DELETE \/api\/v1\/ponds\/1427ec6f-eb77-43f2-86f6-1882deddbe5f -> 204 (39 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-10","level":"INFO","level_value":20000,"correlationId":"corr-oop48-del-3d2ff8ed-2741-467f-b806-9e8e2bbe10dc","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:03.529385596Z","@version":"1","message":"Published outbox event id=56ef59ff-826c-4087-921f-f0c6326b8d7a type=MacUnbound routingKey=pond.mac.unbound","logger_name":"com.aquacare.pondconfig.infrastructure.OutboxRelayProcessor","thread_name":"pond-outbox-relay","level":"INFO","level_value":20000,"correlationId":"corr-oop48-del-3d2ff8ed-2741-467f-b806-9e8e2bbe10dc","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:03.535060246Z","@version":"1","message":"HTTP GET \/api\/v1\/ponds\/1427ec6f-eb77-43f2-86f6-1882deddbe5f -> 404 (15 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-2","level":"INFO","level_value":20000,"correlationId":"c55267f1-4a22-4c6a-8caa-12edfdfa9130","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:03.551058275Z","@version":"1","message":"Published outbox event id=8fb958df-3e70-4286-a3c3-d862debedcea type=SensitiveActionPerformed routingKey=audit.sensitive-action.performed","logger_name":"com.aquacare.pondconfig.infrastructure.OutboxRelayProcessor","thread_name":"pond-outbox-relay","level":"INFO","level_value":20000,"correlationId":"corr-oop48-del-3d2ff8ed-2741-467f-b806-9e8e2bbe10dc","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:08.180109541Z","@version":"1","message":"Audit recorded: action=MAC_UNBOUND actorUserId=11111111-1111-4111-8111-111111111111 pondId=0e31adab-2a24-45b4-8114-7467724e2a93 deviceMac=B1:B2:C3:D4:E5:F6 source=MAC_UNBOUND","logger_name":"com.aquacare.pondconfig.infrastructure.OutboxPublisher","thread_name":"http-nio-8082-exec-4","level":"INFO","level_value":20000,"correlationId":"corr-oop48-04a-1-a23c27a3-7d24-4ae1-a71b-e497ea838492","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:08.188772943Z","@version":"1","message":"HTTP DELETE \/api\/v1\/ponds\/0e31adab-2a24-45b4-8114-7467724e2a93\/mac -> 204 (31 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-4","level":"INFO","level_value":20000,"correlationId":"corr-oop48-04a-1-a23c27a3-7d24-4ae1-a71b-e497ea838492","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:08.195323814Z","@version":"1","message":"Published outbox event id=55aede99-0e20-4ac7-9158-ce8990eb4976 type=MacUnbound routingKey=pond.mac.unbound","logger_name":"com.aquacare.pondconfig.infrastructure.OutboxRelayProcessor","thread_name":"pond-outbox-relay","level":"INFO","level_value":20000,"correlationId":"corr-oop48-04a-1-a23c27a3-7d24-4ae1-a71b-e497ea838492","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:08.216077525Z","@version":"1","message":"Published outbox event id=83204f72-f3d3-4bb4-9b1e-da5a4c8444bc type=SensitiveActionPerformed routingKey=audit.sensitive-action.performed","logger_name":"com.aquacare.pondconfig.infrastructure.OutboxRelayProcessor","thread_name":"pond-outbox-relay","level":"INFO","level_value":20000,"correlationId":"corr-oop48-04a-1-a23c27a3-7d24-4ae1-a71b-e497ea838492","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:08.233166993Z","@version":"1","message":"HTTP GET \/api\/v1\/ponds\/0e31adab-2a24-45b4-8114-7467724e2a93 -> 200 (19 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-6","level":"INFO","level_value":20000,"correlationId":"9804235b-af0e-44c1-9a1b-689932846526","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:10.770769929Z","@version":"1","message":"HTTP DELETE \/api\/v1\/ponds\/0e31adab-2a24-45b4-8114-7467724e2a93\/mac -> 204 (8 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-8","level":"INFO","level_value":20000,"correlationId":"corr-oop48-04a-2-2a5449d3-4316-423d-9539-0dfec2830e9b","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:11.513114254Z","@version":"1","message":"HTTP GET \/health\/ready -> 200 (6 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-10","level":"INFO","level_value":20000,"correlationId":"149d17d9-2b5b-4f25-b0e6-3637a8d22db8","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:13.578051646Z","@version":"1","message":"Audit recorded: action=MAC_BOUND actorUserId=11111111-1111-4111-8111-111111111111 pondId=0e31adab-2a24-45b4-8114-7467724e2a93 deviceMac=B1:B2:C3:D4:E5:F6 source=MAC_BOUND","logger_name":"com.aquacare.pondconfig.infrastructure.OutboxPublisher","thread_name":"http-nio-8082-exec-1","level":"INFO","level_value":20000,"correlationId":"corr-oop48-04b-1-91318e9a-c25a-4834-ad61-619e325395b7","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:13.586018613Z","@version":"1","message":"HTTP PUT \/api\/v1\/ponds\/0e31adab-2a24-45b4-8114-7467724e2a93\/mac -> 204 (27 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-1","level":"INFO","level_value":20000,"correlationId":"corr-oop48-04b-1-91318e9a-c25a-4834-ad61-619e325395b7","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:13.597250077Z","@version":"1","message":"Published outbox event id=fa252bf2-532c-4c9b-820a-73802898ebd9 type=MacBound routingKey=pond.mac.bound","logger_name":"com.aquacare.pondconfig.infrastructure.OutboxRelayProcessor","thread_name":"pond-outbox-relay","level":"INFO","level_value":20000,"correlationId":"corr-oop48-04b-1-91318e9a-c25a-4834-ad61-619e325395b7","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:13.60546591Z","@version":"1","message":"HTTP GET \/api\/v1\/ponds\/0e31adab-2a24-45b4-8114-7467724e2a93 -> 200 (15 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-3","level":"INFO","level_value":20000,"correlationId":"a8f310a9-4081-40f6-bb64-09e93dae992e","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:13.61086396Z","@version":"1","message":"Published outbox event id=c69cdc8c-f1b2-4f8a-9b97-fe83109f50c0 type=SensitiveActionPerformed routingKey=audit.sensitive-action.performed","logger_name":"com.aquacare.pondconfig.infrastructure.OutboxRelayProcessor","thread_name":"pond-outbox-relay","level":"INFO","level_value":20000,"correlationId":"corr-oop48-04b-1-91318e9a-c25a-4834-ad61-619e325395b7","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:16.552596526Z","@version":"1","message":"HTTP PUT \/api\/v1\/ponds\/0e31adab-2a24-45b4-8114-7467724e2a93\/mac -> 204 (23 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-5","level":"INFO","level_value":20000,"correlationId":"corr-oop48-04b-2-c72cf055-96e1-404c-97cd-34ccc1e99b7a","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:19.027760559Z","@version":"1","message":"Audit recorded: action=MAC_UNBOUND actorUserId=11111111-1111-4111-8111-111111111111 pondId=0e31adab-2a24-45b4-8114-7467724e2a93 deviceMac=B1:B2:C3:D4:E5:F6 source=MAC_UNBOUND","logger_name":"com.aquacare.pondconfig.infrastructure.OutboxPublisher","thread_name":"http-nio-8082-exec-7","level":"INFO","level_value":20000,"correlationId":"af6f329c-d294-4b26-a296-f52a47d03632","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:19.062999524Z","@version":"1","message":"HTTP DELETE \/api\/v1\/ponds\/0e31adab-2a24-45b4-8114-7467724e2a93\/mac -> 204 (56 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-7","level":"INFO","level_value":20000,"correlationId":"af6f329c-d294-4b26-a296-f52a47d03632","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:19.136468783Z","@version":"1","message":"Published outbox event id=5b9f2c06-df8d-4938-bede-bf55d0713189 type=MacUnbound routingKey=pond.mac.unbound","logger_name":"com.aquacare.pondconfig.infrastructure.OutboxRelayProcessor","thread_name":"pond-outbox-relay","level":"INFO","level_value":20000,"correlationId":"af6f329c-d294-4b26-a296-f52a47d03632","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:19.172247935Z","@version":"1","message":"Published outbox event id=63686e8e-fb70-4f32-a5c6-1b8a0e045d0d type=SensitiveActionPerformed routingKey=audit.sensitive-action.performed","logger_name":"com.aquacare.pondconfig.infrastructure.OutboxRelayProcessor","thread_name":"pond-outbox-relay","level":"INFO","level_value":20000,"correlationId":"af6f329c-d294-4b26-a296-f52a47d03632","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:21.626780123Z","@version":"1","message":"HTTP GET \/health\/ready -> 200 (8 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-9","level":"INFO","level_value":20000,"correlationId":"caf4900b-e980-413d-8052-f30a43cbe6d5","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:21.849666412Z","@version":"1","message":"HTTP POST \/api\/v1\/ponds -> 422 (5 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-10","level":"INFO","level_value":20000,"correlationId":"1ab10409-0f01-45ba-9ad5-d4508fbf0024","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:21.883512103Z","@version":"1","message":"HTTP PUT \/api\/v1\/ponds\/0e31adab-2a24-45b4-8114-7467724e2a93\/mac -> 422 (8 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-2","level":"INFO","level_value":20000,"correlationId":"1761f9c5-8293-4c09-b9a8-b17ab87d4355","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:21.897308414Z","@version":"1","message":"HTTP POST \/api\/v1\/ponds -> 422 (8 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-4","level":"INFO","level_value":20000,"correlationId":"a3c7e3c3-dbd9-4071-80d9-379375d46ee6","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:21.908830024Z","@version":"1","message":"HTTP PUT \/api\/v1\/ponds\/0e31adab-2a24-45b4-8114-7467724e2a93\/mac -> 422 (7 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-6","level":"INFO","level_value":20000,"correlationId":"ae28b166-cf8a-4ec3-a1e3-53daad6327cb","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:21.919462772Z","@version":"1","message":"HTTP POST \/api\/v1\/ponds -> 422 (6 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-8","level":"INFO","level_value":20000,"correlationId":"6dadf199-eeb0-48b9-ad17-80018a7d019e","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:21.950508932Z","@version":"1","message":"HTTP PUT \/api\/v1\/ponds\/0e31adab-2a24-45b4-8114-7467724e2a93\/mac -> 422 (13 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-10","level":"INFO","level_value":20000,"correlationId":"9e0e8ec7-eb68-497e-96aa-aa8e68c3f2af","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:22.690383719Z","@version":"1","message":"HTTP POST \/api\/v1\/ponds -> 422 (16 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-2","level":"INFO","level_value":20000,"correlationId":"5a80d8a0-b7a4-4612-a26e-df49eff6c3de","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:22.720755314Z","@version":"1","message":"HTTP PUT \/api\/v1\/ponds\/0e31adab-2a24-45b4-8114-7467724e2a93\/mac -> 422 (21 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-4","level":"INFO","level_value":20000,"correlationId":"b8cf0eec-3b7c-42ae-8915-13f0bf731d44","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:24.321163185Z","@version":"1","message":"HTTP POST \/api\/v1\/ponds -> 422 (19 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-6","level":"INFO","level_value":20000,"correlationId":"c1a3bfee-d3b3-4df5-8d04-8d149421cdbc","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:24.333979399Z","@version":"1","message":"HTTP PUT \/api\/v1\/ponds\/0e31adab-2a24-45b4-8114-7467724e2a93\/mac -> 422 (9 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-8","level":"INFO","level_value":20000,"correlationId":"a854207c-7797-4cf2-ae4d-352605a431fd","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:24.344651811Z","@version":"1","message":"HTTP POST \/api\/v1\/ponds -> 422 (7 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-10","level":"INFO","level_value":20000,"correlationId":"46eb35d2-26d6-4faf-a7fe-ce75b50d4a81","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:24.357915066Z","@version":"1","message":"HTTP PUT \/api\/v1\/ponds\/0e31adab-2a24-45b4-8114-7467724e2a93\/mac -> 422 (9 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-2","level":"INFO","level_value":20000,"correlationId":"d0b2e2f0-d91b-44da-bab0-1ef77459ff87","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:25.30684779Z","@version":"1","message":"HTTP POST \/api\/v1\/ponds -> 409 (12 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-4","level":"INFO","level_value":20000,"correlationId":"449cad14-a4e8-4733-820b-24a4d0f8b6a7","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:25.69086535Z","@version":"1","message":"HTTP PUT \/api\/v1\/ponds\/0e31adab-2a24-45b4-8114-7467724e2a93\/mac -> 409 (19 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-6","level":"INFO","level_value":20000,"correlationId":"a9f4edd5-a98e-4c87-943d-89328b66ff82","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:26.267867766Z","@version":"1","message":"HTTP PUT \/api\/v1\/ponds\/f461d820-6912-49c4-aa44-73aed8785303\/mac -> 409 (7 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-8","level":"INFO","level_value":20000,"correlationId":"b4fb3690-5943-457c-8930-d2295aaeee6e","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:27.299184417Z","@version":"1","message":"Audit recorded: action=MAC_BOUND actorUserId=11111111-1111-4111-8111-111111111111 pondId=d48cd56c-bedf-4213-889a-a611ff6bbf66 deviceMac=AA:BB:CC:DD:EE:01 source=POND_CREATED","logger_name":"com.aquacare.pondconfig.infrastructure.OutboxPublisher","thread_name":"http-nio-8082-exec-1","level":"INFO","level_value":20000,"correlationId":"f100929a-079d-444b-bc26-d598583e12c2","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:27.315533809Z","@version":"1","message":"HTTP POST \/api\/v1\/ponds -> 201 (55 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-1","level":"INFO","level_value":20000,"correlationId":"f100929a-079d-444b-bc26-d598583e12c2","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:27.322633742Z","@version":"1","message":"Published outbox event id=8995775b-8093-4c08-8bd8-ead1270e171a type=MacBound routingKey=pond.mac.bound","logger_name":"com.aquacare.pondconfig.infrastructure.OutboxRelayProcessor","thread_name":"pond-outbox-relay","level":"INFO","level_value":20000,"correlationId":"f100929a-079d-444b-bc26-d598583e12c2","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:27.32447377Z","@version":"1","message":"SQL Error: 0, SQLState: 23505","logger_name":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","thread_name":"http-nio-8082-exec-10","level":"WARN","level_value":30000,"correlationId":"6e3365da-e61a-45e9-81e0-8a01e906778c","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:27.325086896Z","@version":"1","message":"ERROR: duplicate key value violates unique constraint \"uq_ponds_device_mac\"\n  Detail: Key (device_mac)=(AA:BB:CC:DD:EE:01) already exists.","logger_name":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","thread_name":"http-nio-8082-exec-10","level":"ERROR","level_value":40000,"correlationId":"6e3365da-e61a-45e9-81e0-8a01e906778c","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:27.337485292Z","@version":"1","message":"Published outbox event id=9c2fef41-40f2-4ae1-9a42-49603c1e11d3 type=SensitiveActionPerformed routingKey=audit.sensitive-action.performed","logger_name":"com.aquacare.pondconfig.infrastructure.OutboxRelayProcessor","thread_name":"pond-outbox-relay","level":"INFO","level_value":20000,"correlationId":"f100929a-079d-444b-bc26-d598583e12c2","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:27.342318472Z","@version":"1","message":"HTTP POST \/api\/v1\/ponds -> 409 (82 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-10","level":"INFO","level_value":20000,"correlationId":"6e3365da-e61a-45e9-81e0-8a01e906778c","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:31.080845505Z","@version":"1","message":"Audit recorded: action=MAC_BOUND actorUserId=11111111-1111-4111-8111-111111111111 pondId=6e615473-5482-4079-8eef-b1b5ebe370d2 deviceMac=AA:BB:CC:DD:EE:03 source=POND_CREATED","logger_name":"com.aquacare.pondconfig.infrastructure.OutboxPublisher","thread_name":"http-nio-8082-exec-4","level":"INFO","level_value":20000,"correlationId":"5603513c-fac6-4fa0-ab38-3b97b054bd46","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:31.190832244Z","@version":"1","message":"HTTP POST \/api\/v1\/ponds -> 201 (130 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-4","level":"INFO","level_value":20000,"correlationId":"5603513c-fac6-4fa0-ab38-3b97b054bd46","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:31.203796639Z","@version":"1","message":"Audit recorded: action=MAC_UNBOUND actorUserId=11111111-1111-4111-8111-111111111111 pondId=6e615473-5482-4079-8eef-b1b5ebe370d2 deviceMac=AA:BB:CC:DD:EE:03 source=MAC_UNBOUND","logger_name":"com.aquacare.pondconfig.infrastructure.OutboxPublisher","thread_name":"http-nio-8082-exec-6","level":"INFO","level_value":20000,"correlationId":"3f23c7c1-768a-4516-a564-03e9fded5f56","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:31.452361963Z","@version":"1","message":"HTTP DELETE \/api\/v1\/ponds\/6e615473-5482-4079-8eef-b1b5ebe370d2\/mac -> 204 (257 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-6","level":"INFO","level_value":20000,"correlationId":"3f23c7c1-768a-4516-a564-03e9fded5f56","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:31.810913025Z","@version":"1","message":"Published outbox event id=5ff59821-9e67-4b22-bb7d-8b693a2d8c93 type=MacBound routingKey=pond.mac.bound","logger_name":"com.aquacare.pondconfig.infrastructure.OutboxRelayProcessor","thread_name":"pond-outbox-relay","level":"INFO","level_value":20000,"correlationId":"5603513c-fac6-4fa0-ab38-3b97b054bd46","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:31.82710381Z","@version":"1","message":"HTTP GET \/health\/ready -> 200 (8 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-8","level":"INFO","level_value":20000,"correlationId":"a6cd1ff9-7d21-42f6-b8db-21e17050c599","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:32.17373982Z","@version":"1","message":"Published outbox event id=9778dc86-3ec1-4e81-8b4c-9a8fbea98c79 type=SensitiveActionPerformed routingKey=audit.sensitive-action.performed","logger_name":"com.aquacare.pondconfig.infrastructure.OutboxRelayProcessor","thread_name":"pond-outbox-relay","level":"INFO","level_value":20000,"correlationId":"5603513c-fac6-4fa0-ab38-3b97b054bd46","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:32.573923543Z","@version":"1","message":"Published outbox event id=185ba7ec-c966-48e7-bb1b-75e9ee8d86ec type=MacUnbound routingKey=pond.mac.unbound","logger_name":"com.aquacare.pondconfig.infrastructure.OutboxRelayProcessor","thread_name":"pond-outbox-relay","level":"INFO","level_value":20000,"correlationId":"3f23c7c1-768a-4516-a564-03e9fded5f56","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:33.035467488Z","@version":"1","message":"Published outbox event id=342b333f-e5e8-466f-aded-bb2a87b1c0a7 type=SensitiveActionPerformed routingKey=audit.sensitive-action.performed","logger_name":"com.aquacare.pondconfig.infrastructure.OutboxRelayProcessor","thread_name":"pond-outbox-relay","level":"INFO","level_value":20000,"correlationId":"3f23c7c1-768a-4516-a564-03e9fded5f56","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:35.703347037Z","@version":"1","message":"Audit recorded: action=MAC_BOUND actorUserId=11111111-1111-4111-8111-111111111111 pondId=6e615473-5482-4079-8eef-b1b5ebe370d2 deviceMac=AA:BB:CC:DD:EE:02 source=MAC_BOUND","logger_name":"com.aquacare.pondconfig.infrastructure.OutboxPublisher","thread_name":"http-nio-8082-exec-1","level":"INFO","level_value":20000,"correlationId":"9f201ec7-1d00-4a3b-b9dc-f8e5f907e219","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:36.072152318Z","@version":"1","message":"SQL Error: 0, SQLState: 23505","logger_name":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","thread_name":"http-nio-8082-exec-2","level":"WARN","level_value":30000,"correlationId":"0537fe06-013b-4264-9c5c-2a62a759153c","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:36.072512917Z","@version":"1","message":"HTTP PUT \/api\/v1\/ponds\/6e615473-5482-4079-8eef-b1b5ebe370d2\/mac -> 204 (380 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-1","level":"INFO","level_value":20000,"correlationId":"9f201ec7-1d00-4a3b-b9dc-f8e5f907e219","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:36.072605848Z","@version":"1","message":"ERROR: duplicate key value violates unique constraint \"uq_ponds_device_mac\"\n  Detail: Key (device_mac)=(AA:BB:CC:DD:EE:02) already exists.","logger_name":"org.hibernate.engine.jdbc.spi.SqlExceptionHelper","thread_name":"http-nio-8082-exec-2","level":"ERROR","level_value":40000,"correlationId":"0537fe06-013b-4264-9c5c-2a62a759153c","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:36.076578158Z","@version":"1","message":"HTTP PUT \/api\/v1\/ponds\/0e31adab-2a24-45b4-8114-7467724e2a93\/mac -> 409 (254 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-2","level":"INFO","level_value":20000,"correlationId":"0537fe06-013b-4264-9c5c-2a62a759153c","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:37.087880827Z","@version":"1","message":"Published outbox event id=5d830d61-8fc9-4564-95c9-472a0ffa81e8 type=MacBound routingKey=pond.mac.bound","logger_name":"com.aquacare.pondconfig.infrastructure.OutboxRelayProcessor","thread_name":"pond-outbox-relay","level":"INFO","level_value":20000,"correlationId":"9f201ec7-1d00-4a3b-b9dc-f8e5f907e219","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:38.170629118Z","@version":"1","message":"Published outbox event id=31366f43-5ab7-4810-9a19-e3ef4dd2cd4b type=SensitiveActionPerformed routingKey=audit.sensitive-action.performed","logger_name":"com.aquacare.pondconfig.infrastructure.OutboxRelayProcessor","thread_name":"pond-outbox-relay","level":"INFO","level_value":20000,"correlationId":"9f201ec7-1d00-4a3b-b9dc-f8e5f907e219","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:40.047307797Z","@version":"1","message":"HTTP GET \/api\/v1\/ponds -> 401 (14 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-4","level":"INFO","level_value":20000,"correlationId":"e9d068d9-6240-4f96-8c4c-f4904a355011","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:40.057515455Z","@version":"1","message":"HTTP GET \/api\/v1\/ponds -> 401 (7 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-5","level":"INFO","level_value":20000,"correlationId":"0210be89-affa-4722-a735-6bdc8dcc722c","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:40.063229492Z","@version":"1","message":"HTTP GET \/api\/v1\/ponds -> 401 (3 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-7","level":"INFO","level_value":20000,"correlationId":"72c6f579-d27a-439c-9a14-0cf1ab9b486f","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:40.073700059Z","@version":"1","message":"HTTP GET \/api\/v1\/ponds -> 401 (7 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-9","level":"INFO","level_value":20000,"correlationId":"d1e5c947-f96c-402a-b924-628cd9a11958","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:40.079854699Z","@version":"1","message":"HTTP GET \/api\/v1\/ponds -> 401 (3 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-1","level":"INFO","level_value":20000,"correlationId":"239db196-ae7c-4288-964e-56cf2d64c936","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:40.086992998Z","@version":"1","message":"HTTP GET \/api\/v1\/ponds -> 401 (4 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-2","level":"INFO","level_value":20000,"correlationId":"a6cc721b-5639-48bf-962c-e84c6591db63","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:40.119111466Z","@version":"1","message":"HTTP GET \/api\/v1\/ponds -> 403 (5 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-4","level":"INFO","level_value":20000,"correlationId":"78ef4412-c610-48e5-8e3b-0123ff56dfb2","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:40.145979472Z","@version":"1","message":"HTTP GET \/api\/v1\/ponds -> 403 (3 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-5","level":"INFO","level_value":20000,"correlationId":"6b7abdad-0971-434c-905b-6419d72da41c","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:40.206344017Z","@version":"1","message":"HTTP GET \/api\/v1\/ponds -> 200 (11 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-7","level":"INFO","level_value":20000,"correlationId":"bf5dd9e0-e5f1-4fdd-ab76-15e5427b7d6e","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:40.216310656Z","@version":"1","message":"HTTP GET \/api\/v1\/ponds\/f461d820-6912-49c4-aa44-73aed8785303 -> 403 (7 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-9","level":"INFO","level_value":20000,"correlationId":"702bc789-3490-4ad9-b01d-8583658edd1f","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:40.226343561Z","@version":"1","message":"HTTP PATCH \/api\/v1\/ponds\/f461d820-6912-49c4-aa44-73aed8785303 -> 403 (6 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-10","level":"INFO","level_value":20000,"correlationId":"1d86a6f5-c725-46cf-8a10-7b1917c6fe3d","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:40.236274623Z","@version":"1","message":"HTTP DELETE \/api\/v1\/ponds\/f461d820-6912-49c4-aa44-73aed8785303 -> 403 (6 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-3","level":"INFO","level_value":20000,"correlationId":"d6398429-d81f-46a5-89d1-f0074bede928","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:40.247390753Z","@version":"1","message":"HTTP PUT \/api\/v1\/ponds\/f461d820-6912-49c4-aa44-73aed8785303\/mac -> 403 (7 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-5","level":"INFO","level_value":20000,"correlationId":"2d74dce5-d767-4867-ad19-fe7b3a7f2642","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:40.257923564Z","@version":"1","message":"HTTP DELETE \/api\/v1\/ponds\/f461d820-6912-49c4-aa44-73aed8785303\/mac -> 403 (7 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-7","level":"INFO","level_value":20000,"correlationId":"51ad7fb5-c2c5-4c0a-b9dc-d4f08ecbefbf","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:40.402997842Z","@version":"1","message":"HTTP POST \/api\/v1\/ponds -> 403 (6 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-9","level":"INFO","level_value":20000,"correlationId":"997fe416-1887-4f47-be33-0c9a2b194bdb","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:40.569353346Z","@version":"1","message":"HTTP GET \/api\/v1\/ponds\/f461d820-6912-49c4-aa44-73aed8785303 -> 200 (13 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-10","level":"INFO","level_value":20000,"correlationId":"46a293ff-1935-48a9-8ff0-67ea55c47374","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:42.252137619Z","@version":"1","message":"HTTP GET \/health\/ready -> 200 (3 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-3","level":"INFO","level_value":20000,"correlationId":"15b0c54c-7857-4515-b4e1-f0cacd405710","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:42.840102264Z","@version":"1","message":"Audit recorded: action=MAC_UNBOUND actorUserId=11111111-1111-4111-8111-111111111111 pondId=f461d820-6912-49c4-aa44-73aed8785303 deviceMac=A1:B2:C3:D4:E5:F6 source=MAC_UNBOUND","logger_name":"com.aquacare.pondconfig.infrastructure.OutboxPublisher","thread_name":"http-nio-8082-exec-5","level":"INFO","level_value":20000,"correlationId":"corr-oop48-outage-c20c348d-3d7b-4638-a14f-24993b21f080","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:42.846648485Z","@version":"1","message":"HTTP DELETE \/api\/v1\/ponds\/f461d820-6912-49c4-aa44-73aed8785303\/mac -> 204 (19 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-5","level":"INFO","level_value":20000,"correlationId":"corr-oop48-outage-c20c348d-3d7b-4638-a14f-24993b21f080","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:42.849616363Z","@version":"1","message":"Attempting to connect to: [event-bus:5672]","logger_name":"org.springframework.amqp.rabbit.connection.CachingConnectionFactory","thread_name":"pond-outbox-relay","level":"INFO","level_value":20000,"correlationId":"corr-oop48-outage-c20c348d-3d7b-4638-a14f-24993b21f080","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:47.855201144Z","@version":"1","message":"Failed to publish outbox event id=9ffe9a1d-b2a3-4b37-b30f-419c15a135b7 type=MacUnbound routingKey=pond.mac.unbound retryCount=1 status=PENDING: java.net.UnknownHostException: event-bus: Try again","logger_name":"com.aquacare.pondconfig.infrastructure.OutboxRelayProcessor","thread_name":"pond-outbox-relay","level":"WARN","level_value":30000,"correlationId":"corr-oop48-outage-c20c348d-3d7b-4638-a14f-24993b21f080","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:49.967451616Z","@version":"1","message":"Attempting to connect to: [event-bus:5672]","logger_name":"org.springframework.amqp.rabbit.connection.CachingConnectionFactory","thread_name":"pond-outbox-relay","level":"INFO","level_value":20000,"correlationId":"corr-oop48-outage-c20c348d-3d7b-4638-a14f-24993b21f080","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:49.967940908Z","@version":"1","message":"Failed to publish outbox event id=9ffe9a1d-b2a3-4b37-b30f-419c15a135b7 type=MacUnbound routingKey=pond.mac.unbound retryCount=2 status=PENDING: java.net.UnknownHostException: event-bus","logger_name":"com.aquacare.pondconfig.infrastructure.OutboxRelayProcessor","thread_name":"pond-outbox-relay","level":"WARN","level_value":30000,"correlationId":"corr-oop48-outage-c20c348d-3d7b-4638-a14f-24993b21f080","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:52.313647729Z","@version":"1","message":"HTTP GET \/health\/ready -> 200 (4 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-7","level":"INFO","level_value":20000,"correlationId":"c21209a5-e8f1-4e4e-8fed-2ea0f3329593","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:53.972641052Z","@version":"1","message":"Attempting to connect to: [event-bus:5672]","logger_name":"org.springframework.amqp.rabbit.connection.CachingConnectionFactory","thread_name":"pond-outbox-relay","level":"INFO","level_value":20000,"correlationId":"corr-oop48-outage-c20c348d-3d7b-4638-a14f-24993b21f080","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:47:53.972990985Z","@version":"1","message":"Failed to publish outbox event id=9ffe9a1d-b2a3-4b37-b30f-419c15a135b7 type=MacUnbound routingKey=pond.mac.unbound retryCount=3 status=PENDING: java.net.UnknownHostException: event-bus","logger_name":"com.aquacare.pondconfig.infrastructure.OutboxRelayProcessor","thread_name":"pond-outbox-relay","level":"WARN","level_value":30000,"correlationId":"corr-oop48-outage-c20c348d-3d7b-4638-a14f-24993b21f080","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:48:01.983121853Z","@version":"1","message":"Attempting to connect to: [event-bus:5672]","logger_name":"org.springframework.amqp.rabbit.connection.CachingConnectionFactory","thread_name":"pond-outbox-relay","level":"INFO","level_value":20000,"correlationId":"corr-oop48-outage-c20c348d-3d7b-4638-a14f-24993b21f080","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:48:01.989764464Z","@version":"1","message":"Created new connection: rabbitConnectionFactory#716205f9:4\/SimpleConnection@618f1966 [delegate=amqp:\/\/qa_aquacare_rmq@172.18.0.3:5672\/, localPort=41840]","logger_name":"org.springframework.amqp.rabbit.connection.CachingConnectionFactory","thread_name":"pond-outbox-relay","level":"INFO","level_value":20000,"correlationId":"corr-oop48-outage-c20c348d-3d7b-4638-a14f-24993b21f080","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:48:01.999199954Z","@version":"1","message":"Published outbox event id=9ffe9a1d-b2a3-4b37-b30f-419c15a135b7 type=MacUnbound routingKey=pond.mac.unbound","logger_name":"com.aquacare.pondconfig.infrastructure.OutboxRelayProcessor","thread_name":"pond-outbox-relay","level":"INFO","level_value":20000,"correlationId":"corr-oop48-outage-c20c348d-3d7b-4638-a14f-24993b21f080","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:48:02.010866375Z","@version":"1","message":"Published outbox event id=c707f571-6c74-4912-b251-b4972fbf4b70 type=SensitiveActionPerformed routingKey=audit.sensitive-action.performed","logger_name":"com.aquacare.pondconfig.infrastructure.OutboxRelayProcessor","thread_name":"pond-outbox-relay","level":"INFO","level_value":20000,"correlationId":"corr-oop48-outage-c20c348d-3d7b-4638-a14f-24993b21f080","service":"svc-pond-config"}
+{"@timestamp":"2026-12-26T02:48:02.400908411Z","@version":"1","message":"HTTP GET \/health\/ready -> 200 (3 ms)","logger_name":"com.aquacare.common.web.CorrelationIdFilter","thread_name":"http-nio-8082-exec-9","level":"INFO","level_value":20000,"correlationId":"efaf6837-6c3a-4c43-ac3d-e7f466642bf7","service":"svc-pond-config"}
+
+
+==================== aquacare-postgres ====================
+The files belonging to this database system will be owned by user "postgres".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "en_US.utf8".
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+fixing permissions on existing directory /var/lib/postgresql/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... Etc/UTC
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+
+
+Success. You can now start the database server using:
+
+    pg_ctl -D /var/lib/postgresql/data -l logfile start
+
+waiting for server to start....2026-12-26 02:46:25.947 UTC [48] LOG:  starting PostgreSQL 15.20 (Debian 15.20-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-26 02:46:25.955 UTC [48] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-26 02:46:25.973 UTC [51] LOG:  database system was shut down at 2026-12-26 02:46:25 UTC
+2026-12-26 02:46:25.982 UTC [48] LOG:  database system is ready to accept connections
+ done
+server started
+
+/usr/local/bin/docker-entrypoint.sh: running /docker-entrypoint-initdb.d/01-init-schemas-roles.sh
+BEGIN
+DO
+ loaded_role_verifiers 
+-----------------------
+                     7
+(1 row)
+
+ migrator_cfg_loaded 
+---------------------
+ t
+(1 row)
+
+DO
+DO
+COMMIT
+
+/usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/README.md
+
+/usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/sql
+
+waiting for server to shut down...2026-12-26 02:46:26.525 UTC [48] LOG:  received fast shutdown request
+.2026-12-26 02:46:26.529 UTC [48] LOG:  aborting any active transactions
+2026-12-26 02:46:26.531 UTC [48] LOG:  background worker "logical replication launcher" (PID 54) exited with exit code 1
+2026-12-26 02:46:26.531 UTC [49] LOG:  shutting down
+2026-12-26 02:46:26.534 UTC [49] LOG:  checkpoint starting: shutdown immediate
+2026-12-26 02:46:26.647 UTC [49] LOG:  checkpoint complete: wrote 192 buffers (1.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.010 s, sync=0.091 s, total=0.116 s; sync files=78, longest=0.004 s, average=0.002 s; distance=1023 kB, estimate=1023 kB
+2026-12-26 02:46:26.651 UTC [48] LOG:  database system is shut down
+ done
+server stopped
+
+PostgreSQL init process complete; ready for start up.
+
+
+--- STDERR ---
+initdb: warning: enabling "trust" authentication for local connections
+initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+2026-12-26 02:46:26.761 UTC [1] LOG:  starting PostgreSQL 15.20 (Debian 15.20-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-26 02:46:26.762 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-26 02:46:26.762 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-26 02:46:26.768 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-26 02:46:26.778 UTC [86] LOG:  database system was shut down at 2026-12-26 02:46:26 UTC
+2026-12-26 02:46:26.786 UTC [1] LOG:  database system is ready to accept connections
+2026-12-26 02:46:55.776 UTC [171] ERROR:  permission denied for schema pond_config_schema at character 14
+2026-12-26 02:46:55.776 UTC [171] STATEMENT:  CREATE TABLE pond_config_schema.qa_forbidden_tbl (id INT);
+2026-12-26 02:46:56.078 UTC [185] ERROR:  permission denied for schema identity_schema at character 15
+2026-12-26 02:46:56.078 UTC [185] STATEMENT:  SELECT * FROM identity_schema.qa_isolation_probe;
+2026-12-26 02:47:27.312 UTC [127] ERROR:  duplicate key value violates unique constraint "uq_ponds_device_mac"
+2026-12-26 02:47:27.312 UTC [127] DETAIL:  Key (device_mac)=(AA:BB:CC:DD:EE:01) already exists.
+2026-12-26 02:47:27.312 UTC [127] STATEMENT:  insert into pond_config_schema.ponds (camera_stream_url,created_at,device_mac,owner_user_id,pond_name,pond_type,updated_at,id) values ($1,$2,$3,$4,$5,$6,$7,$8)
+2026-12-26 02:47:36.071 UTC [127] ERROR:  duplicate key value violates unique constraint "uq_ponds_device_mac"
+2026-12-26 02:47:36.071 UTC [127] DETAIL:  Key (device_mac)=(AA:BB:CC:DD:EE:02) already exists.
+2026-12-26 02:47:36.071 UTC [127] STATEMENT:  update pond_config_schema.ponds set camera_stream_url=$1,device_mac=$2,pond_name=$3,pond_type=$4,updated_at=$5 where id=$6
+
+
+==================== aquacare-event-bus ====================
+2026-12-26 02:46:29.300213+00:00 [notice] <0.44.0> Application syslog exited with reason: stopped
+2026-12-26 02:46:29.306495+00:00 [notice] <0.254.0> Logging: switching to configured handler(s); following messages may not be visible in this log output
+[38;5;87m2026-12-26 02:46:29.307204+00:00 [notice] <0.254.0> Logging: configured log handlers are now ACTIVE[0m
+2026-12-26 02:46:29.316385+00:00 [info] <0.254.0> ra: starting system quorum_queues[0m
+2026-12-26 02:46:29.316460+00:00 [info] <0.254.0> starting Ra system: quorum_queues in directory: /var/lib/rabbitmq/mnesia/rabbit@event-bus/quorum/rabbit@event-bus[0m
+2026-12-26 02:46:29.379656+00:00 [info] <0.268.0> ra system 'quorum_queues' running pre init for 0 registered servers[0m
+2026-12-26 02:46:29.389914+00:00 [info] <0.269.0> ra: meta data store initialised for system quorum_queues. 0 record(s) recovered[0m
+[38;5;87m2026-12-26 02:46:29.410858+00:00 [notice] <0.274.0> WAL: ra_log_wal init, open tbls: ra_log_open_mem_tables, closed tbls: ra_log_closed_mem_tables[0m
+2026-12-26 02:46:29.435514+00:00 [info] <0.254.0> ra: starting system coordination[0m
+2026-12-26 02:46:29.435607+00:00 [info] <0.254.0> starting Ra system: coordination in directory: /var/lib/rabbitmq/mnesia/rabbit@event-bus/coordination/rabbit@event-bus[0m
+2026-12-26 02:46:29.438048+00:00 [info] <0.282.0> ra system 'coordination' running pre init for 0 registered servers[0m
+2026-12-26 02:46:29.438826+00:00 [info] <0.283.0> ra: meta data store initialised for system coordination. 0 record(s) recovered[0m
+[38;5;87m2026-12-26 02:46:29.439039+00:00 [notice] <0.288.0> WAL: ra_coordination_log_wal init, open tbls: ra_coordination_log_open_mem_tables, closed tbls: ra_coordination_log_closed_mem_tables[0m
+2026-12-26 02:46:29.443848+00:00 [info] <0.254.0> ra: starting system coordination[0m
+2026-12-26 02:46:29.443925+00:00 [info] <0.254.0> starting Ra system: coordination in directory: /var/lib/rabbitmq/mnesia/rabbit@event-bus/coordination/rabbit@event-bus[0m
+2026-12-26 02:46:29.642531+00:00 [info] <0.254.0> Waiting for Khepri leader for 30000 ms, 9 retries left[0m
+[38;5;87m2026-12-26 02:46:29.657643+00:00 [notice] <0.292.0> RabbitMQ metadata store: candidate -> leader in term: 1 machine version: 1[0m
+2026-12-26 02:46:29.683885+00:00 [info] <0.254.0> Khepri leader elected[0m
+2026-12-26 02:46:29.683988+00:00 [info] <0.254.0> Waiting for Khepri projections for 30000 ms, 9 retries left[0m
+2026-12-26 02:46:30.371412+00:00 [info] <0.254.0> [0m
+2026-12-26 02:46:30.371412+00:00 [info] <0.254.0>  Starting RabbitMQ 3.13.7 on Erlang 26.2.5.16 [jit][0m
+2026-12-26 02:46:30.371412+00:00 [info] <0.254.0>  Copyright (c) 2007-2024 Broadcom Inc and/or its subsidiaries[0m
+2026-12-26 02:46:30.371412+00:00 [info] <0.254.0>  Licensed under the MPL 2.0. Website: https://rabbitmq.com[0m
+
+  ##  ##      RabbitMQ 3.13.7
+  ##  ##
+  ##########  Copyright (c) 2007-2024 Broadcom Inc and/or its subsidiaries
+  ######  ##
+  ##########  Licensed under the MPL 2.0. Website: https://rabbitmq.com
+
+  Erlang:      26.2.5.16 [jit]
+  TLS Library: OpenSSL - OpenSSL 3.1.8 11 Feb 2025
+  Release series support status: see https://www.rabbitmq.com/release-information
+
+  Doc guides:  https://www.rabbitmq.com/docs
+  Support:     https://www.rabbitmq.com/docs/contact
+  Tutorials:   https://www.rabbitmq.com/tutorials
+  Monitoring:  https://www.rabbitmq.com/docs/monitoring
+  Upgrading:   https://www.rabbitmq.com/docs/upgrade
+
+  Logs: <stdout>
+
+  Config file(s): /etc/rabbitmq/conf.d/10-defaults.conf
+                  /etc/rabbitmq/conf.d/20-aquacare.conf
+
+  Starting broker...2026-12-26 02:46:30.373790+00:00 [info] <0.254.0> [0m
+2026-12-26 02:46:30.373790+00:00 [info] <0.254.0>  node           : rabbit@event-bus[0m
+2026-12-26 02:46:30.373790+00:00 [info] <0.254.0>  home dir       : /var/lib/rabbitmq[0m
+2026-12-26 02:46:30.373790+00:00 [info] <0.254.0>  config file(s) : /etc/rabbitmq/conf.d/10-defaults.conf[0m
+2026-12-26 02:46:30.373790+00:00 [info] <0.254.0>                 : /etc/rabbitmq/conf.d/20-aquacare.conf[0m
+2026-12-26 02:46:30.373790+00:00 [info] <0.254.0>  cookie hash    : ECAlsl8MFansn/niKM6TyA==[0m
+2026-12-26 02:46:30.373790+00:00 [info] <0.254.0>  log(s)         : <stdout>[0m
+2026-12-26 02:46:30.373790+00:00 [info] <0.254.0>  data dir       : /var/lib/rabbitmq/mnesia/rabbit@event-bus[0m
+2026-12-26 02:46:31.352722+00:00 [info] <0.254.0> Running boot step pre_boot defined by app rabbit[0m
+2026-12-26 02:46:31.352884+00:00 [info] <0.254.0> Running boot step rabbit_global_counters defined by app rabbit[0m
+2026-12-26 02:46:31.353315+00:00 [info] <0.254.0> Running boot step rabbit_osiris_metrics defined by app rabbit[0m
+2026-12-26 02:46:31.353534+00:00 [info] <0.254.0> Running boot step rabbit_core_metrics defined by app rabbit[0m
+2026-12-26 02:46:31.354622+00:00 [info] <0.254.0> Running boot step rabbit_alarm defined by app rabbit[0m
+2026-12-26 02:46:31.374838+00:00 [info] <0.333.0> Memory high watermark set to 1507 MiB (1581110067 bytes) of 3769 MiB (3952775168 bytes) total[0m
+2026-12-26 02:46:31.379108+00:00 [info] <0.335.0> Enabling free disk space monitoring (disk free space: 1010675343360, total memory: 3952775168)[0m
+2026-12-26 02:46:31.379205+00:00 [info] <0.335.0> Disk free limit set to 50MB[0m
+2026-12-26 02:46:31.382204+00:00 [info] <0.254.0> Running boot step code_server_cache defined by app rabbit[0m
+2026-12-26 02:46:31.382377+00:00 [info] <0.254.0> Running boot step file_handle_cache defined by app rabbit[0m
+2026-12-26 02:46:31.399865+00:00 [info] <0.338.0> Limiting to approx 1048479 file handles (943629 sockets)[0m
+2026-12-26 02:46:31.400084+00:00 [info] <0.339.0> FHC read buffering: OFF[0m
+2026-12-26 02:46:31.400129+00:00 [info] <0.339.0> FHC write buffering: ON[0m
+2026-12-26 02:46:31.401320+00:00 [info] <0.254.0> Running boot step worker_pool defined by app rabbit[0m
+2026-12-26 02:46:31.401510+00:00 [info] <0.315.0> Will use 8 processes for default worker pool[0m
+2026-12-26 02:46:31.401555+00:00 [info] <0.315.0> Starting worker pool 'worker_pool' with 8 processes in it[0m
+2026-12-26 02:46:31.402164+00:00 [info] <0.254.0> Running boot step database defined by app rabbit[0m
+2026-12-26 02:46:31.402760+00:00 [info] <0.254.0> Peer discovery: configured backend: rabbit_peer_discovery_classic_config[0m
+[38;5;87m2026-12-26 02:46:31.404017+00:00 [notice] <0.316.0> Feature flags: attempt to enable `detailed_queues_endpoint`...[0m
+[38;5;87m2026-12-26 02:46:31.548552+00:00 [notice] <0.316.0> Feature flags: `detailed_queues_endpoint` enabled[0m
+[38;5;87m2026-12-26 02:46:31.550409+00:00 [notice] <0.316.0> Feature flags: attempt to enable `quorum_queue_non_voters`...[0m
+[38;5;87m2026-12-26 02:46:31.656802+00:00 [notice] <0.316.0> Feature flags: `quorum_queue_non_voters` enabled[0m
+[38;5;87m2026-12-26 02:46:31.657044+00:00 [notice] <0.316.0> Feature flags: attempt to enable `stream_update_config_command`...[0m
+[38;5;87m2026-12-26 02:46:31.756106+00:00 [notice] <0.316.0> Feature flags: `stream_update_config_command` enabled[0m
+[38;5;87m2026-12-26 02:46:31.756246+00:00 [notice] <0.316.0> Feature flags: attempt to enable `stream_filtering`...[0m
+[38;5;87m2026-12-26 02:46:31.864622+00:00 [notice] <0.316.0> Feature flags: `stream_filtering` enabled[0m
+[38;5;87m2026-12-26 02:46:31.864782+00:00 [notice] <0.316.0> Feature flags: attempt to enable `stream_sac_coordinator_unblock_group`...[0m
+[38;5;87m2026-12-26 02:46:31.955894+00:00 [notice] <0.316.0> Feature flags: `stream_sac_coordinator_unblock_group` enabled[0m
+[38;5;87m2026-12-26 02:46:31.956059+00:00 [notice] <0.316.0> Feature flags: attempt to enable `restart_streams`...[0m
+[38;5;87m2026-12-26 02:46:32.098228+00:00 [notice] <0.316.0> Feature flags: `restart_streams` enabled[0m
+[38;5;87m2026-12-26 02:46:32.098543+00:00 [notice] <0.316.0> Feature flags: attempt to enable `message_containers`...[0m
+[38;5;87m2026-12-26 02:46:32.213033+00:00 [notice] <0.316.0> Feature flags: `message_containers` enabled[0m
+[38;5;87m2026-12-26 02:46:32.213214+00:00 [notice] <0.316.0> Feature flags: attempt to enable `message_containers_deaths_v2`...[0m
+[38;5;87m2026-12-26 02:46:32.336462+00:00 [notice] <0.316.0> Feature flags: `message_containers_deaths_v2` enabled[0m
+2026-12-26 02:46:32.337241+00:00 [info] <0.254.0> DB: virgin node -> run peer discovery[0m
+[38;5;214m2026-12-26 02:46:32.339662+00:00 [warning] <0.254.0> Classic peer discovery backend: list of nodes does not contain the local node [][0m
+[38;5;87m2026-12-26 02:46:32.367890+00:00 [notice] <0.44.0> Application mnesia exited with reason: stopped[0m
+2026-12-26 02:46:32.661291+00:00 [info] <0.254.0> Waiting for Mnesia tables for 30000 ms, 9 retries left[0m
+2026-12-26 02:46:32.661678+00:00 [info] <0.254.0> Successfully synced tables from a peer[0m
+2026-12-26 02:46:32.661837+00:00 [info] <0.254.0> Waiting for Mnesia tables for 30000 ms, 9 retries left[0m
+2026-12-26 02:46:32.662127+00:00 [info] <0.254.0> Successfully synced tables from a peer[0m
+2026-12-26 02:46:32.674773+00:00 [info] <0.254.0> Waiting for Mnesia tables for 30000 ms, 9 retries left[0m
+2026-12-26 02:46:32.675091+00:00 [info] <0.254.0> Successfully synced tables from a peer[0m
+2026-12-26 02:46:32.675376+00:00 [info] <0.254.0> Running boot step tracking_metadata_store defined by app rabbit[0m
+2026-12-26 02:46:32.675494+00:00 [info] <0.566.0> Setting up a table for connection tracking on this node: tracked_connection[0m
+2026-12-26 02:46:32.675567+00:00 [info] <0.566.0> Setting up a table for per-vhost connection counting on this node: tracked_connection_per_vhost[0m
+2026-12-26 02:46:32.675623+00:00 [info] <0.566.0> Setting up a table for per-user connection counting on this node: tracked_connection_per_user[0m
+2026-12-26 02:46:32.675712+00:00 [info] <0.566.0> Setting up a table for channel tracking on this node: tracked_channel[0m
+2026-12-26 02:46:32.675795+00:00 [info] <0.566.0> Setting up a table for channel tracking on this node: tracked_channel_per_user[0m
+2026-12-26 02:46:32.675854+00:00 [info] <0.254.0> Running boot step networking_metadata_store defined by app rabbit[0m
+2026-12-26 02:46:32.676008+00:00 [info] <0.254.0> Running boot step feature_flags defined by app rabbit[0m
+2026-12-26 02:46:32.676316+00:00 [info] <0.254.0> Running boot step codec_correctness_check defined by app rabbit[0m
+2026-12-26 02:46:32.676367+00:00 [info] <0.254.0> Running boot step external_infrastructure defined by app rabbit[0m
+2026-12-26 02:46:32.676438+00:00 [info] <0.254.0> Running boot step rabbit_event defined by app rabbit[0m
+2026-12-26 02:46:32.676636+00:00 [info] <0.254.0> Running boot step rabbit_registry defined by app rabbit[0m
+2026-12-26 02:46:32.676731+00:00 [info] <0.254.0> Running boot step rabbit_auth_mechanism_amqplain defined by app rabbit[0m
+2026-12-26 02:46:32.676941+00:00 [info] <0.254.0> Running boot step rabbit_auth_mechanism_cr_demo defined by app rabbit[0m
+2026-12-26 02:46:32.677011+00:00 [info] <0.254.0> Running boot step rabbit_auth_mechanism_plain defined by app rabbit[0m
+2026-12-26 02:46:32.677112+00:00 [info] <0.254.0> Running boot step rabbit_exchange_type_direct defined by app rabbit[0m
+2026-12-26 02:46:32.677238+00:00 [info] <0.254.0> Running boot step rabbit_exchange_type_fanout defined by app rabbit[0m
+2026-12-26 02:46:32.677322+00:00 [info] <0.254.0> Running boot step rabbit_exchange_type_headers defined by app rabbit[0m
+2026-12-26 02:46:32.677388+00:00 [info] <0.254.0> Running boot step rabbit_exchange_type_topic defined by app rabbit[0m
+2026-12-26 02:46:32.677460+00:00 [info] <0.254.0> Running boot step rabbit_mirror_queue_mode_all defined by app rabbit[0m
+2026-12-26 02:46:32.677511+00:00 [info] <0.254.0> Running boot step rabbit_mirror_queue_mode_exactly defined by app rabbit[0m
+2026-12-26 02:46:32.677550+00:00 [info] <0.254.0> Running boot step rabbit_mirror_queue_mode_nodes defined by app rabbit[0m
+2026-12-26 02:46:32.677586+00:00 [info] <0.254.0> Running boot step rabbit_priority_queue defined by app rabbit[0m
+2026-12-26 02:46:32.677608+00:00 [info] <0.254.0> Priority queues enabled, real BQ is rabbit_variable_queue[0m
+2026-12-26 02:46:32.677689+00:00 [info] <0.254.0> Running boot step rabbit_queue_location_client_local defined by app rabbit[0m
+2026-12-26 02:46:32.677741+00:00 [info] <0.254.0> Running boot step rabbit_queue_location_min_masters defined by app rabbit[0m
+2026-12-26 02:46:32.677798+00:00 [info] <0.254.0> Running boot step rabbit_queue_location_random defined by app rabbit[0m
+2026-12-26 02:46:32.677847+00:00 [info] <0.254.0> Running boot step kernel_ready defined by app rabbit[0m
+2026-12-26 02:46:32.677869+00:00 [info] <0.254.0> Running boot step rabbit_sysmon_minder defined by app rabbit[0m
+2026-12-26 02:46:32.678058+00:00 [info] <0.254.0> Running boot step rabbit_epmd_monitor defined by app rabbit[0m
+2026-12-26 02:46:32.680889+00:00 [info] <0.574.0> epmd monitor knows us, inter-node communication (distribution) port: 25672[0m
+2026-12-26 02:46:32.681127+00:00 [info] <0.254.0> Running boot step guid_generator defined by app rabbit[0m
+2026-12-26 02:46:32.687060+00:00 [info] <0.254.0> Running boot step rabbit_node_monitor defined by app rabbit[0m
+2026-12-26 02:46:32.687521+00:00 [info] <0.578.0> Starting rabbit_node_monitor (in ignore mode)[0m
+2026-12-26 02:46:32.687754+00:00 [info] <0.254.0> Running boot step delegate_sup defined by app rabbit[0m
+2026-12-26 02:46:32.688809+00:00 [info] <0.254.0> Running boot step rabbit_memory_monitor defined by app rabbit[0m
+2026-12-26 02:46:32.689254+00:00 [info] <0.254.0> Running boot step rabbit_fifo_dlx_sup defined by app rabbit[0m
+2026-12-26 02:46:32.689344+00:00 [info] <0.254.0> Running boot step core_initialized defined by app rabbit[0m
+2026-12-26 02:46:32.689363+00:00 [info] <0.254.0> Running boot step rabbit_channel_tracking_handler defined by app rabbit[0m
+2026-12-26 02:46:32.689385+00:00 [info] <0.254.0> Running boot step rabbit_connection_tracking_handler defined by app rabbit[0m
+2026-12-26 02:46:32.689404+00:00 [info] <0.254.0> Running boot step rabbit_definitions_hashing defined by app rabbit[0m
+2026-12-26 02:46:32.689464+00:00 [info] <0.254.0> Running boot step rabbit_exchange_parameters defined by app rabbit[0m
+2026-12-26 02:46:32.763981+00:00 [info] <0.254.0> Running boot step rabbit_mirror_queue_misc defined by app rabbit[0m
+2026-12-26 02:46:32.765350+00:00 [info] <0.254.0> Running boot step rabbit_policies defined by app rabbit[0m
+2026-12-26 02:46:32.768212+00:00 [info] <0.254.0> Running boot step rabbit_policy defined by app rabbit[0m
+2026-12-26 02:46:32.768471+00:00 [info] <0.254.0> Running boot step rabbit_queue_location_validator defined by app rabbit[0m
+2026-12-26 02:46:32.769161+00:00 [info] <0.254.0> Running boot step rabbit_quorum_memory_manager defined by app rabbit[0m
+2026-12-26 02:46:32.769287+00:00 [info] <0.254.0> Running boot step rabbit_quorum_queue defined by app rabbit[0m
+2026-12-26 02:46:32.769897+00:00 [info] <0.254.0> Running boot step rabbit_stream_coordinator defined by app rabbit[0m
+2026-12-26 02:46:32.770088+00:00 [info] <0.254.0> Running boot step rabbit_vhost_limit defined by app rabbit[0m
+2026-12-26 02:46:32.770196+00:00 [info] <0.254.0> Running boot step rabbit_federation_parameters defined by app rabbitmq_federation[0m
+2026-12-26 02:46:32.770324+00:00 [info] <0.254.0> Running boot step rabbit_federation_supervisor defined by app rabbitmq_federation[0m
+2026-12-26 02:46:32.787693+00:00 [info] <0.254.0> Running boot step rabbit_federation_queue defined by app rabbitmq_federation[0m
+2026-12-26 02:46:32.788221+00:00 [info] <0.254.0> Running boot step rabbit_federation_upstream_exchange defined by app rabbitmq_federation[0m
+2026-12-26 02:46:32.788336+00:00 [info] <0.254.0> Running boot step rabbit_mgmt_reset_handler defined by app rabbitmq_management[0m
+2026-12-26 02:46:32.788368+00:00 [info] <0.254.0> Running boot step rabbit_mgmt_db_handler defined by app rabbitmq_management_agent[0m
+2026-12-26 02:46:32.788397+00:00 [info] <0.254.0> Management plugin: using rates mode 'basic'[0m
+2026-12-26 02:46:32.788559+00:00 [info] <0.254.0> Running boot step recovery defined by app rabbit[0m
+2026-12-26 02:46:32.825954+00:00 [info] <0.254.0> Running boot step empty_db_check defined by app rabbit[0m
+2026-12-26 02:46:32.826061+00:00 [info] <0.254.0> Will not seed default virtual host and user: have definitions to load...[0m
+2026-12-26 02:46:32.826149+00:00 [info] <0.254.0> Running boot step rabbit_observer_cli defined by app rabbit[0m
+2026-12-26 02:46:32.826211+00:00 [info] <0.254.0> Running boot step rabbit_looking_glass defined by app rabbit[0m
+2026-12-26 02:46:32.826262+00:00 [info] <0.254.0> Running boot step rabbit_core_metrics_gc defined by app rabbit[0m
+2026-12-26 02:46:32.826536+00:00 [info] <0.254.0> Running boot step background_gc defined by app rabbit[0m
+2026-12-26 02:46:32.826812+00:00 [info] <0.254.0> Running boot step routing_ready defined by app rabbit[0m
+2026-12-26 02:46:32.826849+00:00 [info] <0.254.0> Running boot step pre_flight defined by app rabbit[0m
+2026-12-26 02:46:32.826878+00:00 [info] <0.254.0> Running boot step notify_cluster defined by app rabbit[0m
+2026-12-26 02:46:32.826901+00:00 [info] <0.254.0> Running boot step networking defined by app rabbit[0m
+2026-12-26 02:46:32.826921+00:00 [info] <0.254.0> Running boot step rabbit_quorum_queue_periodic_membership_reconciliation defined by app rabbit[0m
+2026-12-26 02:46:32.827005+00:00 [info] <0.254.0> Running boot step definition_import_worker_pool defined by app rabbit[0m
+2026-12-26 02:46:32.827067+00:00 [info] <0.315.0> Starting worker pool 'definition_import_pool' with 8 processes in it[0m
+2026-12-26 02:46:32.827673+00:00 [info] <0.254.0> Running boot step cluster_name defined by app rabbit[0m
+2026-12-26 02:46:32.827769+00:00 [info] <0.254.0> Initialising internal cluster ID to 'rabbitmq-cluster-id-Z0zJYrPpMghMrNp37c2Agg'[0m
+2026-12-26 02:46:32.831482+00:00 [info] <0.254.0> Running boot step virtual_host_reconciliation defined by app rabbit[0m
+2026-12-26 02:46:32.831774+00:00 [info] <0.254.0> Running boot step direct_client defined by app rabbit[0m
+2026-12-26 02:46:32.831898+00:00 [info] <0.254.0> Running boot step rabbit_federation_exchange defined by app rabbitmq_federation[0m
+2026-12-26 02:46:32.831997+00:00 [info] <0.254.0> Running boot step rabbit_management_load_definitions defined by app rabbitmq_management[0m
+2026-12-26 02:46:32.832086+00:00 [info] <0.645.0> Resetting node maintenance status[0m
+[38;5;214m2026-12-26 02:46:33.401429+00:00 [warning] <0.674.0> Deprecated features: `management_metrics_collection`: Feature `management_metrics_collection` is deprecated.[0m
+[38;5;214m2026-12-26 02:46:33.401429+00:00 [warning] <0.674.0> By default, this feature can still be used for now.[0m
+[38;5;214m2026-12-26 02:46:33.401429+00:00 [warning] <0.674.0> Its use will not be permitted by default in a future minor RabbitMQ version and the feature will be removed from a future major RabbitMQ version; actual versions to be determined.[0m
+[38;5;214m2026-12-26 02:46:33.401429+00:00 [warning] <0.674.0> To continue using this feature when it is not permitted by default, set the following parameter in your configuration:[0m
+[38;5;214m2026-12-26 02:46:33.401429+00:00 [warning] <0.674.0>     "deprecated_features.permit.management_metrics_collection = true"[0m
+[38;5;214m2026-12-26 02:46:33.401429+00:00 [warning] <0.674.0> To test RabbitMQ as if the feature was removed, set this in your configuration:[0m
+[38;5;214m2026-12-26 02:46:33.401429+00:00 [warning] <0.674.0>     "deprecated_features.permit.management_metrics_collection = false"[0m
+2026-12-26 02:46:44.265310+00:00 [info] <0.711.0> Management plugin: HTTP (non-TLS) listener started on port 15672[0m
+2026-12-26 02:46:44.265588+00:00 [info] <0.745.0> Statistics database started.[0m
+2026-12-26 02:46:44.265734+00:00 [info] <0.744.0> Starting worker pool 'management_worker_pool' with 3 processes in it[0m
+2026-12-26 02:46:44.340973+00:00 [info] <0.763.0> Prometheus metrics: HTTP (non-TLS) listener started on port 15692[0m
+2026-12-26 02:46:44.342188+00:00 [info] <0.645.0> Applying definitions from regular file at /var/lib/rabbitmq/definitions.generated.json[0m
+2026-12-26 02:46:44.342731+00:00 [info] <0.645.0> Applying definitions from file at '/var/lib/rabbitmq/definitions.generated.json'[0m
+2026-12-26 02:46:44.342837+00:00 [info] <0.645.0> Asked to import definitions. Acting user: rmq-internal[0m
+2026-12-26 02:46:44.342927+00:00 [info] <0.645.0> Importing concurrently 1 users...[0m
+2026-12-26 02:46:44.347981+00:00 [info] <0.635.0> Created user 'qa_aquacare_rmq'[0m
+2026-12-26 02:46:44.348114+00:00 [info] <0.635.0> Successfully set user tags for user 'qa_aquacare_rmq' to [administrator][0m
+2026-12-26 02:46:44.348318+00:00 [info] <0.645.0> Importing concurrently 1 vhosts...[0m
+2026-12-26 02:46:44.348611+00:00 [info] <0.635.0> Adding vhost '/' (description: '', tags: [])[0m
+2026-12-26 02:46:44.399249+00:00 [info] <0.796.0> Making sure data directory '/var/lib/rabbitmq/mnesia/rabbit@event-bus/msg_stores/vhosts/628WB79CIFDYO9LJI6DKMI09L' for vhost '/' exists[0m
+2026-12-26 02:46:44.401744+00:00 [info] <0.796.0> Setting segment_entry_count for vhost '/' with 0 queues to '2048'[0m
+2026-12-26 02:46:44.409246+00:00 [info] <0.796.0> Starting message stores for vhost '/'[0m
+2026-12-26 02:46:44.409656+00:00 [info] <0.805.0> Message store "628WB79CIFDYO9LJI6DKMI09L/msg_store_transient": using rabbit_msg_store_ets_index to provide index[0m
+2026-12-26 02:46:44.412809+00:00 [info] <0.796.0> Started message store of type transient for vhost '/'[0m
+2026-12-26 02:46:44.413062+00:00 [info] <0.809.0> Message store "628WB79CIFDYO9LJI6DKMI09L/msg_store_persistent": using rabbit_msg_store_ets_index to provide index[0m
+[38;5;214m2026-12-26 02:46:44.414425+00:00 [warning] <0.809.0> Message store "628WB79CIFDYO9LJI6DKMI09L/msg_store_persistent": rebuilding indices from scratch[0m
+2026-12-26 02:46:44.416954+00:00 [info] <0.796.0> Started message store of type persistent for vhost '/'[0m
+2026-12-26 02:46:44.417140+00:00 [info] <0.796.0> Recovering 0 queues of type rabbit_classic_queue took 12ms[0m
+2026-12-26 02:46:44.417181+00:00 [info] <0.796.0> Recovering 0 queues of type rabbit_quorum_queue took 0ms[0m
+2026-12-26 02:46:44.417221+00:00 [info] <0.796.0> Recovering 0 queues of type rabbit_stream_queue took 0ms[0m
+2026-12-26 02:46:44.419388+00:00 [info] <0.645.0> Importing concurrently 1 permissions...[0m
+2026-12-26 02:46:44.425865+00:00 [info] <0.635.0> Successfully set permissions for user 'qa_aquacare_rmq' in virtual host '/' to '.*', '.*', '.*'[0m
+2026-12-26 02:46:44.426085+00:00 [info] <0.645.0> Importing concurrently 1 exchanges...[0m
+2026-12-26 02:46:44.431909+00:00 [info] <0.645.0> Ready to start client connection listeners[0m
+2026-12-26 02:46:44.670834+00:00 [info] <0.859.0> started TCP listener on [::]:5672[0m
+2026-12-26 02:46:45.288890+00:00 [info] <0.645.0> Server startup complete; 5 plugins started.[0m
+2026-12-26 02:46:45.288890+00:00 [info] <0.645.0>  * rabbitmq_prometheus[0m
+2026-12-26 02:46:45.288890+00:00 [info] <0.645.0>  * rabbitmq_federation[0m
+2026-12-26 02:46:45.288890+00:00 [info] <0.645.0>  * rabbitmq_management[0m
+2026-12-26 02:46:45.288890+00:00 [info] <0.645.0>  * rabbitmq_management_agent[0m
+2026-12-26 02:46:45.288890+00:00 [info] <0.645.0>  * rabbitmq_web_dispatch[0m
+ completed with 5 plugins.
+2026-12-26 02:46:45.504004+00:00 [info] <0.9.0> Time to start RabbitMQ: 20236 ms[0m
+[38;5;214m2026-12-26 02:46:56.398657+00:00 [warning] <0.927.0> AMQP 0-9-1 client call timeout was 70000 ms, is updated to a safe effective value of 130000 ms[0m
+2026-12-26 02:46:57.141751+00:00 [info] <0.994.0> accepting AMQP connection <0.994.0> (172.18.0.4:49076 -> 172.18.0.3:5672)[0m
+2026-12-26 02:46:57.201324+00:00 [info] <0.994.0> connection <0.994.0> (172.18.0.4:49076 -> 172.18.0.3:5672) has a client-provided name: rabbitConnectionFactory#716205f9:0[0m
+2026-12-26 02:46:57.207371+00:00 [info] <0.994.0> connection <0.994.0> (172.18.0.4:49076 -> 172.18.0.3:5672 - rabbitConnectionFactory#716205f9:0): user 'qa_aquacare_rmq' authenticated and granted access to vhost '/'[0m
+[38;5;87m2026-12-26 02:47:41.227354+00:00 [notice] <0.64.0> SIGTERM received - shutting down[0m
+[38;5;87m2026-12-26 02:47:41.227354+00:00 [notice] <0.64.0> [0m
+[38;5;214m2026-12-26 02:47:41.230456+00:00 [warning] <0.667.0> HTTP listener registry could not find context rabbitmq_prometheus_tls[0m
+[38;5;214m2026-12-26 02:47:41.237671+00:00 [warning] <0.667.0> HTTP listener registry could not find context rabbitmq_management_tls[0m
+2026-12-26 02:47:41.247574+00:00 [info] <0.859.0> stopped TCP listener on [::]:5672[0m
+[38;5;160m2026-12-26 02:47:41.248799+00:00 [error] <0.994.0> Error on AMQP connection <0.994.0> (172.18.0.4:49076 -> 172.18.0.3:5672 - rabbitConnectionFactory#716205f9:0, vhost: '/', user: 'qa_aquacare_rmq', state: running), channel 0:[0m
+[38;5;160m2026-12-26 02:47:41.248799+00:00 [error] <0.994.0>  operation none caused a connection exception connection_forced: "broker forced connection closure with reason 'shutdown'"[0m
+2026-12-26 02:47:41.250244+00:00 [info] <0.796.0> Virtual host '/' is stopping[0m
+2026-12-26 02:47:41.250380+00:00 [info] <0.2411.0> Closing all connections in vhost '/' on node 'rabbit@event-bus' because the vhost is stopping[0m
+2026-12-26 02:47:41.262197+00:00 [info] <0.809.0> Stopping message store for directory '/var/lib/rabbitmq/mnesia/rabbit@event-bus/msg_stores/vhosts/628WB79CIFDYO9LJI6DKMI09L/msg_store_persistent'[0m
+2026-12-26 02:47:41.268889+00:00 [info] <0.809.0> Message store for directory '/var/lib/rabbitmq/mnesia/rabbit@event-bus/msg_stores/vhosts/628WB79CIFDYO9LJI6DKMI09L/msg_store_persistent' is stopped[0m
+2026-12-26 02:47:41.269108+00:00 [info] <0.805.0> Stopping message store for directory '/var/lib/rabbitmq/mnesia/rabbit@event-bus/msg_stores/vhosts/628WB79CIFDYO9LJI6DKMI09L/msg_store_transient'[0m
+2026-12-26 02:47:41.274683+00:00 [info] <0.805.0> Message store for directory '/var/lib/rabbitmq/mnesia/rabbit@event-bus/msg_stores/vhosts/628WB79CIFDYO9LJI6DKMI09L/msg_store_transient' is stopped[0m
+2026-12-26 02:47:52.574527+00:00 [notice] <0.44.0> Application syslog exited with reason: stopped
+2026-12-26 02:47:52.583393+00:00 [notice] <0.254.0> Logging: switching to configured handler(s); following messages may not be visible in this log output
+[38;5;87m2026-12-26 02:47:52.584117+00:00 [notice] <0.254.0> Logging: configured log handlers are now ACTIVE[0m
+2026-12-26 02:47:52.597108+00:00 [info] <0.254.0> ra: starting system quorum_queues[0m
+2026-12-26 02:47:52.597210+00:00 [info] <0.254.0> starting Ra system: quorum_queues in directory: /var/lib/rabbitmq/mnesia/rabbit@event-bus/quorum/rabbit@event-bus[0m
+2026-12-26 02:47:52.683140+00:00 [info] <0.268.0> ra system 'quorum_queues' running pre init for 0 registered servers[0m
+2026-12-26 02:47:52.696806+00:00 [info] <0.269.0> ra: meta data store initialised for system quorum_queues. 0 record(s) recovered[0m
+[38;5;87m2026-12-26 02:47:52.715466+00:00 [notice] <0.274.0> WAL: ra_log_wal init, open tbls: ra_log_open_mem_tables, closed tbls: ra_log_closed_mem_tables[0m
+2026-12-26 02:47:52.735357+00:00 [info] <0.254.0> ra: starting system coordination[0m
+2026-12-26 02:47:52.735412+00:00 [info] <0.254.0> starting Ra system: coordination in directory: /var/lib/rabbitmq/mnesia/rabbit@event-bus/coordination/rabbit@event-bus[0m
+2026-12-26 02:47:52.736534+00:00 [info] <0.282.0> ra system 'coordination' running pre init for 1 registered servers[0m
+2026-12-26 02:47:52.752399+00:00 [info] <0.283.0> ra: meta data store initialised for system coordination. 1 record(s) recovered[0m
+[38;5;87m2026-12-26 02:47:52.752675+00:00 [notice] <0.288.0> WAL: ra_coordination_log_wal init, open tbls: ra_coordination_log_open_mem_tables, closed tbls: ra_coordination_log_closed_mem_tables[0m
+2026-12-26 02:47:52.761287+00:00 [info] <0.254.0> ra: starting system coordination[0m
+2026-12-26 02:47:52.761456+00:00 [info] <0.254.0> starting Ra system: coordination in directory: /var/lib/rabbitmq/mnesia/rabbit@event-bus/coordination/rabbit@event-bus[0m
+2026-12-26 02:47:52.844179+00:00 [info] <0.254.0> Waiting for Khepri leader for 30000 ms, 9 retries left[0m
+2026-12-26 02:47:52.870536+00:00 [info] <0.254.0> Khepri leader elected[0m
+2026-12-26 02:47:52.870607+00:00 [info] <0.254.0> Waiting for Khepri projections for 30000 ms, 9 retries left[0m
+[38;5;87m2026-12-26 02:47:53.116916+00:00 [notice] <0.293.0> RabbitMQ metadata store: candidate -> leader in term: 2 machine version: 1[0m
+2026-12-26 02:47:53.508526+00:00 [info] <0.254.0> [0m
+2026-12-26 02:47:53.508526+00:00 [info] <0.254.0>  Starting RabbitMQ 3.13.7 on Erlang 26.2.5.16 [jit][0m
+2026-12-26 02:47:53.508526+00:00 [info] <0.254.0>  Copyright (c) 2007-2024 Broadcom Inc and/or its subsidiaries[0m
+2026-12-26 02:47:53.508526+00:00 [info] <0.254.0>  Licensed under the MPL 2.0. Website: https://rabbitmq.com[0m
+
+  ##  ##      RabbitMQ 3.13.7
+  ##  ##
+  ##########  Copyright (c) 2007-2024 Broadcom Inc and/or its subsidiaries
+  ######  ##
+  ##########  Licensed under the MPL 2.0. Website: https://rabbitmq.com
+
+  Erlang:      26.2.5.16 [jit]
+  TLS Library: OpenSSL - OpenSSL 3.1.8 11 Feb 2025
+  Release series support status: see https://www.rabbitmq.com/release-information
+
+  Doc guides:  https://www.rabbitmq.com/docs
+  Support:     https://www.rabbitmq.com/docs/contact
+  Tutorials:   https://www.rabbitmq.com/tutorials
+  Monitoring:  https://www.rabbitmq.com/docs/monitoring
+  Upgrading:   https://www.rabbitmq.com/docs/upgrade
+
+  Logs: <stdout>
+
+  Config file(s): /etc/rabbitmq/conf.d/10-defaults.conf
+                  /etc/rabbitmq/conf.d/20-aquacare.conf
+
+  Starting broker...2026-12-26 02:47:53.511474+00:00 [info] <0.254.0> [0m
+2026-12-26 02:47:53.511474+00:00 [info] <0.254.0>  node           : rabbit@event-bus[0m
+2026-12-26 02:47:53.511474+00:00 [info] <0.254.0>  home dir       : /var/lib/rabbitmq[0m
+2026-12-26 02:47:53.511474+00:00 [info] <0.254.0>  config file(s) : /etc/rabbitmq/conf.d/10-defaults.conf[0m
+2026-12-26 02:47:53.511474+00:00 [info] <0.254.0>                 : /etc/rabbitmq/conf.d/20-aquacare.conf[0m
+2026-12-26 02:47:53.511474+00:00 [info] <0.254.0>  cookie hash    : ECAlsl8MFansn/niKM6TyA==[0m
+2026-12-26 02:47:53.511474+00:00 [info] <0.254.0>  log(s)         : <stdout>[0m
+2026-12-26 02:47:53.511474+00:00 [info] <0.254.0>  data dir       : /var/lib/rabbitmq/mnesia/rabbit@event-bus[0m
+2026-12-26 02:47:53.924099+00:00 [info] <0.254.0> Running boot step pre_boot defined by app rabbit[0m
+2026-12-26 02:47:53.924175+00:00 [info] <0.254.0> Running boot step rabbit_global_counters defined by app rabbit[0m
+2026-12-26 02:47:53.924818+00:00 [info] <0.254.0> Running boot step rabbit_osiris_metrics defined by app rabbit[0m
+2026-12-26 02:47:53.924952+00:00 [info] <0.254.0> Running boot step rabbit_core_metrics defined by app rabbit[0m
+2026-12-26 02:47:53.925589+00:00 [info] <0.254.0> Running boot step rabbit_alarm defined by app rabbit[0m
+2026-12-26 02:47:53.935430+00:00 [info] <0.428.0> Memory high watermark set to 1507 MiB (1581110067 bytes) of 3769 MiB (3952775168 bytes) total[0m
+2026-12-26 02:47:53.937954+00:00 [info] <0.430.0> Enabling free disk space monitoring (disk free space: 1010674315264, total memory: 3952775168)[0m
+2026-12-26 02:47:53.938016+00:00 [info] <0.430.0> Disk free limit set to 50MB[0m
+2026-12-26 02:47:53.939749+00:00 [info] <0.254.0> Running boot step code_server_cache defined by app rabbit[0m
+2026-12-26 02:47:53.939902+00:00 [info] <0.254.0> Running boot step file_handle_cache defined by app rabbit[0m
+2026-12-26 02:47:53.946355+00:00 [info] <0.433.0> Limiting to approx 1048479 file handles (943629 sockets)[0m
+2026-12-26 02:47:53.946577+00:00 [info] <0.434.0> FHC read buffering: OFF[0m
+2026-12-26 02:47:53.946606+00:00 [info] <0.434.0> FHC write buffering: ON[0m
+2026-12-26 02:47:53.947158+00:00 [info] <0.254.0> Running boot step worker_pool defined by app rabbit[0m
+2026-12-26 02:47:53.947224+00:00 [info] <0.353.0> Will use 8 processes for default worker pool[0m
+2026-12-26 02:47:53.947254+00:00 [info] <0.353.0> Starting worker pool 'worker_pool' with 8 processes in it[0m
+2026-12-26 02:47:53.947682+00:00 [info] <0.254.0> Running boot step database defined by app rabbit[0m
+2026-12-26 02:47:53.948229+00:00 [info] <0.254.0> Peer discovery: configured backend: rabbit_peer_discovery_classic_config[0m
+2026-12-26 02:47:53.949465+00:00 [info] <0.254.0> Waiting for Mnesia tables for 30000 ms, 9 retries left[0m
+2026-12-26 02:47:53.952387+00:00 [info] <0.254.0> Successfully synced tables from a peer[0m
+2026-12-26 02:47:53.961683+00:00 [info] <0.254.0> Waiting for Mnesia tables for 30000 ms, 9 retries left[0m
+2026-12-26 02:47:53.961802+00:00 [info] <0.254.0> Successfully synced tables from a peer[0m
+2026-12-26 02:47:53.961991+00:00 [info] <0.254.0> Running boot step tracking_metadata_store defined by app rabbit[0m
+2026-12-26 02:47:53.962097+00:00 [info] <0.452.0> Setting up a table for connection tracking on this node: tracked_connection[0m
+2026-12-26 02:47:53.962144+00:00 [info] <0.452.0> Setting up a table for per-vhost connection counting on this node: tracked_connection_per_vhost[0m
+2026-12-26 02:47:53.962179+00:00 [info] <0.452.0> Setting up a table for per-user connection counting on this node: tracked_connection_per_user[0m
+2026-12-26 02:47:53.962205+00:00 [info] <0.452.0> Setting up a table for channel tracking on this node: tracked_channel[0m
+2026-12-26 02:47:53.962228+00:00 [info] <0.452.0> Setting up a table for channel tracking on this node: tracked_channel_per_user[0m
+2026-12-26 02:47:53.962290+00:00 [info] <0.254.0> Running boot step networking_metadata_store defined by app rabbit[0m
+2026-12-26 02:47:53.962374+00:00 [info] <0.254.0> Running boot step feature_flags defined by app rabbit[0m
+2026-12-26 02:47:53.962511+00:00 [info] <0.254.0> Running boot step codec_correctness_check defined by app rabbit[0m
+2026-12-26 02:47:53.962552+00:00 [info] <0.254.0> Running boot step external_infrastructure defined by app rabbit[0m
+2026-12-26 02:47:53.962584+00:00 [info] <0.254.0> Running boot step rabbit_event defined by app rabbit[0m
+2026-12-26 02:47:53.962680+00:00 [info] <0.254.0> Running boot step rabbit_registry defined by app rabbit[0m
+2026-12-26 02:47:53.962744+00:00 [info] <0.254.0> Running boot step rabbit_auth_mechanism_amqplain defined by app rabbit[0m
+2026-12-26 02:47:53.962810+00:00 [info] <0.254.0> Running boot step rabbit_auth_mechanism_cr_demo defined by app rabbit[0m
+2026-12-26 02:47:53.962842+00:00 [info] <0.254.0> Running boot step rabbit_auth_mechanism_plain defined by app rabbit[0m
+2026-12-26 02:47:53.962876+00:00 [info] <0.254.0> Running boot step rabbit_exchange_type_direct defined by app rabbit[0m
+2026-12-26 02:47:53.962907+00:00 [info] <0.254.0> Running boot step rabbit_exchange_type_fanout defined by app rabbit[0m
+2026-12-26 02:47:53.962927+00:00 [info] <0.254.0> Running boot step rabbit_exchange_type_headers defined by app rabbit[0m
+2026-12-26 02:47:53.962977+00:00 [info] <0.254.0> Running boot step rabbit_exchange_type_topic defined by app rabbit[0m
+2026-12-26 02:47:53.963005+00:00 [info] <0.254.0> Running boot step rabbit_mirror_queue_mode_all defined by app rabbit[0m
+2026-12-26 02:47:53.963060+00:00 [info] <0.254.0> Running boot step rabbit_mirror_queue_mode_exactly defined by app rabbit[0m
+2026-12-26 02:47:53.963137+00:00 [info] <0.254.0> Running boot step rabbit_mirror_queue_mode_nodes defined by app rabbit[0m
+2026-12-26 02:47:53.963181+00:00 [info] <0.254.0> Running boot step rabbit_priority_queue defined by app rabbit[0m
+2026-12-26 02:47:53.963201+00:00 [info] <0.254.0> Priority queues enabled, real BQ is rabbit_variable_queue[0m
+2026-12-26 02:47:53.963298+00:00 [info] <0.254.0> Running boot step rabbit_queue_location_client_local defined by app rabbit[0m
+2026-12-26 02:47:53.963380+00:00 [info] <0.254.0> Running boot step rabbit_queue_location_min_masters defined by app rabbit[0m
+2026-12-26 02:47:53.963425+00:00 [info] <0.254.0> Running boot step rabbit_queue_location_random defined by app rabbit[0m
+2026-12-26 02:47:53.963448+00:00 [info] <0.254.0> Running boot step kernel_ready defined by app rabbit[0m
+2026-12-26 02:47:53.963460+00:00 [info] <0.254.0> Running boot step rabbit_sysmon_minder defined by app rabbit[0m
+2026-12-26 02:47:53.963575+00:00 [info] <0.254.0> Running boot step rabbit_epmd_monitor defined by app rabbit[0m
+2026-12-26 02:47:53.964798+00:00 [info] <0.460.0> epmd monitor knows us, inter-node communication (distribution) port: 25672[0m
+2026-12-26 02:47:53.964892+00:00 [info] <0.254.0> Running boot step guid_generator defined by app rabbit[0m
+2026-12-26 02:47:53.968421+00:00 [info] <0.254.0> Running boot step rabbit_node_monitor defined by app rabbit[0m
+2026-12-26 02:47:53.968732+00:00 [info] <0.464.0> Starting rabbit_node_monitor (in ignore mode)[0m
+2026-12-26 02:47:53.968904+00:00 [info] <0.254.0> Running boot step delegate_sup defined by app rabbit[0m
+2026-12-26 02:47:53.969228+00:00 [info] <0.254.0> Running boot step rabbit_memory_monitor defined by app rabbit[0m
+2026-12-26 02:47:53.969383+00:00 [info] <0.254.0> Running boot step rabbit_fifo_dlx_sup defined by app rabbit[0m
+2026-12-26 02:47:53.969473+00:00 [info] <0.254.0> Running boot step core_initialized defined by app rabbit[0m
+2026-12-26 02:47:53.969499+00:00 [info] <0.254.0> Running boot step rabbit_channel_tracking_handler defined by app rabbit[0m
+2026-12-26 02:47:53.969535+00:00 [info] <0.254.0> Running boot step rabbit_connection_tracking_handler defined by app rabbit[0m
+2026-12-26 02:47:53.969576+00:00 [info] <0.254.0> Running boot step rabbit_definitions_hashing defined by app rabbit[0m
+2026-12-26 02:47:53.969616+00:00 [info] <0.254.0> Running boot step rabbit_exchange_parameters defined by app rabbit[0m
+2026-12-26 02:47:53.982326+00:00 [info] <0.254.0> Running boot step rabbit_mirror_queue_misc defined by app rabbit[0m
+2026-12-26 02:47:53.982772+00:00 [info] <0.254.0> Running boot step rabbit_policies defined by app rabbit[0m
+2026-12-26 02:47:53.983016+00:00 [info] <0.254.0> Running boot step rabbit_policy defined by app rabbit[0m
+2026-12-26 02:47:53.983067+00:00 [info] <0.254.0> Running boot step rabbit_queue_location_validator defined by app rabbit[0m
+2026-12-26 02:47:53.983120+00:00 [info] <0.254.0> Running boot step rabbit_quorum_memory_manager defined by app rabbit[0m
+2026-12-26 02:47:53.983198+00:00 [info] <0.254.0> Running boot step rabbit_quorum_queue defined by app rabbit[0m
+2026-12-26 02:47:53.983398+00:00 [info] <0.254.0> Running boot step rabbit_stream_coordinator defined by app rabbit[0m
+2026-12-26 02:47:53.983549+00:00 [info] <0.254.0> Running boot step rabbit_vhost_limit defined by app rabbit[0m
+2026-12-26 02:47:53.983633+00:00 [info] <0.254.0> Running boot step rabbit_federation_parameters defined by app rabbitmq_federation[0m
+2026-12-26 02:47:53.983755+00:00 [info] <0.254.0> Running boot step rabbit_federation_supervisor defined by app rabbitmq_federation[0m
+2026-12-26 02:47:53.990773+00:00 [info] <0.254.0> Running boot step rabbit_federation_queue defined by app rabbitmq_federation[0m
+2026-12-26 02:47:53.990933+00:00 [info] <0.254.0> Running boot step rabbit_federation_upstream_exchange defined by app rabbitmq_federation[0m
+2026-12-26 02:47:53.991015+00:00 [info] <0.254.0> Running boot step rabbit_mgmt_reset_handler defined by app rabbitmq_management[0m
+2026-12-26 02:47:53.991084+00:00 [info] <0.254.0> Running boot step rabbit_mgmt_db_handler defined by app rabbitmq_management_agent[0m
+2026-12-26 02:47:53.991142+00:00 [info] <0.254.0> Management plugin: using rates mode 'basic'[0m
+2026-12-26 02:47:53.991547+00:00 [info] <0.254.0> Running boot step recovery defined by app rabbit[0m
+2026-12-26 02:47:54.007699+00:00 [info] <0.514.0> Making sure data directory '/var/lib/rabbitmq/mnesia/rabbit@event-bus/msg_stores/vhosts/628WB79CIFDYO9LJI6DKMI09L' for vhost '/' exists[0m
+2026-12-26 02:47:54.022068+00:00 [info] <0.514.0> Starting message stores for vhost '/'[0m
+2026-12-26 02:47:54.022310+00:00 [info] <0.523.0> Message store "628WB79CIFDYO9LJI6DKMI09L/msg_store_transient": using rabbit_msg_store_ets_index to provide index[0m
+2026-12-26 02:47:54.025175+00:00 [info] <0.514.0> Started message store of type transient for vhost '/'[0m
+2026-12-26 02:47:54.025358+00:00 [info] <0.527.0> Message store "628WB79CIFDYO9LJI6DKMI09L/msg_store_persistent": using rabbit_msg_store_ets_index to provide index[0m
+2026-12-26 02:47:54.027954+00:00 [info] <0.514.0> Started message store of type persistent for vhost '/'[0m
+2026-12-26 02:47:54.044212+00:00 [info] <0.514.0> Recovering 3 queues of type rabbit_classic_queue took 35ms[0m
+2026-12-26 02:47:54.044324+00:00 [info] <0.514.0> Recovering 0 queues of type rabbit_quorum_queue took 0ms[0m
+2026-12-26 02:47:54.044453+00:00 [info] <0.514.0> Recovering 0 queues of type rabbit_stream_queue took 0ms[0m
+2026-12-26 02:47:54.056947+00:00 [info] <0.254.0> Running boot step empty_db_check defined by app rabbit[0m
+2026-12-26 02:47:54.057038+00:00 [info] <0.254.0> Will not seed default virtual host and user: have definitions to load...[0m
+2026-12-26 02:47:54.057055+00:00 [info] <0.254.0> Running boot step rabbit_observer_cli defined by app rabbit[0m
+2026-12-26 02:47:54.057085+00:00 [info] <0.254.0> Running boot step rabbit_looking_glass defined by app rabbit[0m
+2026-12-26 02:47:54.057101+00:00 [info] <0.254.0> Running boot step rabbit_core_metrics_gc defined by app rabbit[0m
+2026-12-26 02:47:54.057370+00:00 [info] <0.254.0> Running boot step background_gc defined by app rabbit[0m
+2026-12-26 02:47:54.057610+00:00 [info] <0.254.0> Running boot step routing_ready defined by app rabbit[0m
+2026-12-26 02:47:54.057667+00:00 [info] <0.254.0> Running boot step pre_flight defined by app rabbit[0m
+2026-12-26 02:47:54.057687+00:00 [info] <0.254.0> Running boot step notify_cluster defined by app rabbit[0m
+2026-12-26 02:47:54.057718+00:00 [info] <0.254.0> Running boot step networking defined by app rabbit[0m
+2026-12-26 02:47:54.057732+00:00 [info] <0.254.0> Running boot step rabbit_quorum_queue_periodic_membership_reconciliation defined by app rabbit[0m
+2026-12-26 02:47:54.057855+00:00 [info] <0.254.0> Running boot step definition_import_worker_pool defined by app rabbit[0m
+2026-12-26 02:47:54.057916+00:00 [info] <0.353.0> Starting worker pool 'definition_import_pool' with 8 processes in it[0m
+2026-12-26 02:47:54.058406+00:00 [info] <0.254.0> Running boot step cluster_name defined by app rabbit[0m
+2026-12-26 02:47:54.058464+00:00 [info] <0.254.0> Running boot step virtual_host_reconciliation defined by app rabbit[0m
+2026-12-26 02:47:54.058841+00:00 [info] <0.254.0> Running boot step direct_client defined by app rabbit[0m
+2026-12-26 02:47:54.059032+00:00 [info] <0.254.0> Running boot step rabbit_federation_exchange defined by app rabbitmq_federation[0m
+2026-12-26 02:47:54.059244+00:00 [info] <0.254.0> Running boot step rabbit_management_load_definitions defined by app rabbitmq_management[0m
+2026-12-26 02:47:54.059462+00:00 [info] <0.586.0> Resetting node maintenance status[0m
+[38;5;214m2026-12-26 02:47:54.272336+00:00 [warning] <0.615.0> Deprecated features: `management_metrics_collection`: Feature `management_metrics_collection` is deprecated.[0m
+[38;5;214m2026-12-26 02:47:54.272336+00:00 [warning] <0.615.0> By default, this feature can still be used for now.[0m
+[38;5;214m2026-12-26 02:47:54.272336+00:00 [warning] <0.615.0> Its use will not be permitted by default in a future minor RabbitMQ version and the feature will be removed from a future major RabbitMQ version; actual versions to be determined.[0m
+[38;5;214m2026-12-26 02:47:54.272336+00:00 [warning] <0.615.0> To continue using this feature when it is not permitted by default, set the following parameter in your configuration:[0m
+[38;5;214m2026-12-26 02:47:54.272336+00:00 [warning] <0.615.0>     "deprecated_features.permit.management_metrics_collection = true"[0m
+[38;5;214m2026-12-26 02:47:54.272336+00:00 [warning] <0.615.0> To test RabbitMQ as if the feature was removed, set this in your configuration:[0m
+[38;5;214m2026-12-26 02:47:54.272336+00:00 [warning] <0.615.0>     "deprecated_features.permit.management_metrics_collection = false"[0m
+2026-12-26 02:47:57.634711+00:00 [info] <0.652.0> Management plugin: HTTP (non-TLS) listener started on port 15672[0m
+2026-12-26 02:47:57.634898+00:00 [info] <0.686.0> Statistics database started.[0m
+2026-12-26 02:47:57.635070+00:00 [info] <0.685.0> Starting worker pool 'management_worker_pool' with 3 processes in it[0m
+2026-12-26 02:47:57.644751+00:00 [info] <0.704.0> Prometheus metrics: HTTP (non-TLS) listener started on port 15692[0m
+2026-12-26 02:47:57.645068+00:00 [info] <0.586.0> Applying definitions from regular file at /var/lib/rabbitmq/definitions.generated.json[0m
+2026-12-26 02:47:57.645507+00:00 [info] <0.586.0> Applying definitions from file at '/var/lib/rabbitmq/definitions.generated.json'[0m
+2026-12-26 02:47:57.645563+00:00 [info] <0.586.0> Asked to import definitions. Acting user: rmq-internal[0m
+2026-12-26 02:47:57.645670+00:00 [info] <0.586.0> Importing concurrently 1 users...[0m
+2026-12-26 02:47:57.649758+00:00 [info] <0.586.0> Importing concurrently 1 vhosts...[0m
+2026-12-26 02:47:57.653668+00:00 [info] <0.586.0> Importing concurrently 1 permissions...[0m
+2026-12-26 02:47:57.658089+00:00 [info] <0.577.0> Successfully set permissions for user 'qa_aquacare_rmq' in virtual host '/' to '.*', '.*', '.*'[0m
+2026-12-26 02:47:57.658327+00:00 [info] <0.586.0> Importing concurrently 1 exchanges...[0m
+2026-12-26 02:47:57.658731+00:00 [info] <0.586.0> Ready to start client connection listeners[0m
+2026-12-26 02:47:57.761831+00:00 [info] <0.764.0> started TCP listener on [::]:5672[0m
+ completed with 5 plugins.
+2026-12-26 02:47:57.850848+00:00 [info] <0.586.0> Server startup complete; 5 plugins started.[0m
+2026-12-26 02:47:57.850848+00:00 [info] <0.586.0>  * rabbitmq_prometheus[0m
+2026-12-26 02:47:57.850848+00:00 [info] <0.586.0>  * rabbitmq_federation[0m
+2026-12-26 02:47:57.850848+00:00 [info] <0.586.0>  * rabbitmq_management[0m
+2026-12-26 02:47:57.850848+00:00 [info] <0.586.0>  * rabbitmq_management_agent[0m
+2026-12-26 02:47:57.850848+00:00 [info] <0.586.0>  * rabbitmq_web_dispatch[0m
+2026-12-26 02:47:57.911750+00:00 [info] <0.9.0> Time to start RabbitMQ: 8576 ms[0m
+2026-12-26 02:48:01.986171+00:00 [info] <0.790.0> accepting AMQP connection <0.790.0> (172.18.0.4:41840 -> 172.18.0.3:5672)[0m
+2026-12-26 02:48:01.987986+00:00 [info] <0.790.0> connection <0.790.0> (172.18.0.4:41840 -> 172.18.0.3:5672) has a client-provided name: rabbitConnectionFactory#716205f9:4[0m
+2026-12-26 02:48:01.989624+00:00 [info] <0.790.0> connection <0.790.0> (172.18.0.4:41840 -> 172.18.0.3:5672 - rabbitConnectionFactory#716205f9:4): user 'qa_aquacare_rmq' authenticated and granted access to vhost '/'[0m
+[38;5;214m2026-12-26 02:48:03.445582+00:00 [warning] <0.808.0> AMQP 0-9-1 client call timeout was 70000 ms, is updated to a safe effective value of 130000 ms[0m
+

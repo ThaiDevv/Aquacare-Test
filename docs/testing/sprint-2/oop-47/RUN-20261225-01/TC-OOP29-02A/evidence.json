@@ -1,0 +1,45 @@
+{
+  "tc_id": "TC-OOP29-02A",
+  "mac": "B2C3D4E5F601",
+  "telemetry_payload": {
+    "seq": 290201,
+    "recordedAt": "2026-12-25T08:36:16.719726Z",
+    "readings": {
+      "PH": 7.42,
+      "TDS": 315.5,
+      "TEMP": 28.4,
+      "LEVEL": 1.25
+    }
+  },
+  "telemetry_rows_after": 0,
+  "amqp_telemetry_ingested": [],
+  "ws_frames": [
+    {
+      "received_at": "2026-12-25T15:36:16.708+07:00",
+      "frame": {
+        "type": "device_status",
+        "pondId": "22222222-2222-4222-8222-22222222222a",
+        "deviceMac": null,
+        "status": "UNBOUND",
+        "online": false,
+        "lastHeartbeatAt": null,
+        "fwVersion": null,
+        "rssi": null,
+        "uptimeSec": null,
+        "statusChangedAt": null,
+        "updatedAt": "2026-12-25T08:36:16.706758400Z"
+      }
+    }
+  ],
+  "db_runtime_state": [],
+  "status": "PASSED",
+  "actual_result": "MAC B2C3D4E5F601 chưa gắn ao gửi telemetry seq=290201: 0 dòng mới trong telemetry_logs, 0 sự kiện TelemetryIngested trên aquacare.events, 0 frame telemetry trên WebSocket.",
+  "started_at": "2026-12-25T15:36:16.680+07:00",
+  "finished_at": "2026-12-25T15:36:19.867+07:00",
+  "duration_seconds": 3.187,
+  "notes": "OOP-47 / OOP-29 AC #3 (biến thể 02A — MAC chưa gắn ao).",
+  "service_log_excerpt": [
+    "2026-12-25T15:36:16.704+07:00  INFO 26948 --- [svc-iot-device] [http-nio-8083-exec-2] c.a.common.web.CorrelationIdFilter       : HTTP GET /ws/v1/ponds/22222222-2222-4222-8222-22222222222a/live -> 101 (1 ms)",
+    "2026-12-25T15:36:16.724+07:00  WARN 26948 --- [svc-iot-device] [MQTT Call: svc-iot-device] c.a.i.application.TelemetryIngestor      : Bỏ telemetry seq=290201 từ MAC B2C3D4E5F601: MAC chưa gắn ao"
+  ]
+}

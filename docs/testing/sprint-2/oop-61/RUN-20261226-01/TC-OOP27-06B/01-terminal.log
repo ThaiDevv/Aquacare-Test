@@ -1,0 +1,19 @@
+=== TC-OOP27-06B ===
+
+[2026-12-26 23:47:37 exit=0 ~/orca/workspaces/Aquacare-Test/Tạo-test-OOP-27/docs/testing/sprint-2/oop-61/RUN-20261226-01/TC-OOP27-06B]
+$ date -Is; for n in $(seq 121); do printf "%03d " "$n"; curl -sS --max-time 4 -o /dev/null -w '%{http_code} limit=%header{ratelimit-limit} left=%header{ratelimit-remaining} retry=%header{retry-after} upstream_ms=%header{x-kong-upstream-latency}\n' -H "Authorization: Bearer $(cat "$(cat /tmp/aquacare-oop61-runtime-path)/token-fixtures/token_customer")" http://127.0.0.1:8000/api/v1/auth/me; done | tee 02-requests.log | awk 'NR==1 || NR>=118 {print} END {print "Total:",NR}'; date -Is
+2026-12-26T23:47:49+07:00
+001 200 limit=120 left=119 retry= upstream_ms=138
+118 200 limit=120 left=2 retry= upstream_ms=3
+119 200 limit=120 left=1 retry= upstream_ms=3
+120 200 limit=120 left=0 retry= upstream_ms=2
+121 429 limit=120 left=0 retry=9 upstream_ms=
+Total: 121
+2026-12-26T23:47:51+07:00
+
+[2026-12-26 23:47:51 exit=0 ~/orca/workspaces/Aquacare-Test/Tạo-test-OOP-27/docs/testing/sprint-2/oop-61/RUN-20261226-01/TC-OOP27-06B]
+$ date -Is; curl -sS --max-time 4 -o /dev/null -w '%{http_code} limit=%header{ratelimit-limit} left=%header{ratelimit-remaining} retry=%header{retry-after} upstream_ms=%header{x-kong-upstream-latency}\n' -H "Authorization: Bearer $(cat "$(cat /tmp/aquacare-oop61-runtime-path)/token-fixtures/token_customer")" http://127.0.0.1:8000/api/v1/auth/me
+2026-12-26T23:48:21+07:00
+200 limit=120 left=119 retry= upstream_ms=4
+
+[2026-12-26 23:48:21 exit=0 ~/orca/workspaces/Aquacare-Test/Tạo-test-OOP-27/docs/testing/sprint-2/oop-61/RUN-20261226-01/TC-OOP27-06B]

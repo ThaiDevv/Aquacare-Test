@@ -1,0 +1,402 @@
+{
+  "tc_id": "TC-OOP29-09",
+  "pond1": {
+    "id": "5c11937f-6dce-41ab-9f77-16cfaf8c2839",
+    "pondName": "Ao QA E2E 1",
+    "pondType": "RAS",
+    "deviceMac": "A1:B2:C3:D4:E5:F6",
+    "sensors": [
+      {
+        "channel": "PH",
+        "isHidden": false,
+        "isSamplingEnabled": true,
+        "syncStatus": "APPLIED",
+        "threshold": {
+          "min": 6.8,
+          "max": 7.6,
+          "holdSeconds": 30
+        }
+      },
+      {
+        "channel": "TDS",
+        "isHidden": false,
+        "isSamplingEnabled": true,
+        "syncStatus": "APPLIED",
+        "threshold": {
+          "min": 150.0,
+          "max": 600.0,
+          "holdSeconds": 30
+        }
+      },
+      {
+        "channel": "TEMP",
+        "isHidden": false,
+        "isSamplingEnabled": true,
+        "syncStatus": "APPLIED",
+        "threshold": {
+          "min": 25.0,
+          "max": 29.0,
+          "holdSeconds": 30
+        }
+      },
+      {
+        "channel": "LEVEL",
+        "isHidden": false,
+        "isSamplingEnabled": true,
+        "syncStatus": "APPLIED",
+        "threshold": {
+          "min": 80.0,
+          "max": 98.0,
+          "holdSeconds": 30
+        }
+      }
+    ],
+    "layout": []
+  },
+  "pond2": {
+    "id": "0ba31209-426c-469f-a930-37595036c6f8",
+    "pondName": "Ao QA E2E 2",
+    "pondType": "NURSERY",
+    "deviceMac": "B1:B2:C3:D4:E5:F6",
+    "sensors": [
+      {
+        "channel": "PH",
+        "isHidden": false,
+        "isSamplingEnabled": true,
+        "syncStatus": "APPLIED",
+        "threshold": {
+          "min": 6.8,
+          "max": 7.8,
+          "holdSeconds": 45
+        }
+      },
+      {
+        "channel": "TDS",
+        "isHidden": false,
+        "isSamplingEnabled": true,
+        "syncStatus": "APPLIED",
+        "threshold": {
+          "min": 150.0,
+          "max": 500.0,
+          "holdSeconds": 45
+        }
+      },
+      {
+        "channel": "TEMP",
+        "isHidden": false,
+        "isSamplingEnabled": true,
+        "syncStatus": "APPLIED",
+        "threshold": {
+          "min": 26.0,
+          "max": 30.0,
+          "holdSeconds": 45
+        }
+      },
+      {
+        "channel": "LEVEL",
+        "isHidden": false,
+        "isSamplingEnabled": true,
+        "syncStatus": "APPLIED",
+        "threshold": {
+          "min": 70.0,
+          "max": 95.0,
+          "holdSeconds": 45
+        }
+      }
+    ],
+    "layout": []
+  },
+  "iot_state_after_pond1": [
+    {
+      "device_mac": "A1B2C3D4E5F6",
+      "logical_pond_id": "5c11937f-6dce-41ab-9f77-16cfaf8c2839",
+      "is_online": false,
+      "binding_updated_at": "2026-12-25T08:44:16.589341+00:00"
+    }
+  ],
+  "iot_state_after_unbind": [
+    {
+      "device_mac": "A1B2C3D4E5F6",
+      "logical_pond_id": null,
+      "is_online": true
+    }
+  ],
+  "iot_state_after_pond2": [
+    {
+      "device_mac": "A1B2C3D4E5F6",
+      "logical_pond_id": "0ba31209-426c-469f-a930-37595036c6f8",
+      "is_online": true,
+      "binding_updated_at": "2026-12-25T08:44:19.670255+00:00"
+    }
+  ],
+  "telemetry_pond1_rows": [
+    {
+      "device_mac": "A1B2C3D4E5F6",
+      "logical_pond_id": "5c11937f-6dce-41ab-9f77-16cfaf8c2839",
+      "channel_code": "LEVEL",
+      "measured_value": 1.3,
+      "idempotency_key": "A1B2C3D4E5F6:290901:LEVEL"
+    },
+    {
+      "device_mac": "A1B2C3D4E5F6",
+      "logical_pond_id": "5c11937f-6dce-41ab-9f77-16cfaf8c2839",
+      "channel_code": "PH",
+      "measured_value": 7.35,
+      "idempotency_key": "A1B2C3D4E5F6:290901:PH"
+    },
+    {
+      "device_mac": "A1B2C3D4E5F6",
+      "logical_pond_id": "5c11937f-6dce-41ab-9f77-16cfaf8c2839",
+      "channel_code": "TDS",
+      "measured_value": 320.0,
+      "idempotency_key": "A1B2C3D4E5F6:290901:TDS"
+    },
+    {
+      "device_mac": "A1B2C3D4E5F6",
+      "logical_pond_id": "5c11937f-6dce-41ab-9f77-16cfaf8c2839",
+      "channel_code": "TEMP",
+      "measured_value": 28.1,
+      "idempotency_key": "A1B2C3D4E5F6:290901:TEMP"
+    }
+  ],
+  "telemetry_pond2_rows": [
+    {
+      "device_mac": "A1B2C3D4E5F6",
+      "logical_pond_id": "0ba31209-426c-469f-a930-37595036c6f8",
+      "channel_code": "LEVEL",
+      "measured_value": 1.28,
+      "idempotency_key": "A1B2C3D4E5F6:290902:LEVEL"
+    },
+    {
+      "device_mac": "A1B2C3D4E5F6",
+      "logical_pond_id": "0ba31209-426c-469f-a930-37595036c6f8",
+      "channel_code": "PH",
+      "measured_value": 7.55,
+      "idempotency_key": "A1B2C3D4E5F6:290902:PH"
+    },
+    {
+      "device_mac": "A1B2C3D4E5F6",
+      "logical_pond_id": "0ba31209-426c-469f-a930-37595036c6f8",
+      "channel_code": "TDS",
+      "measured_value": 330.0,
+      "idempotency_key": "A1B2C3D4E5F6:290902:TDS"
+    },
+    {
+      "device_mac": "A1B2C3D4E5F6",
+      "logical_pond_id": "0ba31209-426c-469f-a930-37595036c6f8",
+      "channel_code": "TEMP",
+      "measured_value": 28.3,
+      "idempotency_key": "A1B2C3D4E5F6:290902:TEMP"
+    }
+  ],
+  "pond_config_outbox_events": [
+    {
+      "event_type": "MacBound",
+      "routing_key": "pond.mac.bound",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-25T08:44:16.805440+00:00"
+    },
+    {
+      "event_type": "SensitiveActionPerformed",
+      "routing_key": "audit.sensitive-action.performed",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-25T08:44:16.828736+00:00"
+    },
+    {
+      "event_type": "MacBound",
+      "routing_key": "pond.mac.bound",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-25T08:44:19.209889+00:00"
+    },
+    {
+      "event_type": "SensitiveActionPerformed",
+      "routing_key": "audit.sensitive-action.performed",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-25T08:44:19.221157+00:00"
+    },
+    {
+      "event_type": "MacUnbound",
+      "routing_key": "pond.mac.unbound",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-25T08:44:19.244367+00:00"
+    },
+    {
+      "event_type": "SensitiveActionPerformed",
+      "routing_key": "audit.sensitive-action.performed",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-25T08:44:19.252838+00:00"
+    },
+    {
+      "event_type": "MacUnbound",
+      "routing_key": "pond.mac.unbound",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-25T08:44:19.267356+00:00"
+    },
+    {
+      "event_type": "SensitiveActionPerformed",
+      "routing_key": "audit.sensitive-action.performed",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-25T08:44:19.278797+00:00"
+    },
+    {
+      "event_type": "MacBound",
+      "routing_key": "pond.mac.bound",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-25T08:44:19.693168+00:00"
+    },
+    {
+      "event_type": "SensitiveActionPerformed",
+      "routing_key": "audit.sensitive-action.performed",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-25T08:44:19.706674+00:00"
+    }
+  ],
+  "ws_pond1_frames": [
+    {
+      "received_at": "2026-12-25T15:44:17.099+07:00",
+      "frame": {
+        "type": "device_status",
+        "pondId": "5c11937f-6dce-41ab-9f77-16cfaf8c2839",
+        "deviceMac": "A1:B2:C3:D4:E5:F6",
+        "status": "OFFLINE",
+        "online": false,
+        "lastHeartbeatAt": null,
+        "fwVersion": null,
+        "rssi": null,
+        "uptimeSec": null,
+        "statusChangedAt": null,
+        "updatedAt": "2026-12-25T08:44:16.802793Z"
+      }
+    },
+    {
+      "received_at": "2026-12-25T15:44:17.124+07:00",
+      "frame": {
+        "type": "device_status",
+        "pondId": "5c11937f-6dce-41ab-9f77-16cfaf8c2839",
+        "deviceMac": "A1:B2:C3:D4:E5:F6",
+        "status": "ONLINE",
+        "online": true,
+        "lastHeartbeatAt": "2026-12-25T08:44:17.116911Z",
+        "fwVersion": "fw-e2e-1.0",
+        "rssi": -55,
+        "uptimeSec": 900,
+        "statusChangedAt": "2026-12-25T08:44:17.116911Z",
+        "updatedAt": "2026-12-25T08:44:17.116911Z"
+      }
+    },
+    {
+      "received_at": "2026-12-25T15:44:18.130+07:00",
+      "frame": {
+        "type": "telemetry",
+        "pondId": "5c11937f-6dce-41ab-9f77-16cfaf8c2839",
+        "deviceMac": "A1B2C3D4E5F6",
+        "seq": 290901,
+        "recordedAt": "2026-12-25T08:44:18.117087Z",
+        "readings": {
+          "PH": 7.35,
+          "TDS": 320.0,
+          "TEMP": 28.1,
+          "LEVEL": 1.3
+        }
+      }
+    },
+    {
+      "received_at": "2026-12-25T15:44:19.272+07:00",
+      "frame": {
+        "type": "device_status",
+        "pondId": "5c11937f-6dce-41ab-9f77-16cfaf8c2839",
+        "deviceMac": null,
+        "status": "UNBOUND",
+        "online": false,
+        "lastHeartbeatAt": null,
+        "fwVersion": null,
+        "rssi": null,
+        "uptimeSec": null,
+        "statusChangedAt": null,
+        "updatedAt": "2026-12-25T08:44:19.263071Z"
+      }
+    }
+  ],
+  "ws_pond2_frames": [
+    {
+      "received_at": "2026-12-25T15:44:19.537+07:00",
+      "frame": {
+        "type": "device_status",
+        "pondId": "0ba31209-426c-469f-a930-37595036c6f8",
+        "deviceMac": null,
+        "status": "UNBOUND",
+        "online": false,
+        "lastHeartbeatAt": null,
+        "fwVersion": null,
+        "rssi": null,
+        "uptimeSec": null,
+        "statusChangedAt": null,
+        "updatedAt": "2026-12-25T08:44:19.534942Z"
+      }
+    },
+    {
+      "received_at": "2026-12-25T15:44:19.699+07:00",
+      "frame": {
+        "type": "device_status",
+        "pondId": "0ba31209-426c-469f-a930-37595036c6f8",
+        "deviceMac": "A1:B2:C3:D4:E5:F6",
+        "status": "ONLINE",
+        "online": true,
+        "lastHeartbeatAt": "2026-12-25T08:44:17.116911Z",
+        "fwVersion": "fw-e2e-1.0",
+        "rssi": -55,
+        "uptimeSec": 900,
+        "statusChangedAt": "2026-12-25T08:44:17.116911Z",
+        "updatedAt": "2026-12-25T08:44:19.688880Z"
+      }
+    },
+    {
+      "received_at": "2026-12-25T15:44:19.993+07:00",
+      "frame": {
+        "type": "device_status",
+        "pondId": "0ba31209-426c-469f-a930-37595036c6f8",
+        "deviceMac": "A1:B2:C3:D4:E5:F6",
+        "status": "ONLINE",
+        "online": true,
+        "lastHeartbeatAt": "2026-12-25T08:44:19.984337Z",
+        "fwVersion": "fw-e2e-1.1",
+        "rssi": -54,
+        "uptimeSec": 910,
+        "statusChangedAt": "2026-12-25T08:44:17.116911Z",
+        "updatedAt": "2026-12-25T08:44:19.984337Z"
+      }
+    },
+    {
+      "received_at": "2026-12-25T15:44:21.012+07:00",
+      "frame": {
+        "type": "telemetry",
+        "pondId": "0ba31209-426c-469f-a930-37595036c6f8",
+        "deviceMac": "A1B2C3D4E5F6",
+        "seq": 290902,
+        "recordedAt": "2026-12-25T08:44:20.987013Z",
+        "readings": {
+          "PH": 7.55,
+          "TDS": 330.0,
+          "TEMP": 28.3,
+          "LEVEL": 1.28
+        }
+      }
+    }
+  ],
+  "status": "PASSED",
+  "actual_result": "Tích hợp đầu-cuối giữa svc-pond-config (PR #33 f7d31d77) và svc-iot-device (PR #34 1bfd06b6) trên cùng RabbitMQ/PostgreSQL: POST /api/v1/ponds tạo ao 1 (5c11937f-6dce-41ab-9f77-16cfaf8c2839) gắn A1:B2:C3:D4:E5:F6 → svc-iot-device tiêu thụ MacBound, heartbeat chuyển WS ao 1 sang ONLINE và telemetry seq=290901 lưu 4 dòng vào ao 1; DELETE /api/v1/ponds/5c11937f-6dce-41ab-9f77-16cfaf8c2839/mac gỡ MAC → svc-iot-device tiêu thụ MacUnbound, DB chuyển logical_pond_id=NULL và WS ao 1 nhận UNBOUND; PUT /api/v1/ponds/0ba31209-426c-469f-a930-37595036c6f8/mac gắn lại sang ao 2 → svc-iot-device tiêu thụ MacBound mới, WS ao 2 nhận ONLINE (fwVersion=fw-e2e-1.1) và telemetry seq=290902 lưu 4 dòng vào ao 2 (0 frame mới tới ao 1).",
+  "started_at": "2026-12-25T15:44:07.370+07:00",
+  "finished_at": "2026-12-25T15:44:22.888+07:00",
+  "duration_seconds": 15.518,
+  "notes": "OOP-47 / OOP-29 AC #1 & phụ thuộc OOP-28 (PR #33 commit f7d31d7759676228e5d2421f977405badc9128493758b926cc79642cb9c4de9e). Dựng song song svc-pond-config (cổng 8082, dùng khóa RSA-2048 giả lập QA ký JWT CUSTOMER) và svc-iot-device (cổng 8083) trên cùng RabbitMQ 3.13 và PostgreSQL 15. Truy vết SRS FR-POND-001, FR-MON-001.",
+  "service_log_excerpt": [
+    "2026-12-25T15:44:16.809+07:00  INFO 26948 --- [svc-iot-device] [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-22] c.a.i.application.DeviceRuntimeService   : Đã cập nhật ánh xạ MAC A1:B2:C3:D4:E5:F6 -> pondId=5c11937f-6dce-41ab-9f77-16cfaf8c2839 (eventId=3949fc1a-20d8-4c91-abfe-54a92c6e6473)",
+    "2026-12-25T15:44:17.092+07:00  INFO 26948 --- [svc-iot-device] [http-nio-8083-exec-2] c.a.common.web.CorrelationIdFilter       : HTTP GET /ws/v1/ponds/5c11937f-6dce-41ab-9f77-16cfaf8c2839/live -> 101 (2 ms)",
+    "2026-12-25T15:44:17.120+07:00  INFO 26948 --- [svc-iot-device] [MQTT Call: svc-iot-device] c.a.i.application.DeviceRuntimeService   : Thiết bị A1:B2:C3:D4:E5:F6 chuyển sang ONLINE (pondId=5c11937f-6dce-41ab-9f77-16cfaf8c2839, fwVersion=fw-e2e-1.0)",
+    "2026-12-25T15:44:19.210+07:00  INFO 26948 --- [svc-iot-device] [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-22] c.a.i.application.DeviceRuntimeService   : Đã cập nhật ánh xạ MAC B1:B2:C3:D4:E5:F6 -> pondId=0ba31209-426c-469f-a930-37595036c6f8 (eventId=a7412d7f-cd68-4600-8812-4803d98beda0)",
+    "2026-12-25T15:44:19.243+07:00  INFO 26948 --- [svc-iot-device] [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-22] c.a.i.application.DeviceRuntimeService   : Đã gỡ ánh xạ MAC B1:B2:C3:D4:E5:F6 khỏi pondId=0ba31209-426c-469f-a930-37595036c6f8 (eventId=da4a11df-3586-412d-b4e6-1499a6c38a67)",
+    "2026-12-25T15:44:19.266+07:00  INFO 26948 --- [svc-iot-device] [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-22] c.a.i.application.DeviceRuntimeService   : Đã gỡ ánh xạ MAC A1:B2:C3:D4:E5:F6 khỏi pondId=5c11937f-6dce-41ab-9f77-16cfaf8c2839 (eventId=9447615e-d992-419f-bc8e-ee3c4be86efc)",
+    "2026-12-25T15:44:19.532+07:00  INFO 26948 --- [svc-iot-device] [http-nio-8083-exec-10] c.a.common.web.CorrelationIdFilter       : HTTP GET /ws/v1/ponds/0ba31209-426c-469f-a930-37595036c6f8/live -> 101 (1 ms)",
+    "2026-12-25T15:44:19.694+07:00  INFO 26948 --- [svc-iot-device] [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-22] c.a.i.application.DeviceRuntimeService   : Đã cập nhật ánh xạ MAC A1:B2:C3:D4:E5:F6 -> pondId=0ba31209-426c-469f-a930-37595036c6f8 (eventId=f0ee2199-6fa0-4681-be29-64187926478c)"
+  ]
+}

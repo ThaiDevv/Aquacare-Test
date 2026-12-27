@@ -1,0 +1,19 @@
+[2026-12-26T09:45:18.927+07:00] [console.debug] [vite] connecting...
+[2026-12-26T09:45:18.930+07:00] [ws.open] ws://127.0.0.1:5173/?token=8FKyqaEqNVY5
+[2026-12-26T09:45:18.935+07:00] [ws.recv] {"type":"connected"}
+[2026-12-26T09:45:18.940+07:00] [console.debug] [vite] connected.
+[2026-12-26T09:45:19.016+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-26T09:45:21.794+07:00] [http] POST http://localhost:8000/api/v1/auth/register -> 201
+[2026-12-26T09:45:22.661+07:00] [http] POST http://localhost:8000/api/v1/auth/login -> 401
+[2026-12-26T09:45:22.669+07:00] [console.error] Failed to load resource: the server responded with a status of 401 ()
+[2026-12-26T09:45:23.534+07:00] [http] POST http://localhost:8000/api/v1/auth/login -> 200
+[2026-12-26T09:45:23.996+07:00] [http] GET http://localhost:8000/api/v1/ponds -> 200
+[2026-12-26T09:45:24.046+07:00] [http] GET http://localhost:8000/api/v1/ponds -> 200
+[2026-12-26T09:45:24.742+07:00] [console.debug] [vite] connecting...
+[2026-12-26T09:45:24.745+07:00] [ws.open] ws://127.0.0.1:5173/?token=8FKyqaEqNVY5
+[2026-12-26T09:45:24.749+07:00] [console.info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[2026-12-26T09:45:24.753+07:00] [ws.recv] {"type":"connected"}
+[2026-12-26T09:45:24.754+07:00] [console.debug] [vite] connected.
+[2026-12-26T09:45:25.260+07:00] [http] POST http://localhost:8000/api/v1/auth/register -> 409
+[2026-12-26T09:45:25.268+07:00] [console.error] Failed to load resource: the server responded with a status of 409 ()
+[2026-12-26T09:45:25.725+07:00] TC-OOP30-01 completed all assertions.

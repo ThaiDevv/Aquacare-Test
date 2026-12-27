@@ -1,0 +1,13 @@
+[2026-12-25T15:36:12.130+07:00] === START TC-OOP29-01 ===
+[2026-12-25T15:36:12.130+07:00] Static check: application.yml does NOT contain aquacare.pond-by-mac
+[2026-12-25T15:36:12.463+07:00] Service PID before rebinding: 26948
+[2026-12-25T15:36:12.660+07:00] Both WS clients connected & authenticated, received initial UNBOUND snapshots
+[2026-12-25T15:36:12.693+07:00] Published MacBound #1 (MAC A1:B2:C3:D4:E5:F6 -> pondA 11111111-1111-4111-8111-111111111101, occurredAt=2026-12-25T08:36:12.660610Z)
+[2026-12-25T15:36:12.934+07:00] DB bound to pondA: {'device_mac': 'A1B2C3D4E5F6', 'logical_pond_id': UUID('11111111-1111-4111-8111-111111111101'), 'is_online': False, 'binding_updated_at': datetime.datetime(2026, 12, 25, 8, 36, 12, 660610, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC'))}
+[2026-12-25T15:36:13.963+07:00] Published MqttTelemetry #1 seq=290101 (QoS 1)
+[2026-12-25T15:36:14.476+07:00] Telemetry #1 verified: 4 DB rows in pondA, 1 WS frame to pondA, 0 to pondB
+[2026-12-25T15:36:14.494+07:00] Published MacBound #2 (MAC A1:B2:C3:D4:E5:F6 -> pondB 22222222-2222-4222-8222-222222222202, occurredAt=2026-12-25T08:36:17.660610Z)
+[2026-12-25T15:36:14.838+07:00] Rebinding verified without restart: PID=26948, pondA got UNBOUND, pondB got device_status
+[2026-12-25T15:36:15.844+07:00] Published MqttTelemetry #2 seq=290102 (QoS 1)
+[2026-12-25T15:36:16.357+07:00] Telemetry #2 verified: 4 DB rows in pondB, 1 WS frame to pondB, 0 new frames to pondA
+[2026-12-25T15:36:16.668+07:00] === PASSED TC-OOP29-01: application.yml không còn aquacare.pond-by-mac; PID giữ nguyên 26948; bản tin seq 290101 lưu 4 dòng vào ao A (1 frame WS ao A, 0 ao B); sau MacBound sang ao B, ao A nhận UNBOUND, ao B nhận device_status mới (deviceMac=A1:B2:C3:D4:E5:F6), bản tin seq 290102 lưu 4 dòng vào ao B (1 frame WS ao B, 0 frame mới tới ao A). ===

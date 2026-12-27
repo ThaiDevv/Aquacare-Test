@@ -1,0 +1,15 @@
+{
+  "run": "RUN-20261225-01",
+  "task": "OOP-47",
+  "source": "OOP-29",
+  "dependency_source": "OOP-28",
+  "sprint": "Sprint 2",
+  "build": "1bfd06b666340e7dd6439ca9077dc2b2b7e3de09f0d91bc4d949f2706e4b53d8",
+  "pond_config_build": "f7d31d7759676228e5d2421f977405badc9128493758b926cc79642cb9c4de9e",
+  "tester": "Trần Văn Ngọc Thắng",
+  "title": "Kiểm thử svc-iot-device: ánh xạ MAC sang ao và phát hiện Offline (OOP-29)",
+  "platform": "Windows 11 Home 10.0.26200 (x64); OpenJDK 21.0.12 LTS; Apache Maven 3.9.11; Docker 29.9.3; PostgreSQL 15.20 (pgvector/pgvector:pg15); Flyway 10.22.0; RabbitMQ 3.13; Eclipse Mosquitto 2.0.20; Python 3.13.0",
+  "environment": "LOCAL",
+  "started_at": "2026-12-25T15:36:12.130+07:00",
+  "finished_at": "2026-12-25T15:48:16.796+07:00"
+}

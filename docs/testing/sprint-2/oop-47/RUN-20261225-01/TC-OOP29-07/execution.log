@@ -1,0 +1,9 @@
+[2026-12-25T15:39:51.420+07:00] === START TC-OOP29-07 ===
+[2026-12-25T15:39:52.897+07:00] Device AA:BB:CC:DD:EE:FF ONLINE at 2026-12-25T08:39:51.887017+00:00 (PID=26948). Stopping RabbitMQ before 90s...
+[2026-12-25T15:39:59.806+07:00] Stopped RabbitMQ container qa-oop47-rmq at +6.9s
+[2026-12-25T15:41:24.390+07:00] During RMQ outage snapshot #1: is_online=FALSE, WS=OFFLINE, outbox={'id': UUID('43cc758d-1f3c-4d3d-9b12-92128f2daf88'), 'status': 'PENDING', 'retry_count': 1, 'last_error': 'java.net.ConnectException: Connection refused: getsockopt', 'next_retry_at': datetime.datetime(2026, 12, 25, 8, 41, 24, 620574, tzinfo=zoneinfo.ZoneInfo(key='Etc/UTC')), 'published_at': None}
+[2026-12-25T15:41:25.410+07:00] During RMQ outage snapshot #2: retry_count incremented 1 -> 2, status=PENDING
+[2026-12-25T15:41:25.715+07:00] Started RabbitMQ container qa-oop47-rmq; waiting up to 60s for outbox relay...
+[2026-12-25T15:41:37.825+07:00] RabbitMQ port ready after 12.11s
+[2026-12-25T15:41:54.348+07:00] Outbox relay recovery verified in 28.30s without service restart (PID=26948), 1 DeviceOffline delivered
+[2026-12-25T15:41:54.408+07:00] === PASSED TC-OOP29-07: Trong lúc RabbitMQ dừng: is_online vẫn chuyển false, WebSocket vẫn nhận device_status=OFFLINE, bảng outbox_events giữ đúng 1 dòng DeviceOffline trạng thái PENDING với retry_count tăng (1 -> 2) kèm last_error. Sau khi khởi động lại RabbitMQ: relay tự phát đúng 1 sự kiện DeviceOffline lên aquacare.events (device.offline) và cập nhật PUBLISHED kèm published_at trong 28.30s (<= 60s), PID dịch vụ giữ nguyên 26948. ===

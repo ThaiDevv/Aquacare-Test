@@ -1,0 +1,45 @@
+{
+  "tc_id": "TC-OOP29-05C",
+  "mac": "11:22:33:44:55:66",
+  "db_before": {
+    "is_online": true,
+    "last_uptime_sec": 2,
+    "current_fw_version": "fw-reboot-1.1",
+    "last_rssi": -59,
+    "last_heartbeat_at": "2026-12-25T08:39:43.189381+00:00",
+    "updated_at": "2026-12-25T08:39:43.189381+00:00"
+  },
+  "db_after_invalid": {
+    "is_online": true,
+    "last_uptime_sec": 2,
+    "current_fw_version": "fw-reboot-1.1",
+    "last_rssi": -59,
+    "last_heartbeat_at": "2026-12-25T08:39:43.189381+00:00",
+    "updated_at": "2026-12-25T08:39:43.189381+00:00"
+  },
+  "warn_log_count": 4,
+  "follow_up_valid_hb": {
+    "uptimeSec": 15,
+    "fwVersion": "fw-after-err-1.2",
+    "rssi": -57
+  },
+  "db_after_valid": {
+    "is_online": true,
+    "last_uptime_sec": 15,
+    "current_fw_version": "fw-after-err-1.2",
+    "last_rssi": -57,
+    "last_heartbeat_at": "2026-12-25T08:39:50.397713+00:00"
+  },
+  "status": "PASSED",
+  "actual_result": "4 payload lỗi (JSON hỏng, uptimeSec=-5, thiếu fwVersion, fwVersion 66 ký tự > 64) đều bị bỏ qua kèm 4 log WARN chứa MAC 112233445566 và 0 thay đổi CSDL; bản tin hợp lệ kế tiếp (uptimeSec=15, fwVersion=fw-after-err-1.2) vẫn cập nhật bình thường.",
+  "started_at": "2026-12-25T15:39:44.261+07:00",
+  "finished_at": "2026-12-25T15:39:51.410+07:00",
+  "duration_seconds": 7.15,
+  "notes": "OOP-47 / OOP-29 AC #3 (biến thể 05C — payload MqttHeartbeat sai định dạng).",
+  "service_log_excerpt": [
+    "2026-12-25T15:39:44.275+07:00  WARN 26948 --- [svc-iot-device] [MQTT Call: svc-iot-device] c.a.i.i.MqttHeartbeatListener            : Bỏ heartbeat sai định dạng từ MAC 112233445566: payload không phải JSON hợp lệ",
+    "2026-12-25T15:39:45.302+07:00  WARN 26948 --- [svc-iot-device] [MQTT Call: svc-iot-device] c.a.i.i.MqttHeartbeatListener            : Bỏ heartbeat sai định dạng từ MAC 112233445566: uptimeSec phải >= 0",
+    "2026-12-25T15:39:46.324+07:00  WARN 26948 --- [svc-iot-device] [MQTT Call: svc-iot-device] c.a.i.i.MqttHeartbeatListener            : Bỏ heartbeat sai định dạng từ MAC 112233445566: thiếu hoặc sai kiểu fwVersion",
+    "2026-12-25T15:39:47.347+07:00  WARN 26948 --- [svc-iot-device] [MQTT Call: svc-iot-device] c.a.i.i.MqttHeartbeatListener            : Bỏ heartbeat sai định dạng từ MAC 112233445566: fwVersion phải có từ 1 đến 64 ký tự"
+  ]
+}
