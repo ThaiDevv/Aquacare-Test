@@ -1,0 +1,88 @@
+{
+  "kong": {
+    "PortBindings": {
+      "8000/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "8000"
+        }
+      ],
+      "8443/tcp": [
+        {
+          "HostIp": "",
+          "HostPort": "8443"
+        }
+      ]
+    },
+    "ExposedPorts": {
+      "8000/tcp": {},
+      "8001/tcp": {},
+      "8443/tcp": {},
+      "8444/tcp": {}
+    },
+    "Env": [
+      "KONG_DNS_NOT_FOUND_TTL=1",
+      "KONG_PROXY_ERROR_LOG=/dev/stderr",
+      "KONG_STATUS_LISTEN=127.0.0.1:8100",
+      "KONG_PROXY_LISTEN=0.0.0.0:8000, 0.0.0.0:8443 ssl",
+      "KONG_ADMIN_LISTEN=off",
+      "KONG_DNS_ORDER=LAST,A,CNAME",
+      "KONG_DNS_ERROR_TTL=1",
+      "KONG_LOG_LEVEL=notice",
+      "KONG_DECLARATIVE_CONFIG=/etc/kong/kong.yml",
+      "KONG_PROXY_ACCESS_LOG=/dev/stdout",
+      "KONG_DATABASE=off",
+      "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "ASSET=ce",
+      "KONG_VERSION=3.8.0"
+    ],
+    "Networks": [
+      "aquacare-net"
+    ]
+  },
+  "rabbitmq": {
+    "PortBindings": {},
+    "ExposedPorts": {
+      "15671/tcp": {},
+      "15672": {},
+      "15672/tcp": {},
+      "15691/tcp": {},
+      "15692/tcp": {},
+      "25672/tcp": {},
+      "4369/tcp": {},
+      "5671/tcp": {},
+      "5672": {},
+      "5672/tcp": {}
+    },
+    "Networks": [
+      "aquacare-net"
+    ]
+  },
+  "mosquitto": {
+    "PortBindings": {
+      "8883/tcp": [
+        {
+          "HostIp": "",
+          "HostPort": "8883"
+        }
+      ]
+    },
+    "ExposedPorts": {
+      "1883": {},
+      "1883/tcp": {},
+      "8883/tcp": {}
+    },
+    "Networks": [
+      "aquacare-net"
+    ]
+  },
+  "network": {
+    "Name": "aquacare-net",
+    "Driver": "bridge",
+    "Containers": [
+      "aquacare-event-bus",
+      "aquacare-api-gateway",
+      "aquacare-mqtt-broker"
+    ]
+  }
+}

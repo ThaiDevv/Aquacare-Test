@@ -1,0 +1,157 @@
+{
+  "testCaseId": "TC-OOP9-03",
+  "title": "Đo độ trễ cập nhật pH trên giao diện qua Kong dưới 1 giây (12 lần đổi)",
+  "requirementIds": "FR-MON-001;NFR-PERF-001",
+  "testLevel": "SYSTEM",
+  "testType": "PERFORMANCE",
+  "executionMode": "AUTOMATED",
+  "priority": "P1",
+  "preconditions": "Cùng máy chạy bộ giả lập OOP-6 (Windows Python), Mosquitto/PG/RabbitMQ/svc-iot-device/Kong (WSL2 Docker) và Chrome (Windows) dùng chung đồng hồ hệ thống cho recordedAt và DOM timestamp.",
+  "testData": "12 giá trị pH phân biệt cho Ao 01: 6.1, 6.45, 6.8, 7.15, 7.5, 7.85, 8.2, 8.55, 8.9, 7.35, 6.95, 7.6 (sau 1 mẫu warm-up 7.00)",
+  "testSteps": "1. Mở thẻ Ao 01 qua Kong và cài MutationObserver ghi mốc cập nhật DOM; 2. Phát lần lượt 12 giá trị pH phân biệt từ simulator.py; 3. Tính hiệu domUpdatedMs - Date.parse(recordedAt) cho từng mẫu và thống kê min/median/p95/max.",
+  "expectedResult": "Độ trễ mỗi lần đổi < 1.000 ms (1 giây); p95 và max < 1.000 ms (truy vết TC-NFR-01).",
+  "actualResult": "12/12 mẫu qua Kong < 1.000 ms: min=18ms, median=29.5ms, p95=63ms, max=63ms.",
+  "status": "PASSED",
+  "evidenceFiles": [
+    "TC-OOP9-03/latency-kong.json",
+    "TC-OOP9-03/01-latency-final.png"
+  ],
+  "startedAt": "2026-12-21T10:24:03.062+07:00",
+  "finishedAt": "2026-12-21T10:24:08.557+07:00",
+  "durationSeconds": 5.495,
+  "notes": "OOP-22 / OOP-9. Truy vết AC #2, FR-MON-001 / TC-MON-01, NFR-PERF-001 / TC-NFR-01. simulator.py và Chrome cùng chạy trên Windows host nên recordedAt và Date.now() không lệch đồng hồ.",
+  "metrics": {
+    "stats": {
+      "count": 12,
+      "minMs": 18,
+      "medianMs": 29.5,
+      "p95Ms": 63,
+      "maxMs": 63,
+      "meanMs": 31,
+      "samplesMs": [
+        18,
+        38,
+        20,
+        21,
+        33,
+        26,
+        23,
+        40,
+        35,
+        63,
+        35,
+        20
+      ]
+    },
+    "detailedSamples": [
+      {
+        "ph": 6.1,
+        "recordedAt": "2026-12-21T03:24:04.167Z",
+        "recordedAtMs": 1797823444167,
+        "wsReceivedMs": 1797823444282,
+        "domUpdatedMs": 1797823444185,
+        "e2eLatencyMs": 18,
+        "renderLatencyMs": 0
+      },
+      {
+        "ph": 6.45,
+        "recordedAt": "2026-12-21T03:24:04.614Z",
+        "recordedAtMs": 1797823444614,
+        "wsReceivedMs": 1797823444712,
+        "domUpdatedMs": 1797823444652,
+        "e2eLatencyMs": 38,
+        "renderLatencyMs": 0
+      },
+      {
+        "ph": 6.8,
+        "recordedAt": "2026-12-21T03:24:05.017Z",
+        "recordedAtMs": 1797823445017,
+        "wsReceivedMs": 1797823445121,
+        "domUpdatedMs": 1797823445037,
+        "e2eLatencyMs": 20,
+        "renderLatencyMs": 0
+      },
+      {
+        "ph": 7.15,
+        "recordedAt": "2026-12-21T03:24:05.443Z",
+        "recordedAtMs": 1797823445443,
+        "wsReceivedMs": 1797823445554,
+        "domUpdatedMs": 1797823445464,
+        "e2eLatencyMs": 21,
+        "renderLatencyMs": 0
+      },
+      {
+        "ph": 7.5,
+        "recordedAt": "2026-12-21T03:24:05.868Z",
+        "recordedAtMs": 1797823445868,
+        "wsReceivedMs": 1797823445957,
+        "domUpdatedMs": 1797823445901,
+        "e2eLatencyMs": 33,
+        "renderLatencyMs": 0
+      },
+      {
+        "ph": 7.85,
+        "recordedAt": "2026-12-21T03:24:06.210Z",
+        "recordedAtMs": 1797823446210,
+        "wsReceivedMs": 1797823446302,
+        "domUpdatedMs": 1797823446236,
+        "e2eLatencyMs": 26,
+        "renderLatencyMs": 0
+      },
+      {
+        "ph": 8.2,
+        "recordedAt": "2026-12-21T03:24:06.553Z",
+        "recordedAtMs": 1797823446553,
+        "wsReceivedMs": 1797823446642,
+        "domUpdatedMs": 1797823446576,
+        "e2eLatencyMs": 23,
+        "renderLatencyMs": 0
+      },
+      {
+        "ph": 8.55,
+        "recordedAt": "2026-12-21T03:24:06.894Z",
+        "recordedAtMs": 1797823446894,
+        "wsReceivedMs": 1797823446984,
+        "domUpdatedMs": 1797823446934,
+        "e2eLatencyMs": 40,
+        "renderLatencyMs": 0
+      },
+      {
+        "ph": 8.9,
+        "recordedAt": "2026-12-21T03:24:07.210Z",
+        "recordedAtMs": 1797823447210,
+        "wsReceivedMs": 1797823447301,
+        "domUpdatedMs": 1797823447245,
+        "e2eLatencyMs": 35,
+        "renderLatencyMs": 0
+      },
+      {
+        "ph": 7.35,
+        "recordedAt": "2026-12-21T03:24:07.547Z",
+        "recordedAtMs": 1797823447547,
+        "wsReceivedMs": 1797823447701,
+        "domUpdatedMs": 1797823447610,
+        "e2eLatencyMs": 63,
+        "renderLatencyMs": 0
+      },
+      {
+        "ph": 6.95,
+        "recordedAt": "2026-12-21T03:24:07.967Z",
+        "recordedAtMs": 1797823447967,
+        "wsReceivedMs": 1797823448060,
+        "domUpdatedMs": 1797823448002,
+        "e2eLatencyMs": 35,
+        "renderLatencyMs": 0
+      },
+      {
+        "ph": 7.6,
+        "recordedAt": "2026-12-21T03:24:08.317Z",
+        "recordedAtMs": 1797823448317,
+        "wsReceivedMs": 1797823448410,
+        "domUpdatedMs": 1797823448337,
+        "e2eLatencyMs": 20,
+        "renderLatencyMs": 0
+      }
+    ]
+  }
+}

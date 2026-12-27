@@ -1,0 +1,49 @@
+{
+  "testCaseId": "TC-OOP9-07B",
+  "title": "Mã đóng WebSocket 1007 / 1008 / 4401 / 4403 hiển thị đúng nhãn và không lặp tự kết nối lại",
+  "requirementIds": "FR-MON-001",
+  "testLevel": "SYSTEM",
+  "testType": "FUNCTIONAL;SECURITY;RELIABILITY",
+  "executionMode": "AUTOMATED",
+  "priority": "P1",
+  "preconditions": "WebSocket gateway có kiểm soát trả mã đóng chuẩn 1007, 1008, 4401, 4403.",
+  "testData": "Mã đóng: 1007 (onOpen), 1008 / 4401 / 4403 (afterAuth)",
+  "testSteps": "1. Lần lượt cấu hình gateway đóng kết nối với mã 1007, 1008, 4401, 4403; 2. Kết nối từ /farmer/ponds; 3. Xác nhận nhãn và gợi ý trên thẻ pH; 4. Theo dõi 2,6 giây (> chu kỳ backoff 0,5s + 1s) để xác nhận không mở thêm kết nối nào.",
+  "expectedResult": "Mã 1007 hiển thị \"Mã ao không hợp lệ\"; 1008/4401/4403 hiển thị \"Không có quyền truy cập\"; mỗi mã chỉ có đúng 1 kết nối và không tự kết nối lại.",
+  "actualResult": "code 1007 -> \"Mã ao không hợp lệ\" (1 WS, 0 retry); code 1008 -> \"Không có quyền truy cập\" (1 WS, 0 retry); code 4401 -> \"Không có quyền truy cập\" (1 WS, 0 retry); code 4403 -> \"Không có quyền truy cập\" (1 WS, 0 retry)",
+  "status": "PASSED",
+  "evidenceFiles": [
+    "TC-OOP9-07B/01-close-1007.png",
+    "TC-OOP9-07B/02-close-1008.png",
+    "TC-OOP9-07B/03-close-4401.png",
+    "TC-OOP9-07B/04-close-4403.png"
+  ],
+  "startedAt": "2026-12-21T10:27:27.058+07:00",
+  "finishedAt": "2026-12-21T10:27:39.016+07:00",
+  "durationSeconds": 11.958,
+  "notes": "OOP-22 / OOP-9. Đối chiếu usePondPh.ts và web/README.md.",
+  "metrics": {
+    "observed": [
+      {
+        "code": 1007,
+        "connections": 1,
+        "badge": "Mã ao không hợp lệ"
+      },
+      {
+        "code": 1008,
+        "connections": 1,
+        "badge": "Không có quyền truy cập"
+      },
+      {
+        "code": 4401,
+        "connections": 1,
+        "badge": "Không có quyền truy cập"
+      },
+      {
+        "code": 4403,
+        "connections": 1,
+        "badge": "Không có quyền truy cập"
+      }
+    ]
+  }
+}

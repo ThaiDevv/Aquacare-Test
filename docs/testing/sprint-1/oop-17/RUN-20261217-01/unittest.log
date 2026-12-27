@@ -1,0 +1,19 @@
+test_01_clean_startup_and_restart_recovery (test_oop1_infra.TestOOP1DockerComposeInfra.test_01_clean_startup_and_restart_recovery) ... ok
+test_02_host_port_isolation_and_internal_network (test_oop1_infra.TestOOP1DockerComposeInfra.test_02_host_port_isolation_and_internal_network) ... ok
+test_03_env_fail_fast_and_git_secret_hygiene (test_oop1_infra.TestOOP1DockerComposeInfra.test_03_env_fail_fast_and_git_secret_hygiene) ... ok
+test_04_static_openapi_kong_contract_alignment (test_oop1_infra.TestOOP1DockerComposeInfra.test_04_static_openapi_kong_contract_alignment) ... ok
+test_05a_live_rest_routing_23_operations (test_oop1_infra.TestOOP1DockerComposeInfra.test_05a_live_rest_routing_23_operations) ... ok
+test_05b_live_websocket_routing_ws_and_wss (test_oop1_infra.TestOOP1DockerComposeInfra.test_05b_live_websocket_routing_ws_and_wss) ... ok
+test_06_correlation_id_and_cors_for_react_spa (test_oop1_infra.TestOOP1DockerComposeInfra.test_06_correlation_id_and_cors_for_react_spa) ... ok
+test_07_kong_error_handling_and_dns_refresh (test_oop1_infra.TestOOP1DockerComposeInfra.test_07_kong_error_handling_and_dns_refresh) ... ok
+test_08a_rabbitmq_exchange_and_telemetry_routing (test_oop1_infra.TestOOP1DockerComposeInfra.test_08a_rabbitmq_exchange_and_telemetry_routing) ... ok
+test_08b_rabbitmq_auth_no_guest_and_definitions_security (test_oop1_infra.TestOOP1DockerComposeInfra.test_08b_rabbitmq_auth_no_guest_and_definitions_security) ... ok
+test_08c_rabbitmq_durable_persistence_across_down_up (test_oop1_infra.TestOOP1DockerComposeInfra.test_08c_rabbitmq_durable_persistence_across_down_up) ... ok
+test_09a_mosquitto_tls_8883_auth_qos1_and_passwd (test_oop1_infra.TestOOP1DockerComposeInfra.test_09a_mosquitto_tls_8883_auth_qos1_and_passwd) ... ok
+test_09b_mosquitto_internal_1883_and_extra_san (test_oop1_infra.TestOOP1DockerComposeInfra.test_09b_mosquitto_internal_1883_and_extra_san) ... ok
+test_10_mosquitto_external_ro_certs_dns_only_healthcheck (test_oop1_infra.TestOOP1DockerComposeInfra.test_10_mosquitto_external_ro_certs_dns_only_healthcheck) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 124.447s
+
+OK

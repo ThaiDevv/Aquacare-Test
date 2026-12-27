@@ -1,0 +1,55 @@
+{
+  "testCaseId": "TC-OOP9-06",
+  "title": "Chạy độc lập với WebSocket giả dev:mock và kiểm tra lệnh 8.25 / off / on / silent / auto",
+  "requirementIds": "FR-MON-001;NFR-PERF-001",
+  "testLevel": "SYSTEM",
+  "testType": "FUNCTIONAL;RELIABILITY;PERFORMANCE",
+  "executionMode": "AUTOMATED",
+  "priority": "P1",
+  "preconditions": "Chạy độc lập npm run dev:mock trên loopback không phụ thuộc Kong/backend.",
+  "testData": "auto (1 Hz), 8.25, 10 mẫu đối chứng độ trễ, off, on, silent, auto",
+  "testSteps": "1. Chạy dev:mock và mở URL Ao mô phỏng; 2. Kiểm tra nhãn Dữ liệu mô phỏng, trạng thái Đã kết nối và tự cập nhật mỗi giây; 3. Gửi 8.25 đo độ trễ; 4. Chạy 10 mẫu đối chứng độ trễ; 5. Gửi off rồi on; 6. Gửi silent rồi auto.",
+  "expectedResult": "Nhãn Dữ liệu mô phỏng hiển thị; tự cập nhật mỗi ~1s; 8.25 cập nhật < 1s; off mất kết nối ≤ 5s và on tự nối lại không tải lại trang; silent báo Mất kết nối sau ~4,5s và auto phục hồi.",
+  "actualResult": "Nhãn Dữ liệu mô phỏng hiện đúng; nhịp auto 1013ms; 8.25 cập nhật trong 11ms; độ trễ đối chứng mock (10 mẫu): median=9.5ms, p95=13ms, max=13ms; off phát hiện sau 9ms; on tự nối lại sau 835ms (không reload); silent báo Mất kết nối sau 4379ms; auto phục hồi Đã kết nối.",
+  "status": "PASSED",
+  "evidenceFiles": [
+    "TC-OOP9-06/01-mock-auto.png",
+    "TC-OOP9-06/02-manual-825.png",
+    "TC-OOP9-06/03-off-disconnected.png",
+    "TC-OOP9-06/04-on-reconnected.png",
+    "TC-OOP9-06/05-silent-timeout.png",
+    "TC-OOP9-06/06-auto-recovered.png",
+    "TC-OOP9-06/mock-latency.json"
+  ],
+  "startedAt": "2026-12-21T10:27:14.306+07:00",
+  "finishedAt": "2026-12-21T10:27:22.531+07:00",
+  "durationSeconds": 8.225,
+  "notes": "OOP-22 / OOP-9. Đã bao gồm kết quả độ trễ đối chứng chế độ mock cho TC-OOP9-03.",
+  "metrics": {
+    "autoDeltaMs": 1013,
+    "manual825Ms": 11,
+    "offDetectMs": 9,
+    "onReconnectMs": 835,
+    "silentDetectMs": 4379,
+    "mockLatencyStats": {
+      "count": 10,
+      "minMs": 8,
+      "medianMs": 9.5,
+      "p95Ms": 13,
+      "maxMs": 13,
+      "meanMs": 9.8,
+      "samplesMs": [
+        12,
+        10,
+        11,
+        13,
+        10,
+        8,
+        9,
+        8,
+        8,
+        9
+      ]
+    }
+  }
+}

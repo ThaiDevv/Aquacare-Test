@@ -1,0 +1,20 @@
+$ npm ci
+cwd: C:\Users\ngnsusinn\.gemini\antigravity\brain\4936aef0-21f8-4283-afa1-aba9d3d9b272\scratch\pr24-src\web
+exit_code: 0
+duration_ms: 12289
+--- STDOUT ---
+
+added 318 packages, and audited 319 packages in 12s
+
+84 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+--- STDERR ---
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   @openapitools/openapi-generator-cli@2.44.1 (postinstall: opencollective || exit 0)
+npm warn install-scripts   esbuild@0.25.12 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.

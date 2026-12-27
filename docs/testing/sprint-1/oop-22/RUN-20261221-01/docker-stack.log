@@ -1,0 +1,6 @@
+﻿NAMES                  IMAGE                             STATUS                    PORTS
+oop22-svc-iot-device   oop22-svc-iot-device:0.1.0        Up 31 seconds (healthy)   127.0.0.1:8083->8083/tcp
+oop22-event-bus        rabbitmq:3.13-management-alpine   Up 11 minutes (healthy)   4369/tcp, 5671-5672/tcp, 15671-15672/tcp, 15691-15692/tcp, 25672/tcp
+oop22-postgres         pgvector/pgvector:pg15            Up 11 minutes (healthy)   127.0.0.1:5432->5432/tcp
+oop22-mqtt-broker      eclipse-mosquitto:2.0.20          Up 11 minutes             127.0.0.1:1883->1883/tcp
+oop22-api-gateway      kong:3.8                          Up 11 minutes (healthy)   8001/tcp, 127.0.0.1:8000->8000/tcp, 8443-8444/tcp

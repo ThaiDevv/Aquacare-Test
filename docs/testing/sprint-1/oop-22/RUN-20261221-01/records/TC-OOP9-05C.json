@@ -1,0 +1,22 @@
+{
+  "testCaseId": "TC-OOP9-05C",
+  "title": "Giá trị pH không phải số (abc) báo Lỗi đầu dò và phục hồi",
+  "requirementIds": "FR-MON-001",
+  "testLevel": "SYSTEM",
+  "testType": "FUNCTIONAL",
+  "executionMode": "AUTOMATED",
+  "priority": "P1",
+  "preconditions": "Thẻ pH đang hiển thị 7.40 pH (dev:mock).",
+  "testData": "Chuỗi không phải số: abc -> phục hồi 7.40",
+  "testSteps": "1. Gửi abc qua dev:mock; 2. Kiểm tra Lỗi đầu dò, ẩn số và dấu chỉ mức, giữ Mẫu hợp lệ gần nhất; 3. Gửi 7.40 xác nhận phục hồi.",
+  "expectedResult": "Hiển thị Lỗi đầu dò, ẩn số và dấu chỉ mức, giữ mốc Mẫu hợp lệ gần nhất; phục hồi khi gửi 7.40.",
+  "actualResult": "Chuỗi \"abc\" hiển thị Lỗi đầu dò, ẩn số/dấu chỉ mức, giữ mốc \"10:27:12 21/12/2026\"; phục hồi 7.40 pH thành công.",
+  "status": "PASSED",
+  "evidenceFiles": [
+    "TC-OOP9-05C/01-non-numeric-abc.png"
+  ],
+  "startedAt": "2026-12-21T10:27:12.585+07:00",
+  "finishedAt": "2026-12-21T10:27:12.806+07:00",
+  "durationSeconds": 0.221,
+  "notes": "OOP-22 / OOP-9. Truy vết FR-MON-001 / TC-MON-02 (chế độ dev:mock)."
+}

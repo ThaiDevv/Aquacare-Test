@@ -1,0 +1,228 @@
+{
+  "ruleset_29450365": {
+    "id": 29450365,
+    "name": "CI Required Status Checks (main)",
+    "target": "branch",
+    "source_type": "Repository",
+    "source": "ngnsusinn/aquacare-oosd",
+    "enforcement": "active",
+    "conditions": {
+      "ref_name": {
+        "exclude": [],
+        "include": [
+          "refs/heads/main"
+        ]
+      }
+    },
+    "rules": [
+      {
+        "type": "required_status_checks",
+        "parameters": {
+          "strict_required_status_checks_policy": false,
+          "do_not_enforce_on_create": false,
+          "required_status_checks": [
+            {
+              "context": "Validate OpenAPI",
+              "integration_id": 15368
+            },
+            {
+              "context": "Validate AsyncAPI",
+              "integration_id": 15368
+            },
+            {
+              "context": "Build Service (svc-identity)",
+              "integration_id": 15368
+            },
+            {
+              "context": "Build Service (svc-pond-config)",
+              "integration_id": 15368
+            },
+            {
+              "context": "Build Service (svc-iot-device)",
+              "integration_id": 15368
+            },
+            {
+              "context": "Build Service (svc-feeding-vision)",
+              "integration_id": 15368
+            },
+            {
+              "context": "Build Service (svc-ai-rag)",
+              "integration_id": 15368
+            },
+            {
+              "context": "Build Service (svc-commerce-ops)",
+              "integration_id": 15368
+            },
+            {
+              "context": "Build Service (svc-notification)",
+              "integration_id": 15368
+            },
+            {
+              "context": "Build Web",
+              "integration_id": 15368
+            }
+          ]
+        }
+      }
+    ],
+    "node_id": "RRS_lACqUmVwb3NpdG9yec5ZAp0tzgHBYH0",
+    "created_at": "2026-12-14T04:23:23.393Z",
+    "updated_at": "2026-12-19T12:04:30.950Z",
+    "_links": {
+      "self": {
+        "href": "https://api.github.com/repos/ngnsusinn/aquacare-oosd/rulesets/29450365"
+      },
+      "html": {
+        "href": "https://github.com/ngnsusinn/aquacare-oosd/rules/29450365"
+      }
+    }
+  },
+  "ruleset_29441851": {
+    "id": 29441851,
+    "name": "Protect main and sprint branches",
+    "target": "branch",
+    "source_type": "Repository",
+    "source": "ngnsusinn/aquacare-oosd",
+    "enforcement": "active",
+    "conditions": {
+      "ref_name": {
+        "exclude": [],
+        "include": [
+          "refs/heads/main",
+          "refs/heads/sprint-*"
+        ]
+      }
+    },
+    "rules": [
+      {
+        "type": "deletion"
+      },
+      {
+        "type": "non_fast_forward"
+      },
+      {
+        "type": "creation"
+      },
+      {
+        "type": "pull_request",
+        "parameters": {
+          "required_approving_review_count": 1,
+          "dismiss_stale_reviews_on_push": true,
+          "required_reviewers": [],
+          "require_code_owner_review": false,
+          "require_last_push_approval": false,
+          "required_review_thread_resolution": false,
+          "require_extra_approval_for_unattributed_changes": true,
+          "allowed_merge_methods": [
+            "merge",
+            "squash",
+            "rebase"
+          ]
+        }
+      }
+    ],
+    "node_id": "RRS_lACqUmVwb3NpdG9yec5ZAp0tzgHBPzs",
+    "created_at": "2026-12-14T01:56:41.816Z",
+    "updated_at": "2026-12-16T16:39:32.891Z",
+    "_links": {
+      "self": {
+        "href": "https://api.github.com/repos/ngnsusinn/aquacare-oosd/rulesets/29441851"
+      },
+      "html": {
+        "href": "https://github.com/ngnsusinn/aquacare-oosd/rules/29441851"
+      }
+    }
+  },
+  "effective_main_rules": [
+    {
+      "type": "required_status_checks",
+      "parameters": {
+        "strict_required_status_checks_policy": false,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          {
+            "context": "Validate OpenAPI",
+            "integration_id": 15368
+          },
+          {
+            "context": "Validate AsyncAPI",
+            "integration_id": 15368
+          },
+          {
+            "context": "Build Service (svc-identity)",
+            "integration_id": 15368
+          },
+          {
+            "context": "Build Service (svc-pond-config)",
+            "integration_id": 15368
+          },
+          {
+            "context": "Build Service (svc-iot-device)",
+            "integration_id": 15368
+          },
+          {
+            "context": "Build Service (svc-feeding-vision)",
+            "integration_id": 15368
+          },
+          {
+            "context": "Build Service (svc-ai-rag)",
+            "integration_id": 15368
+          },
+          {
+            "context": "Build Service (svc-commerce-ops)",
+            "integration_id": 15368
+          },
+          {
+            "context": "Build Service (svc-notification)",
+            "integration_id": 15368
+          },
+          {
+            "context": "Build Web",
+            "integration_id": 15368
+          }
+        ]
+      },
+      "ruleset_source_type": "Repository",
+      "ruleset_source": "ngnsusinn/aquacare-oosd",
+      "ruleset_id": 29450365
+    },
+    {
+      "type": "deletion",
+      "ruleset_source_type": "Repository",
+      "ruleset_source": "ngnsusinn/aquacare-oosd",
+      "ruleset_id": 29441851
+    },
+    {
+      "type": "non_fast_forward",
+      "ruleset_source_type": "Repository",
+      "ruleset_source": "ngnsusinn/aquacare-oosd",
+      "ruleset_id": 29441851
+    },
+    {
+      "type": "creation",
+      "ruleset_source_type": "Repository",
+      "ruleset_source": "ngnsusinn/aquacare-oosd",
+      "ruleset_id": 29441851
+    },
+    {
+      "type": "pull_request",
+      "parameters": {
+        "required_approving_review_count": 1,
+        "dismiss_stale_reviews_on_push": true,
+        "required_reviewers": [],
+        "require_code_owner_review": false,
+        "require_last_push_approval": false,
+        "required_review_thread_resolution": false,
+        "require_extra_approval_for_unattributed_changes": true,
+        "allowed_merge_methods": [
+          "merge",
+          "squash",
+          "rebase"
+        ]
+      },
+      "ruleset_source_type": "Repository",
+      "ruleset_source": "ngnsusinn/aquacare-oosd",
+      "ruleset_id": 29441851
+    }
+  ]
+}

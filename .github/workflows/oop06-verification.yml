@@ -1,0 +1,60 @@
+name: OOP-06 simulator and Mosquitto ACL verification
+
+on:
+  pull_request:
+    paths:
+      - 'tests/sprint-1/oop-16/**'
+      - '.github/workflows/oop06-verification.yml'
+  workflow_dispatch:
+    inputs:
+      implementation_ref:
+        description: Implementation ref in ngnsusinn/aquacare-oosd (PR ref or branch; recorded as full SHA-256 commit ID)
+        required: true
+        default: refs/pull/8/head
+
+permissions:
+  contents: read
+
+jobs:
+  oop06-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Checkout ngnsusinn/aquacare-oosd (SHA-256 repo)
+        shell: bash
+        run: |
+          target_ref="${{ inputs.implementation_ref || 'refs/pull/8/head' }}"
+          git init --object-format=sha256 .qa-ci-source
+          git -C .qa-ci-source remote add origin https://github.com/ngnsusinn/aquacare-oosd.git
+          git -C .qa-ci-source fetch --depth 1 origin "$target_ref"
+          git -C .qa-ci-source checkout FETCH_HEAD
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install simulator and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r .qa-ci-source/tools/node-simulator/requirements.txt pyyaml
+
+      - name: Run OOP-06 automated verification suite
+        run: |
+          source_sha=$(git -C .qa-ci-source rev-parse HEAD)
+          run_id="RUN-$(date -u +%Y%m%d)-CI"
+          python tests/sprint-1/oop-16/run_oop06_verification.py \
+            --source .qa-ci-source \
+            --sha "$source_sha" \
+            --evidence "qa-evidence/oop06/$run_id" \
+            --run-id "$run_id" \
+            --tester "GitHub Actions (oop06-verify)" \
+            --environment CI
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oop06-verification-evidence
+          path: qa-evidence/oop06

@@ -1,0 +1,12 @@
+{
+  "run": "RUN-20261220-01",
+  "task": "OOP-21",
+  "source": "OOP-7",
+  "sprint": "1",
+  "build": "6619d2b915bac59e3bb5c787965adf0ed468d40e4b2cb76dfb4658e240f394a1",
+  "tester": "Trần Văn Thái",
+  "title": "svc-iot-device nhận, lưu và đẩy số đo",
+  "platform": "Fedora 44; GNOME 50.6 Wayland; Docker 29.10.1; Maven 3.9.11",
+  "environment": "LOCAL",
+  "created_at": "2026-12-20T08:57:47.064+07:00"
+}

@@ -1,0 +1,23 @@
+{
+  "testCaseId": "TC-OOP9-05B-KONG",
+  "title": "Kiểm chứng lại pH ngoài dải -1 và 15 trên đường thật qua Kong + svc-iot-device + simulator.py",
+  "requirementIds": "FR-MON-001",
+  "testLevel": "SYSTEM",
+  "testType": "FUNCTIONAL",
+  "executionMode": "AUTOMATED",
+  "priority": "P1",
+  "preconditions": "Luồng thật Kong + Mosquitto + PostgreSQL + svc-iot-device đang hoạt động.",
+  "testData": "simulator.py --mac A1B2C3D4E5F6: 7.25 -> --ph -1 -> --ph 15 -> --ph 7.40",
+  "testSteps": "1. Phát mẫu nền 7.25 qua simulator.py; 2. Phát --ph -1 rồi --ph 15 qua MQTT -> svc-iot-device -> Kong; 3. Xác nhận Lỗi đầu dò, gợi ý và giữ mốc Mẫu hợp lệ gần nhất; 4. Phát 7.40 xác nhận phục hồi.",
+  "expectedResult": "Đường thật qua Kong xử lý -1 và 15 giống chế độ mock: báo Lỗi đầu dò + \"pH phải là số từ 0 đến 14.\", ẩn số/dấu chỉ mức, giữ mốc hợp lệ gần nhất và phục hồi khi nhận 7.40.",
+  "actualResult": "Cả --ph -1 và --ph 15 đi qua MQTT -> svc-iot-device -> Kong đều hiển thị Lỗi đầu dò + \"pH phải là số từ 0 đến 14.\", ẩn số/dấu chỉ mức, giữ mốc \"10:24:31 21/12/2026\"; mẫu 7.40 phục hồi bình thường.",
+  "status": "PASSED",
+  "evidenceFiles": [
+    "TC-OOP9-05B/03-real-kong-neg1.png",
+    "TC-OOP9-05B/04-real-kong-15.png"
+  ],
+  "startedAt": "2026-12-21T10:24:30.603+07:00",
+  "finishedAt": "2026-12-21T10:24:32.637+07:00",
+  "durationSeconds": 2.034,
+  "notes": "OOP-22 / OOP-9. Kiểm chứng bổ sung trên đường thật theo yêu cầu TC-OOP9-05B (FR-MON-001 / TC-MON-02)."
+}

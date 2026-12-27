@@ -1,0 +1,23 @@
+=== TC-OOP7-05A ===
+
+[2026-12-20 09:03:55 exit=0 ~/.cache/aquacare-test/6619d2b915ba]
+$ export QA_STAGE=/tmp/aquacare-oop21-Ue1zKd; source /tmp/aquacare-oop21-Ue1zKd/clients.sh; qa_mqtt '{'
+
+[2026-12-20 09:03:55 exit=0 ~/.cache/aquacare-test/6619d2b915ba]
+$ { printf 'db_rows='; qa_psql -Atc 'SELECT count(*) FROM iot_device_schema.telemetry_logs'; printf 'ws_frames='; wc -l < /tmp/aquacare-oop21-Ue1zKd/ws1.jsonl; printf 'queue_drained='; qa_rabbit  -X POST -H 'content-type: application/json' -d '{"count":100,"ackmode":"ack_requeue_false","encoding":"auto"}'  'http://127.0.0.1:15672/api/queues/%2F/oop21-telemetry/get' | jq length; }; jq -r '.message // empty' /tmp/aquacare-oop21-Ue1zKd/app.log | rg 'Bỏ telemetry sai định dạng' | tail -1
+db_rows=212
+ws_frames=53
+queue_drained=0
+Bỏ telemetry sai định dạng từ MAC A1B2C3D4E5F6: payload không phải JSON hợp lệ
+
+[2026-12-20 09:04:05 exit=0 ~/.cache/aquacare-test/6619d2b915ba]
+$ qa_mqtt '{"seq":210050,"recordedAt":"2026-12-20T02:00:00Z","readings":{"PH":7.2,"TDS":350,"TEMP":28,"LEVEL":80}}'
+
+[2026-12-20 09:04:09 exit=0 ~/.cache/aquacare-test/6619d2b915ba]
+$ { printf 'db_rows='; qa_psql -Atc 'SELECT count(*) FROM iot_device_schema.telemetry_logs'; printf 'ws_frames='; wc -l < /tmp/aquacare-oop21-Ue1zKd/ws1.jsonl; printf 'queue_drained='; qa_rabbit  -X POST -H 'content-type: application/json' -d '{"count":100,"ackmode":"ack_requeue_false","encoding":"auto"}'  'http://127.0.0.1:15672/api/queues/%2F/oop21-telemetry/get' | jq length; }; jq -c '.[1] | select(.seq==210050)' /tmp/aquacare-oop21-Ue1zKd/ws1.jsonl
+db_rows=216
+ws_frames=54
+queue_drained=1
+{"type":"telemetry","pondId":"11111111-1111-4111-8111-111111111111","deviceMac":"A1B2C3D4E5F6","seq":210050,"recordedAt":"2026-12-20T02:00:00Z","readings":{"PH":7.2,"TDS":350.0,"TEMP":28.0,"LEVEL":80.0}}
+
+[2026-12-20 09:04:12 exit=0 ~/.cache/aquacare-test/6619d2b915ba]

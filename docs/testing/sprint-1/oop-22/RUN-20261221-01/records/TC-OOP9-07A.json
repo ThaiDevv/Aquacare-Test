@@ -1,0 +1,23 @@
+{
+  "testCaseId": "TC-OOP9-07A",
+  "title": "Form /farmer/ponds chặn UUID sai định dạng và token rỗng/chỉ có khoảng trắng",
+  "requirementIds": "FR-MON-001",
+  "testLevel": "SYSTEM",
+  "testType": "FUNCTIONAL;SECURITY",
+  "executionMode": "AUTOMATED",
+  "priority": "P1",
+  "preconditions": "Ứng dụng web mở tại /farmer/ponds trỏ tới WebSocket gateway có kiểm soát.",
+  "testData": "UUID=\"not-a-valid-uuid\" + token=\"demo-oop9\"; UUID hợp lệ + token=\"\" và token=\"   \"",
+  "testSteps": "1. Nhập UUID sai định dạng rồi bấm Kết nối với ao; 2. Nhập UUID hợp lệ và để trống hoặc chỉ gõ khoảng trắng ở ô token rồi bấm Kết nối với ao; 3. Kiểm tra form validation và số kết nối WebSocket.",
+  "expectedResult": "Form chặn gửi (checkValidity()=false), không render PhCard và không mở kết nối WebSocket nào (0 kết nối).",
+  "actualResult": "Cả 3 đầu vào không hợp lệ (UUID sai, token rỗng, token khoảng trắng) đều bị form chặn gửi; 0 WebSocket được mở.",
+  "status": "PASSED",
+  "evidenceFiles": [
+    "TC-OOP9-07A/01-invalid-uuid.png",
+    "TC-OOP9-07A/02-empty-or-blank-token.png"
+  ],
+  "startedAt": "2026-12-21T10:27:23.840+07:00",
+  "finishedAt": "2026-12-21T10:27:26.763+07:00",
+  "durationSeconds": 2.923,
+  "notes": "OOP-22 / OOP-9. Đối chiếu PondPage.tsx và web/README.md."
+}

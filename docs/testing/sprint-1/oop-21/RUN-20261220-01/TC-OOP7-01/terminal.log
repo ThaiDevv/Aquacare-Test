@@ -1,0 +1,36 @@
+=== TC-OOP7-01 ===
+
+[2026-12-20 09:01:43 exit=0 ~/.cache/aquacare-test/6619d2b915ba]
+$ export QA_STAGE=/tmp/aquacare-oop21-Ue1zKd; source /tmp/aquacare-oop21-Ue1zKd/clients.sh; qa_mqtt '{"seq":210001,"recordedAt":"2026-12-20T02:00:00Z","readings":{"PH":7.2,"TDS":350,"TEMP":28,"LEVEL":80}}'
+
+[2026-12-20 09:01:53 exit=0 ~/.cache/aquacare-test/6619d2b915ba]
+$ qa_psql -c 'SELECT device_mac,logical_pond_id,channel_code,measured_value,recorded_at,ingested_at,is_offline_synced FROM iot_device_schema.telemetry_logs WHERE idempotency_key LIKE '\''%:210001:%'\'' ORDER BY channel_code'
+  device_mac  |           logical_pond_id            | channel_code | measured_value |      recorded_at       |          ingested_at          | is_offline_synced 
+--------------+--------------------------------------+--------------+----------------+------------------------+-------------------------------+-------------------
+ A1B2C3D4E5F6 | 11111111-1111-4111-8111-111111111111 | LEVEL        |             80 | 2026-12-20 02:00:00+00 | 2026-12-20 02:01:53.794672+00 | f
+ A1B2C3D4E5F6 | 11111111-1111-4111-8111-111111111111 | PH           |            7.2 | 2026-12-20 02:00:00+00 | 2026-12-20 02:01:53.794672+00 | f
+ A1B2C3D4E5F6 | 11111111-1111-4111-8111-111111111111 | TDS          |            350 | 2026-12-20 02:00:00+00 | 2026-12-20 02:01:53.794672+00 | f
+ A1B2C3D4E5F6 | 11111111-1111-4111-8111-111111111111 | TEMP         |             28 | 2026-12-20 02:00:00+00 | 2026-12-20 02:01:53.794672+00 | f
+(4 rows)
+
+
+[2026-12-20 09:02:04 exit=0 ~/.cache/aquacare-test/6619d2b915ba]
+$ wc -l "$QA_STAGE/ws1.jsonl" "$QA_STAGE/ws2.jsonl"; jq '.[1]' "$QA_STAGE/ws1.jsonl"
+  1 /tmp/aquacare-oop21-Ue1zKd/ws1.jsonl
+  0 /tmp/aquacare-oop21-Ue1zKd/ws2.jsonl
+  1 total
+{
+  "type": "telemetry",
+  "pondId": "11111111-1111-4111-8111-111111111111",
+  "deviceMac": "A1B2C3D4E5F6",
+  "seq": 210001,
+  "recordedAt": "2026-12-20T02:00:00Z",
+  "readings": {
+    "PH": 7.2,
+    "TDS": 350.0,
+    "TEMP": 28.0,
+    "LEVEL": 80.0
+  }
+}
+
+[2026-12-20 09:02:14 exit=0 ~/.cache/aquacare-test/6619d2b915ba]

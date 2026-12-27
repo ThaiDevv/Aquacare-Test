@@ -1,0 +1,84 @@
+=== TC-OOP5-06B ===
+
+[2026-12-19 12:25:15 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:25:15 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ curl -siS --max-time 8 http://127.0.0.1:8085/health/live; printf '\n'
+HTTP/1.1 200 OK
+date: Sat, 19 Dec 2026 05:25:27 GMT
+server: uvicorn
+content-length: 15
+content-type: application/json
+x-correlation-id: a703e674-fcef-4ac3-83d1-2ddee3b20c1a
+
+{"status":"UP"}
+
+[2026-12-19 12:25:28 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:25:28 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ curl -siS --max-time 8 http://127.0.0.1:8085/health/ready; printf '\n'
+[2026-12-19 12:25:28 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ curl -siS --max-time 8 http://127.0.0.1:8085/health/ready; printf '\n'curl -siS --max-time 8 http://127.0.0.1:8085/health/ready; printf '\n'
+HTTP/1.1 200 OK
+date: Sat, 19 Dec 2026 05:27:16 GMT
+server: uvicorn
+content-length: 15
+content-type: application/json
+x-correlation-id: 35ec4c48-d05f-4372-aa75-b9c59cb7337c
+
+{"status":"UP"}
+curl
+
+[2026-12-19 12:27:16 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:27:16 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ curl -siS --max-time 8 http://127.0.0.1:8085/health/ready; printf '\n'
+HTTP/1.1 200 OK
+date: Sat, 19 Dec 2026 05:27:25 GMT
+server: uvicorn
+content-length: 15
+content-type: application/json
+x-correlation-id: d364406c-49e0-4443-9e68-c7b6a74bcd7c
+
+{"status":"UP"}
+
+[2026-12-19 12:27:25 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:27:25 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ curl -siS --max-time 8 http://127.0.0.1:8085/docs; printf '\n'
+HTTP/1.1 404 Not Found
+date: Sat, 19 Dec 2026 05:27:34 GMT
+server: uvicorn
+content-length: 22
+content-type: application/json
+x-correlation-id: 435e7ffa-7329-42f0-bc59-331da65e7fb7
+
+{"detail":"Not Found"}
+
+[2026-12-19 12:27:34 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:27:34 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ curl -siS --max-time 8 http://127.0.0.1:8085/redoc; printf '\n'
+HTTP/1.1 404 Not Found
+date: Sat, 19 Dec 2026 05:27:41 GMT
+server: uvicorn
+content-length: 22
+content-type: application/json
+x-correlation-id: 89a17470-ea95-4693-91f5-e5fb6741fe0c
+
+{"detail":"Not Found"}
+
+[2026-12-19 12:27:41 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:27:41 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ curl -siS --max-time 8 http://127.0.0.1:8085/openapi.json; printf '\n'
+HTTP/1.1 404 Not Found
+date: Sat, 19 Dec 2026 05:27:49 GMT
+server: uvicorn
+content-length: 22
+content-type: application/json
+x-correlation-id: 3c283574-fd7e-48ed-8b7a-fc159e461c52
+
+{"detail":"Not Found"}
+
+[2026-12-19 12:27:49 exit=0 ~/.cache/aquacare-test/2096adc02d4c]

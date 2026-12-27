@@ -1,0 +1,57 @@
+=== TC-OOP5-01 ===
+
+[2026-12-19 12:01:50 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ docker run --rm -v "$PWD:/work:ro,z" -w /work ghcr.io/astral-sh/ruff:0.11.8 check --no-cache services/svc-feeding-vision
+All checks passed!
+
+[2026-12-19 12:02:29 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ docker run --rm -v "$PWD:/work:ro,z" -w /work ghcr.io/astral-sh/ruff:0.11.8 format --check --no-cache services/svc-feeding-vision
+12 files already formatted
+
+[2026-12-19 12:02:37 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ docker run --rm -v "$PWD:/work:ro,z" -w /work ghcr.io/astral-sh/ruff:0.11.8 check --no-cache services/svc-ai-rag
+All checks passed!
+
+[2026-12-19 12:02:45 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ docker run --rm -v "$PWD:/work:ro,z" -w /work ghcr.io/astral-sh/ruff:0.11.8 format --check --no-cache services/svc-ai-rag
+12 files already formatted
+
+[2026-12-19 12:02:52 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ qa_copy=$(mktemp -d /tmp/oop19-ruff.XXXXXX) && cp -a services/svc-feeding-vision/. "$qa_copy/" && printf 'import os\n' > "$qa_copy/app/qa_lint.py" && git status --short
+
+[2026-12-19 12:02:59 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ docker run --rm -v "$qa_copy:/work:ro,z" -w /work ghcr.io/astral-sh/ruff:0.11.8 check --no-cache app
+app/qa_lint.py:1:8: F401 [*] `os` imported but unused
+  |
+1 | import os
+  |        ^^ F401
+  |
+  = help: Remove unused import: `os`
+
+Found 1 error.
+[*] 1 fixable with the `--fix` option.
+
+[2026-12-19 12:03:07 exit=1 ~/.cache/aquacare-test/2096adc02d4c]
+$ awk 'FNR==1 {print FILENAME} NF {print}' services/svc-{feeding-vision,ai-rag}/requirements{,-dev}.txt
+services/svc-feeding-vision/requirements.txt
+fastapi==0.115.12
+uvicorn==0.34.2
+asyncpg==0.30.0
+httpx==0.28.1
+services/svc-feeding-vision/requirements-dev.txt
+ruff==0.11.8
+services/svc-ai-rag/requirements.txt
+fastapi==0.115.12
+uvicorn==0.34.2
+asyncpg==0.30.0
+httpx==0.28.1
+services/svc-ai-rag/requirements-dev.txt
+ruff==0.11.8
+
+[2026-12-19 12:03:13 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ git ls-files | rg '(^|/)(tests?/|src/test/|test_[^/]+\.py$|[^/]+(_test\.py|Test\.java|\.(spec|test)\.[^.]+)$)'
+
+[2026-12-19 12:03:21 exit=1 ~/.cache/aquacare-test/2096adc02d4c]
+$ test -n "$qa_copy" && rm -r -- "$qa_copy" && test ! -e "$qa_copy"
+
+[2026-12-19 12:03:27 exit=0 ~/.cache/aquacare-test/2096adc02d4c]

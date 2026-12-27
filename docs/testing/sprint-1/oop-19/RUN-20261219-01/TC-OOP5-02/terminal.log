@@ -1,0 +1,173 @@
+=== TC-OOP5-02 ===
+
+[2026-12-19 12:11:36 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:11:36 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ find services/svc-{feeding-vision,ai-rag}/app -mindepth 1 -maxdepth 1 -type d | sort
+services/svc-ai-rag/app/api
+services/svc-ai-rag/app/application
+services/svc-ai-rag/app/core
+services/svc-ai-rag/app/domain
+services/svc-ai-rag/app/infrastructure
+services/svc-feeding-vision/app/api
+services/svc-feeding-vision/app/application
+services/svc-feeding-vision/app/core
+services/svc-feeding-vision/app/domain
+services/svc-feeding-vision/app/infrastructure
+
+[2026-12-19 12:11:48 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:11:48 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ docker run --rm -it --entrypoint python qa-oop19-feeding
+Python 3.11.18 (main, Dec 19 2026, 03:02:06) [GCC 14.2.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> >>> import os; from app.main import app; from app.core.config import Settings; print(Settings.from_env().server_port, [r.path for r in app.app.routes])
+8084 ['/health/live', '/health/ready']
+>>> >>> os.environ['DB_SSLMODE']='bad'; Settings.from_env()
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/app/app/core/config.py", line 75, in from_env
+    return cls(
+           ^^^^
+  File "<string>", line 18, in __init__
+  File "/app/app/core/config.py", line 54, in __post_init__
+    raise ValueError(f"Invalid DB_SSLMODE '{self.db_sslmode}'. Allowed values: {allowed}")
+ValueError: Invalid DB_SSLMODE 'bad'. Allowed values: allow, disable, prefer, require, verify-ca, verify-full
+>>> >>> del os.environ['DB_SSLMODE']; os.environ['SERVER_PORT']='0'; Settings.from_env()
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/app/app/core/config.py", line 75, in from_env
+    return cls(
+           ^^^^
+  File "<string>", line 18, in __init__
+  File "/app/app/core/config.py", line 56, in __post_init__
+    raise ValueError(f"SERVER_PORT must be between 1 and 65535, got {self.server_port}")
+ValueError: SERVER_PORT must be between 1 and 65535, got 0
+>>> >>> os.environ['SERVER_PORT']='8084'; os.environ['DB_PORT']='65536'; Settings.from_env()
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/app/app/core/config.py", line 75, in from_env
+    return cls(
+           ^^^^
+  File "<string>", line 18, in __init__
+  File "/app/app/core/config.py", line 58, in __post_init__
+    raise ValueError(f"DB_PORT must be between 1 and 65535, got {self.db_port}")
+ValueError: DB_PORT must be between 1 and 65535, got 65536
+>>> >>> del os.environ['DB_PORT']; os.environ.update(DB_POOL_MIN_SIZE='5', DB_POOL_MAX_SIZE='1'); Settings.from_env()
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/app/app/core/config.py", line 75, in from_env
+    return cls(
+           ^^^^
+  File "<string>", line 18, in __init__
+  File "/app/app/core/config.py", line 64, in __post_init__
+    raise ValueError(
+ValueError: DB_POOL_MIN_SIZE (5) must be <= DB_POOL_MAX_SIZE (1)
+>>> >>> del os.environ['DB_POOL_MIN_SIZE'], os.environ['DB_POOL_MAX_SIZE']; os.environ['DB_CONNECT_TIMEOUT']='0'; Settings.from_env()
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/app/app/core/config.py", line 75, in from_env
+    return cls(
+           ^^^^
+  File "<string>", line 18, in __init__
+  File "/app/app/core/config.py", line 69, in __post_init__
+    raise ValueError(f"DB_CONNECT_TIMEOUT must be > 0, got {self.db_connect_timeout}")
+ValueError: DB_CONNECT_TIMEOUT must be > 0, got 0.0
+>>> >>> del os.environ['DB_CONNECT_TIMEOUT']; os.environ['DB_QUERY_TIMEOUT']='-1'; Settings.from_env()
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/app/app/core/config.py", line 75, in from_env
+    return cls(
+           ^^^^
+  File "<string>", line 18, in __init__
+  File "/app/app/core/config.py", line 71, in __post_init__
+    raise ValueError(f"DB_QUERY_TIMEOUT must be > 0, got {self.db_query_timeout}")
+ValueError: DB_QUERY_TIMEOUT must be > 0, got -1.0
+>>> >>> exit()
+
+[2026-12-19 12:12:56 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:12:56 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ docker run --rm -it --entrypoint python qa-oop19-ai
+Python 3.11.18 (main, Dec 19 2026, 03:02:06) [GCC 14.2.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> >>> import os; from app.main import app; from app.core.config import Settings; print(Settings.from_env().server_port, [r.path for r in app.app.routes])
+8085 ['/health/live', '/health/ready']
+>>> >>> os.environ['DB_SSLMODE']='bad'; Settings.from_env()
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/app/app/core/config.py", line 75, in from_env
+    return cls(
+           ^^^^
+  File "<string>", line 18, in __init__
+  File "/app/app/core/config.py", line 54, in __post_init__
+    raise ValueError(f"Invalid DB_SSLMODE '{self.db_sslmode}'. Allowed values: {allowed}")
+ValueError: Invalid DB_SSLMODE 'bad'. Allowed values: allow, disable, prefer, require, verify-ca, verify-full
+>>> >>> print('svc-ai-rag'); os.environ['DB_SSLMODE']='bad'; Settings.from_env()
+svc-ai-rag
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/app/app/core/config.py", line 75, in from_env
+    return cls(
+           ^^^^
+  File "<string>", line 18, in __init__
+  File "/app/app/core/config.py", line 54, in __post_init__
+    raise ValueError(f"Invalid DB_SSLMODE '{self.db_sslmode}'. Allowed values: {allowed}")
+ValueError: Invalid DB_SSLMODE 'bad'. Allowed values: allow, disable, prefer, require, verify-ca, verify-full
+>>> >>> print('svc-ai-rag'); del os.environ['DB_SSLMODE']; os.environ['SERVER_PORT']='0'; Settings.from_env()
+svc-ai-rag
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/app/app/core/config.py", line 75, in from_env
+    return cls(
+           ^^^^
+  File "<string>", line 18, in __init__
+  File "/app/app/core/config.py", line 56, in __post_init__
+    raise ValueError(f"SERVER_PORT must be between 1 and 65535, got {self.server_port}")
+ValueError: SERVER_PORT must be between 1 and 65535, got 0
+>>> >>> os.environ['SERVER_PORT']='8085'; os.environ['DB_PORT']='65536'; Settings.from_env()
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/app/app/core/config.py", line 75, in from_env
+    return cls(
+           ^^^^
+  File "<string>", line 18, in __init__
+  File "/app/app/core/config.py", line 58, in __post_init__
+    raise ValueError(f"DB_PORT must be between 1 and 65535, got {self.db_port}")
+ValueError: DB_PORT must be between 1 and 65535, got 65536
+>>> >>> print('svc-ai-rag'); del os.environ['DB_PORT']; os.environ.update(DB_POOL_MIN_SIZE='5', DB_POOL_MAX_SIZE='1'); Settings.from_env()
+svc-ai-rag
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/app/app/core/config.py", line 75, in from_env
+    return cls(
+           ^^^^
+  File "<string>", line 18, in __init__
+  File "/app/app/core/config.py", line 64, in __post_init__
+    raise ValueError(
+ValueError: DB_POOL_MIN_SIZE (5) must be <= DB_POOL_MAX_SIZE (1)
+>>> >>> print('svc-ai-rag'); del os.environ['DB_POOL_MIN_SIZE'], os.environ['DB_POOL_MAX_SIZE']; os.environ['DB_CONNECT_TIMEOUT']='0'; Settings.from_env()
+svc-ai-rag
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/app/app/core/config.py", line 75, in from_env
+    return cls(
+           ^^^^
+  File "<string>", line 18, in __init__
+  File "/app/app/core/config.py", line 69, in __post_init__
+    raise ValueError(f"DB_CONNECT_TIMEOUT must be > 0, got {self.db_connect_timeout}")
+ValueError: DB_CONNECT_TIMEOUT must be > 0, got 0.0
+>>> >>> print('svc-ai-rag'); del os.environ['DB_CONNECT_TIMEOUT']; os.environ['DB_QUERY_TIMEOUT']='-1'; Settings.from_env()
+svc-ai-rag
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/app/app/core/config.py", line 75, in from_env
+    return cls(
+           ^^^^
+  File "<string>", line 18, in __init__
+  File "/app/app/core/config.py", line 71, in __post_init__
+    raise ValueError(f"DB_QUERY_TIMEOUT must be > 0, got {self.db_query_timeout}")
+ValueError: DB_QUERY_TIMEOUT must be > 0, got -1.0
+>>> >>> exit()
+
+[2026-12-19 12:14:12 exit=0 ~/.cache/aquacare-test/2096adc02d4c]

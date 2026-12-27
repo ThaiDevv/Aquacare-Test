@@ -1,0 +1,29 @@
+Command: AQUACARE_SRC=<checkout aquacare-oosd> python -m unittest discover -s tests/sprint-1/oop-3 -v
+Started: 2026-12-17T15:57:53+07:00
+test_01_seven_business_schemas_and_flyway_admin_exist (test_oop3_database.Oop3DatabaseTest.test_01_seven_business_schemas_and_flyway_admin_exist) ... ok
+test_02_seven_least_privilege_login_roles (test_oop3_database.Oop3DatabaseTest.test_02_seven_least_privilege_login_roles) ... ok
+test_03_each_role_logs_in_over_tcp_and_wrong_password_fails (test_oop3_database.Oop3DatabaseTest.test_03_each_role_logs_in_over_tcp_and_wrong_password_fails) ... ok
+test_04_privilege_matrix_usage_only_on_own_schema_no_create_anywhere (test_oop3_database.Oop3DatabaseTest.test_04_privilege_matrix_usage_only_on_own_schema_no_create_anywhere) ... ok
+test_05_cross_schema_access_denied (test_oop3_database.Oop3DatabaseTest.test_05_cross_schema_access_denied) ... ok
+test_06_service_role_cannot_create_objects (test_oop3_database.Oop3DatabaseTest.test_06_service_role_cannot_create_objects) ... ok
+test_07_pgvector_enabled_and_usable_by_ai_rag (test_oop3_database.Oop3DatabaseTest.test_07_pgvector_enabled_and_usable_by_ai_rag) ... ok
+test_08_telemetry_logs_columns_match_erd (test_oop3_database.Oop3DatabaseTest.test_08_telemetry_logs_columns_match_erd) ... ok
+test_09_composite_index_and_unique_idempotency_key (test_oop3_database.Oop3DatabaseTest.test_09_composite_index_and_unique_idempotency_key) ... ok
+test_10_iot_role_dml_and_defaults (test_oop3_database.Oop3DatabaseTest.test_10_iot_role_dml_and_defaults) ... ok
+test_11_duplicate_idempotency_key_rejected (test_oop3_database.Oop3DatabaseTest.test_11_duplicate_idempotency_key_rejected) ... ok
+test_12_invalid_channel_nan_and_blank_mac_rejected (test_oop3_database.Oop3DatabaseTest.test_12_invalid_channel_nan_and_blank_mac_rejected) ... ok
+test_13_service_role_cannot_touch_flyway_history (test_oop3_database.Oop3DatabaseTest.test_13_service_role_cannot_touch_flyway_history) ... ok
+test_14_rerun_bootstrap_and_migration_is_idempotent (test_oop3_database.Oop3DatabaseTest.test_14_rerun_bootstrap_and_migration_is_idempotent) ... ok
+test_15_bootstrap_rejects_plaintext_password_in_sql (test_oop3_database.Oop3DatabaseTest.test_15_bootstrap_rejects_plaintext_password_in_sql) ... ok
+test_16_public_has_no_privileges_on_service_schemas (test_oop3_database.Oop3DatabaseTest.test_16_public_has_no_privileges_on_service_schemas) ... ok
+test_17_no_cross_schema_foreign_keys (test_oop3_database.Oop3DatabaseTest.test_17_no_cross_schema_foreign_keys) ... ok
+test_18_only_telemetry_logs_created_in_this_sprint (test_oop3_database.Oop3DatabaseTest.test_18_only_telemetry_logs_created_in_this_sprint) ... ok
+test_19_bootstrap_under_log_statement_all_leaks_no_secret (test_oop3_database.Oop3DatabaseTest.test_19_bootstrap_under_log_statement_all_leaks_no_secret) ... ok
+test_20_dedicated_migrator_role (test_oop3_database.Oop3DatabaseTest.test_20_dedicated_migrator_role) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 17.640s
+
+OK
+Finished: 2026-12-17T15:58:10+07:00
+Exit code: 0

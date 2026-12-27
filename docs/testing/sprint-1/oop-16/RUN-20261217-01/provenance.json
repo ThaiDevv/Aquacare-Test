@@ -1,0 +1,39 @@
+{
+  "repository": "ngnsusinn/aquacare-oosd",
+  "pr": "#8",
+  "commit_sha": "24c3c85f2a94a2dadda234cf0f8cc1ab16273abb763f088ddeb2077112c47002",
+  "files": {
+    "deploy/docker-compose.yml": {
+      "sha256": "039cdb2b5ee940551c7951f1889f93d6dfdf380a10af1660b6ea7e408d4283c2",
+      "bytes": 1320
+    },
+    "deploy/mosquitto/mosquitto.conf": {
+      "sha256": "390bcd482d385fb317dcdef6a147c94da6c1802ec6ebf528b5d24fca36ba9364",
+      "bytes": 377
+    },
+    "deploy/mosquitto/acl": {
+      "sha256": "e3b5c3b459139d5c97a53f6588ea0617343ded281767df294e4fbb3ee07fa639",
+      "bytes": 715
+    },
+    "deploy/mosquitto/passwd": {
+      "sha256": "e051cc67fb39039847dcdeaa134b20efb2325819f45b5e9794b0e1b906c3f3ca",
+      "bytes": 380
+    },
+    "tools/node-simulator/simulator.py": {
+      "sha256": "7cbf2e1da55c7b6883713cd1e4e6ce57160ec579c12705b745636c25bb2aee9d",
+      "bytes": 12015
+    },
+    "tools/node-simulator/requirements.txt": {
+      "sha256": "df88c624182b4b44cfc2da8ffb2f3ef55efe6ffa53c6daa61b6658171d3f7590",
+      "bytes": 18
+    },
+    "tools/node-simulator/README.md": {
+      "sha256": "3fa474eddb077e8e562f48bd43216c7d7404e916cb19c377aa06f362ebcbc011",
+      "bytes": 4247
+    },
+    "contracts/asyncapi.yaml": {
+      "sha256": "8961160a1faa7cd6cc699d6f87cc500d9c3ae44668f492f80203429f503d6f98",
+      "bytes": 19982
+    }
+  }
+}

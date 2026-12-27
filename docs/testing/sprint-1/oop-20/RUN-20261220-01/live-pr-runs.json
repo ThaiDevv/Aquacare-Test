@@ -1,0 +1,3978 @@
+{
+  "captured_at": "2026-12-20T17:50:20.088624+07:00",
+  "prs": {
+    "test/oop20-dzytan-invalid-contracts": {
+      "number": 28,
+      "html_url": "https://github.com/ngnsusinn/aquacare-oosd/pull/28",
+      "base": "main",
+      "head_sha": "23f2d56c80fbe4144ec94be269b290e8948f52cf8d7b9da7de7418c18bdec17b",
+      "mergeable": true,
+      "mergeable_state": "unstable"
+    },
+    "test/oop20-dzytan-valid-main": {
+      "number": 27,
+      "html_url": "https://github.com/ngnsusinn/aquacare-oosd/pull/27",
+      "base": "main",
+      "head_sha": "1b25e3c48d980f976638bc9a306c22f58a7f9ccc8cd27e99389d6dd8226ec38a",
+      "mergeable": true,
+      "mergeable_state": "clean"
+    },
+    "test/oop20-dzytan-broken-py-web": {
+      "number": 26,
+      "html_url": "https://github.com/ngnsusinn/aquacare-oosd/pull/26",
+      "base": "main",
+      "head_sha": "115a15b74bfd0c3a1d62ab15029ba9873f14338f8aeac250aa308160540dec88",
+      "mergeable": true,
+      "mergeable_state": "unstable"
+    },
+    "test/oop20-dzytan-broken-java": {
+      "number": 29,
+      "html_url": "https://github.com/ngnsusinn/aquacare-oosd/pull/29",
+      "base": "main",
+      "head_sha": "b5fa7b08d73e6de4cbcb6401138cb767303a99dadd57a5985277d36df530553c",
+      "mergeable": null,
+      "mergeable_state": "blocked (required check failed)"
+    }
+  },
+  "runs": {
+    "test/oop20-dzytan-invalid-contracts#initial": {
+      "id": 50615718117,
+      "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50615718117",
+      "head_sha": "23f2d56c80fbe4144ec94be269b290e8948f52cf8d7b9da7de7418c18bdec17b",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-20T10:52:16Z",
+      "updated_at": "2026-12-20T10:54:14Z",
+      "duration_seconds": 112.0,
+      "jobs": {
+        "total_count": 10,
+        "jobs": [
+          {
+            "id": 156181933162,
+            "name": "Validate AsyncAPI",
+            "status": "completed",
+            "conclusion": "failure",
+            "started_at": "2026-12-20T10:52:33Z",
+            "completed_at": "2026-12-20T10:53:02Z",
+            "duration_seconds": 29.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50615718117/job/156181933162",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify contracts/asyncapi.yaml exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Setup Node.js",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Cache AsyncAPI CLI",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Install AsyncAPI CLI",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Validate contracts/asyncapi.yaml",
+                "status": "completed",
+                "conclusion": "failure"
+              },
+              {
+                "name": "Post Cache AsyncAPI CLI",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "name": "Post Setup Node.js",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156181933315,
+            "name": "Build Service (svc-notification)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:52:23Z",
+            "completed_at": "2026-12-20T10:54:14Z",
+            "duration_seconds": 111.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50615718117/job/156181933315",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-notification)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Build Docker image (svc-notification)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156181933322,
+            "name": "Build Service (svc-ai-rag)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:52:23Z",
+            "completed_at": "2026-12-20T10:53:04Z",
+            "duration_seconds": 41.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50615718117/job/156181933322",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-ai-rag)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Build Docker image (svc-ai-rag)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156181933365,
+            "name": "Build Service (svc-feeding-vision)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:52:32Z",
+            "completed_at": "2026-12-20T10:53:03Z",
+            "duration_seconds": 31.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50615718117/job/156181933365",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-feeding-vision)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Build Docker image (svc-feeding-vision)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156181933371,
+            "name": "Build Service (svc-iot-device)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:52:22Z",
+            "completed_at": "2026-12-20T10:53:21Z",
+            "duration_seconds": 59.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50615718117/job/156181933371",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-iot-device)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Build Docker image (svc-iot-device)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156181933380,
+            "name": "Validate OpenAPI",
+            "status": "completed",
+            "conclusion": "failure",
+            "started_at": "2026-12-20T10:52:34Z",
+            "completed_at": "2026-12-20T10:52:54Z",
+            "duration_seconds": 20.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50615718117/job/156181933380",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify contracts/openapi.yaml exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Setup Node.js",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Cache Redocly CLI",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Install Redocly CLI",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Lint contracts/openapi.yaml",
+                "status": "completed",
+                "conclusion": "failure"
+              },
+              {
+                "name": "Post Cache Redocly CLI",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "name": "Post Setup Node.js",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156181933432,
+            "name": "Build Service (svc-identity)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:52:24Z",
+            "completed_at": "2026-12-20T10:53:23Z",
+            "duration_seconds": 59.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50615718117/job/156181933432",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-identity)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Build Docker image (svc-identity)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156181933483,
+            "name": "Build Web",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:52:22Z",
+            "completed_at": "2026-12-20T10:52:40Z",
+            "duration_seconds": 18.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50615718117/job/156181933483",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Detect web application directory",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Setup Node.js",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Cache npm dependencies",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Install dependencies, lint, and build web",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "name": "Build web Docker image",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "name": "Post Cache npm dependencies",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Setup Node.js",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156181933503,
+            "name": "Build Service (svc-pond-config)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:52:24Z",
+            "completed_at": "2026-12-20T10:54:13Z",
+            "duration_seconds": 109.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50615718117/job/156181933503",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-pond-config)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Build Docker image (svc-pond-config)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156181933518,
+            "name": "Build Service (svc-commerce-ops)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:52:24Z",
+            "completed_at": "2026-12-20T10:53:21Z",
+            "duration_seconds": 57.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50615718117/job/156181933518",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-commerce-ops)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Build Docker image (svc-commerce-ops)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test/oop20-dzytan-valid-main#initial": {
+      "id": 50615712233,
+      "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50615712233",
+      "head_sha": "1b25e3c48d980f976638bc9a306c22f58a7f9ccc8cd27e99389d6dd8226ec38a",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-20T10:52:12Z",
+      "updated_at": "2026-12-20T10:54:26Z",
+      "duration_seconds": 127.0,
+      "jobs": {
+        "total_count": 10,
+        "jobs": [
+          {
+            "id": 156181913640,
+            "name": "Validate OpenAPI",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:52:19Z",
+            "completed_at": "2026-12-20T10:52:33Z",
+            "duration_seconds": 14.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50615712233/job/156181913640",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify contracts/openapi.yaml exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Setup Node.js",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Cache Redocly CLI",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Install Redocly CLI",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Lint contracts/openapi.yaml",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Cache Redocly CLI",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Setup Node.js",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156181913827,
+            "name": "Build Service (svc-pond-config)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:52:23Z",
+            "completed_at": "2026-12-20T10:54:16Z",
+            "duration_seconds": 113.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50615712233/job/156181913827",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-pond-config)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Build Docker image (svc-pond-config)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156181913872,
+            "name": "Build Web",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:52:20Z",
+            "completed_at": "2026-12-20T10:52:36Z",
+            "duration_seconds": 16.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50615712233/job/156181913872",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Detect web application directory",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Setup Node.js",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Cache npm dependencies",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Install dependencies, lint, and build web",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "name": "Build web Docker image",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "name": "Post Cache npm dependencies",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Setup Node.js",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156181913885,
+            "name": "Build Service (svc-identity)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:52:19Z",
+            "completed_at": "2026-12-20T10:54:17Z",
+            "duration_seconds": 118.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50615712233/job/156181913885",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-identity)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Build Docker image (svc-identity)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156181913904,
+            "name": "Build Service (svc-iot-device)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:52:19Z",
+            "completed_at": "2026-12-20T10:54:25Z",
+            "duration_seconds": 126.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50615712233/job/156181913904",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-iot-device)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Build Docker image (svc-iot-device)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156181913922,
+            "name": "Validate AsyncAPI",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:52:20Z",
+            "completed_at": "2026-12-20T10:52:55Z",
+            "duration_seconds": 35.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50615712233/job/156181913922",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify contracts/asyncapi.yaml exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Setup Node.js",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Cache AsyncAPI CLI",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Install AsyncAPI CLI",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Validate contracts/asyncapi.yaml",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Cache AsyncAPI CLI",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Setup Node.js",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156181913947,
+            "name": "Build Service (svc-feeding-vision)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:52:21Z",
+            "completed_at": "2026-12-20T10:53:09Z",
+            "duration_seconds": 48.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50615712233/job/156181913947",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-feeding-vision)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Build Docker image (svc-feeding-vision)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156181914013,
+            "name": "Build Service (svc-notification)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:52:18Z",
+            "completed_at": "2026-12-20T10:53:18Z",
+            "duration_seconds": 60.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50615712233/job/156181914013",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-notification)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Build Docker image (svc-notification)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156181914021,
+            "name": "Build Service (svc-ai-rag)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:52:20Z",
+            "completed_at": "2026-12-20T10:53:08Z",
+            "duration_seconds": 48.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50615712233/job/156181914021",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-ai-rag)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Build Docker image (svc-ai-rag)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156181914055,
+            "name": "Build Service (svc-commerce-ops)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:52:20Z",
+            "completed_at": "2026-12-20T10:53:17Z",
+            "duration_seconds": 57.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50615712233/job/156181914055",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-commerce-ops)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Build Docker image (svc-commerce-ops)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test/oop20-dzytan-broken-py-web#initial": {
+      "id": 50615702874,
+      "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50615702874",
+      "head_sha": "115a15b74bfd0c3a1d62ab15029ba9873f14338f8aeac250aa308160540dec88",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-20T10:52:06Z",
+      "updated_at": "2026-12-20T10:54:16Z",
+      "duration_seconds": 124.0,
+      "jobs": {
+        "total_count": 10,
+        "jobs": [
+          {
+            "id": 156181883333,
+            "name": "Validate AsyncAPI",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:52:12Z",
+            "completed_at": "2026-12-20T10:52:45Z",
+            "duration_seconds": 33.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50615702874/job/156181883333",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify contracts/asyncapi.yaml exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Setup Node.js",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Cache AsyncAPI CLI",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Install AsyncAPI CLI",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Validate contracts/asyncapi.yaml",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Cache AsyncAPI CLI",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Setup Node.js",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156181883519,
+            "name": "Build Service (svc-iot-device)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:52:14Z",
+            "completed_at": "2026-12-20T10:53:18Z",
+            "duration_seconds": 64.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50615702874/job/156181883519",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-iot-device)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Build Docker image (svc-iot-device)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156181883532,
+            "name": "Build Service (svc-identity)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:52:12Z",
+            "completed_at": "2026-12-20T10:54:13Z",
+            "duration_seconds": 121.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50615702874/job/156181883532",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-identity)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Build Docker image (svc-identity)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156181883543,
+            "name": "Build Service (svc-feeding-vision)",
+            "status": "completed",
+            "conclusion": "failure",
+            "started_at": "2026-12-20T10:52:13Z",
+            "completed_at": "2026-12-20T10:52:48Z",
+            "duration_seconds": 35.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50615702874/job/156181883543",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-feeding-vision)",
+                "status": "completed",
+                "conclusion": "failure"
+              },
+              {
+                "name": "Post Build Docker image (svc-feeding-vision)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156181883551,
+            "name": "Validate OpenAPI",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:52:14Z",
+            "completed_at": "2026-12-20T10:52:30Z",
+            "duration_seconds": 16.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50615702874/job/156181883551",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify contracts/openapi.yaml exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Setup Node.js",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Cache Redocly CLI",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Install Redocly CLI",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Lint contracts/openapi.yaml",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Cache Redocly CLI",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Setup Node.js",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156181883596,
+            "name": "Build Service (svc-notification)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:52:12Z",
+            "completed_at": "2026-12-20T10:54:16Z",
+            "duration_seconds": 124.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50615702874/job/156181883596",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-notification)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Build Docker image (svc-notification)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156181883603,
+            "name": "Build Service (svc-commerce-ops)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:52:14Z",
+            "completed_at": "2026-12-20T10:54:07Z",
+            "duration_seconds": 113.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50615702874/job/156181883603",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-commerce-ops)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Build Docker image (svc-commerce-ops)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156181883611,
+            "name": "Build Service (svc-ai-rag)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:52:13Z",
+            "completed_at": "2026-12-20T10:52:57Z",
+            "duration_seconds": 44.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50615702874/job/156181883611",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-ai-rag)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Build Docker image (svc-ai-rag)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156181883617,
+            "name": "Build Web",
+            "status": "completed",
+            "conclusion": "failure",
+            "started_at": "2026-12-20T10:52:14Z",
+            "completed_at": "2026-12-20T10:52:29Z",
+            "duration_seconds": 15.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50615702874/job/156181883617",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Detect web application directory",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Setup Node.js",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Cache npm dependencies",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Install dependencies, lint, and build web",
+                "status": "completed",
+                "conclusion": "failure"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "name": "Build web Docker image",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "name": "Post Cache npm dependencies",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "name": "Post Setup Node.js",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156181883645,
+            "name": "Build Service (svc-pond-config)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:52:15Z",
+            "completed_at": "2026-12-20T10:54:06Z",
+            "duration_seconds": 111.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50615702874/job/156181883645",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-pond-config)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Build Docker image (svc-pond-config)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test/oop20-dzytan-valid-main#cache_repeat": {
+      "id": 50616006337,
+      "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50616006337",
+      "head_sha": "5dd140cec3d5eefc7c2829ce73dce2624e98f4621700c7520c5fb7db7dc25666",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-20T10:55:18Z",
+      "updated_at": "2026-12-20T10:55:58Z",
+      "duration_seconds": 32.0,
+      "jobs": {
+        "total_count": 10,
+        "jobs": [
+          {
+            "id": 156182855412,
+            "name": "Validate OpenAPI",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:55:26Z",
+            "completed_at": "2026-12-20T10:55:34Z",
+            "duration_seconds": 8.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50616006337/job/156182855412",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify contracts/openapi.yaml exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Setup Node.js",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Cache Redocly CLI",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Install Redocly CLI",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "name": "Lint contracts/openapi.yaml",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Cache Redocly CLI",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Setup Node.js",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156182855665,
+            "name": "Build Service (svc-commerce-ops)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:55:27Z",
+            "completed_at": "2026-12-20T10:55:52Z",
+            "duration_seconds": 25.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50616006337/job/156182855665",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-commerce-ops)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Build Docker image (svc-commerce-ops)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156182855711,
+            "name": "Build Web",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:55:26Z",
+            "completed_at": "2026-12-20T10:55:44Z",
+            "duration_seconds": 18.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50616006337/job/156182855711",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Detect web application directory",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Setup Node.js",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Cache npm dependencies",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Install dependencies, lint, and build web",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "name": "Build web Docker image",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "name": "Post Cache npm dependencies",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Setup Node.js",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156182855723,
+            "name": "Build Service (svc-pond-config)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:55:26Z",
+            "completed_at": "2026-12-20T10:55:40Z",
+            "duration_seconds": 14.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50616006337/job/156182855723",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-pond-config)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Build Docker image (svc-pond-config)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156182855730,
+            "name": "Validate AsyncAPI",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:55:25Z",
+            "completed_at": "2026-12-20T10:55:35Z",
+            "duration_seconds": 10.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50616006337/job/156182855730",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify contracts/asyncapi.yaml exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Setup Node.js",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Cache AsyncAPI CLI",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Install AsyncAPI CLI",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "name": "Validate contracts/asyncapi.yaml",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Cache AsyncAPI CLI",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Setup Node.js",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156182855745,
+            "name": "Build Service (svc-identity)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:55:26Z",
+            "completed_at": "2026-12-20T10:55:45Z",
+            "duration_seconds": 19.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50616006337/job/156182855745",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-identity)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Build Docker image (svc-identity)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156182855749,
+            "name": "Build Service (svc-iot-device)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:55:28Z",
+            "completed_at": "2026-12-20T10:55:48Z",
+            "duration_seconds": 20.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50616006337/job/156182855749",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-iot-device)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Build Docker image (svc-iot-device)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156182855773,
+            "name": "Build Service (svc-feeding-vision)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:55:25Z",
+            "completed_at": "2026-12-20T10:55:45Z",
+            "duration_seconds": 20.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50616006337/job/156182855773",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-feeding-vision)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Build Docker image (svc-feeding-vision)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156182855792,
+            "name": "Build Service (svc-notification)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:55:26Z",
+            "completed_at": "2026-12-20T10:55:41Z",
+            "duration_seconds": 15.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50616006337/job/156182855792",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-notification)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Build Docker image (svc-notification)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156182855845,
+            "name": "Build Service (svc-ai-rag)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:55:30Z",
+            "completed_at": "2026-12-20T10:55:57Z",
+            "duration_seconds": 27.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50616006337/job/156182855845",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-ai-rag)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Build Docker image (svc-ai-rag)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test/oop20-dzytan-valid-main#concurrency_old": {
+      "id": 50616135204,
+      "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50616135204",
+      "head_sha": "a06e58d8b73cbf4379c7e590dd1be3ff2e2e852eb3e2292fe3f9d9d467e28007",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "created_at": "2026-12-20T10:56:42Z",
+      "updated_at": "2026-12-20T10:57:08Z"
+    },
+    "test/oop20-dzytan-valid-main#concurrency_new": {
+      "id": 50616165744,
+      "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50616165744",
+      "head_sha": "19fce9f57685c07be8a7330126afaeeed733afb76d2bdbef89ca06b8a57e6e78",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-20T10:57:01Z",
+      "updated_at": "2026-12-20T10:57:56Z",
+      "duration_seconds": 42.0,
+      "jobs": {
+        "total_count": 10,
+        "jobs": [
+          {
+            "id": 156183389916,
+            "name": "Build Web",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:57:15Z",
+            "completed_at": "2026-12-20T10:57:33Z",
+            "duration_seconds": 18.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50616165744/job/156183389916",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Detect web application directory",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Setup Node.js",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Cache npm dependencies",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Install dependencies, lint, and build web",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "name": "Build web Docker image",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "name": "Post Cache npm dependencies",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Setup Node.js",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156183390105,
+            "name": "Validate AsyncAPI",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:57:15Z",
+            "completed_at": "2026-12-20T10:57:29Z",
+            "duration_seconds": 14.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50616165744/job/156183390105",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify contracts/asyncapi.yaml exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Setup Node.js",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Cache AsyncAPI CLI",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Install AsyncAPI CLI",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "name": "Validate contracts/asyncapi.yaml",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Cache AsyncAPI CLI",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Setup Node.js",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156183390127,
+            "name": "Build Service (svc-feeding-vision)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:57:13Z",
+            "completed_at": "2026-12-20T10:57:30Z",
+            "duration_seconds": 17.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50616165744/job/156183390127",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-feeding-vision)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Build Docker image (svc-feeding-vision)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156183390128,
+            "name": "Build Service (svc-identity)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:57:29Z",
+            "completed_at": "2026-12-20T10:57:55Z",
+            "duration_seconds": 26.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50616165744/job/156183390128",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-identity)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Build Docker image (svc-identity)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156183390156,
+            "name": "Validate OpenAPI",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:57:15Z",
+            "completed_at": "2026-12-20T10:57:25Z",
+            "duration_seconds": 10.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50616165744/job/156183390156",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify contracts/openapi.yaml exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Setup Node.js",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Cache Redocly CLI",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Install Redocly CLI",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "name": "Lint contracts/openapi.yaml",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Cache Redocly CLI",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Setup Node.js",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156183390174,
+            "name": "Build Service (svc-iot-device)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:57:13Z",
+            "completed_at": "2026-12-20T10:57:34Z",
+            "duration_seconds": 21.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50616165744/job/156183390174",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-iot-device)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Build Docker image (svc-iot-device)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156183390242,
+            "name": "Build Service (svc-notification)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:57:15Z",
+            "completed_at": "2026-12-20T10:57:30Z",
+            "duration_seconds": 15.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50616165744/job/156183390242",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-notification)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Build Docker image (svc-notification)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156183390295,
+            "name": "Build Service (svc-commerce-ops)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:57:15Z",
+            "completed_at": "2026-12-20T10:57:39Z",
+            "duration_seconds": 24.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50616165744/job/156183390295",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-commerce-ops)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Build Docker image (svc-commerce-ops)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156183390300,
+            "name": "Build Service (svc-pond-config)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:57:15Z",
+            "completed_at": "2026-12-20T10:57:39Z",
+            "duration_seconds": 24.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50616165744/job/156183390300",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-pond-config)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Build Docker image (svc-pond-config)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156183390343,
+            "name": "Build Service (svc-ai-rag)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T10:57:14Z",
+            "completed_at": "2026-12-20T10:57:35Z",
+            "duration_seconds": 21.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50616165744/job/156183390343",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-ai-rag)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Build Docker image (svc-ai-rag)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test/oop20-dzytan-broken-java#initial": {
+      "id": 50616734655,
+      "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50616734655",
+      "head_sha": "b5fa7b08d73e6de4cbcb6401138cb767303a99dadd57a5985277d36df530553c",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-20T11:02:49Z",
+      "updated_at": "2026-12-20T11:04:31Z",
+      "duration_seconds": 96.0,
+      "jobs": {
+        "total_count": 10,
+        "jobs": [
+          {
+            "id": 156185094646,
+            "name": "Build Web",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T11:02:56Z",
+            "completed_at": "2026-12-20T11:03:12Z",
+            "duration_seconds": 16.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50616734655/job/156185094646",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Detect web application directory",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Setup Node.js",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Cache npm dependencies",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Install dependencies, lint, and build web",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "name": "Build web Docker image",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "name": "Post Cache npm dependencies",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Setup Node.js",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156185094787,
+            "name": "Build Service (svc-feeding-vision)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T11:03:00Z",
+            "completed_at": "2026-12-20T11:03:52Z",
+            "duration_seconds": 52.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50616734655/job/156185094787",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-feeding-vision)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Build Docker image (svc-feeding-vision)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156185094803,
+            "name": "Build Service (svc-iot-device)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T11:02:55Z",
+            "completed_at": "2026-12-20T11:03:54Z",
+            "duration_seconds": 59.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50616734655/job/156185094803",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-iot-device)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Build Docker image (svc-iot-device)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156185094868,
+            "name": "Build Service (svc-identity)",
+            "status": "completed",
+            "conclusion": "failure",
+            "started_at": "2026-12-20T11:02:55Z",
+            "completed_at": "2026-12-20T11:03:50Z",
+            "duration_seconds": 55.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50616734655/job/156185094868",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-identity)",
+                "status": "completed",
+                "conclusion": "failure"
+              },
+              {
+                "name": "Post Build Docker image (svc-identity)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156185094876,
+            "name": "Validate AsyncAPI",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T11:03:12Z",
+            "completed_at": "2026-12-20T11:03:52Z",
+            "duration_seconds": 40.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50616734655/job/156185094876",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify contracts/asyncapi.yaml exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Setup Node.js",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Cache AsyncAPI CLI",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Install AsyncAPI CLI",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Validate contracts/asyncapi.yaml",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Cache AsyncAPI CLI",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Setup Node.js",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156185094885,
+            "name": "Build Service (svc-ai-rag)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T11:03:09Z",
+            "completed_at": "2026-12-20T11:03:55Z",
+            "duration_seconds": 46.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50616734655/job/156185094885",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-ai-rag)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Build Docker image (svc-ai-rag)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156185094918,
+            "name": "Build Service (svc-commerce-ops)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T11:03:08Z",
+            "completed_at": "2026-12-20T11:03:58Z",
+            "duration_seconds": 50.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50616734655/job/156185094918",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-commerce-ops)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Build Docker image (svc-commerce-ops)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156185094933,
+            "name": "Validate OpenAPI",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T11:03:04Z",
+            "completed_at": "2026-12-20T11:03:25Z",
+            "duration_seconds": 21.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50616734655/job/156185094933",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify contracts/openapi.yaml exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Setup Node.js",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Cache Redocly CLI",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Install Redocly CLI",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Lint contracts/openapi.yaml",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Cache Redocly CLI",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Setup Node.js",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156185095020,
+            "name": "Build Service (svc-notification)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T11:02:56Z",
+            "completed_at": "2026-12-20T11:03:56Z",
+            "duration_seconds": 60.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50616734655/job/156185095020",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-notification)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Build Docker image (svc-notification)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 156185095039,
+            "name": "Build Service (svc-pond-config)",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-20T11:03:02Z",
+            "completed_at": "2026-12-20T11:04:31Z",
+            "duration_seconds": 89.0,
+            "html_url": "https://github.com/ngnsusinn/aquacare-oosd/actions/runs/50616734655/job/156185095039",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify service Dockerfile exists",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure Maven mirror and retry policy (Java services)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build Docker image (svc-pond-config)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Build Docker image (svc-pond-config)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Set up Docker Buildx",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

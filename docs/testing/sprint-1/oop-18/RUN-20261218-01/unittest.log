@@ -1,0 +1,17 @@
+test_01_maven_build_checkstyle_and_no_tests_in_oosd (test_oop4_java_services.TestOOP4JavaServices.test_01_maven_build_checkstyle_and_no_tests_in_oosd) ... ok
+test_02_service_structure_and_layer_packages (test_oop4_java_services.TestOOP4JavaServices.test_02_service_structure_and_layer_packages) ... ok
+test_03a_junit_correlation_id_filter (test_oop4_java_services.TestOOP4JavaServices.test_03a_junit_correlation_id_filter) ... ok
+test_03b_junit_db_readiness_health_indicator (test_oop4_java_services.TestOOP4JavaServices.test_03b_junit_db_readiness_health_indicator) ... ok
+test_03c_junit_flyway_env_post_processor (test_oop4_java_services.TestOOP4JavaServices.test_03c_junit_flyway_env_post_processor) ... ok
+test_05_env_fail_fast_and_clean_compose_startup (test_oop4_java_services.TestOOP4JavaServices.test_05_env_fail_fast_and_clean_compose_startup) ... ok
+test_04_docker_multi_stage_and_hardening (test_oop4_java_services.TestOOP4JavaServices.test_04_docker_multi_stage_and_hardening) ... ok
+test_06_health_probes_and_endpoint_restrictions (test_oop4_java_services.TestOOP4JavaServices.test_06_health_probes_and_endpoint_restrictions) ... ok
+test_07_db_outage_and_auto_recovery_without_restart (test_oop4_java_services.TestOOP4JavaServices.test_07_db_outage_and_auto_recovery_without_restart) ... ok
+test_08_correlation_id_json_logs_and_kong_routing (test_oop4_java_services.TestOOP4JavaServices.test_08_correlation_id_json_logs_and_kong_routing) ... ok
+test_09_schema_role_isolation_flyway_and_runtime_disabled (test_oop4_java_services.TestOOP4JavaServices.test_09_schema_role_isolation_flyway_and_runtime_disabled) ... ok
+test_10_independent_single_container_recreate (test_oop4_java_services.TestOOP4JavaServices.test_10_independent_single_container_recreate) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 340.429s
+
+OK

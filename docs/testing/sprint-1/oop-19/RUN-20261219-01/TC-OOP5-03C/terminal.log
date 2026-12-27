@@ -1,0 +1,23 @@
+=== TC-OOP5-03C ===
+
+[2026-12-19 12:23:21 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:23:21 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ docker run --rm -it --entrypoint python qa-oop19-feeding
+Python 3.11.18 (main, Dec 19 2026, 03:02:06) [GCC 14.2.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> >>> from app.core.database import _sanitize_error as clean; p='QA_ONLY_DUMMY_SECRET'; print('feeding',repr(clean(RuntimeError('connection failed: '+p+'\nretry'),p)))
+feeding 'RuntimeError - connection failed: *** retry'
+>>> >>> exit()
+
+[2026-12-19 12:23:50 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:23:50 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ docker run --rm -it --entrypoint python qa-oop19-ai
+Python 3.11.18 (main, Dec 19 2026, 03:02:06) [GCC 14.2.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> >>> from app.core.database import _sanitize_error as clean; p='QA_ONLY_DUMMY_SECRET'; print('ai-rag',repr(clean(RuntimeError('connection failed: '+p+'\nretry'),p)))
+ai-rag 'RuntimeError - connection failed: *** retry'
+>>> >>> exit()
+
+[2026-12-19 12:24:13 exit=0 ~/.cache/aquacare-test/2096adc02d4c]

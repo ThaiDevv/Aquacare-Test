@@ -1,0 +1,489 @@
+{
+  "run_id": "RUN-20261217-01",
+  "cases": [
+    {
+      "execution_id": "EXE-20261217-0001",
+      "test_case_id": "TC-OOP6-01",
+      "method": "test_01_mosquitto_startup_loopback_selinux_perms_and_add_user",
+      "title": "Khởi chạy Mosquitto, bind loopback, quyền tệp (SELinux) và thêm tài khoản",
+      "requirements": [
+        "NFR-SEC-001"
+      ],
+      "status": "PASSED",
+      "started_at": "2026-12-17T06:10:07.477009+07:00",
+      "finished_at": "2026-12-17T06:10:09.227580+07:00",
+      "duration_seconds": 1.751,
+      "actual_result": "Container podman chạy ổn định với :ro,z; bind 127.0.0.1:1883 (không 0.0.0.0); allow_anonymous false; acl & passwd = 700 mosquitto:mosquitto; thêm C1C2C3D4E5F6 bằng mosquitto_passwd -b với -v ./mosquitto:/work:z, restart broker và đăng nhập/publish thành công (CONNACK=Success, PUBACK=No matching subscribers).",
+      "details": {
+        "container_running": true,
+        "port_bindings": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "1883"
+          }
+        ],
+        "ss_1883": "LISTEN 0      4096                                127.0.0.1:1883       0.0.0.0:*",
+        "stat_acl_passwd": [
+          "700 mosquitto:mosquitto /mosquitto/config/acl",
+          "700 mosquitto:mosquitto /mosquitto/config/passwd"
+        ],
+        "allow_anonymous_false": true,
+        "mosquitto_passwd_exit": 0,
+        "new_account_connect_rc": "Success",
+        "new_account_publish_rc": "No matching subscribers"
+      }
+    },
+    {
+      "execution_id": "EXE-20261217-0002",
+      "test_case_id": "TC-OOP6-02A",
+      "method": "test_02a_reject_anonymous_mqtt",
+      "title": "Từ chối kết nối MQTT Anonymous (không username/password)",
+      "requirements": [
+        "NFR-SEC-001"
+      ],
+      "status": "PASSED",
+      "started_at": "2026-12-17T06:10:09.227736+07:00",
+      "finished_at": "2026-12-17T06:10:09.228821+07:00",
+      "duration_seconds": 0.001,
+      "actual_result": "Kết nối anonymous (không username/password) bị Mosquitto từ chối với MQTT 5 CONNACK 135 (Not authorized).",
+      "details": {
+        "anon_connack": "Not authorized",
+        "anon_connack_code": 135
+      }
+    },
+    {
+      "execution_id": "EXE-20261217-0003",
+      "test_case_id": "TC-OOP6-02B",
+      "method": "test_02b_reject_wrong_password_and_unknown_user",
+      "title": "Từ chối sai mật khẩu và username không tồn tại (simulator thoát mã 1)",
+      "requirements": [
+        "NFR-SEC-001"
+      ],
+      "status": "PASSED",
+      "started_at": "2026-12-17T06:10:09.228932+07:00",
+      "finished_at": "2026-12-17T06:10:10.516726+07:00",
+      "duration_seconds": 1.288,
+      "actual_result": "Sai mật khẩu: CONNACK=135 (Not authorized), simulator thoát mã 1 trong 0.143s; Username không tồn tại: CONNACK=135 (Not authorized), simulator thoát mã 1 trong 0.142s (không lặp reconnect vô hạn).",
+      "details": {
+        "wrong_password": {
+          "exit_code": 1,
+          "duration_sec": 0.143,
+          "connack_code": 135,
+          "connack_text": "Not authorized",
+          "stderr": "2026-12-17 06:10:09,299 INFO Giả lập MAC A1B2C3D4E5F6: telemetry mỗi 5.0s, heartbeat mỗi 20.0s, ép không\n2026-12-17 06:10:09,301 INFO telemetry seq=1797462609 {'PH': 7.17, 'TDS': 350.0, 'TEMP': 28.1, 'LEVEL': 79.9}\n2026-12-17 06:10:09,306 ERROR Broker từ chối kết nối: Not authorized\n2026-12-17 06:10:09,351 INFO Telemetry: sinh 1, bỏ do giả mất mạng 0, publish 1, broker xác nhận 0, broker từ chối 0\n"
+        },
+        "unknown_username": {
+          "exit_code": 1,
+          "duration_sec": 0.142,
+          "connack_code": 135,
+          "connack_text": "Not authorized",
+          "stderr": "2026-12-17 06:10:09,442 INFO Giả lập MAC A1B2C3D4E5F6: telemetry mỗi 5.0s, heartbeat mỗi 20.0s, ép không\n2026-12-17 06:10:09,444 INFO telemetry seq=1797462610 {'PH': 7.22, 'TDS': 352.0, 'TEMP': 28.0, 'LEVEL': 80.4}\n2026-12-17 06:10:09,447 ERROR Broker từ chối kết nối: Not authorized\n2026-12-17 06:10:09,494 INFO Telemetry: sinh 1, bỏ do giả mất mạng 0, publish 1, broker xác nhận 0, broker từ chối 0\n"
+        }
+      }
+    },
+    {
+      "execution_id": "EXE-20261217-0004",
+      "test_case_id": "TC-OOP6-03A",
+      "method": "test_03a_acl_deny_cross_mac_publish",
+      "title": "ACL chặn tài khoản bo mạch B1B2C3D4E5F6 publish vào topic của A1B2C3D4E5F6",
+      "requirements": [
+        "COM-002",
+        "CON-MICRO-003",
+        "NFR-SEC-001"
+      ],
+      "status": "PASSED",
+      "started_at": "2026-12-17T06:10:10.517011+07:00",
+      "finished_at": "2026-12-17T06:10:11.250494+07:00",
+      "duration_seconds": 0.734,
+      "actual_result": "B1B2C3D4E5F6 publish vào aquacare/nodes/A1B2C3D4E5F6/telemetry bị ACL chặn: Mosquitto ghi Denied PUBLISH (1 dòng), PUBACK Not authorized, subscriber nhận 0 bản tin, simulator log 'broker xác nhận 0, broker từ chối 1' và thoát mã 2.",
+      "details": {
+        "exit_code": 2,
+        "subscriber_received": 0,
+        "simulator_stderr": "2026-12-17 06:10:10,590 INFO Giả lập MAC A1B2C3D4E5F6: telemetry mỗi 5.0s, heartbeat mỗi 20.0s, ép không\n2026-12-17 06:10:10,592 INFO telemetry seq=1797462611 {'PH': 7.17, 'TDS': 350.0, 'TEMP': 28.0, 'LEVEL': 80.1}\n2026-12-17 06:10:10,596 INFO Đã kết nối localhost:1883 với username B1B2C3D4E5F6\n2026-12-17 06:10:10,597 ERROR Broker từ chối telemetry mid=1: Not authorized\n2026-12-17 06:10:10,643 INFO Telemetry: sinh 1, bỏ do giả mất mạng 0, publish 1, broker xác nhận 0, broker từ chối 1\n2026-12-17 06:10:10,643 ERROR Chỉ 0/1 telemetry được broker xác nhận trong 10s\n",
+        "broker_denied_lines": [
+          "2026-12-16T23:10:10: Denied PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m1, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))"
+        ]
+      }
+    },
+    {
+      "execution_id": "EXE-20261217-0005",
+      "test_case_id": "TC-OOP6-03B",
+      "method": "test_03b_acl_node_cannot_publish_commands_or_subscribe_other_mac",
+      "title": "ACL chặn bo mạch publish vào commands và subscribe topic của MAC khác",
+      "requirements": [
+        "COM-002",
+        "CON-MICRO-003",
+        "NFR-SEC-001"
+      ],
+      "status": "PASSED",
+      "started_at": "2026-12-17T06:10:11.250627+07:00",
+      "finished_at": "2026-12-17T06:10:12.102771+07:00",
+      "duration_seconds": 0.852,
+      "actual_result": "Bo mạch A1B2C3D4E5F6 publish vào commands bị chặn (PUBACK=135 Not authorized, 0 bản tin phát đi); khi A subscribe commands/telemetry của B1B2C3D4E5F6 (Mosquitto acl_file chặn tại bước delivery), đối chứng dương B & svc-iot-device nhận đủ 1/1 bản tin còn A nhận 0 bản tin rò rỉ.",
+      "details": {
+        "node_publish_commands_rc": "135 (Not authorized)",
+        "sub_other_mac_commands_suback": "1 (Granted QoS 1)",
+        "sub_other_mac_telemetry_suback": "1 (Granted QoS 1)",
+        "positive_control_b_cmd": 1,
+        "positive_control_svc_tel": 1,
+        "leaked_messages_to_node_a": 0
+      }
+    },
+    {
+      "execution_id": "EXE-20261217-0006",
+      "test_case_id": "TC-OOP6-03C",
+      "method": "test_03c_acl_svc_iot_device_permissions_and_command_isolation",
+      "title": "Quyền svc-iot-device subscribe wildcard 4 kênh và cô lập kênh commands theo MAC",
+      "requirements": [
+        "COM-002",
+        "CON-MICRO-003",
+        "NFR-SEC-001"
+      ],
+      "status": "PASSED",
+      "started_at": "2026-12-17T06:10:12.102979+07:00",
+      "finished_at": "2026-12-17T06:10:12.642959+07:00",
+      "duration_seconds": 0.54,
+      "actual_result": "svc-iot-device subscribe thành công cả 4 kênh +/telemetry, +/heartbeat, +/ack, +/offline-sync và nhận đủ 4/4 bản tin; publish vào aquacare/nodes/A1B2C3D4E5F6/commands thành công; chỉ A1B2C3D4E5F6 nhận lệnh (1 bản tin khớp payload), B1B2C3D4E5F6 nhận 0 bản tin.",
+      "details": {
+        "svc_subscriptions": {
+          "aquacare/nodes/+/telemetry": "1 (Granted QoS 1)",
+          "aquacare/nodes/+/heartbeat": "1 (Granted QoS 1)",
+          "aquacare/nodes/+/ack": "1 (Granted QoS 1)",
+          "aquacare/nodes/+/offline-sync": "1 (Granted QoS 1)"
+        },
+        "svc_received_topics": [
+          "aquacare/nodes/A1B2C3D4E5F6/ack",
+          "aquacare/nodes/A1B2C3D4E5F6/heartbeat",
+          "aquacare/nodes/A1B2C3D4E5F6/offline-sync",
+          "aquacare/nodes/A1B2C3D4E5F6/telemetry"
+        ],
+        "svc_command_publish_rc": "Success",
+        "node_a_received_commands": 1,
+        "node_b_received_commands": 0
+      }
+    },
+    {
+      "execution_id": "EXE-20261217-0007",
+      "test_case_id": "TC-OOP6-04A",
+      "method": "test_04a_mqtt_telemetry_contract_100_messages",
+      "title": "Hợp đồng MqttTelemetry (QoS 1) với --count 100 --interval 0.1",
+      "requirements": [
+        "COM-001",
+        "NFR-MAINT-002"
+      ],
+      "status": "PASSED",
+      "started_at": "2026-12-17T06:10:12.643101+07:00",
+      "finished_at": "2026-12-17T06:10:22.687547+07:00",
+      "duration_seconds": 10.044,
+      "actual_result": "100/100 bản tin MqttTelemetry được broker xác nhận, simulator thoát mã 0; subscriber nhận đủ 100 bản tin QoS=1 trên aquacare/nodes/A1B2C3D4E5F6/telemetry; seq liên tiếp 1797462612..1797462711, recordedAt ISO-8601 UTC kết thúc Z, readings đủ 4 kênh PH/TDS/TEMP/LEVEL hữu hạn trong dải vật lý theo contracts/asyncapi.yaml.",
+      "details": {
+        "exit_code": 0,
+        "received_count": 100,
+        "seq_first": 1797462612,
+        "seq_last": 1797462711,
+        "sample_first": {
+          "seq": 1797462612,
+          "recordedAt": "2026-12-16T23:10:12.715Z",
+          "readings": {
+            "PH": 7.19,
+            "TDS": 349.0,
+            "TEMP": 27.9,
+            "LEVEL": 79.8
+          }
+        },
+        "sample_last": {
+          "seq": 1797462711,
+          "recordedAt": "2026-12-16T23:10:22.614Z",
+          "readings": {
+            "PH": 7.15,
+            "TDS": 349.0,
+            "TEMP": 28.0,
+            "LEVEL": 78.9
+          }
+        },
+        "all_qos_1": true
+      }
+    },
+    {
+      "execution_id": "EXE-20261217-0008",
+      "test_case_id": "TC-OOP6-04B",
+      "method": "test_04b_mqtt_heartbeat_contract_15s",
+      "title": "Hợp đồng MqttHeartbeat (QoS 0) với --heartbeat 15",
+      "requirements": [
+        "COM-001",
+        "NFR-MAINT-002"
+      ],
+      "status": "PASSED",
+      "started_at": "2026-12-17T06:10:22.687662+07:00",
+      "finished_at": "2026-12-17T06:10:52.785808+07:00",
+      "duration_seconds": 30.098,
+      "actual_result": "Nhận 2 bản tin MqttHeartbeat QoS=0 trên aquacare/nodes/A1B2C3D4E5F6/heartbeat, giãn cách 15.0s (trong 15±1s); uptimeSec tăng dần (15 -> 30), fwVersion='sim-0.1.0', rssi=[-48, -54] trong [-75, -45].",
+      "details": {
+        "received_count": 2,
+        "interval_observed_sec": 15.0,
+        "payloads": [
+          {
+            "uptimeSec": 15,
+            "fwVersion": "sim-0.1.0",
+            "rssi": -48
+          },
+          {
+            "uptimeSec": 30,
+            "fwVersion": "sim-0.1.0",
+            "rssi": -54
+          }
+        ],
+        "all_qos_0": true
+      }
+    },
+    {
+      "execution_id": "EXE-20261217-0009",
+      "test_case_id": "TC-OOP6-05A",
+      "method": "test_05a_force_sensor_values",
+      "title": "Ép giá trị cảm biến (--ph 5.5 đơn lẻ và kết hợp 4 kênh)",
+      "requirements": [
+        "COM-001"
+      ],
+      "status": "PASSED",
+      "started_at": "2026-12-17T06:10:52.786033+07:00",
+      "finished_at": "2026-12-17T06:10:54.376085+07:00",
+      "duration_seconds": 1.59,
+      "actual_result": "Ép --ph 5.5 (10 mẫu): 10/10 mẫu có PH=5.5, các kênh TDS/TEMP/LEVEL dao động hợp lệ (số giá trị phân biệt={'TDS': 4, 'TEMP': 2, 'LEVEL': 8}); ép kết hợp 4 kênh (5 mẫu): 5/5 mẫu giữ đúng PH=5.5, TDS=1200.0, TEMP=35.5, LEVEL=25.0.",
+      "details": {
+        "ph_only_count": 10,
+        "non_forced_distinct_counts": {
+          "TDS": 4,
+          "TEMP": 2,
+          "LEVEL": 8
+        },
+        "all_four_forced_count": 5,
+        "all_four_sample": {
+          "PH": 5.5,
+          "TDS": 1200.0,
+          "TEMP": 35.5,
+          "LEVEL": 25.0
+        }
+      }
+    },
+    {
+      "execution_id": "EXE-20261217-0010",
+      "test_case_id": "TC-OOP6-05B",
+      "method": "test_05b_mac_normalization_and_validation",
+      "title": "Chuẩn hóa MAC chữ thường / dấu : hoặc - và từ chối MAC sai định dạng",
+      "requirements": [
+        "COM-001"
+      ],
+      "status": "PASSED",
+      "started_at": "2026-12-17T06:10:54.376240+07:00",
+      "finished_at": "2026-12-17T06:10:55.034433+07:00",
+      "duration_seconds": 0.658,
+      "actual_result": "Chuẩn hóa 4/4 biến thể MAC chữ thường/:/- về A1B2C3D4E5F6 và chạy CLI với a1:b2:c3:d4:e5:f6 publish đúng topic (exit 0); từ chối 5/5 MAC sai định dạng với mã thoát 2 ({'12345': 2, 'ZZZZZZZZZZZZ': 2, 'A1B2C3D4E5F600': 2, '': 2, 'A1B2C3D4E5G6': 2}).",
+      "details": {
+        "normalized_valid": {
+          "a1b2c3d4e5f6": "A1B2C3D4E5F6",
+          "a1:b2:c3:d4:e5:f6": "A1B2C3D4E5F6",
+          "A1-B2-C3-D4-E5-F6": "A1B2C3D4E5F6",
+          "a1-b2:c3-d4:e5-f6": "A1B2C3D4E5F6"
+        },
+        "cli_colon_lowercase_exit": 0,
+        "invalid_mac_exits": {
+          "12345": 2,
+          "ZZZZZZZZZZZZ": 2,
+          "A1B2C3D4E5F600": 2,
+          "": 2,
+          "A1B2C3D4E5G6": 2
+        }
+      }
+    },
+    {
+      "execution_id": "EXE-20261217-0011",
+      "test_case_id": "TC-OOP6-05C",
+      "method": "test_05c_cli_boundaries_nan_inf_and_encode_guard",
+      "title": "Kiểm tra biên/âm CLI (--heartbeat, --interval, --drop, thiếu mật khẩu, nan/inf) và encode(allow_nan=False)",
+      "requirements": [
+        "COM-001"
+      ],
+      "status": "PASSED",
+      "started_at": "2026-12-17T06:10:55.034584+07:00",
+      "finished_at": "2026-12-17T06:10:58.301713+07:00",
+      "duration_seconds": 3.267,
+      "actual_result": "Toàn bộ 32/32 đầu vào CLI không hợp lệ (--heartbeat ngoài [15,30], --interval<=0, --drop<=0, thiếu mật khẩu, nan/inf/-inf ở 8 tham số số) đều bị từ chối với mã thoát 2; encode() ném ValueError cho nan/inf/-inf (allow_nan=False).",
+      "details": {
+        "total_invalid_cli_cases": 32,
+        "all_exit_2": true,
+        "heartbeat_valid_edges": [
+          15.0,
+          30.0
+        ],
+        "encode_blocked": {
+          "nan": "ValueError",
+          "inf": "ValueError",
+          "neg_inf": "ValueError"
+        }
+      }
+    },
+    {
+      "execution_id": "EXE-20261217-0012",
+      "test_case_id": "TC-OOP6-06A",
+      "method": "test_06a_simulated_network_drop",
+      "title": "Giả mất mạng (--drop 3 --drop-after 0.5), không tính bản bị bỏ vào --count",
+      "requirements": [
+        "COM-001"
+      ],
+      "status": "PASSED",
+      "started_at": "2026-12-17T06:10:58.301813+07:00",
+      "finished_at": "2026-12-17T06:11:03.249301+07:00",
+      "duration_seconds": 4.948,
+      "actual_result": "sinh=25, bỏ do giả mất mạng=15 (không tính vào --count), publish=10, broker xác nhận=10, từ chối=0; khoảng lặng thực tế=3.200s (0 telemetry & 0 heartbeat trong cửa sổ mất mạng); nhận đủ 10/10 bản tin không trùng seq (nhảy bậc max=16), thoát mã 0.",
+      "details": {
+        "exit_code": 0,
+        "generated": 25,
+        "dropped": 15,
+        "published": 10,
+        "acked": 10,
+        "rejected": 0,
+        "seqs": [
+          1797462735,
+          1797462736,
+          1797462737,
+          1797462753,
+          1797462754,
+          1797462755,
+          1797462756,
+          1797462757,
+          1797462758,
+          1797462759
+        ],
+        "max_silence_gap_sec": 3.2,
+        "heartbeat_during_drop": 0
+      }
+    },
+    {
+      "execution_id": "EXE-20261217-0013",
+      "test_case_id": "TC-OOP6-06B",
+      "method": "test_06b_broker_container_outage_and_reconnect",
+      "title": "Dừng container mqtt-broker 6 giây rồi bật lại, giả lập tự kết nối lại và hoàn tất --count",
+      "requirements": [
+        "COM-001"
+      ],
+      "status": "PASSED",
+      "started_at": "2026-12-17T06:11:03.249405+07:00",
+      "finished_at": "2026-12-17T06:11:15.591602+07:00",
+      "duration_seconds": 12.342,
+      "actual_result": "Dừng container mqtt-broker 6.954s rồi bật lại: simulator ghi nhận mất kết nối, tự kết nối lại (2 lần kết nối) và hoàn tất 15/15 bản tin được broker xác nhận (subscriber nhận 15 seq duy nhất), thoát mã 0.",
+      "details": {
+        "exit_code": 0,
+        "outage_duration_sec": 6.954,
+        "pre_outage_msgs": 3,
+        "unique_seqs_received": 15,
+        "connect_log_count": 2,
+        "simulator_stderr": "2026-12-17 06:11:03,320 INFO Giả lập MAC A1B2C3D4E5F6: telemetry mỗi 0.8s, heartbeat mỗi 20.0s, ép không\n2026-12-17 06:11:03,322 INFO telemetry seq=1797462760 {'PH': 7.21, 'TDS': 348.0, 'TEMP': 28.1, 'LEVEL': 80.4}\n2026-12-17 06:11:03,322 INFO heartbeat\n2026-12-17 06:11:03,325 INFO Đã kết nối localhost:1883 với username A1B2C3D4E5F6\n2026-12-17 06:11:04,121 INFO telemetry seq=1797462761 {'PH': 7.2, 'TDS': 349.0, 'TEMP': 28.1, 'LEVEL': 80.7}\n2026-12-17 06:11:04,920 INFO telemetry seq=1797462762 {'PH': 7.19, 'TDS': 350.0, 'TEMP': 28.0, 'LEVEL': 80.8}\n2026-12-17 06:11:05,227 WARNING Mất kết nối broker (Unspecified error), đang tự kết nối lại...\n2026-12-17 06:11:05,720 INFO telemetry seq=1797462763 {'PH': 7.23, 'TDS': 347.0, 'TEMP': 28.0, 'LEVEL': 80.9}\n2026-12-17 06:11:06,520 INFO telemetry seq=1797462764 {'PH': 7.2, 'TDS': 347.0, 'TEMP': 28.1, 'LEVEL': 80.9}\n2026-12-17 06:11:07,320 INFO telemetry seq=1797462765 {'PH': 7.15, 'TDS': 348.0, 'TEMP': 28.1, 'LEVEL': 81.2}\n2026-12-17 06:11:08,120 INFO telemetry seq=1797462766 {'PH': 7.2, 'TDS': 350.0, 'TEMP': 28.0, 'LEVEL': 80.8}\n2026-12-17 06:11:08,920 INFO telemetry seq=1797462767 {'PH': 7.22, 'TDS': 354.0, 'TEMP': 28.0, 'LEVEL': 80.6}\n2026-12-17 06:11:09,720 INFO telemetry seq=1797462768 {'PH': 7.19, 'TDS': 353.0, 'TEMP': 27.9, 'LEVEL': 80.4}\n2026-12-17 06:11:10,520 INFO telemetry seq=1797462769 {'PH': 7.22, 'TDS': 354.0, 'TEMP': 27.9, 'LEVEL': 80.7}\n2026-12-17 06:11:11,320 INFO telemetry seq=1797462770 {'PH': 7.17, 'TDS': 352.0, 'TEMP': 28.0, 'LEVEL': 80.7}\n2026-12-17 06:11:12,120 INFO telemetry seq=1797462771 {'PH': 7.21, 'TDS': 349.0, 'TEMP': 28.0, 'LEVEL': 80.2}\n2026-12-17 06:11:12,231 INFO Đã kết nối localhost:1883 với username A1B2C3D4E5F6\n2026-12-17 06:11:12,920 INFO telemetry seq=1797462772 {'PH': 7.25, 'TDS': 349.0, 'TEMP': 28.0, 'LEVEL': 80.4}\n2026-12-17 06:11:13,720 INFO telemetry seq=1797462773 {'PH': 7.22, 'TDS': 352.0, 'TEMP': 28.0, 'LEVEL': 80.6}\n2026-12-17 06:11:14,520 INFO telemetry seq=1797462774 {'PH': 7.24, 'TDS': 350.0, 'TEMP': 28.0, 'LEVEL': 80.3}\n2026-12-17 06:11:14,571 INFO Telemetry: sinh 15, bỏ do giả mất mạng 0, publish 15, broker xác nhận 15, broker từ chối 0\n"
+      }
+    },
+    {
+      "execution_id": "EXE-20261217-0014",
+      "test_case_id": "TC-OOP6-06C",
+      "method": "test_06c_unreachable_broker_ack_timeout_exit_2",
+      "title": "Chạy --count 1 tới cổng không có broker: hết ACK_TIMEOUT (10s), thoát mã 2",
+      "requirements": [
+        "COM-001"
+      ],
+      "status": "PASSED",
+      "started_at": "2026-12-17T06:11:15.591718+07:00",
+      "finished_at": "2026-12-17T06:11:26.700594+07:00",
+      "duration_seconds": 11.109,
+      "actual_result": "Chạy --count 1 tới cổng trống 127.0.0.1:54389: chờ hết ACK_TIMEOUT (11.109s), log 'Chỉ 0/1 telemetry được broker xác nhận trong 10s' và thoát mã 2.",
+      "details": {
+        "dead_port": 54389,
+        "exit_code": 2,
+        "elapsed_sec": 11.109,
+        "simulator_stderr": "2026-12-17 06:11:15,674 INFO Giả lập MAC A1B2C3D4E5F6: telemetry mỗi 5.0s, heartbeat mỗi 20.0s, ép không\n2026-12-17 06:11:15,676 INFO telemetry seq=1797462775 {'PH': 7.2, 'TDS': 346.0, 'TEMP': 28.0, 'LEVEL': 80.5}\n2026-12-17 06:11:26,680 INFO Telemetry: sinh 1, bỏ do giả mất mạng 0, publish 1, broker xác nhận 0, broker từ chối 0\n2026-12-17 06:11:26,680 ERROR Chỉ 0/1 telemetry được broker xác nhận trong 10s\n"
+      }
+    },
+    {
+      "execution_id": "EXE-20261217-0015",
+      "test_case_id": "TC-OOP6-07A",
+      "method": "test_07a_seq_persistence_across_runs",
+      "title": "Duy trì trạng thái seq liên phiên qua .state/<MAC>.seq (0 trùng lặp)",
+      "requirements": [
+        "COM-001"
+      ],
+      "status": "PASSED",
+      "started_at": "2026-12-17T06:11:26.700681+07:00",
+      "finished_at": "2026-12-17T06:11:27.781472+07:00",
+      "duration_seconds": 1.081,
+      "actual_result": "Lượt 1 phát seq 1797462686..1797462690 (lưu .state=1797462691); lượt 2 nối tiếp đúng từ 1797462691..1797462695 (lưu .state=1797462696); subscriber nhận 10 bản tin, 0 bản trùng seq.",
+      "details": {
+        "run1_seqs": [
+          1797462686,
+          1797462687,
+          1797462688,
+          1797462689,
+          1797462690
+        ],
+        "saved_after_run1": 1797462691,
+        "run2_seqs": [
+          1797462691,
+          1797462692,
+          1797462693,
+          1797462694,
+          1797462695
+        ],
+        "saved_after_run2": 1797462696,
+        "duplicates": 0
+      }
+    },
+    {
+      "execution_id": "EXE-20261217-0016",
+      "test_case_id": "TC-OOP6-07B",
+      "method": "test_07b_sigterm_atomic_state_no_replay",
+      "title": "An toàn trạng thái .state/<MAC>.seq khi dừng đột ngột bằng SIGTERM",
+      "requirements": [
+        "COM-001"
+      ],
+      "status": "PASSED",
+      "started_at": "2026-12-17T06:11:27.781586+07:00",
+      "finished_at": "2026-12-17T06:11:29.129080+07:00",
+      "duration_seconds": 1.348,
+      "actual_result": "Gửi SIGTERM sau 4 bản tin (seq=1797462687..1797462690): .state/A1B2C3D4E5F6.seq hợp lệ = 1797462691 (seq_cuối+1); chạy lại phát [1797462691, 1797462692, 1797462693], không phát lại bất kỳ seq cũ nào (trùng=0).",
+      "details": {
+        "before_sigterm_seqs": [
+          1797462687,
+          1797462688,
+          1797462689,
+          1797462690
+        ],
+        "sigterm_returncode": -15,
+        "state_file_value": 1797462691,
+        "after_restart_seqs": [
+          1797462691,
+          1797462692,
+          1797462693
+        ],
+        "replayed_seqs": []
+      }
+    },
+    {
+      "execution_id": "EXE-20261217-0017",
+      "test_case_id": "TC-OOP6-07C",
+      "method": "test_07c_seq_start_override",
+      "title": "Ghi đè seq khởi đầu bằng --seq-start 1000",
+      "requirements": [
+        "COM-001"
+      ],
+      "status": "PASSED",
+      "started_at": "2026-12-17T06:11:29.129210+07:00",
+      "finished_at": "2026-12-17T06:11:29.473584+07:00",
+      "duration_seconds": 0.344,
+      "actual_result": "Truyền --seq-start 1000: bản tin đầu tiên mang đúng seq=1000, dãy nhận được [1000, 1001, 1002], thoát mã 0.",
+      "details": {
+        "exit_code": 0,
+        "seqs": [
+          1000,
+          1001,
+          1002
+        ]
+      }
+    }
+  ]
+}

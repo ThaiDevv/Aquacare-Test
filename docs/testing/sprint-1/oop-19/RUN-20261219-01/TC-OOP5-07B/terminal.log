@@ -1,0 +1,177 @@
+=== TC-OOP5-07B ===
+
+[2026-12-19 12:30:13 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:30:13 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ docker compose -p aquacare-qa --profile local-db stop postgres
+[+] stop 0/1
+ ⠋ Container aquacare-postgres Stopping                                     0.1s
+
+ ⠙ Container aquacare-postgres Stopping                                     0.2s
+
+ ⠹ Container aquacare-postgres Stopping                                     0.3s
+[+] stop 1/1
+ ✔ Container aquacare-postgres Stopped                                      0.3s
+
+[2026-12-19 12:30:30 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:30:30 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ docker compose -p aquacare-qa --profile local-db up -d --no-deps --force-recreate svc-feeding-vision svc-ai-rag
+[+] up 0/2
+ ⠋ Container aquacare-svc-ai-rag         Recreate                           0.0s
+ ⠋ Container aquacare-svc-feeding-vision Recreate                           0.0s
+
+ ⠙ Container aquacare-svc-ai-rag         Recreate                           0.1s
+ ⠙ Container aquacare-svc-feeding-vision Recreate                           0.1s
+
+ ⠹ Container aquacare-svc-ai-rag         Recreate                           0.2s
+ ⠹ Container aquacare-svc-feeding-vision Recreate                           0.2s
+
+ ⠸ Container aquacare-svc-ai-rag         Recreate                           0.3s
+ ⠸ Container aquacare-svc-feeding-vision Recreate                           0.3s
+
+ ⠼ Container aquacare-svc-ai-rag         Recreate                           0.4s
+ ⠼ Container aquacare-svc-feeding-vision Recreate                           0.4s
+
+ ⠴ Container aquacare-svc-ai-rag         Recreate                           0.5s
+ ⠴ Container aquacare-svc-feeding-vision Recreate                           0.5s
+
+ ⠦ Container aquacare-svc-ai-rag         Recreate                           0.6s
+ ⠦ Container aquacare-svc-feeding-vision Recreate                           0.6s
+
+ ⠧ Container aquacare-svc-ai-rag         Recreate                           0.7s
+ ⠧ Container aquacare-svc-feeding-vision Recreate                           0.7s
+
+ ⠇ Container aquacare-svc-ai-rag         Recreate                           0.8s
+ ⠇ Container aquacare-svc-feeding-vision Recreate                           0.8s
+
+ ⠏ Container aquacare-svc-ai-rag         Recreate                           0.9s
+ ⠏ Container aquacare-svc-feeding-vision Recreate                           0.9s
+[+] up 1/2
+ ⠋ Container aquacare-svc-ai-rag         Recreate                           1.0s
+ ✔ Container aquacare-svc-feeding-vision Recreated                          1.0s
+[+] up 0/2
+ ⠙ Container aquacare-svc-ai-rag         Starting                           1.1s
+ ⠙ Container aquacare-svc-feeding-vision Starting                           1.1s
+
+ ⠹ Container aquacare-svc-ai-rag         Starting                           1.2s
+ ⠹ Container aquacare-svc-feeding-vision Starting                           1.2s
+
+ ⠸ Container aquacare-svc-ai-rag         Starting                           1.3s
+ ⠸ Container aquacare-svc-feeding-vision Starting                           1.3s
+[+] up 1/2
+ ⠼ Container aquacare-svc-ai-rag         Starting                           1.4s
+ ✔ Container aquacare-svc-feeding-vision Started                            1.3s
+
+ ⠴ Container aquacare-svc-ai-rag         Starting                           1.5s
+
+[+] up 2/2
+ ✔ Container aquacare-svc-ai-rag         Started                            1.6s
+
+
+[2026-12-19 12:30:40 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:30:40 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ curl -siS --max-time 8 http://127.0.0.1:8084/health/live; printf '\n'
+HTTP/1.1 200 OK
+date: Sat, 19 Dec 2026 05:30:52 GMT
+server: uvicorn
+content-length: 15
+content-type: application/json
+x-correlation-id: 13130c44-37fd-400b-ae5b-d29266cb0bed
+
+{"status":"UP"}
+
+[2026-12-19 12:30:52 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:30:52 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ curl -siS --max-time 8 http://127.0.0.1:8085/health/live; printf '\n'
+HTTP/1.1 200 OK
+date: Sat, 19 Dec 2026 05:31:02 GMT
+server: uvicorn
+content-length: 15
+content-type: application/json
+x-correlation-id: d69234f1-f5fb-41b5-97fa-ac27155a44c0
+
+{"status":"UP"}
+
+[2026-12-19 12:31:02 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:31:02 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ curl -siS --max-time 8 http://127.0.0.1:8084/health/ready; printf '\n'
+HTTP/1.1 503 Service Unavailable
+date: Sat, 19 Dec 2026 05:31:13 GMT
+server: uvicorn
+content-length: 17
+content-type: application/json
+x-correlation-id: 9eaee7a3-4edc-40ef-8879-f450807df8d1
+
+{"status":"DOWN"}
+
+[2026-12-19 12:31:16 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:31:16 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ curl -siS --max-time 8 http://127.0.0.1:8085/health/ready; printf '\n'
+HTTP/1.1 503 Service Unavailable
+date: Sat, 19 Dec 2026 05:31:25 GMT
+server: uvicorn
+content-length: 17
+content-type: application/json
+x-correlation-id: ee5e12c5-3877-4d7e-82cb-11302c29d06f
+
+{"status":"DOWN"}
+
+[2026-12-19 12:31:28 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:31:28 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ docker inspect --format '{{.Name}} {{.Id}} {{.State.StartedAt}} restarts={{.RestartCount}}' aquacare-svc-{feeding-vision,ai-rag}
+/aquacare-svc-feeding-vision 875df717e0abd0ed5335c756d27917d10f747703bedb73c8ec8e309acbc018f0 2026-12-19T05:30:40.133054391Z restarts=0
+/aquacare-svc-ai-rag 093db5a9667bb9044ced9d5a64455b39309e9abe612f8f1439c5b81d1e9078aa 2026-12-19T05:30:40.412448067Z restarts=0
+
+[2026-12-19 12:31:35 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:31:35 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ docker compose -p aquacare-qa --profile local-db start postgres
+[+] start 0/1
+ ⠋ Container aquacare-postgres Starting                                     0.0s
+
+ ⠙ Container aquacare-postgres Starting                                     0.1s
+
+ ⠹ Container aquacare-postgres Starting                                     0.2s
+[+] start 1/1
+ ✔ Container aquacare-postgres Started                                      0.3s
+
+[2026-12-19 12:31:44 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:31:44 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ curl -siS --max-time 8 http://127.0.0.1:8084/health/ready; printf '\n'
+HTTP/1.1 200 OK
+date: Sat, 19 Dec 2026 05:31:51 GMT
+server: uvicorn
+content-length: 15
+content-type: application/json
+x-correlation-id: 214c6d0e-0b2c-4e60-9447-b210a7ae2ade
+
+{"status":"UP"}
+
+[2026-12-19 12:31:51 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:31:51 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ curl -siS --max-time 8 http://127.0.0.1:8085/health/ready; printf '\n'
+HTTP/1.1 200 OK
+date: Sat, 19 Dec 2026 05:31:59 GMT
+server: uvicorn
+content-length: 15
+content-type: application/json
+x-correlation-id: 94e1a14b-6563-44ac-b6d3-2fead91cb5c6
+
+{"status":"UP"}
+
+[2026-12-19 12:31:59 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:31:59 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ docker inspect --format '{{.Name}} {{.Id}} {{.State.StartedAt}} restarts={{.RestartCount}}' aquacare-svc-{feeding-vision,ai-rag}
+/aquacare-svc-feeding-vision 875df717e0abd0ed5335c756d27917d10f747703bedb73c8ec8e309acbc018f0 2026-12-19T05:30:40.133054391Z restarts=0
+/aquacare-svc-ai-rag 093db5a9667bb9044ced9d5a64455b39309e9abe612f8f1439c5b81d1e9078aa 2026-12-19T05:30:40.412448067Z restarts=0
+
+[2026-12-19 12:32:11 exit=0 ~/.cache/aquacare-test/2096adc02d4c]

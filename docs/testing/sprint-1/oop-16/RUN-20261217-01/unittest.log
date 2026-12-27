@@ -1,0 +1,22 @@
+test_01_mosquitto_startup_loopback_selinux_perms_and_add_user (test_oop6_simulator_acl.TestOOP6SimulatorAndMosquittoACL.test_01_mosquitto_startup_loopback_selinux_perms_and_add_user) ... ok
+test_02a_reject_anonymous_mqtt (test_oop6_simulator_acl.TestOOP6SimulatorAndMosquittoACL.test_02a_reject_anonymous_mqtt) ... ok
+test_02b_reject_wrong_password_and_unknown_user (test_oop6_simulator_acl.TestOOP6SimulatorAndMosquittoACL.test_02b_reject_wrong_password_and_unknown_user) ... ok
+test_03a_acl_deny_cross_mac_publish (test_oop6_simulator_acl.TestOOP6SimulatorAndMosquittoACL.test_03a_acl_deny_cross_mac_publish) ... ok
+test_03b_acl_node_cannot_publish_commands_or_subscribe_other_mac (test_oop6_simulator_acl.TestOOP6SimulatorAndMosquittoACL.test_03b_acl_node_cannot_publish_commands_or_subscribe_other_mac) ... ok
+test_03c_acl_svc_iot_device_permissions_and_command_isolation (test_oop6_simulator_acl.TestOOP6SimulatorAndMosquittoACL.test_03c_acl_svc_iot_device_permissions_and_command_isolation) ... ok
+test_04a_mqtt_telemetry_contract_100_messages (test_oop6_simulator_acl.TestOOP6SimulatorAndMosquittoACL.test_04a_mqtt_telemetry_contract_100_messages) ... ok
+test_04b_mqtt_heartbeat_contract_15s (test_oop6_simulator_acl.TestOOP6SimulatorAndMosquittoACL.test_04b_mqtt_heartbeat_contract_15s) ... ok
+test_05a_force_sensor_values (test_oop6_simulator_acl.TestOOP6SimulatorAndMosquittoACL.test_05a_force_sensor_values) ... ok
+test_05b_mac_normalization_and_validation (test_oop6_simulator_acl.TestOOP6SimulatorAndMosquittoACL.test_05b_mac_normalization_and_validation) ... ok
+test_05c_cli_boundaries_nan_inf_and_encode_guard (test_oop6_simulator_acl.TestOOP6SimulatorAndMosquittoACL.test_05c_cli_boundaries_nan_inf_and_encode_guard) ... ok
+test_06a_simulated_network_drop (test_oop6_simulator_acl.TestOOP6SimulatorAndMosquittoACL.test_06a_simulated_network_drop) ... ok
+test_06b_broker_container_outage_and_reconnect (test_oop6_simulator_acl.TestOOP6SimulatorAndMosquittoACL.test_06b_broker_container_outage_and_reconnect) ... ok
+test_06c_unreachable_broker_ack_timeout_exit_2 (test_oop6_simulator_acl.TestOOP6SimulatorAndMosquittoACL.test_06c_unreachable_broker_ack_timeout_exit_2) ... ok
+test_07a_seq_persistence_across_runs (test_oop6_simulator_acl.TestOOP6SimulatorAndMosquittoACL.test_07a_seq_persistence_across_runs) ... ok
+test_07b_sigterm_atomic_state_no_replay (test_oop6_simulator_acl.TestOOP6SimulatorAndMosquittoACL.test_07b_sigterm_atomic_state_no_replay) ... ok
+test_07c_seq_start_override (test_oop6_simulator_acl.TestOOP6SimulatorAndMosquittoACL.test_07c_seq_start_override) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 84.218s
+
+OK

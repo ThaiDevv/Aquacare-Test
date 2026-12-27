@@ -1,0 +1,11 @@
+test_01_static_workflow_scope_and_security (test_oop2_ci_verification.TestOOP2GitHubActionsCI.test_01_static_workflow_scope_and_security) ... ok
+test_02_branch_protection_and_required_status_checks (test_oop2_ci_verification.TestOOP2GitHubActionsCI.test_02_branch_protection_and_required_status_checks) ... ok
+test_04a_local_contract_validation_valid (test_oop2_ci_verification.TestOOP2GitHubActionsCI.test_04a_local_contract_validation_valid) ... ok
+test_05a_java_docker_buildx (test_oop2_ci_verification.TestOOP2GitHubActionsCI.test_05a_java_docker_buildx) ... ok
+test_06a_python_docker_and_web_build (test_oop2_ci_verification.TestOOP2GitHubActionsCI.test_06a_python_docker_and_web_build) ... ok
+test_07_fail_fast_missing_required_files (test_oop2_ci_verification.TestOOP2GitHubActionsCI.test_07_fail_fast_missing_required_files) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 99.193s
+
+OK

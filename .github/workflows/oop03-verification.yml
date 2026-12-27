@@ -1,0 +1,56 @@
+name: OOP-03 database verification (OOP-15)
+
+on:
+  pull_request:
+    paths:
+      - 'tests/sprint-1/oop-3/**'
+      - '.github/workflows/oop03-verification.yml'
+  workflow_dispatch:
+    inputs:
+      implementation_ref:
+        description: Ref in ngnsusinn/aquacare-oosd to verify (branch, tag or PR ref; recorded as full SHA-256 commit ID)
+        required: true
+        default: sprint-1
+
+permissions:
+  contents: read
+
+jobs:
+  oop03-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Checkout ngnsusinn/aquacare-oosd (SHA-256 repo)
+        shell: bash
+        run: |
+          target_ref="${{ inputs.implementation_ref || 'sprint-1' }}"
+          git init --object-format=sha256 .qa-ci-source
+          git -C .qa-ci-source remote add origin https://github.com/ngnsusinn/aquacare-oosd.git
+          git -C .qa-ci-source fetch --depth 1 origin "$target_ref"
+          git -C .qa-ci-source checkout FETCH_HEAD
+          echo "Verifying aquacare-oosd $(git -C .qa-ci-source rev-parse HEAD)"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run OOP-3 database test suite
+        shell: bash
+        run: |
+          mkdir -p qa-evidence
+          git -C .qa-ci-source rev-parse HEAD > qa-evidence/source-sha.txt
+          AQUACARE_SRC="$PWD/.qa-ci-source" python -m unittest discover -s tests/sprint-1/oop-3 -v 2>&1 \
+            | tee qa-evidence/unittest.log
+          status=${PIPESTATUS[0]}
+          # Thiếu Docker hoặc thiếu code làm cả lớp test bị skip; không coi đó là đạt.
+          if grep -q 'skipped' qa-evidence/unittest.log; then echo "::error::Test bị skip"; exit 1; fi
+          exit "$status"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oop03-verification-evidence
+          path: qa-evidence

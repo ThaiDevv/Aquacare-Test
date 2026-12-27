@@ -1,0 +1,30 @@
+{
+  "repo": "ngnsusinn/aquacare-oosd",
+  "pull_request": 11,
+  "sha": "9b9819988bc8c89f3c725338cbc3523e20d008882064f2d80e6078657fd1be5f",
+  "note": "File tải từ head PR #11; git_blob_sha256 đã so khớp với blob trên GitHub tại commit trên.",
+  "files_compared": 5,
+  "differences": [],
+  "files": {
+    "db/init/.env.example": {
+      "sha256": "ad9bbc25943f4eb8678ce3179f271a30dff55eb85b58b3e6d5993f10908e9a6c",
+      "git_blob_sha256": "69799608a94c72736a3e2625efcf801dc1530c4296bffc00e8041d641df16399"
+    },
+    "db/init/01-init-schemas-roles.sh": {
+      "sha256": "e2f4f25d6ee9e501a3f129e1adada915b96eeffd892fce2f80fb9bfb3437239d",
+      "git_blob_sha256": "3a790e60831df79dc4f0f8f862ca541ce05e298c8f5766d73fe2f1e9e9c8456c"
+    },
+    "db/init/README.md": {
+      "sha256": "5ea2cdc854983e451a3eb5dfad7817e1c9b430cfc01bf26d9d5690fa92eb62c7",
+      "git_blob_sha256": "70ac7e6f86cea69a979e87a4949b09c7cd1081e3920ce45f21a3d404b0457c0c"
+    },
+    "db/init/sql/init-schemas-roles.sql": {
+      "sha256": "90be6432be1884a18429ad280cf75605be41777da479b7e2837f007dac456af1",
+      "git_blob_sha256": "9d77abefe41bec81c661ff8669329b9b27a5e08c6399df21c044dcc9bbbb8db6"
+    },
+    "services/svc-iot-device/src/main/resources/db/migration/V1__create_telemetry_logs.sql": {
+      "sha256": "226ae59d55ad27153e1c08e95514d304c0f2cdb408bfd306bc4103d147a00281",
+      "git_blob_sha256": "a6ec43a4c75e3e379f1c50ea1940771c0ff706181246838e3bad93a8f06f5192"
+    }
+  }
+}

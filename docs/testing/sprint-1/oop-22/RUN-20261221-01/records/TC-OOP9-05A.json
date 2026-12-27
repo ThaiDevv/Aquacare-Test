@@ -1,0 +1,23 @@
+{
+  "testCaseId": "TC-OOP9-05A",
+  "title": "Giá trị pH biên 0 và 14 hiển thị hợp lệ hai đầu thang",
+  "requirementIds": "FR-MON-001",
+  "testLevel": "SYSTEM",
+  "testType": "FUNCTIONAL",
+  "executionMode": "AUTOMATED",
+  "priority": "P1",
+  "preconditions": "Chạy web ở chế độ npm run dev:mock, thẻ pH đang Đã kết nối.",
+  "testData": "Lệnh mock: 0 và 14 (biên thang 0–14)",
+  "testSteps": "1. Mở URL Ao mô phỏng; 2. Gửi lệnh 0, xác nhận hiển thị 0.00 pH và dấu chỉ mức ở 0%; 3. Gửi lệnh 14, xác nhận hiển thị 14.00 pH và dấu chỉ mức ở 100%, không báo lỗi.",
+  "expectedResult": "Hiển thị 0.00 pH và 14.00 pH, dấu chỉ mức ở hai đầu thang (0% và 100%), không hiển thị Lỗi đầu dò.",
+  "actualResult": "Giá trị 0 hiển thị 0.00 pH (left: 0%), giá trị 14 hiển thị 14.00 pH (left: 100%), 0 cảnh báo lỗi.",
+  "status": "PASSED",
+  "evidenceFiles": [
+    "TC-OOP9-05A/01-boundary-0.png",
+    "TC-OOP9-05A/02-boundary-14.png"
+  ],
+  "startedAt": "2026-12-21T10:27:11.121+07:00",
+  "finishedAt": "2026-12-21T10:27:11.989+07:00",
+  "durationSeconds": 0.868,
+  "notes": "OOP-22 / OOP-9. Truy vết SRS FR-MON-001 / TC-MON-02 (biên hợp lệ)."
+}

@@ -1,0 +1,309 @@
+=== TC-OOP5-08 ===
+
+[2026-12-19 12:32:25 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:32:25 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ curl -siS --max-time 8 -H 'X-Correlation-ID: abc123' http://127.0.0.1:8084/health/live; printf '\n'
+HTTP/1.1 200 OK
+date: Sat, 19 Dec 2026 05:32:35 GMT
+server: uvicorn
+content-length: 15
+content-type: application/json
+x-correlation-id: abc123
+
+{"status":"UP"}
+
+[2026-12-19 12:32:35 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:32:35 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ curl -siS --max-time 8 http://127.0.0.1:8084/health/live; printf '\n'
+HTTP/1.1 200 OK
+date: Sat, 19 Dec 2026 05:32:43 GMT
+server: uvicorn
+content-length: 15
+content-type: application/json
+x-correlation-id: a4f66208-21c3-423c-a027-8d003f6d0fa6
+
+{"status":"UP"}
+
+[2026-12-19 12:32:44 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:32:44 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ curl -siS --max-time 8 -H "X-Correlation-ID: $(printf '%0129d' 0)" http://127.0.0.1:8084/health/live; printf '\n'
+HTTP/1.1 200 OK
+date: Sat, 19 Dec 2026 05:32:52 GMT
+server: uvicorn
+content-length: 15
+content-type: application/json
+x-correlation-id: fdc2eb83-bfb2-4426-9f93-96f5cc76eaf0
+
+{"status":"UP"}
+
+[2026-12-19 12:32:52 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:32:52 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ curl -siS --max-time 8 -H 'X-Correlation-ID: abc123' http://127.0.0.1:8085/health/live; printf '\n'
+HTTP/1.1 200 OK
+date: Sat, 19 Dec 2026 05:33:00 GMT
+server: uvicorn
+content-length: 15
+content-type: application/json
+x-correlation-id: abc123
+
+{"status":"UP"}
+
+[2026-12-19 12:33:00 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:33:00 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ curl -siS --max-time 8 http://127.0.0.1:8085/health/live; printf '\n'
+HTTP/1.1 200 OK
+date: Sat, 19 Dec 2026 05:33:06 GMT
+server: uvicorn
+content-length: 15
+content-type: application/json
+x-correlation-id: 26cd2f8a-84cd-4c82-be81-45fccec2c626
+
+{"status":"UP"}
+
+[2026-12-19 12:33:07 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:33:07 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ curl -siS --max-time 8 -H "X-Correlation-ID: $(printf '%0129d' 0)" http://127.0.0.1:8085/health/live; printf '\n'
+HTTP/1.1 200 OK
+date: Sat, 19 Dec 2026 05:33:18 GMT
+server: uvicorn
+content-length: 15
+content-type: application/json
+x-correlation-id: 84f79f84-fe38-4e84-a90a-9a439d2324ce
+
+{"status":"UP"}
+
+[2026-12-19 12:33:19 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:33:19 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ curl -siS --max-time 8 -H 'X-Correlation-ID: qa-kong-01' http://127.0.0.1:8000/api/v1/ponds/qa-pond/feeding/sessions | rg -i 'HTTP/|x-correlation-id|server:|not found|x-kong'; docker logs aquacare-svc-feeding-vision 2>&1 | rg 'qa-kong-01'                                                                               '
+HTTP/1.1 404 Not Found
+server: uvicorn
+x-correlation-id: qa-kong-01
+Access-Control-Expose-Headers: X-Correlation-ID
+X-Kong-Upstream-Latency: 1
+X-Kong-Proxy-Latency: 16
+X-Kong-Request-Id: b56de42e4564df303f9bb23306afa471
+{"detail":"Not Found"}
+{"@timestamp": "2026-12-19T05:33:30.855213Z", "level": "INFO", "logger_name": "app.core.correlation", "service": "svc-feeding-vision", "message": "HTTP GET /api/v1/ponds/qa-pond/feeding/sessions -> 404 (0 ms)", "correlationId": "qa-kong-01"}
+
+[2026-12-19 12:33:30 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:33:30 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ qa_feed=http://127.0.0.1:8000/api/v1/ponds/qa-pond/feeding/sessions; qa_ai=http://127.0.0.1:8000/api/v1/ai/chat; printf '%s\n' "$qa_feed" "$qa_ai"
+http://127.0.0.1:8000/api/v1/ponds/qa-pond/feeding/sessions
+http://127.0.0.1:8000/api/v1/ai/chat
+
+[2026-12-19 12:33:43 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:33:43 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ curl -siS -m 8 -H 'X-Correlation-ID: qa-kong-02' "$qa_ai" | rg -i '^HTTP/|^x-correlation-id:|^server:'; docker logs aquacare-svc-ai-rag 2>&1 | rg 'qa-kong-02'                                                                               '
+HTTP/1.1 404 Not Found
+server: uvicorn
+x-correlation-id: qa-kong-02
+{"@timestamp": "2026-12-19T05:33:53.100778Z", "level": "INFO", "logger_name": "app.core.correlation", "service": "svc-ai-rag", "message": "HTTP GET /api/v1/ai/chat -> 404 (0 ms)", "correlationId": "qa-kong-02"}
+
+[2026-12-19 12:33:53 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:33:53 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ qa_id=qa-kong-03; printf '\n%s %s\n' "$qa_id" "$qa_feed"; curl -siS -m 8 -H "X-Correlation-ID: $qa_id" "$qa_feed" | rg -i '^HTTP/|^x-correlation-id:|^server:'; docker logs aquacare-svc-feeding-vision 2>&1 | rg "$qa_id" | jq -r '[.service,.correlationId,.message]|@tsv'
+
+qa-kong-03 http://127.0.0.1:8000/api/v1/ponds/qa-pond/feeding/sessions
+HTTP/1.1 404 Not Found
+server: uvicorn
+x-correlation-id: qa-kong-03
+svc-feeding-vision	qa-kong-03	HTTP GET /api/v1/ponds/qa-pond/feeding/sessions -> 404 (0 ms)
+
+[2026-12-19 12:34:08 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:34:08 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ qa_id=qa-kong-04; printf '\n%s %s\n' "$qa_id" "$qa_ai"; curl -siS -m 8 -H "X-Correlation-ID: $qa_id" "$qa_ai" | rg -i '^HTTP/|^x-correlation-id:|^server:'; docker logs aquacare-svc-ai-rag 2>&1 | rg "$qa_id" | jq -r '[.service,.correlationId,.message]|@tsv'
+
+qa-kong-04 http://127.0.0.1:8000/api/v1/ai/chat
+HTTP/1.1 404 Not Found
+server: uvicorn
+x-correlation-id: qa-kong-04
+svc-ai-rag	qa-kong-04	HTTP GET /api/v1/ai/chat -> 404 (0 ms)
+
+[2026-12-19 12:34:15 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:34:15 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ qa_id=qa-kong-05; printf '\n%s %s\n' "$qa_id" "$qa_feed"; curl -siS -m 8 -H "X-Correlation-ID: $qa_id" "$qa_feed" | rg -i '^HTTP/|^x-correlation-id:|^server:'; docker logs aquacare-svc-feeding-vision 2>&1 | rg "$qa_id" | jq -r '[.service,.correlationId,.message]|@tsv'
+
+qa-kong-05 http://127.0.0.1:8000/api/v1/ponds/qa-pond/feeding/sessions
+HTTP/1.1 404 Not Found
+server: uvicorn
+x-correlation-id: qa-kong-05
+svc-feeding-vision	qa-kong-05	HTTP GET /api/v1/ponds/qa-pond/feeding/sessions -> 404 (0 ms)
+
+[2026-12-19 12:34:23 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:34:23 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ qa_id=qa-kong-06; printf '\n%s %s\n' "$qa_id" "$qa_ai"; curl -siS -m 8 -H "X-Correlation-ID: $qa_id" "$qa_ai" | rg -i '^HTTP/|^x-correlation-id:|^server:'; docker logs aquacare-svc-ai-rag 2>&1 | rg "$qa_id" | jq -r '[.service,.correlationId,.message]|@tsv'
+
+qa-kong-06 http://127.0.0.1:8000/api/v1/ai/chat
+HTTP/1.1 404 Not Found
+server: uvicorn
+x-correlation-id: qa-kong-06
+svc-ai-rag	qa-kong-06	HTTP GET /api/v1/ai/chat -> 404 (0 ms)
+
+[2026-12-19 12:34:30 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:34:30 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ qa_id=qa-kong-07; printf '\n%s %s\n' "$qa_id" "$qa_feed"; curl -siS -m 8 -H "X-Correlation-ID: $qa_id" "$qa_feed" | rg -i '^HTTP/|^x-correlation-id:|^server:'; docker logs aquacare-svc-feeding-vision 2>&1 | rg "$qa_id" | jq -r '[.service,.correlationId,.message]|@tsv'
+
+qa-kong-07 http://127.0.0.1:8000/api/v1/ponds/qa-pond/feeding/sessions
+HTTP/1.1 404 Not Found
+server: uvicorn
+x-correlation-id: qa-kong-07
+svc-feeding-vision	qa-kong-07	HTTP GET /api/v1/ponds/qa-pond/feeding/sessions -> 404 (0 ms)
+
+[2026-12-19 12:34:37 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:34:37 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ qa_id=qa-kong-08; printf '\n%s %s\n' "$qa_id" "$qa_ai"; curl -siS -m 8 -H "X-Correlation-ID: $qa_id" "$qa_ai" | rg -i '^HTTP/|^x-correlation-id:|^server:'; docker logs aquacare-svc-ai-rag 2>&1 | rg "$qa_id" | jq -r '[.service,.correlationId,.message]|@tsv'
+
+qa-kong-08 http://127.0.0.1:8000/api/v1/ai/chat
+HTTP/1.1 404 Not Found
+server: uvicorn
+x-correlation-id: qa-kong-08
+svc-ai-rag	qa-kong-08	HTTP GET /api/v1/ai/chat -> 404 (0 ms)
+
+[2026-12-19 12:34:44 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:34:44 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ qa_id=qa-kong-09; printf '\n%s %s\n' "$qa_id" "$qa_feed"; curl -siS -m 8 -H "X-Correlation-ID: $qa_id" "$qa_feed" | rg -i '^HTTP/|^x-correlation-id:|^server:'; docker logs aquacare-svc-feeding-vision 2>&1 | rg "$qa_id" | jq -r '[.service,.correlationId,.message]|@tsv'
+
+qa-kong-09 http://127.0.0.1:8000/api/v1/ponds/qa-pond/feeding/sessions
+HTTP/1.1 404 Not Found
+server: uvicorn
+x-correlation-id: qa-kong-09
+svc-feeding-vision	qa-kong-09	HTTP GET /api/v1/ponds/qa-pond/feeding/sessions -> 404 (0 ms)
+
+[2026-12-19 12:34:50 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:34:50 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ qa_id=qa-kong-10; printf '\n%s %s\n' "$qa_id" "$qa_ai"; curl -siS -m 8 -H "X-Correlation-ID: $qa_id" "$qa_ai" | rg -i '^HTTP/|^x-correlation-id:|^server:'; docker logs aquacare-svc-ai-rag 2>&1 | rg "$qa_id" | jq -r '[.service,.correlationId,.message]|@tsv'
+
+qa-kong-10 http://127.0.0.1:8000/api/v1/ai/chat
+HTTP/1.1 404 Not Found
+server: uvicorn
+x-correlation-id: qa-kong-10
+svc-ai-rag	qa-kong-10	HTTP GET /api/v1/ai/chat -> 404 (0 ms)
+
+[2026-12-19 12:36:01 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:36:01 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ qa_id=qa-kong-11; printf '\n%s %s\n' "$qa_id" "$qa_feed"; curl -siS -m 8 -H "X-Correlation-ID: $qa_id" "$qa_feed" | rg -i '^HTTP/|^x-correlation-id:|^server:'; docker logs aquacare-svc-feeding-vision 2>&1 | rg "$qa_id" | jq -r '[.service,.correlationId,.message]|@tsv'
+
+qa-kong-11 http://127.0.0.1:8000/api/v1/ponds/qa-pond/feeding/sessions
+HTTP/1.1 404 Not Found
+server: uvicorn
+x-correlation-id: qa-kong-11
+svc-feeding-vision	qa-kong-11	HTTP GET /api/v1/ponds/qa-pond/feeding/sessions -> 404 (0 ms)
+
+[2026-12-19 12:36:08 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:36:08 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ qa_id=qa-kong-12; printf '\n%s %s\n' "$qa_id" "$qa_ai"; curl -siS -m 8 -H "X-Correlation-ID: $qa_id" "$qa_ai" | rg -i '^HTTP/|^x-correlation-id:|^server:'; docker logs aquacare-svc-ai-rag 2>&1 | rg "$qa_id" | jq -r '[.service,.correlationId,.message]|@tsv'
+
+qa-kong-12 http://127.0.0.1:8000/api/v1/ai/chat
+HTTP/1.1 404 Not Found
+server: uvicorn
+x-correlation-id: qa-kong-12
+svc-ai-rag	qa-kong-12	HTTP GET /api/v1/ai/chat -> 404 (0 ms)
+
+[2026-12-19 12:36:14 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:36:14 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ qa_id=qa-kong-13; printf '\n%s %s\n' "$qa_id" "$qa_feed"; curl -siS -m 8 -H "X-Correlation-ID: $qa_id" "$qa_feed" | rg -i '^HTTP/|^x-correlation-id:|^server:'; docker logs aquacare-svc-feeding-vision 2>&1 | rg "$qa_id" | jq -r '[.service,.correlationId,.message]|@tsv'
+
+qa-kong-13 http://127.0.0.1:8000/api/v1/ponds/qa-pond/feeding/sessions
+HTTP/1.1 404 Not Found
+server: uvicorn
+x-correlation-id: qa-kong-13
+svc-feeding-vision	qa-kong-13	HTTP GET /api/v1/ponds/qa-pond/feeding/sessions -> 404 (0 ms)
+
+[2026-12-19 12:36:23 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:36:23 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ qa_id=qa-kong-14; printf '\n%s %s\n' "$qa_id" "$qa_ai"; curl -siS -m 8 -H "X-Correlation-ID: $qa_id" "$qa_ai" | rg -i '^HTTP/|^x-correlation-id:|^server:'; docker logs aquacare-svc-ai-rag 2>&1 | rg "$qa_id" | jq -r '[.service,.correlationId,.message]|@tsv'
+
+qa-kong-14 http://127.0.0.1:8000/api/v1/ai/chat
+HTTP/1.1 404 Not Found
+server: uvicorn
+x-correlation-id: qa-kong-14
+svc-ai-rag	qa-kong-14	HTTP GET /api/v1/ai/chat -> 404 (0 ms)
+
+[2026-12-19 12:36:29 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:36:29 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ qa_id=qa-kong-15; printf '\n%s %s\n' "$qa_id" "$qa_feed"; curl -siS -m 8 -H "X-Correlation-ID: $qa_id" "$qa_feed" | rg -i '^HTTP/|^x-correlation-id:|^server:'; docker logs aquacare-svc-feeding-vision 2>&1 | rg "$qa_id" | jq -r '[.service,.correlationId,.message]|@tsv'
+
+qa-kong-15 http://127.0.0.1:8000/api/v1/ponds/qa-pond/feeding/sessions
+HTTP/1.1 404 Not Found
+server: uvicorn
+x-correlation-id: qa-kong-15
+svc-feeding-vision	qa-kong-15	HTTP GET /api/v1/ponds/qa-pond/feeding/sessions -> 404 (0 ms)
+
+[2026-12-19 12:36:40 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:36:40 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ qa_id=qa-kong-16; printf '\n%s %s\n' "$qa_id" "$qa_ai"; curl -siS -m 8 -H "X-Correlation-ID: $qa_id" "$qa_ai" | rg -i '^HTTP/|^x-correlation-id:|^server:'; docker logs aquacare-svc-ai-rag 2>&1 | rg "$qa_id" | jq -r '[.service,.correlationId,.message]|@tsv'
+
+qa-kong-16 http://127.0.0.1:8000/api/v1/ai/chat
+HTTP/1.1 404 Not Found
+server: uvicorn
+x-correlation-id: qa-kong-16
+svc-ai-rag	qa-kong-16	HTTP GET /api/v1/ai/chat -> 404 (0 ms)
+
+[2026-12-19 12:36:46 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:36:46 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ qa_id=qa-kong-17; printf '\n%s %s\n' "$qa_id" "$qa_feed"; curl -siS -m 8 -H "X-Correlation-ID: $qa_id" "$qa_feed" | rg -i '^HTTP/|^x-correlation-id:|^server:'; docker logs aquacare-svc-feeding-vision 2>&1 | rg "$qa_id" | jq -r '[.service,.correlationId,.message]|@tsv'
+
+qa-kong-17 http://127.0.0.1:8000/api/v1/ponds/qa-pond/feeding/sessions
+HTTP/1.1 404 Not Found
+server: uvicorn
+x-correlation-id: qa-kong-17
+svc-feeding-vision	qa-kong-17	HTTP GET /api/v1/ponds/qa-pond/feeding/sessions -> 404 (0 ms)
+
+[2026-12-19 12:36:53 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:36:53 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ qa_id=qa-kong-18; printf '\n%s %s\n' "$qa_id" "$qa_ai"; curl -siS -m 8 -H "X-Correlation-ID: $qa_id" "$qa_ai" | rg -i '^HTTP/|^x-correlation-id:|^server:'; docker logs aquacare-svc-ai-rag 2>&1 | rg "$qa_id" | jq -r '[.service,.correlationId,.message]|@tsv'
+
+qa-kong-18 http://127.0.0.1:8000/api/v1/ai/chat
+HTTP/1.1 404 Not Found
+server: uvicorn
+x-correlation-id: qa-kong-18
+svc-ai-rag	qa-kong-18	HTTP GET /api/v1/ai/chat -> 404 (0 ms)
+
+[2026-12-19 12:37:01 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:37:01 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ qa_id=qa-kong-19; printf '\n%s %s\n' "$qa_id" "$qa_feed"; curl -siS -m 8 -H "X-Correlation-ID: $qa_id" "$qa_feed" | rg -i '^HTTP/|^x-correlation-id:|^server:'; docker logs aquacare-svc-feeding-vision 2>&1 | rg "$qa_id" | jq -r '[.service,.correlationId,.message]|@tsv'
+
+qa-kong-19 http://127.0.0.1:8000/api/v1/ponds/qa-pond/feeding/sessions
+HTTP/1.1 404 Not Found
+server: uvicorn
+x-correlation-id: qa-kong-19
+svc-feeding-vision	qa-kong-19	HTTP GET /api/v1/ponds/qa-pond/feeding/sessions -> 404 (0 ms)
+
+[2026-12-19 12:37:08 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ 
+[2026-12-19 12:37:08 exit=0 ~/.cache/aquacare-test/2096adc02d4c]
+$ qa_id=qa-kong-20; printf '\n%s %s\n' "$qa_id" "$qa_ai"; curl -siS -m 8 -H "X-Correlation-ID: $qa_id" "$qa_ai" | rg -i '^HTTP/|^x-correlation-id:|^server:'; docker logs aquacare-svc-ai-rag 2>&1 | rg "$qa_id" | jq -r '[.service,.correlationId,.message]|@tsv'
+
+qa-kong-20 http://127.0.0.1:8000/api/v1/ai/chat
+HTTP/1.1 404 Not Found
+server: uvicorn
+x-correlation-id: qa-kong-20
+svc-ai-rag	qa-kong-20	HTTP GET /api/v1/ai/chat -> 404 (0 ms)
+
+[2026-12-19 12:37:15 exit=0 ~/.cache/aquacare-test/2096adc02d4c]

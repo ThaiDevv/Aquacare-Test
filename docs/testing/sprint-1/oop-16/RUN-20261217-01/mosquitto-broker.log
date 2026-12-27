@@ -1,0 +1,1045 @@
+2026-12-16T23:10:07: mosquitto version 2.0.20 starting
+2026-12-16T23:10:07: Config loaded from /mosquitto/config/mosquitto.conf.
+2026-12-16T23:10:07: Opening ipv4 listen socket on port 1883.
+2026-12-16T23:10:07: Opening ipv6 listen socket on port 1883.
+2026-12-16T23:10:07: mosquitto version 2.0.20 running
+2026-12-16T23:10:07: New connection from 10.89.1.2:56402 on port 1883.
+2026-12-16T23:10:07: Client <unknown> closed its connection.
+2026-12-16T23:10:08: mosquitto version 2.0.20 terminating
+2026-12-16T23:10:08: Saving in-memory database to /mosquitto/data//mosquitto.db.
+2026-12-16T23:10:09: mosquitto version 2.0.20 starting
+2026-12-16T23:10:09: Config loaded from /mosquitto/config/mosquitto.conf.
+2026-12-16T23:10:09: Opening ipv4 listen socket on port 1883.
+2026-12-16T23:10:09: Opening ipv6 listen socket on port 1883.
+2026-12-16T23:10:09: mosquitto version 2.0.20 running
+2026-12-16T23:10:09: New connection from 10.89.1.4:38624 on port 1883.
+2026-12-16T23:10:09: Client <unknown> closed its connection.
+2026-12-16T23:10:09: New connection from 10.89.1.4:38628 on port 1883.
+2026-12-16T23:10:09: New client connected from 10.89.1.4:38628 as qa-new-node (p5, c1, k60, u'C1C2C3D4E5F6').
+2026-12-16T23:10:09: No will message specified.
+2026-12-16T23:10:09: Sending CONNACK to qa-new-node (0, 0)
+2026-12-16T23:10:09: Received PUBLISH from qa-new-node (d0, q1, r0, m1, 'aquacare/nodes/C1C2C3D4E5F6/telemetry', ... (10 bytes))
+2026-12-16T23:10:09: Sending PUBACK to qa-new-node (m1, rc16)
+2026-12-16T23:10:09: Received DISCONNECT from qa-new-node
+2026-12-16T23:10:09: Client qa-new-node disconnected.
+2026-12-16T23:10:09: New connection from 10.89.1.4:38634 on port 1883.
+2026-12-16T23:10:09: Sending CONNACK to qa-anon-client (0, 135)
+2026-12-16T23:10:09: Client qa-anon-client disconnected, not authorised.
+2026-12-16T23:10:09: New connection from 10.89.1.4:38648 on port 1883.
+2026-12-16T23:10:09: Sending CONNACK to sim-A1B2C3D4E5F6 (0, 135)
+2026-12-16T23:10:09: Client sim-A1B2C3D4E5F6 disconnected, not authorised.
+2026-12-16T23:10:09: New connection from 10.89.1.4:38658 on port 1883.
+2026-12-16T23:10:09: Sending CONNACK to sim-A1B2C3D4E5F6 (0, 135)
+2026-12-16T23:10:09: Client sim-A1B2C3D4E5F6 disconnected, not authorised.
+2026-12-16T23:10:09: New connection from 10.89.1.4:38674 on port 1883.
+2026-12-16T23:10:09: Sending CONNACK to qa-bad-pass (0, 135)
+2026-12-16T23:10:09: Client qa-bad-pass disconnected, not authorised.
+2026-12-16T23:10:09: New connection from 10.89.1.4:38686 on port 1883.
+2026-12-16T23:10:09: Sending CONNACK to qa-unk-user (0, 135)
+2026-12-16T23:10:09: Client qa-unk-user disconnected, not authorised.
+2026-12-16T23:10:10: New connection from 10.89.1.4:38694 on port 1883.
+2026-12-16T23:10:10: New client connected from 10.89.1.4:38694 as qa-svc-03a (p5, c1, k60, u'svc-iot-device').
+2026-12-16T23:10:10: No will message specified.
+2026-12-16T23:10:10: Sending CONNACK to qa-svc-03a (0, 0)
+2026-12-16T23:10:10: Received SUBSCRIBE from qa-svc-03a
+2026-12-16T23:10:10: 	aquacare/nodes/A1B2C3D4E5F6/telemetry (QoS 1)
+2026-12-16T23:10:10: qa-svc-03a 1 aquacare/nodes/A1B2C3D4E5F6/telemetry
+2026-12-16T23:10:10: Sending SUBACK to qa-svc-03a
+2026-12-16T23:10:10: New connection from 10.89.1.4:38708 on port 1883.
+2026-12-16T23:10:10: New client connected from 10.89.1.4:38708 as sim-A1B2C3D4E5F6 (p5, c1, k60, u'B1B2C3D4E5F6').
+2026-12-16T23:10:10: No will message specified.
+2026-12-16T23:10:10: Sending CONNACK to sim-A1B2C3D4E5F6 (0, 0)
+2026-12-16T23:10:10: Denied PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m1, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:10: Sending PUBACK to sim-A1B2C3D4E5F6 (m1, rc135)
+2026-12-16T23:10:10: Received DISCONNECT from sim-A1B2C3D4E5F6
+2026-12-16T23:10:10: Client sim-A1B2C3D4E5F6 disconnected.
+2026-12-16T23:10:11: Received DISCONNECT from qa-svc-03a
+2026-12-16T23:10:11: Client qa-svc-03a disconnected.
+2026-12-16T23:10:11: New connection from 10.89.1.4:38710 on port 1883.
+2026-12-16T23:10:11: New client connected from 10.89.1.4:38710 as qa-node-a-03b (p5, c1, k60, u'A1B2C3D4E5F6').
+2026-12-16T23:10:11: No will message specified.
+2026-12-16T23:10:11: Sending CONNACK to qa-node-a-03b (0, 0)
+2026-12-16T23:10:11: New connection from 10.89.1.4:38720 on port 1883.
+2026-12-16T23:10:11: New client connected from 10.89.1.4:38720 as qa-node-b-03b (p5, c1, k60, u'B1B2C3D4E5F6').
+2026-12-16T23:10:11: No will message specified.
+2026-12-16T23:10:11: Sending CONNACK to qa-node-b-03b (0, 0)
+2026-12-16T23:10:11: New connection from 10.89.1.4:38736 on port 1883.
+2026-12-16T23:10:11: New client connected from 10.89.1.4:38736 as qa-svc-03b (p5, c1, k60, u'svc-iot-device').
+2026-12-16T23:10:11: No will message specified.
+2026-12-16T23:10:11: Sending CONNACK to qa-svc-03b (0, 0)
+2026-12-16T23:10:11: Received SUBSCRIBE from qa-node-a-03b
+2026-12-16T23:10:11: 	aquacare/nodes/A1B2C3D4E5F6/commands (QoS 1)
+2026-12-16T23:10:11: qa-node-a-03b 1 aquacare/nodes/A1B2C3D4E5F6/commands
+2026-12-16T23:10:11: Sending SUBACK to qa-node-a-03b
+2026-12-16T23:10:11: Denied PUBLISH from qa-node-a-03b (d0, q1, r0, m2, 'aquacare/nodes/A1B2C3D4E5F6/commands', ... (70 bytes))
+2026-12-16T23:10:11: Sending PUBACK to qa-node-a-03b (m2, rc135)
+2026-12-16T23:10:11: Received SUBSCRIBE from qa-node-b-03b
+2026-12-16T23:10:11: 	aquacare/nodes/B1B2C3D4E5F6/commands (QoS 1)
+2026-12-16T23:10:11: qa-node-b-03b 1 aquacare/nodes/B1B2C3D4E5F6/commands
+2026-12-16T23:10:11: Sending SUBACK to qa-node-b-03b
+2026-12-16T23:10:11: Received SUBSCRIBE from qa-svc-03b
+2026-12-16T23:10:11: 	aquacare/nodes/B1B2C3D4E5F6/telemetry (QoS 1)
+2026-12-16T23:10:11: qa-svc-03b 1 aquacare/nodes/B1B2C3D4E5F6/telemetry
+2026-12-16T23:10:11: Sending SUBACK to qa-svc-03b
+2026-12-16T23:10:11: Received SUBSCRIBE from qa-node-a-03b
+2026-12-16T23:10:11: 	aquacare/nodes/B1B2C3D4E5F6/commands (QoS 1)
+2026-12-16T23:10:11: qa-node-a-03b 1 aquacare/nodes/B1B2C3D4E5F6/commands
+2026-12-16T23:10:11: Sending SUBACK to qa-node-a-03b
+2026-12-16T23:10:11: Received SUBSCRIBE from qa-node-a-03b
+2026-12-16T23:10:11: 	aquacare/nodes/B1B2C3D4E5F6/telemetry (QoS 1)
+2026-12-16T23:10:11: qa-node-a-03b 1 aquacare/nodes/B1B2C3D4E5F6/telemetry
+2026-12-16T23:10:11: Sending SUBACK to qa-node-a-03b
+2026-12-16T23:10:11: Received PUBLISH from qa-svc-03b (d0, q1, r0, m2, 'aquacare/nodes/B1B2C3D4E5F6/commands', ... (39 bytes))
+2026-12-16T23:10:11: Sending PUBLISH to qa-node-b-03b (d0, q1, r0, m1, 'aquacare/nodes/B1B2C3D4E5F6/commands', ... (39 bytes))
+2026-12-16T23:10:11: Sending PUBACK to qa-svc-03b (m2, rc0)
+2026-12-16T23:10:11: Received PUBACK from qa-node-b-03b (Mid: 1, RC:0)
+2026-12-16T23:10:11: Received PUBLISH from qa-node-b-03b (d0, q1, r0, m2, 'aquacare/nodes/B1B2C3D4E5F6/telemetry', ... (12 bytes))
+2026-12-16T23:10:11: Sending PUBLISH to qa-svc-03b (d0, q1, r0, m1, 'aquacare/nodes/B1B2C3D4E5F6/telemetry', ... (12 bytes))
+2026-12-16T23:10:11: Sending PUBACK to qa-node-b-03b (m2, rc0)
+2026-12-16T23:10:11: Received PUBACK from qa-svc-03b (Mid: 1, RC:0)
+2026-12-16T23:10:12: Received DISCONNECT from qa-node-a-03b
+2026-12-16T23:10:12: Client qa-node-a-03b disconnected.
+2026-12-16T23:10:12: Received DISCONNECT from qa-node-b-03b
+2026-12-16T23:10:12: Client qa-node-b-03b disconnected.
+2026-12-16T23:10:12: Received DISCONNECT from qa-svc-03b
+2026-12-16T23:10:12: Client qa-svc-03b disconnected.
+2026-12-16T23:10:12: New connection from 10.89.1.4:38752 on port 1883.
+2026-12-16T23:10:12: New client connected from 10.89.1.4:38752 as qa-svc-03c (p5, c1, k60, u'svc-iot-device').
+2026-12-16T23:10:12: No will message specified.
+2026-12-16T23:10:12: Sending CONNACK to qa-svc-03c (0, 0)
+2026-12-16T23:10:12: New connection from 10.89.1.4:38756 on port 1883.
+2026-12-16T23:10:12: New client connected from 10.89.1.4:38756 as qa-node-a-03c (p5, c1, k60, u'A1B2C3D4E5F6').
+2026-12-16T23:10:12: No will message specified.
+2026-12-16T23:10:12: Sending CONNACK to qa-node-a-03c (0, 0)
+2026-12-16T23:10:12: New connection from 10.89.1.4:38760 on port 1883.
+2026-12-16T23:10:12: New client connected from 10.89.1.4:38760 as qa-node-b-03c (p5, c1, k60, u'B1B2C3D4E5F6').
+2026-12-16T23:10:12: No will message specified.
+2026-12-16T23:10:12: Sending CONNACK to qa-node-b-03c (0, 0)
+2026-12-16T23:10:12: Received SUBSCRIBE from qa-svc-03c
+2026-12-16T23:10:12: 	aquacare/nodes/+/telemetry (QoS 1)
+2026-12-16T23:10:12: qa-svc-03c 1 aquacare/nodes/+/telemetry
+2026-12-16T23:10:12: Sending SUBACK to qa-svc-03c
+2026-12-16T23:10:12: Received SUBSCRIBE from qa-svc-03c
+2026-12-16T23:10:12: 	aquacare/nodes/+/heartbeat (QoS 1)
+2026-12-16T23:10:12: qa-svc-03c 1 aquacare/nodes/+/heartbeat
+2026-12-16T23:10:12: Sending SUBACK to qa-svc-03c
+2026-12-16T23:10:12: Received SUBSCRIBE from qa-svc-03c
+2026-12-16T23:10:12: 	aquacare/nodes/+/ack (QoS 1)
+2026-12-16T23:10:12: qa-svc-03c 1 aquacare/nodes/+/ack
+2026-12-16T23:10:12: Sending SUBACK to qa-svc-03c
+2026-12-16T23:10:12: Received SUBSCRIBE from qa-svc-03c
+2026-12-16T23:10:12: 	aquacare/nodes/+/offline-sync (QoS 1)
+2026-12-16T23:10:12: qa-svc-03c 1 aquacare/nodes/+/offline-sync
+2026-12-16T23:10:12: Sending SUBACK to qa-svc-03c
+2026-12-16T23:10:12: Received PUBLISH from qa-node-a-03c (d0, q1, r0, m1, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (73 bytes))
+2026-12-16T23:10:12: Sending PUBLISH to qa-svc-03c (d0, q1, r0, m1, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (73 bytes))
+2026-12-16T23:10:12: Sending PUBACK to qa-node-a-03c (m1, rc0)
+2026-12-16T23:10:12: Received PUBLISH from qa-node-a-03c (d0, q0, r0, m0, 'aquacare/nodes/A1B2C3D4E5F6/heartbeat', ... (55 bytes))
+2026-12-16T23:10:12: Sending PUBLISH to qa-svc-03c (d0, q0, r0, m0, 'aquacare/nodes/A1B2C3D4E5F6/heartbeat', ... (55 bytes))
+2026-12-16T23:10:12: Received PUBLISH from qa-node-a-03c (d0, q1, r0, m3, 'aquacare/nodes/A1B2C3D4E5F6/ack', ... (45 bytes))
+2026-12-16T23:10:12: Sending PUBLISH to qa-svc-03c (d0, q1, r0, m2, 'aquacare/nodes/A1B2C3D4E5F6/ack', ... (45 bytes))
+2026-12-16T23:10:12: Sending PUBACK to qa-node-a-03c (m3, rc0)
+2026-12-16T23:10:12: Received PUBACK from qa-svc-03c (Mid: 1, RC:0)
+2026-12-16T23:10:12: Received PUBLISH from qa-node-a-03c (d0, q1, r0, m4, 'aquacare/nodes/A1B2C3D4E5F6/offline-sync', ... (39 bytes))
+2026-12-16T23:10:12: Sending PUBLISH to qa-svc-03c (d0, q1, r0, m3, 'aquacare/nodes/A1B2C3D4E5F6/offline-sync', ... (39 bytes))
+2026-12-16T23:10:12: Sending PUBACK to qa-node-a-03c (m4, rc0)
+2026-12-16T23:10:12: Received PUBACK from qa-svc-03c (Mid: 2, RC:0)
+2026-12-16T23:10:12: Received SUBSCRIBE from qa-node-a-03c
+2026-12-16T23:10:12: 	aquacare/nodes/A1B2C3D4E5F6/commands (QoS 1)
+2026-12-16T23:10:12: qa-node-a-03c 1 aquacare/nodes/A1B2C3D4E5F6/commands
+2026-12-16T23:10:12: Sending SUBACK to qa-node-a-03c
+2026-12-16T23:10:12: Received SUBSCRIBE from qa-node-b-03c
+2026-12-16T23:10:12: 	aquacare/nodes/B1B2C3D4E5F6/commands (QoS 1)
+2026-12-16T23:10:12: qa-node-b-03c 1 aquacare/nodes/B1B2C3D4E5F6/commands
+2026-12-16T23:10:12: Sending SUBACK to qa-node-b-03c
+2026-12-16T23:10:12: Received PUBACK from qa-svc-03c (Mid: 3, RC:0)
+2026-12-16T23:10:12: Received PUBLISH from qa-svc-03c (d0, q1, r0, m5, 'aquacare/nodes/A1B2C3D4E5F6/commands', ... (77 bytes))
+2026-12-16T23:10:12: Sending PUBLISH to qa-node-a-03c (d0, q1, r0, m1, 'aquacare/nodes/A1B2C3D4E5F6/commands', ... (77 bytes))
+2026-12-16T23:10:12: Sending PUBACK to qa-svc-03c (m5, rc0)
+2026-12-16T23:10:12: Received PUBACK from qa-node-a-03c (Mid: 1, RC:0)
+2026-12-16T23:10:12: Received DISCONNECT from qa-svc-03c
+2026-12-16T23:10:12: Client qa-svc-03c disconnected.
+2026-12-16T23:10:12: Received DISCONNECT from qa-node-a-03c
+2026-12-16T23:10:12: Client qa-node-a-03c disconnected.
+2026-12-16T23:10:12: Received DISCONNECT from qa-node-b-03c
+2026-12-16T23:10:12: Client qa-node-b-03c disconnected.
+2026-12-16T23:10:12: New connection from 10.89.1.4:38770 on port 1883.
+2026-12-16T23:10:12: New client connected from 10.89.1.4:38770 as qa-svc-04a (p5, c1, k60, u'svc-iot-device').
+2026-12-16T23:10:12: No will message specified.
+2026-12-16T23:10:12: Sending CONNACK to qa-svc-04a (0, 0)
+2026-12-16T23:10:12: Received SUBSCRIBE from qa-svc-04a
+2026-12-16T23:10:12: 	aquacare/nodes/A1B2C3D4E5F6/telemetry (QoS 1)
+2026-12-16T23:10:12: qa-svc-04a 1 aquacare/nodes/A1B2C3D4E5F6/telemetry
+2026-12-16T23:10:12: Sending SUBACK to qa-svc-04a
+2026-12-16T23:10:12: New connection from 10.89.1.4:38774 on port 1883.
+2026-12-16T23:10:12: New client connected from 10.89.1.4:38774 as sim-A1B2C3D4E5F6 (p5, c1, k60, u'A1B2C3D4E5F6').
+2026-12-16T23:10:12: No will message specified.
+2026-12-16T23:10:12: Sending CONNACK to sim-A1B2C3D4E5F6 (0, 0)
+2026-12-16T23:10:12: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m1, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:12: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m1, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:12: Sending PUBACK to sim-A1B2C3D4E5F6 (m1, rc0)
+2026-12-16T23:10:12: Received PUBACK from qa-svc-04a (Mid: 1, RC:0)
+2026-12-16T23:10:12: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m3, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:12: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m2, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:12: Sending PUBACK to sim-A1B2C3D4E5F6 (m3, rc0)
+2026-12-16T23:10:12: Received PUBACK from qa-svc-04a (Mid: 2, RC:0)
+2026-12-16T23:10:12: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m4, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:12: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m3, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:12: Sending PUBACK to sim-A1B2C3D4E5F6 (m4, rc0)
+2026-12-16T23:10:12: Received PUBACK from qa-svc-04a (Mid: 3, RC:0)
+2026-12-16T23:10:13: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m5, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:13: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m4, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:13: Sending PUBACK to sim-A1B2C3D4E5F6 (m5, rc0)
+2026-12-16T23:10:13: Received PUBACK from qa-svc-04a (Mid: 4, RC:0)
+2026-12-16T23:10:13: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m6, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:13: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m5, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:13: Sending PUBACK to sim-A1B2C3D4E5F6 (m6, rc0)
+2026-12-16T23:10:13: Received PUBACK from qa-svc-04a (Mid: 5, RC:0)
+2026-12-16T23:10:13: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m7, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:13: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m6, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:13: Sending PUBACK to sim-A1B2C3D4E5F6 (m7, rc0)
+2026-12-16T23:10:13: Received PUBACK from qa-svc-04a (Mid: 6, RC:0)
+2026-12-16T23:10:13: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m8, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:13: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m7, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:13: Sending PUBACK to sim-A1B2C3D4E5F6 (m8, rc0)
+2026-12-16T23:10:13: Received PUBACK from qa-svc-04a (Mid: 7, RC:0)
+2026-12-16T23:10:13: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m9, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:13: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m8, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:13: Sending PUBACK to sim-A1B2C3D4E5F6 (m9, rc0)
+2026-12-16T23:10:13: Received PUBACK from qa-svc-04a (Mid: 8, RC:0)
+2026-12-16T23:10:13: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m10, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:13: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m9, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:13: Sending PUBACK to sim-A1B2C3D4E5F6 (m10, rc0)
+2026-12-16T23:10:13: Received PUBACK from qa-svc-04a (Mid: 9, RC:0)
+2026-12-16T23:10:13: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m11, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:13: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m10, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:13: Sending PUBACK to sim-A1B2C3D4E5F6 (m11, rc0)
+2026-12-16T23:10:13: Received PUBACK from qa-svc-04a (Mid: 10, RC:0)
+2026-12-16T23:10:13: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m12, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:13: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m11, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:13: Sending PUBACK to sim-A1B2C3D4E5F6 (m12, rc0)
+2026-12-16T23:10:13: Received PUBACK from qa-svc-04a (Mid: 11, RC:0)
+2026-12-16T23:10:13: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m13, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:13: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m12, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:13: Sending PUBACK to sim-A1B2C3D4E5F6 (m13, rc0)
+2026-12-16T23:10:13: Received PUBACK from qa-svc-04a (Mid: 12, RC:0)
+2026-12-16T23:10:13: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m14, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:13: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m13, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:13: Sending PUBACK to sim-A1B2C3D4E5F6 (m14, rc0)
+2026-12-16T23:10:13: Received PUBACK from qa-svc-04a (Mid: 13, RC:0)
+2026-12-16T23:10:14: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m15, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:14: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m14, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:14: Sending PUBACK to sim-A1B2C3D4E5F6 (m15, rc0)
+2026-12-16T23:10:14: Received PUBACK from qa-svc-04a (Mid: 14, RC:0)
+2026-12-16T23:10:14: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m16, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:14: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m15, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:14: Sending PUBACK to sim-A1B2C3D4E5F6 (m16, rc0)
+2026-12-16T23:10:14: Received PUBACK from qa-svc-04a (Mid: 15, RC:0)
+2026-12-16T23:10:14: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m17, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:14: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m16, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:14: Sending PUBACK to sim-A1B2C3D4E5F6 (m17, rc0)
+2026-12-16T23:10:14: Received PUBACK from qa-svc-04a (Mid: 16, RC:0)
+2026-12-16T23:10:14: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m18, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:14: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m17, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:14: Sending PUBACK to sim-A1B2C3D4E5F6 (m18, rc0)
+2026-12-16T23:10:14: Received PUBACK from qa-svc-04a (Mid: 17, RC:0)
+2026-12-16T23:10:14: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m19, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:14: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m18, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:14: Sending PUBACK to sim-A1B2C3D4E5F6 (m19, rc0)
+2026-12-16T23:10:14: Received PUBACK from qa-svc-04a (Mid: 18, RC:0)
+2026-12-16T23:10:14: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m20, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:14: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m19, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:14: Sending PUBACK to sim-A1B2C3D4E5F6 (m20, rc0)
+2026-12-16T23:10:14: Received PUBACK from qa-svc-04a (Mid: 19, RC:0)
+2026-12-16T23:10:14: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m21, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:14: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m20, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:14: Sending PUBACK to sim-A1B2C3D4E5F6 (m21, rc0)
+2026-12-16T23:10:14: Received PUBACK from qa-svc-04a (Mid: 20, RC:0)
+2026-12-16T23:10:14: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m22, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:14: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m21, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:14: Sending PUBACK to sim-A1B2C3D4E5F6 (m22, rc0)
+2026-12-16T23:10:14: Received PUBACK from qa-svc-04a (Mid: 21, RC:0)
+2026-12-16T23:10:14: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m23, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:14: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m22, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:14: Sending PUBACK to sim-A1B2C3D4E5F6 (m23, rc0)
+2026-12-16T23:10:14: Received PUBACK from qa-svc-04a (Mid: 22, RC:0)
+2026-12-16T23:10:14: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m24, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:14: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m23, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:14: Sending PUBACK to sim-A1B2C3D4E5F6 (m24, rc0)
+2026-12-16T23:10:14: Received PUBACK from qa-svc-04a (Mid: 23, RC:0)
+2026-12-16T23:10:15: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m25, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:15: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m24, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:15: Sending PUBACK to sim-A1B2C3D4E5F6 (m25, rc0)
+2026-12-16T23:10:15: Received PUBACK from qa-svc-04a (Mid: 24, RC:0)
+2026-12-16T23:10:15: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m26, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:15: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m25, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:15: Sending PUBACK to sim-A1B2C3D4E5F6 (m26, rc0)
+2026-12-16T23:10:15: Received PUBACK from qa-svc-04a (Mid: 25, RC:0)
+2026-12-16T23:10:15: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m27, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:15: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m26, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:15: Sending PUBACK to sim-A1B2C3D4E5F6 (m27, rc0)
+2026-12-16T23:10:15: Received PUBACK from qa-svc-04a (Mid: 26, RC:0)
+2026-12-16T23:10:15: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m28, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:15: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m27, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:15: Sending PUBACK to sim-A1B2C3D4E5F6 (m28, rc0)
+2026-12-16T23:10:15: Received PUBACK from qa-svc-04a (Mid: 27, RC:0)
+2026-12-16T23:10:15: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m29, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:15: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m28, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:15: Sending PUBACK to sim-A1B2C3D4E5F6 (m29, rc0)
+2026-12-16T23:10:15: Received PUBACK from qa-svc-04a (Mid: 28, RC:0)
+2026-12-16T23:10:15: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m30, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:15: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m29, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:15: Sending PUBACK to sim-A1B2C3D4E5F6 (m30, rc0)
+2026-12-16T23:10:15: Received PUBACK from qa-svc-04a (Mid: 29, RC:0)
+2026-12-16T23:10:15: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m31, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:15: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m30, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:15: Sending PUBACK to sim-A1B2C3D4E5F6 (m31, rc0)
+2026-12-16T23:10:15: Received PUBACK from qa-svc-04a (Mid: 30, RC:0)
+2026-12-16T23:10:15: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m32, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:15: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m31, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:15: Sending PUBACK to sim-A1B2C3D4E5F6 (m32, rc0)
+2026-12-16T23:10:15: Received PUBACK from qa-svc-04a (Mid: 31, RC:0)
+2026-12-16T23:10:15: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m33, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:15: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m32, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:15: Sending PUBACK to sim-A1B2C3D4E5F6 (m33, rc0)
+2026-12-16T23:10:15: Received PUBACK from qa-svc-04a (Mid: 32, RC:0)
+2026-12-16T23:10:15: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m34, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:15: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m33, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:15: Sending PUBACK to sim-A1B2C3D4E5F6 (m34, rc0)
+2026-12-16T23:10:15: Received PUBACK from qa-svc-04a (Mid: 33, RC:0)
+2026-12-16T23:10:16: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m35, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:16: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m34, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:16: Sending PUBACK to sim-A1B2C3D4E5F6 (m35, rc0)
+2026-12-16T23:10:16: Received PUBACK from qa-svc-04a (Mid: 34, RC:0)
+2026-12-16T23:10:16: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m36, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:16: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m35, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:16: Sending PUBACK to sim-A1B2C3D4E5F6 (m36, rc0)
+2026-12-16T23:10:16: Received PUBACK from qa-svc-04a (Mid: 35, RC:0)
+2026-12-16T23:10:16: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m37, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:16: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m36, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:16: Sending PUBACK to sim-A1B2C3D4E5F6 (m37, rc0)
+2026-12-16T23:10:16: Received PUBACK from qa-svc-04a (Mid: 36, RC:0)
+2026-12-16T23:10:16: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m38, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:16: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m37, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:16: Sending PUBACK to sim-A1B2C3D4E5F6 (m38, rc0)
+2026-12-16T23:10:16: Received PUBACK from qa-svc-04a (Mid: 37, RC:0)
+2026-12-16T23:10:16: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m39, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:16: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m38, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:16: Sending PUBACK to sim-A1B2C3D4E5F6 (m39, rc0)
+2026-12-16T23:10:16: Received PUBACK from qa-svc-04a (Mid: 38, RC:0)
+2026-12-16T23:10:16: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m40, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:16: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m39, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:16: Sending PUBACK to sim-A1B2C3D4E5F6 (m40, rc0)
+2026-12-16T23:10:16: Received PUBACK from qa-svc-04a (Mid: 39, RC:0)
+2026-12-16T23:10:16: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m41, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:16: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m40, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:16: Sending PUBACK to sim-A1B2C3D4E5F6 (m41, rc0)
+2026-12-16T23:10:16: Received PUBACK from qa-svc-04a (Mid: 40, RC:0)
+2026-12-16T23:10:16: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m42, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:16: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m41, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:16: Sending PUBACK to sim-A1B2C3D4E5F6 (m42, rc0)
+2026-12-16T23:10:16: Received PUBACK from qa-svc-04a (Mid: 41, RC:0)
+2026-12-16T23:10:16: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m43, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:16: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m42, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:16: Sending PUBACK to sim-A1B2C3D4E5F6 (m43, rc0)
+2026-12-16T23:10:16: Received PUBACK from qa-svc-04a (Mid: 42, RC:0)
+2026-12-16T23:10:16: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m44, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:16: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m43, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:16: Sending PUBACK to sim-A1B2C3D4E5F6 (m44, rc0)
+2026-12-16T23:10:16: Received PUBACK from qa-svc-04a (Mid: 43, RC:0)
+2026-12-16T23:10:17: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m45, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:17: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m44, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:17: Sending PUBACK to sim-A1B2C3D4E5F6 (m45, rc0)
+2026-12-16T23:10:17: Received PUBACK from qa-svc-04a (Mid: 44, RC:0)
+2026-12-16T23:10:17: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m46, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:17: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m45, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:17: Sending PUBACK to sim-A1B2C3D4E5F6 (m46, rc0)
+2026-12-16T23:10:17: Received PUBACK from qa-svc-04a (Mid: 45, RC:0)
+2026-12-16T23:10:17: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m47, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:17: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m46, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:17: Sending PUBACK to sim-A1B2C3D4E5F6 (m47, rc0)
+2026-12-16T23:10:17: Received PUBACK from qa-svc-04a (Mid: 46, RC:0)
+2026-12-16T23:10:17: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m48, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:17: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m47, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:17: Sending PUBACK to sim-A1B2C3D4E5F6 (m48, rc0)
+2026-12-16T23:10:17: Received PUBACK from qa-svc-04a (Mid: 47, RC:0)
+2026-12-16T23:10:17: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m49, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:17: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m48, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:17: Sending PUBACK to sim-A1B2C3D4E5F6 (m49, rc0)
+2026-12-16T23:10:17: Received PUBACK from qa-svc-04a (Mid: 48, RC:0)
+2026-12-16T23:10:17: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m50, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:17: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m49, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:17: Sending PUBACK to sim-A1B2C3D4E5F6 (m50, rc0)
+2026-12-16T23:10:17: Received PUBACK from qa-svc-04a (Mid: 49, RC:0)
+2026-12-16T23:10:17: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m51, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:17: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m50, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:17: Sending PUBACK to sim-A1B2C3D4E5F6 (m51, rc0)
+2026-12-16T23:10:17: Received PUBACK from qa-svc-04a (Mid: 50, RC:0)
+2026-12-16T23:10:17: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m52, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:17: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m51, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:17: Sending PUBACK to sim-A1B2C3D4E5F6 (m52, rc0)
+2026-12-16T23:10:17: Received PUBACK from qa-svc-04a (Mid: 51, RC:0)
+2026-12-16T23:10:17: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m53, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:17: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m52, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:17: Sending PUBACK to sim-A1B2C3D4E5F6 (m53, rc0)
+2026-12-16T23:10:17: Received PUBACK from qa-svc-04a (Mid: 52, RC:0)
+2026-12-16T23:10:17: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m54, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:17: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m53, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:17: Sending PUBACK to sim-A1B2C3D4E5F6 (m54, rc0)
+2026-12-16T23:10:17: Received PUBACK from qa-svc-04a (Mid: 53, RC:0)
+2026-12-16T23:10:18: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m55, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:18: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m54, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:18: Sending PUBACK to sim-A1B2C3D4E5F6 (m55, rc0)
+2026-12-16T23:10:18: Received PUBACK from qa-svc-04a (Mid: 54, RC:0)
+2026-12-16T23:10:18: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m56, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:18: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m55, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:18: Sending PUBACK to sim-A1B2C3D4E5F6 (m56, rc0)
+2026-12-16T23:10:18: Received PUBACK from qa-svc-04a (Mid: 55, RC:0)
+2026-12-16T23:10:18: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m57, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:18: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m56, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:18: Sending PUBACK to sim-A1B2C3D4E5F6 (m57, rc0)
+2026-12-16T23:10:18: Received PUBACK from qa-svc-04a (Mid: 56, RC:0)
+2026-12-16T23:10:18: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m58, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:18: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m57, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:18: Sending PUBACK to sim-A1B2C3D4E5F6 (m58, rc0)
+2026-12-16T23:10:18: Received PUBACK from qa-svc-04a (Mid: 57, RC:0)
+2026-12-16T23:10:18: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m59, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:18: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m58, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:18: Sending PUBACK to sim-A1B2C3D4E5F6 (m59, rc0)
+2026-12-16T23:10:18: Received PUBACK from qa-svc-04a (Mid: 58, RC:0)
+2026-12-16T23:10:18: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m60, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:18: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m59, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:18: Sending PUBACK to sim-A1B2C3D4E5F6 (m60, rc0)
+2026-12-16T23:10:18: Received PUBACK from qa-svc-04a (Mid: 59, RC:0)
+2026-12-16T23:10:18: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m61, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:18: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m60, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:18: Sending PUBACK to sim-A1B2C3D4E5F6 (m61, rc0)
+2026-12-16T23:10:18: Received PUBACK from qa-svc-04a (Mid: 60, RC:0)
+2026-12-16T23:10:18: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m62, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:18: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m61, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:18: Sending PUBACK to sim-A1B2C3D4E5F6 (m62, rc0)
+2026-12-16T23:10:18: Received PUBACK from qa-svc-04a (Mid: 61, RC:0)
+2026-12-16T23:10:18: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m63, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:18: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m62, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:18: Sending PUBACK to sim-A1B2C3D4E5F6 (m63, rc0)
+2026-12-16T23:10:18: Received PUBACK from qa-svc-04a (Mid: 62, RC:0)
+2026-12-16T23:10:18: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m64, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:18: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m63, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:18: Sending PUBACK to sim-A1B2C3D4E5F6 (m64, rc0)
+2026-12-16T23:10:18: Received PUBACK from qa-svc-04a (Mid: 63, RC:0)
+2026-12-16T23:10:19: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m65, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:19: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m64, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:19: Sending PUBACK to sim-A1B2C3D4E5F6 (m65, rc0)
+2026-12-16T23:10:19: Received PUBACK from qa-svc-04a (Mid: 64, RC:0)
+2026-12-16T23:10:19: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m66, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:19: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m65, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:19: Sending PUBACK to sim-A1B2C3D4E5F6 (m66, rc0)
+2026-12-16T23:10:19: Received PUBACK from qa-svc-04a (Mid: 65, RC:0)
+2026-12-16T23:10:19: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m67, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:19: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m66, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:19: Sending PUBACK to sim-A1B2C3D4E5F6 (m67, rc0)
+2026-12-16T23:10:19: Received PUBACK from qa-svc-04a (Mid: 66, RC:0)
+2026-12-16T23:10:19: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m68, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:19: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m67, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:19: Sending PUBACK to sim-A1B2C3D4E5F6 (m68, rc0)
+2026-12-16T23:10:19: Received PUBACK from qa-svc-04a (Mid: 67, RC:0)
+2026-12-16T23:10:19: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m69, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:19: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m68, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:19: Sending PUBACK to sim-A1B2C3D4E5F6 (m69, rc0)
+2026-12-16T23:10:19: Received PUBACK from qa-svc-04a (Mid: 68, RC:0)
+2026-12-16T23:10:19: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m70, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:19: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m69, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:19: Sending PUBACK to sim-A1B2C3D4E5F6 (m70, rc0)
+2026-12-16T23:10:19: Received PUBACK from qa-svc-04a (Mid: 69, RC:0)
+2026-12-16T23:10:19: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m71, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:19: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m70, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:19: Sending PUBACK to sim-A1B2C3D4E5F6 (m71, rc0)
+2026-12-16T23:10:19: Received PUBACK from qa-svc-04a (Mid: 70, RC:0)
+2026-12-16T23:10:19: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m72, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:19: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m71, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:19: Sending PUBACK to sim-A1B2C3D4E5F6 (m72, rc0)
+2026-12-16T23:10:19: Received PUBACK from qa-svc-04a (Mid: 71, RC:0)
+2026-12-16T23:10:19: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m73, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:19: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m72, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:19: Sending PUBACK to sim-A1B2C3D4E5F6 (m73, rc0)
+2026-12-16T23:10:19: Received PUBACK from qa-svc-04a (Mid: 72, RC:0)
+2026-12-16T23:10:19: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m74, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:19: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m73, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:19: Sending PUBACK to sim-A1B2C3D4E5F6 (m74, rc0)
+2026-12-16T23:10:19: Received PUBACK from qa-svc-04a (Mid: 73, RC:0)
+2026-12-16T23:10:20: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m75, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:20: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m74, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:20: Sending PUBACK to sim-A1B2C3D4E5F6 (m75, rc0)
+2026-12-16T23:10:20: Received PUBACK from qa-svc-04a (Mid: 74, RC:0)
+2026-12-16T23:10:20: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m76, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:20: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m75, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:20: Sending PUBACK to sim-A1B2C3D4E5F6 (m76, rc0)
+2026-12-16T23:10:20: Received PUBACK from qa-svc-04a (Mid: 75, RC:0)
+2026-12-16T23:10:20: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m77, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:20: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m76, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:20: Sending PUBACK to sim-A1B2C3D4E5F6 (m77, rc0)
+2026-12-16T23:10:20: Received PUBACK from qa-svc-04a (Mid: 76, RC:0)
+2026-12-16T23:10:20: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m78, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:20: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m77, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:20: Sending PUBACK to sim-A1B2C3D4E5F6 (m78, rc0)
+2026-12-16T23:10:20: Received PUBACK from qa-svc-04a (Mid: 77, RC:0)
+2026-12-16T23:10:20: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m79, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:20: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m78, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:20: Sending PUBACK to sim-A1B2C3D4E5F6 (m79, rc0)
+2026-12-16T23:10:20: Received PUBACK from qa-svc-04a (Mid: 78, RC:0)
+2026-12-16T23:10:20: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m80, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:20: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m79, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:20: Sending PUBACK to sim-A1B2C3D4E5F6 (m80, rc0)
+2026-12-16T23:10:20: Received PUBACK from qa-svc-04a (Mid: 79, RC:0)
+2026-12-16T23:10:20: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m81, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:20: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m80, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:20: Sending PUBACK to sim-A1B2C3D4E5F6 (m81, rc0)
+2026-12-16T23:10:20: Received PUBACK from qa-svc-04a (Mid: 80, RC:0)
+2026-12-16T23:10:20: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m82, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:20: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m81, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:20: Sending PUBACK to sim-A1B2C3D4E5F6 (m82, rc0)
+2026-12-16T23:10:20: Received PUBACK from qa-svc-04a (Mid: 81, RC:0)
+2026-12-16T23:10:20: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m83, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:20: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m82, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:20: Sending PUBACK to sim-A1B2C3D4E5F6 (m83, rc0)
+2026-12-16T23:10:20: Received PUBACK from qa-svc-04a (Mid: 82, RC:0)
+2026-12-16T23:10:20: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m84, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:20: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m83, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:20: Sending PUBACK to sim-A1B2C3D4E5F6 (m84, rc0)
+2026-12-16T23:10:20: Received PUBACK from qa-svc-04a (Mid: 83, RC:0)
+2026-12-16T23:10:21: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m85, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:21: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m84, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:21: Sending PUBACK to sim-A1B2C3D4E5F6 (m85, rc0)
+2026-12-16T23:10:21: Received PUBACK from qa-svc-04a (Mid: 84, RC:0)
+2026-12-16T23:10:21: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m86, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:21: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m85, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:21: Sending PUBACK to sim-A1B2C3D4E5F6 (m86, rc0)
+2026-12-16T23:10:21: Received PUBACK from qa-svc-04a (Mid: 85, RC:0)
+2026-12-16T23:10:21: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m87, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:21: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m86, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:21: Sending PUBACK to sim-A1B2C3D4E5F6 (m87, rc0)
+2026-12-16T23:10:21: Received PUBACK from qa-svc-04a (Mid: 86, RC:0)
+2026-12-16T23:10:21: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m88, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:21: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m87, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:21: Sending PUBACK to sim-A1B2C3D4E5F6 (m88, rc0)
+2026-12-16T23:10:21: Received PUBACK from qa-svc-04a (Mid: 87, RC:0)
+2026-12-16T23:10:21: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m89, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:21: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m88, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:21: Sending PUBACK to sim-A1B2C3D4E5F6 (m89, rc0)
+2026-12-16T23:10:21: Received PUBACK from qa-svc-04a (Mid: 88, RC:0)
+2026-12-16T23:10:21: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m90, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:21: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m89, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:21: Sending PUBACK to sim-A1B2C3D4E5F6 (m90, rc0)
+2026-12-16T23:10:21: Received PUBACK from qa-svc-04a (Mid: 89, RC:0)
+2026-12-16T23:10:21: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m91, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:21: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m90, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:21: Sending PUBACK to sim-A1B2C3D4E5F6 (m91, rc0)
+2026-12-16T23:10:21: Received PUBACK from qa-svc-04a (Mid: 90, RC:0)
+2026-12-16T23:10:21: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m92, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:21: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m91, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:21: Sending PUBACK to sim-A1B2C3D4E5F6 (m92, rc0)
+2026-12-16T23:10:21: Received PUBACK from qa-svc-04a (Mid: 91, RC:0)
+2026-12-16T23:10:21: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m93, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:21: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m92, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:21: Sending PUBACK to sim-A1B2C3D4E5F6 (m93, rc0)
+2026-12-16T23:10:21: Received PUBACK from qa-svc-04a (Mid: 92, RC:0)
+2026-12-16T23:10:21: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m94, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:21: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m93, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:21: Sending PUBACK to sim-A1B2C3D4E5F6 (m94, rc0)
+2026-12-16T23:10:21: Received PUBACK from qa-svc-04a (Mid: 93, RC:0)
+2026-12-16T23:10:22: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m95, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:22: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m94, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:22: Sending PUBACK to sim-A1B2C3D4E5F6 (m95, rc0)
+2026-12-16T23:10:22: Received PUBACK from qa-svc-04a (Mid: 94, RC:0)
+2026-12-16T23:10:22: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m96, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:22: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m95, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:22: Sending PUBACK to sim-A1B2C3D4E5F6 (m96, rc0)
+2026-12-16T23:10:22: Received PUBACK from qa-svc-04a (Mid: 95, RC:0)
+2026-12-16T23:10:22: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m97, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:22: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m96, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:22: Sending PUBACK to sim-A1B2C3D4E5F6 (m97, rc0)
+2026-12-16T23:10:22: Received PUBACK from qa-svc-04a (Mid: 96, RC:0)
+2026-12-16T23:10:22: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m98, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:22: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m97, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:22: Sending PUBACK to sim-A1B2C3D4E5F6 (m98, rc0)
+2026-12-16T23:10:22: Received PUBACK from qa-svc-04a (Mid: 97, RC:0)
+2026-12-16T23:10:22: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m99, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:22: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m98, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:22: Sending PUBACK to sim-A1B2C3D4E5F6 (m99, rc0)
+2026-12-16T23:10:22: Received PUBACK from qa-svc-04a (Mid: 98, RC:0)
+2026-12-16T23:10:22: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m100, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:22: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m99, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:22: Sending PUBACK to sim-A1B2C3D4E5F6 (m100, rc0)
+2026-12-16T23:10:22: Received PUBACK from qa-svc-04a (Mid: 99, RC:0)
+2026-12-16T23:10:22: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m101, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:22: Sending PUBLISH to qa-svc-04a (d0, q1, r0, m100, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:22: Sending PUBACK to sim-A1B2C3D4E5F6 (m101, rc0)
+2026-12-16T23:10:22: Received PUBACK from qa-svc-04a (Mid: 100, RC:0)
+2026-12-16T23:10:22: Received DISCONNECT from sim-A1B2C3D4E5F6
+2026-12-16T23:10:22: Client sim-A1B2C3D4E5F6 disconnected.
+2026-12-16T23:10:22: Received DISCONNECT from qa-svc-04a
+2026-12-16T23:10:22: Client qa-svc-04a disconnected.
+2026-12-16T23:10:22: New connection from 10.89.1.4:52384 on port 1883.
+2026-12-16T23:10:22: New client connected from 10.89.1.4:52384 as qa-svc-04b (p5, c1, k60, u'svc-iot-device').
+2026-12-16T23:10:22: No will message specified.
+2026-12-16T23:10:22: Sending CONNACK to qa-svc-04b (0, 0)
+2026-12-16T23:10:22: Received SUBSCRIBE from qa-svc-04b
+2026-12-16T23:10:22: 	aquacare/nodes/A1B2C3D4E5F6/heartbeat (QoS 1)
+2026-12-16T23:10:22: qa-svc-04b 1 aquacare/nodes/A1B2C3D4E5F6/heartbeat
+2026-12-16T23:10:22: Sending SUBACK to qa-svc-04b
+2026-12-16T23:10:22: New connection from 10.89.1.4:52394 on port 1883.
+2026-12-16T23:10:22: New client connected from 10.89.1.4:52394 as sim-A1B2C3D4E5F6 (p5, c1, k60, u'A1B2C3D4E5F6').
+2026-12-16T23:10:22: No will message specified.
+2026-12-16T23:10:22: Sending CONNACK to sim-A1B2C3D4E5F6 (0, 0)
+2026-12-16T23:10:22: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m1, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:22: Sending PUBACK to sim-A1B2C3D4E5F6 (m1, rc16)
+2026-12-16T23:10:27: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m3, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:27: Sending PUBACK to sim-A1B2C3D4E5F6 (m3, rc16)
+2026-12-16T23:10:32: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m4, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:32: Sending PUBACK to sim-A1B2C3D4E5F6 (m4, rc16)
+2026-12-16T23:10:37: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m5, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:37: Sending PUBACK to sim-A1B2C3D4E5F6 (m5, rc16)
+2026-12-16T23:10:37: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q0, r0, m0, 'aquacare/nodes/A1B2C3D4E5F6/heartbeat', ... (56 bytes))
+2026-12-16T23:10:37: Sending PUBLISH to qa-svc-04b (d0, q0, r0, m0, 'aquacare/nodes/A1B2C3D4E5F6/heartbeat', ... (56 bytes))
+2026-12-16T23:10:42: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m7, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:42: Sending PUBACK to sim-A1B2C3D4E5F6 (m7, rc16)
+2026-12-16T23:10:47: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m8, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:47: Sending PUBACK to sim-A1B2C3D4E5F6 (m8, rc16)
+2026-12-16T23:10:52: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m9, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:52: Sending PUBACK to sim-A1B2C3D4E5F6 (m9, rc16)
+2026-12-16T23:10:52: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q0, r0, m0, 'aquacare/nodes/A1B2C3D4E5F6/heartbeat', ... (56 bytes))
+2026-12-16T23:10:52: Sending PUBLISH to qa-svc-04b (d0, q0, r0, m0, 'aquacare/nodes/A1B2C3D4E5F6/heartbeat', ... (56 bytes))
+2026-12-16T23:10:52: Client sim-A1B2C3D4E5F6 closed its connection.
+2026-12-16T23:10:52: Received DISCONNECT from qa-svc-04b
+2026-12-16T23:10:52: Client qa-svc-04b disconnected.
+2026-12-16T23:10:52: New connection from 10.89.1.4:34638 on port 1883.
+2026-12-16T23:10:52: New client connected from 10.89.1.4:34638 as qa-svc-05a-1 (p5, c1, k60, u'svc-iot-device').
+2026-12-16T23:10:52: No will message specified.
+2026-12-16T23:10:52: Sending CONNACK to qa-svc-05a-1 (0, 0)
+2026-12-16T23:10:52: Received SUBSCRIBE from qa-svc-05a-1
+2026-12-16T23:10:52: 	aquacare/nodes/A1B2C3D4E5F6/telemetry (QoS 1)
+2026-12-16T23:10:52: qa-svc-05a-1 1 aquacare/nodes/A1B2C3D4E5F6/telemetry
+2026-12-16T23:10:52: Sending SUBACK to qa-svc-05a-1
+2026-12-16T23:10:52: New connection from 10.89.1.4:34650 on port 1883.
+2026-12-16T23:10:52: New client connected from 10.89.1.4:34650 as sim-A1B2C3D4E5F6 (p5, c1, k60, u'A1B2C3D4E5F6').
+2026-12-16T23:10:52: No will message specified.
+2026-12-16T23:10:52: Sending CONNACK to sim-A1B2C3D4E5F6 (0, 0)
+2026-12-16T23:10:52: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m1, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:52: Sending PUBLISH to qa-svc-05a-1 (d0, q1, r0, m1, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:52: Sending PUBACK to sim-A1B2C3D4E5F6 (m1, rc0)
+2026-12-16T23:10:52: Received PUBACK from qa-svc-05a-1 (Mid: 1, RC:0)
+2026-12-16T23:10:52: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m3, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:52: Sending PUBLISH to qa-svc-05a-1 (d0, q1, r0, m2, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:52: Sending PUBACK to sim-A1B2C3D4E5F6 (m3, rc0)
+2026-12-16T23:10:52: Received PUBACK from qa-svc-05a-1 (Mid: 2, RC:0)
+2026-12-16T23:10:53: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m4, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:53: Sending PUBLISH to qa-svc-05a-1 (d0, q1, r0, m3, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:53: Sending PUBACK to sim-A1B2C3D4E5F6 (m4, rc0)
+2026-12-16T23:10:53: Received PUBACK from qa-svc-05a-1 (Mid: 3, RC:0)
+2026-12-16T23:10:53: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m5, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:53: Sending PUBLISH to qa-svc-05a-1 (d0, q1, r0, m4, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:53: Sending PUBACK to sim-A1B2C3D4E5F6 (m5, rc0)
+2026-12-16T23:10:53: Received PUBACK from qa-svc-05a-1 (Mid: 4, RC:0)
+2026-12-16T23:10:53: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m6, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:53: Sending PUBLISH to qa-svc-05a-1 (d0, q1, r0, m5, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:53: Sending PUBACK to sim-A1B2C3D4E5F6 (m6, rc0)
+2026-12-16T23:10:53: Received PUBACK from qa-svc-05a-1 (Mid: 5, RC:0)
+2026-12-16T23:10:53: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m7, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:53: Sending PUBLISH to qa-svc-05a-1 (d0, q1, r0, m6, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:53: Sending PUBACK to sim-A1B2C3D4E5F6 (m7, rc0)
+2026-12-16T23:10:53: Received PUBACK from qa-svc-05a-1 (Mid: 6, RC:0)
+2026-12-16T23:10:53: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m8, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:53: Sending PUBLISH to qa-svc-05a-1 (d0, q1, r0, m7, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:53: Sending PUBACK to sim-A1B2C3D4E5F6 (m8, rc0)
+2026-12-16T23:10:53: Received PUBACK from qa-svc-05a-1 (Mid: 7, RC:0)
+2026-12-16T23:10:53: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m9, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:53: Sending PUBLISH to qa-svc-05a-1 (d0, q1, r0, m8, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:53: Sending PUBACK to sim-A1B2C3D4E5F6 (m9, rc0)
+2026-12-16T23:10:53: Received PUBACK from qa-svc-05a-1 (Mid: 8, RC:0)
+2026-12-16T23:10:53: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m10, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:53: Sending PUBLISH to qa-svc-05a-1 (d0, q1, r0, m9, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:53: Sending PUBACK to sim-A1B2C3D4E5F6 (m10, rc0)
+2026-12-16T23:10:53: Received PUBACK from qa-svc-05a-1 (Mid: 9, RC:0)
+2026-12-16T23:10:53: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m11, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:53: Sending PUBLISH to qa-svc-05a-1 (d0, q1, r0, m10, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:10:53: Sending PUBACK to sim-A1B2C3D4E5F6 (m11, rc0)
+2026-12-16T23:10:53: Received PUBACK from qa-svc-05a-1 (Mid: 10, RC:0)
+2026-12-16T23:10:53: Received DISCONNECT from sim-A1B2C3D4E5F6
+2026-12-16T23:10:53: Client sim-A1B2C3D4E5F6 disconnected.
+2026-12-16T23:10:53: Received DISCONNECT from qa-svc-05a-1
+2026-12-16T23:10:53: Client qa-svc-05a-1 disconnected.
+2026-12-16T23:10:53: New connection from 10.89.1.4:34664 on port 1883.
+2026-12-16T23:10:53: New client connected from 10.89.1.4:34664 as qa-svc-05a-2 (p5, c1, k60, u'svc-iot-device').
+2026-12-16T23:10:53: No will message specified.
+2026-12-16T23:10:53: Sending CONNACK to qa-svc-05a-2 (0, 0)
+2026-12-16T23:10:53: Received SUBSCRIBE from qa-svc-05a-2
+2026-12-16T23:10:53: 	aquacare/nodes/A1B2C3D4E5F6/telemetry (QoS 1)
+2026-12-16T23:10:53: qa-svc-05a-2 1 aquacare/nodes/A1B2C3D4E5F6/telemetry
+2026-12-16T23:10:53: Sending SUBACK to qa-svc-05a-2
+2026-12-16T23:10:53: New connection from 10.89.1.4:34666 on port 1883.
+2026-12-16T23:10:53: New client connected from 10.89.1.4:34666 as sim-A1B2C3D4E5F6 (p5, c1, k60, u'A1B2C3D4E5F6').
+2026-12-16T23:10:53: No will message specified.
+2026-12-16T23:10:53: Sending CONNACK to sim-A1B2C3D4E5F6 (0, 0)
+2026-12-16T23:10:53: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m1, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:53: Sending PUBLISH to qa-svc-05a-2 (d0, q1, r0, m1, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:53: Sending PUBACK to sim-A1B2C3D4E5F6 (m1, rc0)
+2026-12-16T23:10:53: Received PUBACK from qa-svc-05a-2 (Mid: 1, RC:0)
+2026-12-16T23:10:54: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m3, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:54: Sending PUBLISH to qa-svc-05a-2 (d0, q1, r0, m2, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:54: Sending PUBACK to sim-A1B2C3D4E5F6 (m3, rc0)
+2026-12-16T23:10:54: Received PUBACK from qa-svc-05a-2 (Mid: 2, RC:0)
+2026-12-16T23:10:54: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m4, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:54: Sending PUBLISH to qa-svc-05a-2 (d0, q1, r0, m3, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:54: Sending PUBACK to sim-A1B2C3D4E5F6 (m4, rc0)
+2026-12-16T23:10:54: Received PUBACK from qa-svc-05a-2 (Mid: 3, RC:0)
+2026-12-16T23:10:54: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m5, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:54: Sending PUBLISH to qa-svc-05a-2 (d0, q1, r0, m4, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:54: Sending PUBACK to sim-A1B2C3D4E5F6 (m5, rc0)
+2026-12-16T23:10:54: Received PUBACK from qa-svc-05a-2 (Mid: 4, RC:0)
+2026-12-16T23:10:54: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m6, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:54: Sending PUBLISH to qa-svc-05a-2 (d0, q1, r0, m5, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:54: Sending PUBACK to sim-A1B2C3D4E5F6 (m6, rc0)
+2026-12-16T23:10:54: Received PUBACK from qa-svc-05a-2 (Mid: 5, RC:0)
+2026-12-16T23:10:54: Received DISCONNECT from sim-A1B2C3D4E5F6
+2026-12-16T23:10:54: Client sim-A1B2C3D4E5F6 disconnected.
+2026-12-16T23:10:54: Received DISCONNECT from qa-svc-05a-2
+2026-12-16T23:10:54: Client qa-svc-05a-2 disconnected.
+2026-12-16T23:10:54: New connection from 10.89.1.4:34672 on port 1883.
+2026-12-16T23:10:54: New client connected from 10.89.1.4:34672 as qa-svc-05b (p5, c1, k60, u'svc-iot-device').
+2026-12-16T23:10:54: No will message specified.
+2026-12-16T23:10:54: Sending CONNACK to qa-svc-05b (0, 0)
+2026-12-16T23:10:54: Received SUBSCRIBE from qa-svc-05b
+2026-12-16T23:10:54: 	aquacare/nodes/A1B2C3D4E5F6/telemetry (QoS 1)
+2026-12-16T23:10:54: qa-svc-05b 1 aquacare/nodes/A1B2C3D4E5F6/telemetry
+2026-12-16T23:10:54: Sending SUBACK to qa-svc-05b
+2026-12-16T23:10:54: New connection from 10.89.1.4:34678 on port 1883.
+2026-12-16T23:10:54: New client connected from 10.89.1.4:34678 as sim-A1B2C3D4E5F6 (p5, c1, k60, u'A1B2C3D4E5F6').
+2026-12-16T23:10:54: No will message specified.
+2026-12-16T23:10:54: Sending CONNACK to sim-A1B2C3D4E5F6 (0, 0)
+2026-12-16T23:10:54: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m1, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:54: Sending PUBLISH to qa-svc-05b (d0, q1, r0, m1, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:54: Sending PUBACK to sim-A1B2C3D4E5F6 (m1, rc0)
+2026-12-16T23:10:54: Received PUBACK from qa-svc-05b (Mid: 1, RC:0)
+2026-12-16T23:10:54: Received DISCONNECT from sim-A1B2C3D4E5F6
+2026-12-16T23:10:54: Client sim-A1B2C3D4E5F6 disconnected.
+2026-12-16T23:10:54: Received DISCONNECT from qa-svc-05b
+2026-12-16T23:10:54: Client qa-svc-05b disconnected.
+2026-12-16T23:10:58: New connection from 10.89.1.4:42236 on port 1883.
+2026-12-16T23:10:58: New client connected from 10.89.1.4:42236 as qa-svc-06a (p5, c1, k60, u'svc-iot-device').
+2026-12-16T23:10:58: No will message specified.
+2026-12-16T23:10:58: Sending CONNACK to qa-svc-06a (0, 0)
+2026-12-16T23:10:58: Received SUBSCRIBE from qa-svc-06a
+2026-12-16T23:10:58: 	aquacare/nodes/A1B2C3D4E5F6/telemetry (QoS 1)
+2026-12-16T23:10:58: qa-svc-06a 1 aquacare/nodes/A1B2C3D4E5F6/telemetry
+2026-12-16T23:10:58: Sending SUBACK to qa-svc-06a
+2026-12-16T23:10:58: Received SUBSCRIBE from qa-svc-06a
+2026-12-16T23:10:58: 	aquacare/nodes/A1B2C3D4E5F6/heartbeat (QoS 1)
+2026-12-16T23:10:58: qa-svc-06a 1 aquacare/nodes/A1B2C3D4E5F6/heartbeat
+2026-12-16T23:10:58: Sending SUBACK to qa-svc-06a
+2026-12-16T23:10:58: New connection from 10.89.1.4:42238 on port 1883.
+2026-12-16T23:10:58: New client connected from 10.89.1.4:42238 as sim-A1B2C3D4E5F6 (p5, c1, k60, u'A1B2C3D4E5F6').
+2026-12-16T23:10:58: No will message specified.
+2026-12-16T23:10:58: Sending CONNACK to sim-A1B2C3D4E5F6 (0, 0)
+2026-12-16T23:10:58: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m1, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:58: Sending PUBLISH to qa-svc-06a (d0, q1, r0, m1, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:58: Sending PUBACK to sim-A1B2C3D4E5F6 (m1, rc0)
+2026-12-16T23:10:58: Received PUBACK from qa-svc-06a (Mid: 1, RC:0)
+2026-12-16T23:10:58: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m3, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:58: Sending PUBLISH to qa-svc-06a (d0, q1, r0, m2, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:58: Sending PUBACK to sim-A1B2C3D4E5F6 (m3, rc0)
+2026-12-16T23:10:58: Received PUBACK from qa-svc-06a (Mid: 2, RC:0)
+2026-12-16T23:10:58: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m4, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:58: Sending PUBLISH to qa-svc-06a (d0, q1, r0, m3, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:10:58: Sending PUBACK to sim-A1B2C3D4E5F6 (m4, rc0)
+2026-12-16T23:10:58: Received PUBACK from qa-svc-06a (Mid: 3, RC:0)
+2026-12-16T23:10:58: Received DISCONNECT from sim-A1B2C3D4E5F6
+2026-12-16T23:10:58: Client sim-A1B2C3D4E5F6 disconnected.
+2026-12-16T23:11:01: New connection from 10.89.1.4:42254 on port 1883.
+2026-12-16T23:11:01: New client connected from 10.89.1.4:42254 as sim-A1B2C3D4E5F6 (p5, c0, k60, u'A1B2C3D4E5F6').
+2026-12-16T23:11:01: No will message specified.
+2026-12-16T23:11:01: Sending CONNACK to sim-A1B2C3D4E5F6 (0, 0)
+2026-12-16T23:11:01: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m5, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:11:01: Sending PUBLISH to qa-svc-06a (d0, q1, r0, m4, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:11:01: Sending PUBACK to sim-A1B2C3D4E5F6 (m5, rc0)
+2026-12-16T23:11:01: Received PUBACK from qa-svc-06a (Mid: 4, RC:0)
+2026-12-16T23:11:02: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m6, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:02: Sending PUBLISH to qa-svc-06a (d0, q1, r0, m5, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:02: Sending PUBACK to sim-A1B2C3D4E5F6 (m6, rc0)
+2026-12-16T23:11:02: Received PUBACK from qa-svc-06a (Mid: 5, RC:0)
+2026-12-16T23:11:02: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m7, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:02: Sending PUBLISH to qa-svc-06a (d0, q1, r0, m6, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:02: Sending PUBACK to sim-A1B2C3D4E5F6 (m7, rc0)
+2026-12-16T23:11:02: Received PUBACK from qa-svc-06a (Mid: 6, RC:0)
+2026-12-16T23:11:02: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m8, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:02: Sending PUBLISH to qa-svc-06a (d0, q1, r0, m7, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:02: Sending PUBACK to sim-A1B2C3D4E5F6 (m8, rc0)
+2026-12-16T23:11:02: Received PUBACK from qa-svc-06a (Mid: 7, RC:0)
+2026-12-16T23:11:02: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m9, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:02: Sending PUBLISH to qa-svc-06a (d0, q1, r0, m8, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:02: Sending PUBACK to sim-A1B2C3D4E5F6 (m9, rc0)
+2026-12-16T23:11:02: Received PUBACK from qa-svc-06a (Mid: 8, RC:0)
+2026-12-16T23:11:02: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m10, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:02: Sending PUBLISH to qa-svc-06a (d0, q1, r0, m9, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:02: Sending PUBACK to sim-A1B2C3D4E5F6 (m10, rc0)
+2026-12-16T23:11:02: Received PUBACK from qa-svc-06a (Mid: 9, RC:0)
+2026-12-16T23:11:03: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m11, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:03: Sending PUBLISH to qa-svc-06a (d0, q1, r0, m10, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:03: Sending PUBACK to sim-A1B2C3D4E5F6 (m11, rc0)
+2026-12-16T23:11:03: Received PUBACK from qa-svc-06a (Mid: 10, RC:0)
+2026-12-16T23:11:03: Received DISCONNECT from sim-A1B2C3D4E5F6
+2026-12-16T23:11:03: Client sim-A1B2C3D4E5F6 disconnected.
+2026-12-16T23:11:03: Received DISCONNECT from qa-svc-06a
+2026-12-16T23:11:03: Client qa-svc-06a disconnected.
+2026-12-16T23:11:03: New connection from 10.89.1.4:42262 on port 1883.
+2026-12-16T23:11:03: New client connected from 10.89.1.4:42262 as qa-svc-06b (p5, c1, k60, u'svc-iot-device').
+2026-12-16T23:11:03: No will message specified.
+2026-12-16T23:11:03: Sending CONNACK to qa-svc-06b (0, 0)
+2026-12-16T23:11:03: Received SUBSCRIBE from qa-svc-06b
+2026-12-16T23:11:03: 	aquacare/nodes/A1B2C3D4E5F6/telemetry (QoS 1)
+2026-12-16T23:11:03: qa-svc-06b 1 aquacare/nodes/A1B2C3D4E5F6/telemetry
+2026-12-16T23:11:03: Sending SUBACK to qa-svc-06b
+2026-12-16T23:11:03: New connection from 10.89.1.4:42278 on port 1883.
+2026-12-16T23:11:03: New client connected from 10.89.1.4:42278 as sim-A1B2C3D4E5F6 (p5, c1, k60, u'A1B2C3D4E5F6').
+2026-12-16T23:11:03: No will message specified.
+2026-12-16T23:11:03: Sending CONNACK to sim-A1B2C3D4E5F6 (0, 0)
+2026-12-16T23:11:03: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m1, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:03: Sending PUBLISH to qa-svc-06b (d0, q1, r0, m1, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:03: Sending PUBACK to sim-A1B2C3D4E5F6 (m1, rc0)
+2026-12-16T23:11:03: Received PUBACK from qa-svc-06b (Mid: 1, RC:0)
+2026-12-16T23:11:04: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m3, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:11:04: Sending PUBLISH to qa-svc-06b (d0, q1, r0, m2, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:11:04: Sending PUBACK to sim-A1B2C3D4E5F6 (m3, rc0)
+2026-12-16T23:11:04: Received PUBACK from qa-svc-06b (Mid: 2, RC:0)
+2026-12-16T23:11:04: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m4, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:04: Sending PUBLISH to qa-svc-06b (d0, q1, r0, m3, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:04: Sending PUBACK to sim-A1B2C3D4E5F6 (m4, rc0)
+2026-12-16T23:11:04: Received PUBACK from qa-svc-06b (Mid: 3, RC:0)
+2026-12-16T23:11:05: mosquitto version 2.0.20 terminating
+2026-12-16T23:11:05: Saving in-memory database to /mosquitto/data//mosquitto.db.
+2026-12-16T23:11:11: mosquitto version 2.0.20 starting
+2026-12-16T23:11:11: Config loaded from /mosquitto/config/mosquitto.conf.
+2026-12-16T23:11:11: Opening ipv4 listen socket on port 1883.
+2026-12-16T23:11:11: Opening ipv6 listen socket on port 1883.
+2026-12-16T23:11:11: mosquitto version 2.0.20 running
+2026-12-16T23:11:11: New connection from 10.89.1.5:45808 on port 1883.
+2026-12-16T23:11:11: Client <unknown> closed its connection.
+2026-12-16T23:11:12: New connection from 10.89.1.5:45812 on port 1883.
+2026-12-16T23:11:12: New client connected from 10.89.1.5:45812 as qa-svc-06b (p5, c0, k60, u'svc-iot-device').
+2026-12-16T23:11:12: No will message specified.
+2026-12-16T23:11:12: Sending CONNACK to qa-svc-06b (0, 0)
+2026-12-16T23:11:12: Received SUBSCRIBE from qa-svc-06b
+2026-12-16T23:11:12: 	aquacare/nodes/A1B2C3D4E5F6/telemetry (QoS 1)
+2026-12-16T23:11:12: qa-svc-06b 1 aquacare/nodes/A1B2C3D4E5F6/telemetry
+2026-12-16T23:11:12: Sending SUBACK to qa-svc-06b
+2026-12-16T23:11:12: New connection from 10.89.1.5:45820 on port 1883.
+2026-12-16T23:11:12: New client connected from 10.89.1.5:45820 as sim-A1B2C3D4E5F6 (p5, c0, k60, u'A1B2C3D4E5F6').
+2026-12-16T23:11:12: No will message specified.
+2026-12-16T23:11:12: Sending CONNACK to sim-A1B2C3D4E5F6 (0, 0)
+2026-12-16T23:11:12: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m5, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:12: Sending PUBLISH to qa-svc-06b (d0, q1, r0, m1, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:12: Sending PUBACK to sim-A1B2C3D4E5F6 (m5, rc0)
+2026-12-16T23:11:12: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m6, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:11:12: Sending PUBLISH to qa-svc-06b (d0, q1, r0, m2, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:11:12: Sending PUBACK to sim-A1B2C3D4E5F6 (m6, rc0)
+2026-12-16T23:11:12: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m7, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:12: Sending PUBLISH to qa-svc-06b (d0, q1, r0, m3, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:12: Sending PUBACK to sim-A1B2C3D4E5F6 (m7, rc0)
+2026-12-16T23:11:12: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m8, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:11:12: Sending PUBLISH to qa-svc-06b (d0, q1, r0, m4, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:11:12: Sending PUBACK to sim-A1B2C3D4E5F6 (m8, rc0)
+2026-12-16T23:11:12: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m9, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:12: Sending PUBLISH to qa-svc-06b (d0, q1, r0, m5, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:12: Sending PUBACK to sim-A1B2C3D4E5F6 (m9, rc0)
+2026-12-16T23:11:12: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m10, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:12: Sending PUBLISH to qa-svc-06b (d0, q1, r0, m6, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:12: Sending PUBACK to sim-A1B2C3D4E5F6 (m10, rc0)
+2026-12-16T23:11:12: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m11, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:12: Sending PUBLISH to qa-svc-06b (d0, q1, r0, m7, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:12: Sending PUBACK to sim-A1B2C3D4E5F6 (m11, rc0)
+2026-12-16T23:11:12: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m12, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:12: Sending PUBLISH to qa-svc-06b (d0, q1, r0, m8, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:12: Sending PUBACK to sim-A1B2C3D4E5F6 (m12, rc0)
+2026-12-16T23:11:12: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m13, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:12: Sending PUBLISH to qa-svc-06b (d0, q1, r0, m9, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:12: Sending PUBACK to sim-A1B2C3D4E5F6 (m13, rc0)
+2026-12-16T23:11:12: Received PUBACK from qa-svc-06b (Mid: 1, RC:0)
+2026-12-16T23:11:12: Received PUBACK from qa-svc-06b (Mid: 2, RC:0)
+2026-12-16T23:11:12: Received PUBACK from qa-svc-06b (Mid: 3, RC:0)
+2026-12-16T23:11:12: Received PUBACK from qa-svc-06b (Mid: 4, RC:0)
+2026-12-16T23:11:12: Received PUBACK from qa-svc-06b (Mid: 5, RC:0)
+2026-12-16T23:11:12: Received PUBACK from qa-svc-06b (Mid: 6, RC:0)
+2026-12-16T23:11:12: Received PUBACK from qa-svc-06b (Mid: 7, RC:0)
+2026-12-16T23:11:12: Received PUBACK from qa-svc-06b (Mid: 8, RC:0)
+2026-12-16T23:11:12: Received PUBACK from qa-svc-06b (Mid: 9, RC:0)
+2026-12-16T23:11:12: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m14, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:12: Sending PUBLISH to qa-svc-06b (d0, q1, r0, m10, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:12: Sending PUBACK to sim-A1B2C3D4E5F6 (m14, rc0)
+2026-12-16T23:11:12: Received PUBACK from qa-svc-06b (Mid: 10, RC:0)
+2026-12-16T23:11:13: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m15, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:13: Sending PUBLISH to qa-svc-06b (d0, q1, r0, m11, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:13: Sending PUBACK to sim-A1B2C3D4E5F6 (m15, rc0)
+2026-12-16T23:11:13: Received PUBACK from qa-svc-06b (Mid: 11, RC:0)
+2026-12-16T23:11:14: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m16, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:14: Sending PUBLISH to qa-svc-06b (d0, q1, r0, m12, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:14: Sending PUBACK to sim-A1B2C3D4E5F6 (m16, rc0)
+2026-12-16T23:11:14: Received PUBACK from qa-svc-06b (Mid: 12, RC:0)
+2026-12-16T23:11:14: Received DISCONNECT from sim-A1B2C3D4E5F6
+2026-12-16T23:11:14: Client sim-A1B2C3D4E5F6 disconnected.
+2026-12-16T23:11:15: Received DISCONNECT from qa-svc-06b
+2026-12-16T23:11:15: Client qa-svc-06b disconnected.
+2026-12-16T23:11:15: New connection from 10.89.1.5:45826 on port 1883.
+2026-12-16T23:11:15: Client <unknown> closed its connection.
+2026-12-16T23:11:26: New connection from 10.89.1.5:35542 on port 1883.
+2026-12-16T23:11:26: New client connected from 10.89.1.5:35542 as qa-svc-07a (p5, c1, k60, u'svc-iot-device').
+2026-12-16T23:11:26: No will message specified.
+2026-12-16T23:11:26: Sending CONNACK to qa-svc-07a (0, 0)
+2026-12-16T23:11:26: Received SUBSCRIBE from qa-svc-07a
+2026-12-16T23:11:26: 	aquacare/nodes/A1B2C3D4E5F6/telemetry (QoS 1)
+2026-12-16T23:11:26: qa-svc-07a 1 aquacare/nodes/A1B2C3D4E5F6/telemetry
+2026-12-16T23:11:26: Sending SUBACK to qa-svc-07a
+2026-12-16T23:11:26: New connection from 10.89.1.5:35558 on port 1883.
+2026-12-16T23:11:26: New client connected from 10.89.1.5:35558 as sim-A1B2C3D4E5F6 (p5, c1, k60, u'A1B2C3D4E5F6').
+2026-12-16T23:11:26: No will message specified.
+2026-12-16T23:11:26: Sending CONNACK to sim-A1B2C3D4E5F6 (0, 0)
+2026-12-16T23:11:26: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m1, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:26: Sending PUBLISH to qa-svc-07a (d0, q1, r0, m1, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:26: Sending PUBACK to sim-A1B2C3D4E5F6 (m1, rc0)
+2026-12-16T23:11:26: Received PUBACK from qa-svc-07a (Mid: 1, RC:0)
+2026-12-16T23:11:26: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m3, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:26: Sending PUBLISH to qa-svc-07a (d0, q1, r0, m2, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:26: Sending PUBACK to sim-A1B2C3D4E5F6 (m3, rc0)
+2026-12-16T23:11:26: Received PUBACK from qa-svc-07a (Mid: 2, RC:0)
+2026-12-16T23:11:26: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m4, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:26: Sending PUBLISH to qa-svc-07a (d0, q1, r0, m3, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:26: Sending PUBACK to sim-A1B2C3D4E5F6 (m4, rc0)
+2026-12-16T23:11:26: Received PUBACK from qa-svc-07a (Mid: 3, RC:0)
+2026-12-16T23:11:27: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m5, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:27: Sending PUBLISH to qa-svc-07a (d0, q1, r0, m4, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:27: Sending PUBACK to sim-A1B2C3D4E5F6 (m5, rc0)
+2026-12-16T23:11:27: Received PUBACK from qa-svc-07a (Mid: 4, RC:0)
+2026-12-16T23:11:27: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m6, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:27: Sending PUBLISH to qa-svc-07a (d0, q1, r0, m5, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:27: Sending PUBACK to sim-A1B2C3D4E5F6 (m6, rc0)
+2026-12-16T23:11:27: Received PUBACK from qa-svc-07a (Mid: 5, RC:0)
+2026-12-16T23:11:27: Received DISCONNECT from sim-A1B2C3D4E5F6
+2026-12-16T23:11:27: Client sim-A1B2C3D4E5F6 disconnected.
+2026-12-16T23:11:27: New connection from 10.89.1.5:35572 on port 1883.
+2026-12-16T23:11:27: New client connected from 10.89.1.5:35572 as sim-A1B2C3D4E5F6 (p5, c1, k60, u'A1B2C3D4E5F6').
+2026-12-16T23:11:27: No will message specified.
+2026-12-16T23:11:27: Sending CONNACK to sim-A1B2C3D4E5F6 (0, 0)
+2026-12-16T23:11:27: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m1, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:27: Sending PUBLISH to qa-svc-07a (d0, q1, r0, m6, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:27: Sending PUBACK to sim-A1B2C3D4E5F6 (m1, rc0)
+2026-12-16T23:11:27: Received PUBACK from qa-svc-07a (Mid: 6, RC:0)
+2026-12-16T23:11:27: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m3, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:27: Sending PUBLISH to qa-svc-07a (d0, q1, r0, m7, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:27: Sending PUBACK to sim-A1B2C3D4E5F6 (m3, rc0)
+2026-12-16T23:11:27: Received PUBACK from qa-svc-07a (Mid: 7, RC:0)
+2026-12-16T23:11:27: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m4, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:27: Sending PUBLISH to qa-svc-07a (d0, q1, r0, m8, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:27: Sending PUBACK to sim-A1B2C3D4E5F6 (m4, rc0)
+2026-12-16T23:11:27: Received PUBACK from qa-svc-07a (Mid: 8, RC:0)
+2026-12-16T23:11:27: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m5, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:27: Sending PUBLISH to qa-svc-07a (d0, q1, r0, m9, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:27: Sending PUBACK to sim-A1B2C3D4E5F6 (m5, rc0)
+2026-12-16T23:11:27: Received PUBACK from qa-svc-07a (Mid: 9, RC:0)
+2026-12-16T23:11:27: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m6, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:27: Sending PUBLISH to qa-svc-07a (d0, q1, r0, m10, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:27: Sending PUBACK to sim-A1B2C3D4E5F6 (m6, rc0)
+2026-12-16T23:11:27: Received PUBACK from qa-svc-07a (Mid: 10, RC:0)
+2026-12-16T23:11:27: Received DISCONNECT from sim-A1B2C3D4E5F6
+2026-12-16T23:11:27: Client sim-A1B2C3D4E5F6 disconnected.
+2026-12-16T23:11:27: Received DISCONNECT from qa-svc-07a
+2026-12-16T23:11:27: Client qa-svc-07a disconnected.
+2026-12-16T23:11:27: New connection from 10.89.1.5:40290 on port 1883.
+2026-12-16T23:11:27: New client connected from 10.89.1.5:40290 as qa-svc-07b (p5, c1, k60, u'svc-iot-device').
+2026-12-16T23:11:27: No will message specified.
+2026-12-16T23:11:27: Sending CONNACK to qa-svc-07b (0, 0)
+2026-12-16T23:11:27: Received SUBSCRIBE from qa-svc-07b
+2026-12-16T23:11:27: 	aquacare/nodes/A1B2C3D4E5F6/telemetry (QoS 1)
+2026-12-16T23:11:27: qa-svc-07b 1 aquacare/nodes/A1B2C3D4E5F6/telemetry
+2026-12-16T23:11:27: Sending SUBACK to qa-svc-07b
+2026-12-16T23:11:27: New connection from 10.89.1.5:40294 on port 1883.
+2026-12-16T23:11:27: New client connected from 10.89.1.5:40294 as sim-A1B2C3D4E5F6 (p5, c1, k60, u'A1B2C3D4E5F6').
+2026-12-16T23:11:27: No will message specified.
+2026-12-16T23:11:27: Sending CONNACK to sim-A1B2C3D4E5F6 (0, 0)
+2026-12-16T23:11:27: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m1, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:27: Sending PUBLISH to qa-svc-07b (d0, q1, r0, m1, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:27: Sending PUBACK to sim-A1B2C3D4E5F6 (m1, rc0)
+2026-12-16T23:11:27: Received PUBACK from qa-svc-07b (Mid: 1, RC:0)
+2026-12-16T23:11:28: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m3, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:28: Sending PUBLISH to qa-svc-07b (d0, q1, r0, m2, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:28: Sending PUBACK to sim-A1B2C3D4E5F6 (m3, rc0)
+2026-12-16T23:11:28: Received PUBACK from qa-svc-07b (Mid: 2, RC:0)
+2026-12-16T23:11:28: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m4, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:11:28: Sending PUBLISH to qa-svc-07b (d0, q1, r0, m3, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (129 bytes))
+2026-12-16T23:11:28: Sending PUBACK to sim-A1B2C3D4E5F6 (m4, rc0)
+2026-12-16T23:11:28: Received PUBACK from qa-svc-07b (Mid: 3, RC:0)
+2026-12-16T23:11:28: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m5, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:28: Sending PUBLISH to qa-svc-07b (d0, q1, r0, m4, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:28: Sending PUBACK to sim-A1B2C3D4E5F6 (m5, rc0)
+2026-12-16T23:11:28: Received PUBACK from qa-svc-07b (Mid: 4, RC:0)
+2026-12-16T23:11:28: Client sim-A1B2C3D4E5F6 closed its connection.
+2026-12-16T23:11:28: New connection from 10.89.1.5:40310 on port 1883.
+2026-12-16T23:11:28: New client connected from 10.89.1.5:40310 as sim-A1B2C3D4E5F6 (p5, c1, k60, u'A1B2C3D4E5F6').
+2026-12-16T23:11:28: No will message specified.
+2026-12-16T23:11:28: Sending CONNACK to sim-A1B2C3D4E5F6 (0, 0)
+2026-12-16T23:11:28: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m1, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:28: Sending PUBLISH to qa-svc-07b (d0, q1, r0, m5, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:28: Sending PUBACK to sim-A1B2C3D4E5F6 (m1, rc0)
+2026-12-16T23:11:28: Received PUBACK from qa-svc-07b (Mid: 5, RC:0)
+2026-12-16T23:11:28: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m3, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:28: Sending PUBLISH to qa-svc-07b (d0, q1, r0, m6, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:28: Sending PUBACK to sim-A1B2C3D4E5F6 (m3, rc0)
+2026-12-16T23:11:28: Received PUBACK from qa-svc-07b (Mid: 6, RC:0)
+2026-12-16T23:11:29: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m4, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:29: Sending PUBLISH to qa-svc-07b (d0, q1, r0, m7, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (130 bytes))
+2026-12-16T23:11:29: Sending PUBACK to sim-A1B2C3D4E5F6 (m4, rc0)
+2026-12-16T23:11:29: Received PUBACK from qa-svc-07b (Mid: 7, RC:0)
+2026-12-16T23:11:29: Received DISCONNECT from sim-A1B2C3D4E5F6
+2026-12-16T23:11:29: Client sim-A1B2C3D4E5F6 disconnected.
+2026-12-16T23:11:29: Received DISCONNECT from qa-svc-07b
+2026-12-16T23:11:29: Client qa-svc-07b disconnected.
+2026-12-16T23:11:29: New connection from 10.89.1.5:40324 on port 1883.
+2026-12-16T23:11:29: New client connected from 10.89.1.5:40324 as qa-svc-07c (p5, c1, k60, u'svc-iot-device').
+2026-12-16T23:11:29: No will message specified.
+2026-12-16T23:11:29: Sending CONNACK to qa-svc-07c (0, 0)
+2026-12-16T23:11:29: Received SUBSCRIBE from qa-svc-07c
+2026-12-16T23:11:29: 	aquacare/nodes/A1B2C3D4E5F6/telemetry (QoS 1)
+2026-12-16T23:11:29: qa-svc-07c 1 aquacare/nodes/A1B2C3D4E5F6/telemetry
+2026-12-16T23:11:29: Sending SUBACK to qa-svc-07c
+2026-12-16T23:11:29: New connection from 10.89.1.5:40328 on port 1883.
+2026-12-16T23:11:29: New client connected from 10.89.1.5:40328 as sim-A1B2C3D4E5F6 (p5, c1, k60, u'A1B2C3D4E5F6').
+2026-12-16T23:11:29: No will message specified.
+2026-12-16T23:11:29: Sending CONNACK to sim-A1B2C3D4E5F6 (0, 0)
+2026-12-16T23:11:29: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m1, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (124 bytes))
+2026-12-16T23:11:29: Sending PUBLISH to qa-svc-07c (d0, q1, r0, m1, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (124 bytes))
+2026-12-16T23:11:29: Sending PUBACK to sim-A1B2C3D4E5F6 (m1, rc0)
+2026-12-16T23:11:29: Received PUBACK from qa-svc-07c (Mid: 1, RC:0)
+2026-12-16T23:11:29: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m3, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (124 bytes))
+2026-12-16T23:11:29: Sending PUBLISH to qa-svc-07c (d0, q1, r0, m2, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (124 bytes))
+2026-12-16T23:11:29: Sending PUBACK to sim-A1B2C3D4E5F6 (m3, rc0)
+2026-12-16T23:11:29: Received PUBACK from qa-svc-07c (Mid: 2, RC:0)
+2026-12-16T23:11:29: Received PUBLISH from sim-A1B2C3D4E5F6 (d0, q1, r0, m4, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (124 bytes))
+2026-12-16T23:11:29: Sending PUBLISH to qa-svc-07c (d0, q1, r0, m3, 'aquacare/nodes/A1B2C3D4E5F6/telemetry', ... (124 bytes))
+2026-12-16T23:11:29: Sending PUBACK to sim-A1B2C3D4E5F6 (m4, rc0)
+2026-12-16T23:11:29: Received PUBACK from qa-svc-07c (Mid: 3, RC:0)
+2026-12-16T23:11:29: Received DISCONNECT from sim-A1B2C3D4E5F6
+2026-12-16T23:11:29: Client sim-A1B2C3D4E5F6 disconnected.
+2026-12-16T23:11:29: Received DISCONNECT from qa-svc-07c
+2026-12-16T23:11:29: Client qa-svc-07c disconnected.
+chown: /mosquitto/config-src/passwd: Read-only file system
+chown: /mosquitto/config-src/mosquitto.conf: Read-only file system
+chown: /mosquitto/config-src/acl: Read-only file system
+chown: /mosquitto/config-src: Read-only file system
+chown: /mosquitto/config-src: Read-only file system
+chown: /mosquitto/config-src/passwd: Read-only file system
+chown: /mosquitto/config-src/mosquitto.conf: Read-only file system
+chown: /mosquitto/config-src/acl: Read-only file system
+chown: /mosquitto/config-src: Read-only file system
+chown: /mosquitto/config-src: Read-only file system
+chown: /mosquitto/config-src/passwd: Read-only file system
+chown: /mosquitto/config-src/mosquitto.conf: Read-only file system
+chown: /mosquitto/config-src/acl: Read-only file system
+chown: /mosquitto/config-src: Read-only file system
+chown: /mosquitto/config-src: Read-only file system

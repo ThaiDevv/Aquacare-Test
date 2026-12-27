@@ -1,0 +1,12 @@
+{
+  "run": "RUN-20261219-01",
+  "task": "OOP-19",
+  "source": "OOP-5",
+  "sprint": "1",
+  "build": "2096adc02d4c5c086f698ae924be8b13eba6cd66aab291d298b419d56fb36077",
+  "tester": "Trần Văn Thái",
+  "title": "Khuôn FastAPI và hai dịch vụ Python",
+  "platform": "Fedora 44, GNOME 50.6 Wayland, Firefox 162.0, Python host 3.15.2, Docker 29.10.1, Compose 5.8.1, Ruff image 0.11.8",
+  "environment": "LOCAL",
+  "created_at": "2026-12-19T12:00:17.918+07:00"
+}

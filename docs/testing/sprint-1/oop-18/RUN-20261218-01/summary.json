@@ -1,0 +1,37 @@
+{
+  "task_qa": "OOP-18",
+  "task_feature": "OOP-4",
+  "run": "RUN-20261218-01",
+  "branch": "sprint-1",
+  "sha": "9a9bc347982384e206ab3200fc2aa97513c567d02a24add2079ca4ea2bbe714b",
+  "environment": "LOCAL",
+  "tester": "Trần Hồng Sơn",
+  "started_at": "2026-12-18T17:34:45.993110+07:00",
+  "finished_at": "2026-12-18T17:40:26.422793+07:00",
+  "total": 12,
+  "status": {
+    "PASSED": 12,
+    "FAILED": 0,
+    "BLOCKED": 0,
+    "SKIPPED": 0,
+    "NOT_RUN": 0
+  },
+  "pass_rate": 100.0,
+  "conclusion_rate": 100.0,
+  "unittest": {
+    "tests_run": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "was_successful": true
+  },
+  "out_of_scope_not_failed": [
+    "Nghiệp vụ và endpoint REST nghiệp vụ của từng dịch vụ Java (Sprint 2+)",
+    "Spring Security / JWT / RBAC (Sprint 2)",
+    "Tích hợp RabbitMQ / MQTT trong code Java (OOP-7 và Sprint 2+)",
+    "Chạy trên Supabase Cloud thật (chỉ kiểm cấu hình ENV và FLYWAY_ENABLED=false cục bộ)",
+    "Đo độ bao phủ nghiệp vụ >= 80%"
+  ],
+  "review": "",
+  "completion_status": "COMPLETED_CURRENT_SCOPE"
+}

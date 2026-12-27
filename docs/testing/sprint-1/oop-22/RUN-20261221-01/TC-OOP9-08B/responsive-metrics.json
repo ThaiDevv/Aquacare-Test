@@ -1,0 +1,113 @@
+{
+  "desktop-1280x800": {
+    "innerWidth": 1280,
+    "scrollWidth": 1265,
+    "horizontalOverflowPx": -15,
+    "boxes": {
+      ".ph-card": {
+        "left": 344.5,
+        "right": 1184.5,
+        "width": 840,
+        "height": 435
+      },
+      ".ph-badge": {
+        "left": 1053.1,
+        "right": 1155.5,
+        "width": 102.4,
+        "height": 33
+      },
+      ".ph-number": {
+        "left": 412.6,
+        "right": 623.1,
+        "width": 210.5,
+        "height": 103.4
+      },
+      ".ph-scale": {
+        "left": 373.5,
+        "right": 1155.5,
+        "width": 782,
+        "height": 39
+      },
+      ".ph-time": {
+        "left": 373.5,
+        "right": 1155.5,
+        "width": 782,
+        "height": 37
+      }
+    }
+  },
+  "mobile-390x844": {
+    "innerWidth": 390,
+    "scrollWidth": 390,
+    "horizontalOverflowPx": 0,
+    "boxes": {
+      ".ph-card": {
+        "left": 14,
+        "right": 376,
+        "width": 362,
+        "height": 374
+      },
+      ".ph-badge": {
+        "left": 269.2,
+        "right": 359,
+        "width": 89.8,
+        "height": 30
+      },
+      ".ph-number": {
+        "left": 47.4,
+        "right": 159.8,
+        "width": 112.4,
+        "height": 50.6
+      },
+      ".ph-scale": {
+        "left": 31,
+        "right": 359,
+        "width": 328,
+        "height": 34
+      },
+      ".ph-time": {
+        "left": 31,
+        "right": 359,
+        "width": 328,
+        "height": 61
+      }
+    }
+  },
+  "mobile-400x800": {
+    "innerWidth": 400,
+    "scrollWidth": 400,
+    "horizontalOverflowPx": 0,
+    "boxes": {
+      ".ph-card": {
+        "left": 14,
+        "right": 386,
+        "width": 372,
+        "height": 374
+      },
+      ".ph-badge": {
+        "left": 279.2,
+        "right": 369,
+        "width": 89.8,
+        "height": 30
+      },
+      ".ph-number": {
+        "left": 47.9,
+        "right": 160.3,
+        "width": 112.4,
+        "height": 50.6
+      },
+      ".ph-scale": {
+        "left": 31,
+        "right": 369,
+        "width": 338,
+        "height": 34
+      },
+      ".ph-time": {
+        "left": 31,
+        "right": 369,
+        "width": 338,
+        "height": 61
+      }
+    }
+  }
+}

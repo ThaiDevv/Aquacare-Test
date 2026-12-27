@@ -1,0 +1,25 @@
+{
+  "name": "oop-22-ph-realtime-verification",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Independent QA verification suite for AquaCare OOP-9 realtime pH dashboard card (Jira OOP-22)",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test:unit": "playwright test --project=unit",
+    "test:mock": "playwright test --project=mock-ui",
+    "test:kong": "playwright test --project=kong-integration",
+    "test:ci": "playwright test --project=unit --project=mock-ui",
+    "test:headed": "playwright test --headed --project=mock-ui",
+    "test:kong:headed": "playwright test --headed --project=kong-integration",
+    "build-checks": "node scripts/run-build-checks.mjs",
+    "generate-csv": "node scripts/generate-csv.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^22.15.0",
+    "@types/ws": "^8.18.1",
+    "typescript": "^5.7.3",
+    "ws": "^8.23.3"
+  }
+}

@@ -34,6 +34,8 @@ Xem [danh sách task Sprint 1](tests/sprint-1/README.md). Mỗi sprint kéo dài
 3. **Sau khi đồng bộ code OOSD:** nếu sprint cần bản mới từ repo test, mở PR `main` → `sprint-1` để cập nhật ảnh chụp code rồi chạy lại các ca liên quan.
 4. **Cuối tuần:** trong buổi chốt sprint tối thứ 6, cả nhóm review kết quả trên `sprint-1`, đối chiếu các task đã duyệt, các ca lỗi hoặc bị chặn và việc cần chuyển sprint sau. Cập nhật tổng hợp trong `docs/testing/` rồi mở một PR `sprint-1` → `main`. Chỉ merge PR tổng hợp sau khi cả nhóm chốt kết quả.
 
+Lịch chi tiết, nhãn Jira `kiem-chung` và cách xử lý bug được ghi trong [quy trình hai repo](docs/workflow.md).
+
 ## Xử lý lỗi phát hiện khi kiểm thử
 
 Trong **sprint phát hiện lỗi**, người kiểm thử ghi ca `FAILED` vào `test-results.csv` và mô tả lỗi trong `REPORT.docx`. Nhóm không tạo Bug Jira trong sprint này. Khi chốt sprint, nhóm đối chiếu các ca lỗi với báo cáo và xác nhận người phụ trách từng lỗi.

@@ -1,0 +1,32 @@
+=== TC-OOP7-04 ===
+
+[2026-12-20 09:03:28 exit=0 ~/.cache/aquacare-test/6619d2b915ba]
+$ export QA_STAGE=/tmp/aquacare-oop21-Ue1zKd; source /tmp/aquacare-oop21-Ue1zKd/clients.sh; { printf 'db_rows='; qa_psql -Atc 'SELECT count(*) FROM iot_device_schema.telemetry_logs'; printf 'ws_frames='; wc -l < /tmp/aquacare-oop21-Ue1zKd/ws1.jsonl; printf 'queue_drained='; qa_rabbit  -X POST -H 'content-type: application/json' -d '{"count":100,"ackmode":"ack_requeue_false","encoding":"auto"}'  'http://127.0.0.1:15672/api/queues/%2F/oop21-telemetry/get' | jq length; }
+db_rows=208
+ws_frames=52
+queue_drained=50
+
+[2026-12-20 09:03:28 exit=0 ~/.cache/aquacare-test/6619d2b915ba]
+$ qa_mqtt '{"seq":210004,"recordedAt":"2026-12-20T02:00:00Z","readings":{"PH":7.2,"TDS":350,"TEMP":28,"LEVEL":80}}'
+
+[2026-12-20 09:03:32 exit=0 ~/.cache/aquacare-test/6619d2b915ba]
+$ qa_psql -Atc 'SELECT idempotency_key FROM iot_device_schema.telemetry_logs WHERE idempotency_key LIKE '\''%:210004:%'\'' ORDER BY 1'; { printf 'db_rows='; qa_psql -Atc 'SELECT count(*) FROM iot_device_schema.telemetry_logs'; printf 'ws_frames='; wc -l < /tmp/aquacare-oop21-Ue1zKd/ws1.jsonl; printf 'queue_drained='; qa_rabbit  -X POST -H 'content-type: application/json' -d '{"count":100,"ackmode":"ack_requeue_false","encoding":"auto"}'  'http://127.0.0.1:15672/api/queues/%2F/oop21-telemetry/get' | jq length; }
+A1B2C3D4E5F6:210004:LEVEL
+A1B2C3D4E5F6:210004:PH
+A1B2C3D4E5F6:210004:TDS
+A1B2C3D4E5F6:210004:TEMP
+db_rows=212
+ws_frames=53
+queue_drained=1
+
+[2026-12-20 09:03:36 exit=0 ~/.cache/aquacare-test/6619d2b915ba]
+$ qa_mqtt '{"seq":210004,"recordedAt":"2026-12-20T02:00:00Z","readings":{"PH":7.2,"TDS":350,"TEMP":28,"LEVEL":80}}'
+
+[2026-12-20 09:03:41 exit=0 ~/.cache/aquacare-test/6619d2b915ba]
+$ { printf 'db_rows='; qa_psql -Atc 'SELECT count(*) FROM iot_device_schema.telemetry_logs'; printf 'ws_frames='; wc -l < /tmp/aquacare-oop21-Ue1zKd/ws1.jsonl; printf 'queue_drained='; qa_rabbit  -X POST -H 'content-type: application/json' -d '{"count":100,"ackmode":"ack_requeue_false","encoding":"auto"}'  'http://127.0.0.1:15672/api/queues/%2F/oop21-telemetry/get' | jq length; }; jq -r '.message // empty' /tmp/aquacare-oop21-Ue1zKd/app.log | rg '210004' | tail -3
+db_rows=212
+ws_frames=53
+queue_drained=0
+Bỏ telemetry trùng: MAC A1B2C3D4E5F6 seq=210004 đã được lưu
+
+[2026-12-20 09:03:45 exit=0 ~/.cache/aquacare-test/6619d2b915ba]

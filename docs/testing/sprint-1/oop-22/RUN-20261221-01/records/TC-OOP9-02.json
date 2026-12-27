@@ -1,0 +1,32 @@
+{
+  "testCaseId": "TC-OOP9-02",
+  "title": "Cập nhật pH thời gian thực theo bộ giả lập không tải lại trang và cô lập theo ao",
+  "requirementIds": "FR-MON-001",
+  "testLevel": "SYSTEM",
+  "testType": "FUNCTIONAL",
+  "executionMode": "AUTOMATED",
+  "priority": "P1",
+  "preconditions": "Kong, Mosquitto, PostgreSQL, RabbitMQ, svc-iot-device và Vite dev đang chạy; thẻ Ao 01 đang mở.",
+  "testData": "Ao 01 (MAC A1B2C3D4E5F6): 6.85 -> 7.42 -> 8.10 -> đối chứng 8.15; Ao 02 (MAC B1B2C3D4E5F6): 5.25",
+  "testSteps": "1. Mở thẻ pH Ao 01; 2. Phát lần lượt 6.85, 7.42, 8.10 từ tools/node-simulator/simulator.py cho MAC A1B2C3D4E5F6; 3. Kiểm tra 2 chữ số thập phân, đơn vị pH, dấu chỉ mức 0–14, giờ GMT+7 từ recordedAt và không reload; 4. Phát 5.25 cho MAC B1B2C3D4E5F6 (Ao 02) rồi phát đối chứng 8.15 cho Ao 01.",
+  "expectedResult": "Thẻ chuyển Đã kết nối, hiển thị đúng 2 chữ số thập phân + đơn vị pH + dấu chỉ mức + giờ GMT+7, không tải lại trang; bản tin Ao 02 (5.25) không làm thay đổi thẻ Ao 01.",
+  "actualResult": "Chuỗi DOM quan sát qua MutationObserver: [\"6.85 pH\",\"7.42 pH\",\"8.10 pH\",\"8.15 pH\"]; dấu chỉ mức và mốc GMT+7 khớp chính xác recordedAt; không tải lại trang; mẫu 5.25 từ Ao 02 bị cô lập hoàn toàn.",
+  "status": "PASSED",
+  "evidenceFiles": [
+    "TC-OOP9-02/01-ph-742.png",
+    "TC-OOP9-02/02-ph-810-after-pond2-isolation.png"
+  ],
+  "startedAt": "2026-12-21T10:24:00.242+07:00",
+  "finishedAt": "2026-12-21T10:24:02.803+07:00",
+  "durationSeconds": 2.561,
+  "notes": "OOP-22 / OOP-9. Truy vết AC #1, Yêu cầu #2, FR-MON-001 / TC-MON-01.",
+  "metrics": {
+    "seenTc02": [
+      "6.85 pH",
+      "7.42 pH",
+      "8.10 pH",
+      "8.15 pH"
+    ],
+    "receivedCount": 4
+  }
+}

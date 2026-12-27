@@ -1,0 +1,19 @@
+=== TC-OOP7-02 ===
+
+[2026-12-20 09:02:28 exit=0 ~/.cache/aquacare-test/6619d2b915ba]
+$ export QA_STAGE=/tmp/aquacare-oop21-Ue1zKd; source /tmp/aquacare-oop21-Ue1zKd/clients.sh; qa_rabbit  'http://127.0.0.1:15672/api/bindings/%2F/e/aquacare.events/q/oop21-telemetry' | jq -c '.[] | {source,destination,routing_key}'
+{"source":"aquacare.events","destination":"oop21-telemetry","routing_key":"device.telemetry.ingested"}
+
+[2026-12-20 09:02:29 exit=0 ~/.cache/aquacare-test/6619d2b915ba]
+$ qa_mqtt '{"seq":210002,"recordedAt":"2026-12-20T02:00:02Z","readings":{"PH":7.2,"TDS":350,"TEMP":28,"LEVEL":80}}'
+
+[2026-12-20 09:02:41 exit=0 ~/.cache/aquacare-test/6619d2b915ba]
+$ qa_rabbit  -X POST -H 'content-type: application/json' -d '{"count":100,"ackmode":"ack_requeue_false","encoding":"auto"}'  'http://127.0.0.1:15672/api/queues/%2F/oop21-telemetry/get' | jq -c '.[] | {exchange,routing_key,event:(.payload|fromjson)}'; qa_psql -Atc 'SELECT channel_code,measured_value,recorded_at FROM iot_device_schema.telemetry_logs WHERE idempotency_key LIKE '\''%:210002:%'\'' ORDER BY 1'
+{"exchange":"aquacare.events","routing_key":"device.telemetry.ingested","event":{"eventId":"d3a37cbc-44c4-43a5-abb3-cd6476edc132","eventType":"TelemetryIngested","occurredAt":"2026-12-20T02:01:53.821995767Z","correlationId":"d3a37cbc-44c4-43a5-abb3-cd6476edc132","pondId":"11111111-1111-4111-8111-111111111111","deviceMac":"A1B2C3D4E5F6","recordedAt":"2026-12-20T02:00:00Z","isOfflineSynced":false,"readings":{"PH":7.2,"TDS":350.0,"TEMP":28.0,"LEVEL":80.0}}}
+{"exchange":"aquacare.events","routing_key":"device.telemetry.ingested","event":{"eventId":"d6ac2a1c-53e7-4b70-98bc-dc8720c3ffe3","eventType":"TelemetryIngested","occurredAt":"2026-12-20T02:02:41.913771043Z","correlationId":"d6ac2a1c-53e7-4b70-98bc-dc8720c3ffe3","pondId":"11111111-1111-4111-8111-111111111111","deviceMac":"A1B2C3D4E5F6","recordedAt":"2026-12-20T02:00:02Z","isOfflineSynced":false,"readings":{"PH":7.2,"TDS":350.0,"TEMP":28.0,"LEVEL":80.0}}}
+LEVEL|80|2026-12-20 02:00:02+00
+PH|7.2|2026-12-20 02:00:02+00
+TDS|350|2026-12-20 02:00:02+00
+TEMP|28|2026-12-20 02:00:02+00
+
+[2026-12-20 09:02:46 exit=0 ~/.cache/aquacare-test/6619d2b915ba]

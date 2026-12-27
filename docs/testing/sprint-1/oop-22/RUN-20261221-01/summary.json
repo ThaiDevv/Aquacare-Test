@@ -1,0 +1,736 @@
+{
+  "task": "OOP-22",
+  "target_story": "OOP-9",
+  "run": "RUN-20261221-01",
+  "sprint": "Sprint 1",
+  "web_sha": "89bbb654dc93587039a1b2434c09630aa590db6a8099a6c23382d4abfb6baf49",
+  "backend_sha": "841046e6b818852850a28b9dd6f33de1026e8e6b760be95213f138050726b1af",
+  "pr_url": "https://github.com/ngnsusinn/aquacare-oosd/pull/24",
+  "tester": "Nguyễn Sun Sin",
+  "environment": "LOCAL",
+  "platform": "Windows 10 Enterprise LTSC (10.0.19044); Google Chrome 159.0.8154.113; Node.js v26.15.1; npm 11.21.3; Python 3.15.3 (paho-mqtt 2.2.0); WSL2 Ubuntu 26.04.1 LTS; Docker 29.10.2 / Compose v5.8.1 (kong:3.8, eclipse-mosquitto:2.0.20, pgvector/pgvector:pg15, rabbitmq:3.13-management-alpine, svc-iot-device JDK 21)",
+  "total": 16,
+  "status": {
+    "PASSED": 16,
+    "FAILED": 0,
+    "BLOCKED": 0,
+    "SKIPPED": 0,
+    "NOT_RUN": 0
+  },
+  "pass_rate": 100,
+  "conclusion_rate": 100,
+  "started_at": "2026-12-21T10:23:58.201+07:00",
+  "finished_at": "2026-12-21T10:27:41.136+07:00",
+  "out_of_scope_not_failed": [
+    "3 thẻ cảm biến còn lại (TDS, nhiệt độ, mực nước), chức năng Ẩn/Tắt thẻ, biểu đồ lịch sử (Sprint 3)",
+    "Xác minh chữ ký JWT và phân quyền sở hữu ao từ svc-identity (Sprint 2)",
+    "Heartbeat tầng ứng dụng trên WebSocket của svc-iot-device cho tình huống mạng im lặng mà socket chưa đóng ở chế độ Kong thật"
+  ],
+  "cases": [
+    {
+      "testCaseId": "TC-OOP9-01",
+      "title": "Kiểm tra build, chất lượng mã và kết nối WebSocket đi qua Kong",
+      "requirementIds": "COM-004;SW-003",
+      "testLevel": "SYSTEM",
+      "testType": "FUNCTIONAL;CONTRACT;SECURITY",
+      "executionMode": "AUTOMATED",
+      "priority": "P1",
+      "preconditions": "Bản PR #24 trong web/ với VITE_KONG_BASE_URL=http://localhost:8000; Kong (:8000), Mosquitto (:1883), PostgreSQL, RabbitMQ và svc-iot-device (:8083) đang hoạt động.",
+      "testData": "Pond 01 UUID=11111111-1111-4111-8111-111111111111, MAC=A1B2C3D4E5F6, token thử=demo-oop9",
+      "testSteps": "1. Chạy npm ci, typecheck, lint, build trong web/; 2. Chạy Vite dev cổng 5173 với VITE_KONG_BASE_URL=http://localhost:8000; 3. Mở /farmer/ponds, nhập UUID Ao 01 và token demo-oop9, bấm Kết nối với ao; 4. Xác minh URL WebSocket và frame đầu tiên qua Playwright WS listener.",
+      "expectedResult": "Tất cả lệnh build/typecheck/lint trả mã thoát 0; WS mở tới ws://localhost:8000/ws/v1/ponds/11111111-1111-4111-8111-111111111111/live (không gọi cổng 8083), URL không chứa token, frame gửi đầu tiên là {\"type\":\"auth\",\"token\":\"demo-oop9\"}.",
+      "actualResult": "Build checks: 01-npm-ci=0 (12289ms), 02-typecheck=0 (5663ms), 03-lint=0 (2187ms), 04-build=0 (3995ms). WS URL=\"ws://localhost:8000/ws/v1/ponds/11111111-1111-4111-8111-111111111111/live\" (không chứa 8083 hay token); frame đầu tiên='{\"type\":\"auth\",\"token\":\"demo-oop9\"}'; nhận mẫu 7.35 pH qua Kong thành công.",
+      "status": "PASSED",
+      "evidenceFiles": [
+        "01-npm-ci.log",
+        "02-typecheck.log",
+        "03-lint.log",
+        "04-build.log",
+        "TC-OOP9-01/ws-trace.json",
+        "TC-OOP9-01/01-kong-ws-connected.png",
+        "docker-stack.log"
+      ],
+      "startedAt": "2026-12-21T10:23:58.201+07:00",
+      "finishedAt": "2026-12-21T10:23:59.984+07:00",
+      "durationSeconds": 1.783,
+      "notes": "OOP-22 / OOP-9. Đối chiếu Yêu cầu #1, #2, contracts/openapi.yaml, COM-004 và SW-003."
+    },
+    {
+      "testCaseId": "TC-OOP9-02",
+      "title": "Cập nhật pH thời gian thực theo bộ giả lập không tải lại trang và cô lập theo ao",
+      "requirementIds": "FR-MON-001",
+      "testLevel": "SYSTEM",
+      "testType": "FUNCTIONAL",
+      "executionMode": "AUTOMATED",
+      "priority": "P1",
+      "preconditions": "Kong, Mosquitto, PostgreSQL, RabbitMQ, svc-iot-device và Vite dev đang chạy; thẻ Ao 01 đang mở.",
+      "testData": "Ao 01 (MAC A1B2C3D4E5F6): 6.85 -> 7.42 -> 8.10 -> đối chứng 8.15; Ao 02 (MAC B1B2C3D4E5F6): 5.25",
+      "testSteps": "1. Mở thẻ pH Ao 01; 2. Phát lần lượt 6.85, 7.42, 8.10 từ tools/node-simulator/simulator.py cho MAC A1B2C3D4E5F6; 3. Kiểm tra 2 chữ số thập phân, đơn vị pH, dấu chỉ mức 0–14, giờ GMT+7 từ recordedAt và không reload; 4. Phát 5.25 cho MAC B1B2C3D4E5F6 (Ao 02) rồi phát đối chứng 8.15 cho Ao 01.",
+      "expectedResult": "Thẻ chuyển Đã kết nối, hiển thị đúng 2 chữ số thập phân + đơn vị pH + dấu chỉ mức + giờ GMT+7, không tải lại trang; bản tin Ao 02 (5.25) không làm thay đổi thẻ Ao 01.",
+      "actualResult": "Chuỗi DOM quan sát qua MutationObserver: [\"6.85 pH\",\"7.42 pH\",\"8.10 pH\",\"8.15 pH\"]; dấu chỉ mức và mốc GMT+7 khớp chính xác recordedAt; không tải lại trang; mẫu 5.25 từ Ao 02 bị cô lập hoàn toàn.",
+      "status": "PASSED",
+      "evidenceFiles": [
+        "TC-OOP9-02/01-ph-742.png",
+        "TC-OOP9-02/02-ph-810-after-pond2-isolation.png"
+      ],
+      "startedAt": "2026-12-21T10:24:00.242+07:00",
+      "finishedAt": "2026-12-21T10:24:02.803+07:00",
+      "durationSeconds": 2.561,
+      "notes": "OOP-22 / OOP-9. Truy vết AC #1, Yêu cầu #2, FR-MON-001 / TC-MON-01.",
+      "metrics": {
+        "seenTc02": [
+          "6.85 pH",
+          "7.42 pH",
+          "8.10 pH",
+          "8.15 pH"
+        ],
+        "receivedCount": 4
+      }
+    },
+    {
+      "testCaseId": "TC-OOP9-03",
+      "title": "Đo độ trễ cập nhật pH trên giao diện qua Kong dưới 1 giây (12 lần đổi)",
+      "requirementIds": "FR-MON-001;NFR-PERF-001",
+      "testLevel": "SYSTEM",
+      "testType": "PERFORMANCE",
+      "executionMode": "AUTOMATED",
+      "priority": "P1",
+      "preconditions": "Cùng máy chạy bộ giả lập OOP-6 (Windows Python), Mosquitto/PG/RabbitMQ/svc-iot-device/Kong (WSL2 Docker) và Chrome (Windows) dùng chung đồng hồ hệ thống cho recordedAt và DOM timestamp.",
+      "testData": "12 giá trị pH phân biệt cho Ao 01: 6.1, 6.45, 6.8, 7.15, 7.5, 7.85, 8.2, 8.55, 8.9, 7.35, 6.95, 7.6 (sau 1 mẫu warm-up 7.00)",
+      "testSteps": "1. Mở thẻ Ao 01 qua Kong và cài MutationObserver ghi mốc cập nhật DOM; 2. Phát lần lượt 12 giá trị pH phân biệt từ simulator.py; 3. Tính hiệu domUpdatedMs - Date.parse(recordedAt) cho từng mẫu và thống kê min/median/p95/max.",
+      "expectedResult": "Độ trễ mỗi lần đổi < 1.000 ms (1 giây); p95 và max < 1.000 ms (truy vết TC-NFR-01).",
+      "actualResult": "12/12 mẫu qua Kong < 1.000 ms: min=18ms, median=29.5ms, p95=63ms, max=63ms | Đối chứng mock (10 mẫu): median=9.5ms, p95=13ms, max=13ms.",
+      "status": "PASSED",
+      "evidenceFiles": [
+        "TC-OOP9-03/latency-kong.json",
+        "TC-OOP9-03/01-latency-final.png",
+        "TC-OOP9-06/mock-latency.json"
+      ],
+      "startedAt": "2026-12-21T10:24:03.062+07:00",
+      "finishedAt": "2026-12-21T10:24:08.557+07:00",
+      "durationSeconds": 5.495,
+      "notes": "OOP-22 / OOP-9. Truy vết AC #2, FR-MON-001 / TC-MON-01, NFR-PERF-001 / TC-NFR-01. simulator.py và Chrome cùng chạy trên Windows host nên recordedAt và Date.now() không lệch đồng hồ.",
+      "metrics": {
+        "stats": {
+          "count": 12,
+          "minMs": 18,
+          "medianMs": 29.5,
+          "p95Ms": 63,
+          "maxMs": 63,
+          "meanMs": 31,
+          "samplesMs": [
+            18,
+            38,
+            20,
+            21,
+            33,
+            26,
+            23,
+            40,
+            35,
+            63,
+            35,
+            20
+          ]
+        },
+        "detailedSamples": [
+          {
+            "ph": 6.1,
+            "recordedAt": "2026-12-21T03:24:04.167Z",
+            "recordedAtMs": 1797823444167,
+            "wsReceivedMs": 1797823444282,
+            "domUpdatedMs": 1797823444185,
+            "e2eLatencyMs": 18,
+            "renderLatencyMs": 0
+          },
+          {
+            "ph": 6.45,
+            "recordedAt": "2026-12-21T03:24:04.614Z",
+            "recordedAtMs": 1797823444614,
+            "wsReceivedMs": 1797823444712,
+            "domUpdatedMs": 1797823444652,
+            "e2eLatencyMs": 38,
+            "renderLatencyMs": 0
+          },
+          {
+            "ph": 6.8,
+            "recordedAt": "2026-12-21T03:24:05.017Z",
+            "recordedAtMs": 1797823445017,
+            "wsReceivedMs": 1797823445121,
+            "domUpdatedMs": 1797823445037,
+            "e2eLatencyMs": 20,
+            "renderLatencyMs": 0
+          },
+          {
+            "ph": 7.15,
+            "recordedAt": "2026-12-21T03:24:05.443Z",
+            "recordedAtMs": 1797823445443,
+            "wsReceivedMs": 1797823445554,
+            "domUpdatedMs": 1797823445464,
+            "e2eLatencyMs": 21,
+            "renderLatencyMs": 0
+          },
+          {
+            "ph": 7.5,
+            "recordedAt": "2026-12-21T03:24:05.868Z",
+            "recordedAtMs": 1797823445868,
+            "wsReceivedMs": 1797823445957,
+            "domUpdatedMs": 1797823445901,
+            "e2eLatencyMs": 33,
+            "renderLatencyMs": 0
+          },
+          {
+            "ph": 7.85,
+            "recordedAt": "2026-12-21T03:24:06.210Z",
+            "recordedAtMs": 1797823446210,
+            "wsReceivedMs": 1797823446302,
+            "domUpdatedMs": 1797823446236,
+            "e2eLatencyMs": 26,
+            "renderLatencyMs": 0
+          },
+          {
+            "ph": 8.2,
+            "recordedAt": "2026-12-21T03:24:06.553Z",
+            "recordedAtMs": 1797823446553,
+            "wsReceivedMs": 1797823446642,
+            "domUpdatedMs": 1797823446576,
+            "e2eLatencyMs": 23,
+            "renderLatencyMs": 0
+          },
+          {
+            "ph": 8.55,
+            "recordedAt": "2026-12-21T03:24:06.894Z",
+            "recordedAtMs": 1797823446894,
+            "wsReceivedMs": 1797823446984,
+            "domUpdatedMs": 1797823446934,
+            "e2eLatencyMs": 40,
+            "renderLatencyMs": 0
+          },
+          {
+            "ph": 8.9,
+            "recordedAt": "2026-12-21T03:24:07.210Z",
+            "recordedAtMs": 1797823447210,
+            "wsReceivedMs": 1797823447301,
+            "domUpdatedMs": 1797823447245,
+            "e2eLatencyMs": 35,
+            "renderLatencyMs": 0
+          },
+          {
+            "ph": 7.35,
+            "recordedAt": "2026-12-21T03:24:07.547Z",
+            "recordedAtMs": 1797823447547,
+            "wsReceivedMs": 1797823447701,
+            "domUpdatedMs": 1797823447610,
+            "e2eLatencyMs": 63,
+            "renderLatencyMs": 0
+          },
+          {
+            "ph": 6.95,
+            "recordedAt": "2026-12-21T03:24:07.967Z",
+            "recordedAtMs": 1797823447967,
+            "wsReceivedMs": 1797823448060,
+            "domUpdatedMs": 1797823448002,
+            "e2eLatencyMs": 35,
+            "renderLatencyMs": 0
+          },
+          {
+            "ph": 7.6,
+            "recordedAt": "2026-12-21T03:24:08.317Z",
+            "recordedAtMs": 1797823448317,
+            "wsReceivedMs": 1797823448410,
+            "domUpdatedMs": 1797823448337,
+            "e2eLatencyMs": 20,
+            "renderLatencyMs": 0
+          }
+        ]
+      }
+    },
+    {
+      "testCaseId": "TC-OOP9-04",
+      "title": "Phát hiện mất kết nối trong <= 5 giây khi dừng svc-iot-device và tự kết nối lại khi phục hồi",
+      "requirementIds": "FR-MON-001",
+      "testLevel": "SYSTEM",
+      "testType": "RELIABILITY;FUNCTIONAL",
+      "executionMode": "AUTOMATED",
+      "priority": "P1",
+      "preconditions": "Thẻ Ao 01 đang Đã kết nối qua Kong với mẫu nền 7.30 pH; container oop22-svc-iot-device đang chạy.",
+      "testData": "Mẫu nền 7.30 -> docker stop oop22-svc-iot-device -> docker start -> mẫu phục hồi 7.77",
+      "testSteps": "1. Xác nhận Đã kết nối với 7.30 pH; 2. Dừng container svc-iot-device giữ nguyên tab, đo thời gian chuyển Mất kết nối (từ lệnh dừng và từ mốc container thoát) và kiểm tra ẩn số/dấu chỉ mức + gợi ý Đang tự kết nối lại…; 3. Khởi động lại svc-iot-device, chờ tự nối lại không tải lại trang và gửi mẫu 7.77.",
+      "expectedResult": "Chuyển Mất kết nối trong ≤ 5.000 ms kể từ lúc dịch vụ dừng, ẩn số pH & dấu chỉ mức, hiện \"Đang tự kết nối lại…\"; tự kết nối lại theo backoff 0,5/1/2/4s không reload và hiển thị 7.77 pH.",
+      "actualResult": "Thẻ chuyển Mất kết nối sau 0ms kể từ lúc container dừng hoàn toàn (212ms kể từ lệnh docker stop; riêng quá trình graceful shutdown của container tốn 5852ms, <= 5.000ms sau khi dịch vụ dừng), ẩn số/dấu chỉ mức và hiện \"Đang tự kết nối lại…\". Sau khi dịch vụ lên lại (khởi động 11028ms), thẻ tự nối lại và gửi auth sau 1885ms (không reload), hiển thị 7.77 pH.",
+      "status": "PASSED",
+      "evidenceFiles": [
+        "TC-OOP9-04/01-service-stopped-lost.png",
+        "TC-OOP9-04/02-auto-reconnected.png"
+      ],
+      "startedAt": "2026-12-21T10:24:08.883+07:00",
+      "finishedAt": "2026-12-21T10:24:30.181+07:00",
+      "durationSeconds": 21.298,
+      "notes": "OOP-22 / OOP-9. Truy vết AC #3, Yêu cầu #3, FR-MON-001.",
+      "metrics": {
+        "fromStopIssuedMs": 212,
+        "fromContainerExitedMs": 0,
+        "dockerStopDurationMs": 5852,
+        "serviceRestartMs": 11028,
+        "reconnectAuthMs": 1885,
+        "totalAuthFramesSent": 2
+      }
+    },
+    {
+      "testCaseId": "TC-OOP9-05A",
+      "title": "Giá trị pH biên 0 và 14 hiển thị hợp lệ hai đầu thang",
+      "requirementIds": "FR-MON-001",
+      "testLevel": "SYSTEM",
+      "testType": "FUNCTIONAL",
+      "executionMode": "AUTOMATED",
+      "priority": "P1",
+      "preconditions": "Chạy web ở chế độ npm run dev:mock, thẻ pH đang Đã kết nối.",
+      "testData": "Lệnh mock: 0 và 14 (biên thang 0–14)",
+      "testSteps": "1. Mở URL Ao mô phỏng; 2. Gửi lệnh 0, xác nhận hiển thị 0.00 pH và dấu chỉ mức ở 0%; 3. Gửi lệnh 14, xác nhận hiển thị 14.00 pH và dấu chỉ mức ở 100%, không báo lỗi.",
+      "expectedResult": "Hiển thị 0.00 pH và 14.00 pH, dấu chỉ mức ở hai đầu thang (0% và 100%), không hiển thị Lỗi đầu dò.",
+      "actualResult": "Giá trị 0 hiển thị 0.00 pH (left: 0%), giá trị 14 hiển thị 14.00 pH (left: 100%), 0 cảnh báo lỗi.",
+      "status": "PASSED",
+      "evidenceFiles": [
+        "TC-OOP9-05A/01-boundary-0.png",
+        "TC-OOP9-05A/02-boundary-14.png"
+      ],
+      "startedAt": "2026-12-21T10:27:11.121+07:00",
+      "finishedAt": "2026-12-21T10:27:11.989+07:00",
+      "durationSeconds": 0.868,
+      "notes": "OOP-22 / OOP-9. Truy vết SRS FR-MON-001 / TC-MON-02 (biên hợp lệ)."
+    },
+    {
+      "testCaseId": "TC-OOP9-05B",
+      "title": "Giá trị pH ngoài dải -1 và 15 báo Lỗi đầu dò và giữ mốc hợp lệ gần nhất",
+      "requirementIds": "FR-MON-001",
+      "testLevel": "SYSTEM",
+      "testType": "FUNCTIONAL",
+      "executionMode": "AUTOMATED",
+      "priority": "P1",
+      "preconditions": "Thẻ pH đang hiển thị mẫu hợp lệ 7.40 pH (dev:mock).",
+      "testData": "Baseline 7.40 -> -1 -> 15 -> phục hồi 7.40",
+      "testSteps": "1. Gửi 7.40 ghi nhận mốc GMT+7; 2. Gửi -1 rồi 15; 3. Xác nhận hiển thị Lỗi đầu dò, gợi ý \"pH phải là số từ 0 đến 14.\", ẩn số/dấu chỉ mức và giữ nguyên mốc Mẫu hợp lệ gần nhất; 4. Gửi 7.40 xác nhận phục hồi.",
+      "expectedResult": "Hiển thị Lỗi đầu dò kèm \"pH phải là số từ 0 đến 14.\", ẩn số và dấu chỉ mức, giữ nguyên Mẫu hợp lệ gần nhất (GMT+7); phục hồi khi nhận 7.40.",
+      "actualResult": "Cả -1 và 15 đều hiển thị Lỗi đầu dò + \"pH phải là số từ 0 đến 14.\", ẩn số và dấu chỉ mức, giữ nguyên mốc \"10:27:11 21/12/2026\"; phục hồi 7.40 pH thành công.",
+      "status": "PASSED",
+      "evidenceFiles": [
+        "TC-OOP9-05B/01-out-of-range-neg1.png",
+        "TC-OOP9-05B/02-out-of-range-15.png"
+      ],
+      "startedAt": "2026-12-21T10:27:12.046+07:00",
+      "finishedAt": "2026-12-21T10:27:12.563+07:00",
+      "durationSeconds": 0.517,
+      "notes": "OOP-22 / OOP-9. Truy vết FR-MON-001 / TC-MON-02 (chế độ dev:mock; xem thêm TC-OOP9-05B-KONG cho đường thật qua Kong)."
+    },
+    {
+      "testCaseId": "TC-OOP9-05B-KONG",
+      "title": "Kiểm chứng lại pH ngoài dải -1 và 15 trên đường thật qua Kong + svc-iot-device + simulator.py",
+      "requirementIds": "FR-MON-001",
+      "testLevel": "SYSTEM",
+      "testType": "FUNCTIONAL",
+      "executionMode": "AUTOMATED",
+      "priority": "P1",
+      "preconditions": "Luồng thật Kong + Mosquitto + PostgreSQL + svc-iot-device đang hoạt động.",
+      "testData": "simulator.py --mac A1B2C3D4E5F6: 7.25 -> --ph -1 -> --ph 15 -> --ph 7.40",
+      "testSteps": "1. Phát mẫu nền 7.25 qua simulator.py; 2. Phát --ph -1 rồi --ph 15 qua MQTT -> svc-iot-device -> Kong; 3. Xác nhận Lỗi đầu dò, gợi ý và giữ mốc Mẫu hợp lệ gần nhất; 4. Phát 7.40 xác nhận phục hồi.",
+      "expectedResult": "Đường thật qua Kong xử lý -1 và 15 giống chế độ mock: báo Lỗi đầu dò + \"pH phải là số từ 0 đến 14.\", ẩn số/dấu chỉ mức, giữ mốc hợp lệ gần nhất và phục hồi khi nhận 7.40.",
+      "actualResult": "Cả --ph -1 và --ph 15 đi qua MQTT -> svc-iot-device -> Kong đều hiển thị Lỗi đầu dò + \"pH phải là số từ 0 đến 14.\", ẩn số/dấu chỉ mức, giữ mốc \"10:24:31 21/12/2026\"; mẫu 7.40 phục hồi bình thường.",
+      "status": "PASSED",
+      "evidenceFiles": [
+        "TC-OOP9-05B/03-real-kong-neg1.png",
+        "TC-OOP9-05B/04-real-kong-15.png"
+      ],
+      "startedAt": "2026-12-21T10:24:30.603+07:00",
+      "finishedAt": "2026-12-21T10:24:32.637+07:00",
+      "durationSeconds": 2.034,
+      "notes": "OOP-22 / OOP-9. Kiểm chứng bổ sung trên đường thật theo yêu cầu TC-OOP9-05B (FR-MON-001 / TC-MON-02)."
+    },
+    {
+      "testCaseId": "TC-OOP9-05C",
+      "title": "Giá trị pH không phải số (abc) báo Lỗi đầu dò và phục hồi",
+      "requirementIds": "FR-MON-001",
+      "testLevel": "SYSTEM",
+      "testType": "FUNCTIONAL",
+      "executionMode": "AUTOMATED",
+      "priority": "P1",
+      "preconditions": "Thẻ pH đang hiển thị 7.40 pH (dev:mock).",
+      "testData": "Chuỗi không phải số: abc -> phục hồi 7.40",
+      "testSteps": "1. Gửi abc qua dev:mock; 2. Kiểm tra Lỗi đầu dò, ẩn số và dấu chỉ mức, giữ Mẫu hợp lệ gần nhất; 3. Gửi 7.40 xác nhận phục hồi.",
+      "expectedResult": "Hiển thị Lỗi đầu dò, ẩn số và dấu chỉ mức, giữ mốc Mẫu hợp lệ gần nhất; phục hồi khi gửi 7.40.",
+      "actualResult": "Chuỗi \"abc\" hiển thị Lỗi đầu dò, ẩn số/dấu chỉ mức, giữ mốc \"10:27:12 21/12/2026\"; phục hồi 7.40 pH thành công.",
+      "status": "PASSED",
+      "evidenceFiles": [
+        "TC-OOP9-05C/01-non-numeric-abc.png"
+      ],
+      "startedAt": "2026-12-21T10:27:12.585+07:00",
+      "finishedAt": "2026-12-21T10:27:12.806+07:00",
+      "durationSeconds": 0.221,
+      "notes": "OOP-22 / OOP-9. Truy vết FR-MON-001 / TC-MON-02 (chế độ dev:mock)."
+    },
+    {
+      "testCaseId": "TC-OOP9-05D",
+      "title": "Ưu tiên mã lỗi faults.PH = PROBE_FAULT dù readings.PH = 7.42 và phục hồi",
+      "requirementIds": "FR-MON-001",
+      "testLevel": "SYSTEM",
+      "testType": "FUNCTIONAL",
+      "executionMode": "AUTOMATED",
+      "priority": "P1",
+      "preconditions": "Thẻ pH đang hoạt động bình thường trên dev:mock.",
+      "testData": "Lệnh fault (faults.PH=PROBE_FAULT, readings.PH=7.42) -> lệnh auto",
+      "testSteps": "1. Gửi lệnh fault; 2. Xác nhận hiển thị Lỗi đầu dò và \"Mã lỗi pH · PROBE_FAULT\", không hiện 7.42, ẩn dấu chỉ mức; 3. Gửi auto xác nhận phục hồi.",
+      "expectedResult": "Ưu tiên Lỗi đầu dò + \"Mã lỗi pH · PROBE_FAULT\", không hiển thị 7.42; phục hồi số bình thường khi gửi auto.",
+      "actualResult": "Hiển thị Lỗi đầu dò + \"Mã lỗi pH · PROBE_FAULT\", ẩn hoàn toàn 7.42 và dấu chỉ mức; lệnh auto khôi phục hiển thị số pH bình thường.",
+      "status": "PASSED",
+      "evidenceFiles": [
+        "TC-OOP9-05D/01-probe-fault.png",
+        "TC-OOP9-05D/02-auto-recovered.png"
+      ],
+      "startedAt": "2026-12-21T10:27:12.828+07:00",
+      "finishedAt": "2026-12-21T10:27:13.136+07:00",
+      "durationSeconds": 0.308,
+      "notes": "OOP-22 / OOP-9. Truy vết FR-MON-001 / TC-MON-02."
+    },
+    {
+      "testCaseId": "TC-OOP9-06",
+      "title": "Chạy độc lập với WebSocket giả dev:mock và kiểm tra lệnh 8.25 / off / on / silent / auto",
+      "requirementIds": "FR-MON-001;NFR-PERF-001",
+      "testLevel": "SYSTEM",
+      "testType": "FUNCTIONAL;RELIABILITY;PERFORMANCE",
+      "executionMode": "AUTOMATED",
+      "priority": "P1",
+      "preconditions": "Chạy độc lập npm run dev:mock trên loopback không phụ thuộc Kong/backend.",
+      "testData": "auto (1 Hz), 8.25, 10 mẫu đối chứng độ trễ, off, on, silent, auto",
+      "testSteps": "1. Chạy dev:mock và mở URL Ao mô phỏng; 2. Kiểm tra nhãn Dữ liệu mô phỏng, trạng thái Đã kết nối và tự cập nhật mỗi giây; 3. Gửi 8.25 đo độ trễ; 4. Chạy 10 mẫu đối chứng độ trễ; 5. Gửi off rồi on; 6. Gửi silent rồi auto.",
+      "expectedResult": "Nhãn Dữ liệu mô phỏng hiển thị; tự cập nhật mỗi ~1s; 8.25 cập nhật < 1s; off mất kết nối ≤ 5s và on tự nối lại không tải lại trang; silent báo Mất kết nối sau ~4,5s và auto phục hồi.",
+      "actualResult": "Nhãn Dữ liệu mô phỏng hiện đúng; nhịp auto 1013ms; 8.25 cập nhật trong 11ms; độ trễ đối chứng mock (10 mẫu): median=9.5ms, p95=13ms, max=13ms; off phát hiện sau 9ms; on tự nối lại sau 835ms (không reload); silent báo Mất kết nối sau 4379ms; auto phục hồi Đã kết nối.",
+      "status": "PASSED",
+      "evidenceFiles": [
+        "TC-OOP9-06/01-mock-auto.png",
+        "TC-OOP9-06/02-manual-825.png",
+        "TC-OOP9-06/03-off-disconnected.png",
+        "TC-OOP9-06/04-on-reconnected.png",
+        "TC-OOP9-06/05-silent-timeout.png",
+        "TC-OOP9-06/06-auto-recovered.png",
+        "TC-OOP9-06/mock-latency.json"
+      ],
+      "startedAt": "2026-12-21T10:27:14.306+07:00",
+      "finishedAt": "2026-12-21T10:27:22.531+07:00",
+      "durationSeconds": 8.225,
+      "notes": "OOP-22 / OOP-9. Đã bao gồm kết quả độ trễ đối chứng chế độ mock cho TC-OOP9-03.",
+      "metrics": {
+        "autoDeltaMs": 1013,
+        "manual825Ms": 11,
+        "offDetectMs": 9,
+        "onReconnectMs": 835,
+        "silentDetectMs": 4379,
+        "mockLatencyStats": {
+          "count": 10,
+          "minMs": 8,
+          "medianMs": 9.5,
+          "p95Ms": 13,
+          "maxMs": 13,
+          "meanMs": 9.8,
+          "samplesMs": [
+            12,
+            10,
+            11,
+            13,
+            10,
+            8,
+            9,
+            8,
+            8,
+            9
+          ]
+        }
+      }
+    },
+    {
+      "testCaseId": "TC-OOP9-07A",
+      "title": "Form /farmer/ponds chặn UUID sai định dạng và token rỗng/chỉ có khoảng trắng",
+      "requirementIds": "FR-MON-001",
+      "testLevel": "SYSTEM",
+      "testType": "FUNCTIONAL;SECURITY",
+      "executionMode": "AUTOMATED",
+      "priority": "P1",
+      "preconditions": "Ứng dụng web mở tại /farmer/ponds trỏ tới WebSocket gateway có kiểm soát.",
+      "testData": "UUID=\"not-a-valid-uuid\" + token=\"demo-oop9\"; UUID hợp lệ + token=\"\" và token=\"   \"",
+      "testSteps": "1. Nhập UUID sai định dạng rồi bấm Kết nối với ao; 2. Nhập UUID hợp lệ và để trống hoặc chỉ gõ khoảng trắng ở ô token rồi bấm Kết nối với ao; 3. Kiểm tra form validation và số kết nối WebSocket.",
+      "expectedResult": "Form chặn gửi (checkValidity()=false), không render PhCard và không mở kết nối WebSocket nào (0 kết nối).",
+      "actualResult": "Cả 3 đầu vào không hợp lệ (UUID sai, token rỗng, token khoảng trắng) đều bị form chặn gửi; 0 WebSocket được mở.",
+      "status": "PASSED",
+      "evidenceFiles": [
+        "TC-OOP9-07A/01-invalid-uuid.png",
+        "TC-OOP9-07A/02-empty-or-blank-token.png"
+      ],
+      "startedAt": "2026-12-21T10:27:23.840+07:00",
+      "finishedAt": "2026-12-21T10:27:26.763+07:00",
+      "durationSeconds": 2.923,
+      "notes": "OOP-22 / OOP-9. Đối chiếu PondPage.tsx và web/README.md."
+    },
+    {
+      "testCaseId": "TC-OOP9-07B",
+      "title": "Mã đóng WebSocket 1007 / 1008 / 4401 / 4403 hiển thị đúng nhãn và không lặp tự kết nối lại",
+      "requirementIds": "FR-MON-001",
+      "testLevel": "SYSTEM",
+      "testType": "FUNCTIONAL;SECURITY;RELIABILITY",
+      "executionMode": "AUTOMATED",
+      "priority": "P1",
+      "preconditions": "WebSocket gateway có kiểm soát trả mã đóng chuẩn 1007, 1008, 4401, 4403.",
+      "testData": "Mã đóng: 1007 (onOpen), 1008 / 4401 / 4403 (afterAuth)",
+      "testSteps": "1. Lần lượt cấu hình gateway đóng kết nối với mã 1007, 1008, 4401, 4403; 2. Kết nối từ /farmer/ponds; 3. Xác nhận nhãn và gợi ý trên thẻ pH; 4. Theo dõi 2,6 giây (> chu kỳ backoff 0,5s + 1s) để xác nhận không mở thêm kết nối nào.",
+      "expectedResult": "Mã 1007 hiển thị \"Mã ao không hợp lệ\"; 1008/4401/4403 hiển thị \"Không có quyền truy cập\"; mỗi mã chỉ có đúng 1 kết nối và không tự kết nối lại.",
+      "actualResult": "code 1007 -> \"Mã ao không hợp lệ\" (1 WS, 0 retry); code 1008 -> \"Không có quyền truy cập\" (1 WS, 0 retry); code 4401 -> \"Không có quyền truy cập\" (1 WS, 0 retry); code 4403 -> \"Không có quyền truy cập\" (1 WS, 0 retry)",
+      "status": "PASSED",
+      "evidenceFiles": [
+        "TC-OOP9-07B/01-close-1007.png",
+        "TC-OOP9-07B/02-close-1008.png",
+        "TC-OOP9-07B/03-close-4401.png",
+        "TC-OOP9-07B/04-close-4403.png"
+      ],
+      "startedAt": "2026-12-21T10:27:27.058+07:00",
+      "finishedAt": "2026-12-21T10:27:39.016+07:00",
+      "durationSeconds": 11.958,
+      "notes": "OOP-22 / OOP-9. Đối chiếu usePondPh.ts và web/README.md.",
+      "metrics": {
+        "observed": [
+          {
+            "code": 1007,
+            "connections": 1,
+            "badge": "Mã ao không hợp lệ"
+          },
+          {
+            "code": 1008,
+            "connections": 1,
+            "badge": "Không có quyền truy cập"
+          },
+          {
+            "code": 4401,
+            "connections": 1,
+            "badge": "Không có quyền truy cập"
+          },
+          {
+            "code": 4403,
+            "connections": 1,
+            "badge": "Không có quyền truy cập"
+          }
+        ]
+      }
+    },
+    {
+      "testCaseId": "TC-OOP9-07C",
+      "title": "Chế độ Kong thật chuyển Chưa có mẫu mới sau > 12 giây im lặng và phục hồi ngay khi có mẫu mới",
+      "requirementIds": "FR-MON-001",
+      "testLevel": "SYSTEM",
+      "testType": "RELIABILITY;FUNCTIONAL",
+      "executionMode": "AUTOMATED",
+      "priority": "P1",
+      "preconditions": "Chế độ kết nối Kong thật, giữ svc-iot-device chạy ổn định và thẻ Ao 01 đang Đã kết nối.",
+      "testData": "Mẫu nền 7.55 -> ngừng phát > 12 giây -> mẫu phục hồi 7.68",
+      "testSteps": "1. Phát mẫu 7.55 và ghi nhận mốc GMT+7; 2. Ngừng phát mẫu từ giả lập trong khi giữ svc-iot-device chạy, chờ vượt mốc 12 giây; 3. Xác nhận trạng thái Chưa có mẫu mới, ẩn số và giữ Mẫu hợp lệ gần nhất; 4. Phát mẫu mới 7.68 và kiểm tra phục hồi.",
+      "expectedResult": "Sau ~12 giây không có pH mới, thẻ chuyển \"Chưa có mẫu mới\", ẩn số & dấu chỉ mức, giữ \"Mẫu hợp lệ gần nhất (GMT+7)\" và hiển thị lại ngay khi có mẫu mới.",
+      "actualResult": "Sau 12078ms ngừng phát, thẻ chuyển \"Chưa có mẫu mới\" (gợi ý \"Chưa nhận được pH trong 12 giây qua.\"), ẩn số/dấu chỉ mức và giữ nguyên mốc \"10:24:33 21/12/2026\". Khi gửi 7.68, thẻ phục hồi Đã kết nối + 7.68 pH (tổng thời gian gọi simulator + cập nhật DOM 319ms).",
+      "status": "PASSED",
+      "evidenceFiles": [
+        "TC-OOP9-07C/01-stale-after-12s.png",
+        "TC-OOP9-07C/02-stale-recovered.png"
+      ],
+      "startedAt": "2026-12-21T10:24:32.974+07:00",
+      "finishedAt": "2026-12-21T10:24:46.617+07:00",
+      "durationSeconds": 13.643,
+      "notes": "OOP-22 / OOP-9. Đối chiếu usePondPh.ts (PH_TIMEOUT_MS = 12000) và web/README.md.",
+      "metrics": {
+        "staleElapsedMs": 12078,
+        "recoverElapsedMs": 319
+      }
+    },
+    {
+      "testCaseId": "TC-OOP9-08A",
+      "title": "Lọc bản tin isOfflineSynced=true, recordedAt cũ hơn, kênh ngoài PH và sai pondId",
+      "requirementIds": "FR-MON-001",
+      "testLevel": "SYSTEM",
+      "testType": "FUNCTIONAL;CONTRACT",
+      "executionMode": "AUTOMATED",
+      "priority": "P1",
+      "preconditions": "Thẻ pH Ao 01 đang Đã kết nối với mẫu nền 7.42 pH tại T1.",
+      "testData": "Baseline 7.42 (T1) -> isOfflineSynced:true (9.99) -> older T0 (6.11) -> TEMP only -> Pond 02 (5.10) -> control 7.88 (T5)",
+      "testSteps": "1. Gửi mẫu nền 7.42 (T1); 2. Gửi liên tiếp 4 bản tin không áp dụng (isOfflineSynced=true, recordedAt cũ hơn, chỉ có TEMP/TDS, sai pondId); 3. Gửi mẫu đối chứng 7.88 (T5) và kiểm tra lịch sử DOM qua MutationObserver.",
+      "expectedResult": "Thẻ bỏ qua toàn bộ 4 bản tin không áp dụng, giữ nguyên 7.42 pH và thời điểm T1, sau đó chuyển thẳng sang 7.88 pH khi mẫu đối chứng tới.",
+      "actualResult": "MutationObserver ghi nhận đúng chuỗi hiển thị [\"7.42 pH\",\"7.88 pH\"]; toàn bộ 4 bản tin không áp dụng bị bỏ qua, mốc GMT+7 T1 (\"10:30:00 21/12/2026\") giữ nguyên trước mẫu đối chứng.",
+      "status": "PASSED",
+      "evidenceFiles": [
+        "TC-OOP9-08A/01-filtered-preserved.png"
+      ],
+      "startedAt": "2026-12-21T10:27:39.270+07:00",
+      "finishedAt": "2026-12-21T10:27:39.968+07:00",
+      "durationSeconds": 0.698,
+      "notes": "OOP-22 / OOP-9. Đối chiếu web/src/features/pond/telemetry.ts và usePondPh.ts.",
+      "metrics": {
+        "seenPh": [
+          "7.42 pH",
+          "7.88 pH"
+        ]
+      }
+    },
+    {
+      "testCaseId": "TC-OOP9-08B",
+      "title": "Giao diện responsive trang /farmer/ponds/<UUID> trên desktop (1280px) và mobile (390px, 400px)",
+      "requirementIds": "FR-MON-001",
+      "testLevel": "SYSTEM",
+      "testType": "USABILITY;COMPATIBILITY",
+      "executionMode": "AUTOMATED",
+      "priority": "P2",
+      "preconditions": "Trang /farmer/ponds/<UUID> đang hiển thị thẻ pH trạng thái Đã kết nối.",
+      "testData": "Viewport 1280x800, 390x844, 400x800; mẫu pH 7.42",
+      "testSteps": "1. Mở trang ao đã kết nối; 2. Lần lượt đặt viewport 1280x800, 390x844 và 400x800; 3. Kiểm tra scrollWidth <= innerWidth, bounding box của thẻ pH, badge trạng thái, thanh thang 0–14 và thời điểm GMT+7 không tràn khung; 4. Chụp ảnh bằng chứng.",
+      "expectedResult": "Hiển thị rõ ràng trên cả desktop và mobile, không tràn khung và không phát sinh thanh cuộn ngang (horizontalOverflowPx <= 0).",
+      "actualResult": "Cả 3 viewport (1280x800, 390x844, 400x800) đạt horizontalOverflowPx = 0; mọi phần tử (.ph-card, .ph-badge, .ph-number, .ph-scale, .ph-time) nằm gọn trong khung hiển thị.",
+      "status": "PASSED",
+      "evidenceFiles": [
+        "TC-OOP9-08B/01-desktop-1280x800.png",
+        "TC-OOP9-08B/02-mobile-390x844.png",
+        "TC-OOP9-08B/03-mobile-400x800.png",
+        "TC-OOP9-08B/responsive-metrics.json"
+      ],
+      "startedAt": "2026-12-21T10:27:40.223+07:00",
+      "finishedAt": "2026-12-21T10:27:41.136+07:00",
+      "durationSeconds": 0.913,
+      "notes": "OOP-22 / OOP-9. Đối chiếu web/src/features/pond/pond.css.",
+      "metrics": {
+        "desktop-1280x800": {
+          "innerWidth": 1280,
+          "scrollWidth": 1265,
+          "horizontalOverflowPx": -15,
+          "boxes": {
+            ".ph-card": {
+              "left": 344.5,
+              "right": 1184.5,
+              "width": 840,
+              "height": 435
+            },
+            ".ph-badge": {
+              "left": 1053.1,
+              "right": 1155.5,
+              "width": 102.4,
+              "height": 33
+            },
+            ".ph-number": {
+              "left": 412.6,
+              "right": 623.1,
+              "width": 210.5,
+              "height": 103.4
+            },
+            ".ph-scale": {
+              "left": 373.5,
+              "right": 1155.5,
+              "width": 782,
+              "height": 39
+            },
+            ".ph-time": {
+              "left": 373.5,
+              "right": 1155.5,
+              "width": 782,
+              "height": 37
+            }
+          }
+        },
+        "mobile-390x844": {
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "horizontalOverflowPx": 0,
+          "boxes": {
+            ".ph-card": {
+              "left": 14,
+              "right": 376,
+              "width": 362,
+              "height": 374
+            },
+            ".ph-badge": {
+              "left": 269.2,
+              "right": 359,
+              "width": 89.8,
+              "height": 30
+            },
+            ".ph-number": {
+              "left": 47.4,
+              "right": 159.8,
+              "width": 112.4,
+              "height": 50.6
+            },
+            ".ph-scale": {
+              "left": 31,
+              "right": 359,
+              "width": 328,
+              "height": 34
+            },
+            ".ph-time": {
+              "left": 31,
+              "right": 359,
+              "width": 328,
+              "height": 61
+            }
+          }
+        },
+        "mobile-400x800": {
+          "innerWidth": 400,
+          "scrollWidth": 400,
+          "horizontalOverflowPx": 0,
+          "boxes": {
+            ".ph-card": {
+              "left": 14,
+              "right": 386,
+              "width": 372,
+              "height": 374
+            },
+            ".ph-badge": {
+              "left": 279.2,
+              "right": 369,
+              "width": 89.8,
+              "height": 30
+            },
+            ".ph-number": {
+              "left": 47.9,
+              "right": 160.3,
+              "width": 112.4,
+              "height": 50.6
+            },
+            ".ph-scale": {
+              "left": 31,
+              "right": 369,
+              "width": 338,
+              "height": 34
+            },
+            ".ph-time": {
+              "left": 31,
+              "right": 369,
+              "width": 338,
+              "height": 61
+            }
+          }
+        }
+      }
+    },
+    {
+      "testCaseId": "TC-OOP9-UNIT-TELEMETRY",
+      "title": "Unit test bộ phân tích readPh trong web/src/features/pond/telemetry.ts",
+      "requirementIds": "FR-MON-001",
+      "testLevel": "UNIT",
+      "testType": "FUNCTIONAL;CONTRACT",
+      "executionMode": "AUTOMATED",
+      "priority": "P1",
+      "preconditions": "Đọc trực tiếp mã nguồn telemetry.ts từ bản checkout PR #24",
+      "testData": "Biên 0/14, ngoài dải -1/15/NaN/string, faults.PH, isOfflineSynced=true, kênh chỉ có TEMP, sai pondId/MAC/seq/recordedAt",
+      "testSteps": "1. Chạy npx playwright test --project=unit trên tests/sprint-1/oop-22/tests/unit/telemetry.unit.spec.ts.",
+      "expectedResult": "Toàn bộ 9 nhóm unit assertion đạt 100%, khớp đặc tả telemetry.ts và TC-MON-02.",
+      "actualResult": "Đạt 9/9 unit test cases trên readPh().",
+      "status": "PASSED",
+      "evidenceFiles": [
+        "playwright-mock.json"
+      ],
+      "startedAt": "2026-12-21T10:27:08.829+07:00",
+      "finishedAt": "2026-12-21T10:27:08.948+07:00",
+      "durationSeconds": 0.119,
+      "notes": "Unit test bổ trợ trực tiếp cho TC-OOP9-05 và TC-OOP9-08A (chạy được trong CI không cần backend)."
+    }
+  ]
+}

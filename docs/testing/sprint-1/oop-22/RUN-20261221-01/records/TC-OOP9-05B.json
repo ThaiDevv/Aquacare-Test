@@ -1,0 +1,23 @@
+{
+  "testCaseId": "TC-OOP9-05B",
+  "title": "Giá trị pH ngoài dải -1 và 15 báo Lỗi đầu dò và giữ mốc hợp lệ gần nhất",
+  "requirementIds": "FR-MON-001",
+  "testLevel": "SYSTEM",
+  "testType": "FUNCTIONAL",
+  "executionMode": "AUTOMATED",
+  "priority": "P1",
+  "preconditions": "Thẻ pH đang hiển thị mẫu hợp lệ 7.40 pH (dev:mock).",
+  "testData": "Baseline 7.40 -> -1 -> 15 -> phục hồi 7.40",
+  "testSteps": "1. Gửi 7.40 ghi nhận mốc GMT+7; 2. Gửi -1 rồi 15; 3. Xác nhận hiển thị Lỗi đầu dò, gợi ý \"pH phải là số từ 0 đến 14.\", ẩn số/dấu chỉ mức và giữ nguyên mốc Mẫu hợp lệ gần nhất; 4. Gửi 7.40 xác nhận phục hồi.",
+  "expectedResult": "Hiển thị Lỗi đầu dò kèm \"pH phải là số từ 0 đến 14.\", ẩn số và dấu chỉ mức, giữ nguyên Mẫu hợp lệ gần nhất (GMT+7); phục hồi khi nhận 7.40.",
+  "actualResult": "Cả -1 và 15 đều hiển thị Lỗi đầu dò + \"pH phải là số từ 0 đến 14.\", ẩn số và dấu chỉ mức, giữ nguyên mốc \"10:27:11 21/12/2026\"; phục hồi 7.40 pH thành công.",
+  "status": "PASSED",
+  "evidenceFiles": [
+    "TC-OOP9-05B/01-out-of-range-neg1.png",
+    "TC-OOP9-05B/02-out-of-range-15.png"
+  ],
+  "startedAt": "2026-12-21T10:27:12.046+07:00",
+  "finishedAt": "2026-12-21T10:27:12.563+07:00",
+  "durationSeconds": 0.517,
+  "notes": "OOP-22 / OOP-9. Truy vết FR-MON-001 / TC-MON-02 (chế độ dev:mock; xem thêm TC-OOP9-05B-KONG cho đường thật qua Kong)."
+}
