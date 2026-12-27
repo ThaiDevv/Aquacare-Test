@@ -373,7 +373,7 @@ Không ghi `Done` khi PR chưa merge. Không gộp ca bị chặn vào ca đạt
 | 25–35 | Duyệt từng lỗi trong danh sách: mức, người sửa, sửa sprint sau hay để lại. Ca bị chặn, việc trễ | Tester |
 | 35–45 | Chốt `V-xx`, việc và người của tuần sau | Cả nhóm |
 
-Biên bản ghi ngay ở cuối file báo cáo tuần. Mỗi quyết định có người làm và hạn.
+Biên bản ghi riêng, không đưa vào báo cáo tuần. Mỗi quyết định có người làm và hạn.
 
 ## 8. Chưa kiểm chứng
 
