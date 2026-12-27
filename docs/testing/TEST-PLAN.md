@@ -145,7 +145,7 @@ Quy trình ghi lỗi: [docs/testing/README.md](README.md#ghi-nhận-và-bàn-gia
 | R-09 | Camera đếm sai cám chìm | 4 | 3 | 12 | Nước đục, cá che, đáy có cặn. Chưa có chỉ tiêu độ chính xác ([V-28](#v-28)) | [TC-FEED-05.07](test-cases/FEED.md#tc-feed-0507), ca bể thật |
 | R-10 | Bộ giả lập không giống bo thật | 4 | 3 | 12 | Phần lớn ca chạy trên giả lập | [TC-INFRA-08](test-cases/INFRA.md#tc-infra-08). Cùng bộ ca hợp đồng MQTT cho giả lập và bo thật, so ACK và thời gian |
 | R-11 | VPS lộ cổng, mật khẩu yếu, không sao lưu | 3 | 4 | 12 | Hệ thống mở ra Internet từ Sprint 3 | [TC-INFRA-10](test-cases/INFRA.md#tc-infra-10), [TC-NFR-05](test-cases/NFR.md#tc-nfr-05) đến [TC-NFR-09](test-cases/NFR.md#tc-nfr-09), danh sách go/no-go |
-| R-12 | Tính năng trễ, việc test dồn vào thứ 5 và thứ 6 | 4 | 3 | 12 | Chốt code 20:00 thứ 4, họp tối thứ 6. Hai sprint đầu đều trễ. Sprint 6 có 134 ca, nhiều nhất cả dự án | Ca đã viết sẵn. Tự động hóa ca INTEGRATION trước, chạy ca P1 trước |
+| R-12 | Tính năng trễ, việc test dồn vào thứ 5 và thứ 6 | 4 | 3 | 12 | Chốt code 12:00 thứ 5, tính năng merge sớm thì test ngay, họp tối thứ 6. Hai sprint đầu đều trễ. Sprint 6 có 134 ca, nhiều nhất cả dự án | Ca đã viết sẵn. Tự động hóa ca INTEGRATION trước, chạy ca P1 trước |
 | R-13 | Điện giật hoặc chập điện khi thử gần nước | 2 | 5 | 10 | Bơm, sủi khí, máy cho ăn đặt gần bể | Thủ tục [TT-12](test-cases/README.md#tt-12) và [TT-13](test-cases/README.md#tt-13), luôn có hai người |
 
 **Thứ tự chạy khi thiếu thời gian:** an toàn cho ăn và phân quyền → mất mạng và mất dữ liệu → OTA → luồng chính của người nuôi → bán hàng và vận hành → giao diện phụ. Không bỏ ca P1 để chạy ca P3.
@@ -388,12 +388,13 @@ Không dùng tỷ lệ đạt một mình để kết luận sẵn sàng phát h
 |---|---|
 | Thứ 7 | Nhận task, tạo task sửa lỗi của sprint trước, rà rủi ro |
 | Tới tối thứ 3 | Viết ca, unit test và dữ liệu từ SRS, một người khác đọc |
-| Thứ 4, 20:00 | Chốt code, đồng bộ, chạy pipeline và smoke test |
-| Thứ 5 | Chạy ca P1 |
+| Thứ 4 | Chạy ca của tính năng đã merge sớm |
+| Thứ 5, 12:00 | Chốt code, đồng bộ, chạy pipeline và smoke test |
+| Thứ 5, từ 12:00 | Chạy ca P1 |
 | Thứ 6, trước 17:00 | Ca P2, P3, hồi quy, hoàn thiện hồ sơ, review chéo, đóng sổ |
 | Thứ 6, 20:00 | Họp tổng kết, bàn giao lỗi, PR `sprint-N` → `main` |
 
-Giờ chốt thứ 4 áp dụng từ Sprint 3, [workflow.md](../workflow.md) còn ghi giờ cũ là 12:00 thứ 5. Lý do, vai trò và lịch từng tuần ở [WEEKLY-PLAN.md](WEEKLY-PLAN.md#3-nhịp-mỗi-tuần).
+Vai trò và lịch từng tuần ở [WEEKLY-PLAN.md](WEEKLY-PLAN.md#3-nhịp-mỗi-tuần).
 
 ### Tám sprint
 
@@ -410,7 +411,7 @@ Ngày Sprint 4–8 suy ra từ chu kỳ một tuần, chưa có trên Jira. Nộ
 | 7 | 29/01/2027 | Tích hợp, hai ao, bể thật | Đầu-cuối, tắt service, 500 node, bể thật, chạy 72 giờ | MICRO, NFR, FEED bể thật | 80 |
 | 8 | 05/02/2027, đóng sổ sớm 03/02 vì Tết | Phát hành | Hồi quy đủ, diễn tập khôi phục, go/no-go, không thêm tính năng | Toàn bộ P1, P2 | Chạy lại |
 
-`Sprint` trong mỗi ca là sprint dự kiến làm tính năng. Ca được chạy sau khi mã của sprint đó về repo này, sớm nhất là tối thứ 4 cùng sprint. Sprint 2 đã chạy 36/59 ca, 9 ca chạy một phần, dưới mã `TC-OOP*`, `TC-DB-*`. Sprint 3 chỉ chạy 14 ca còn thiếu, danh sách ở [TRACEABILITY](TRACEABILITY.md#ca-sprint-2-đã-có-kết-quả).
+`Sprint` trong mỗi ca là sprint dự kiến làm tính năng. Ca được chạy sau khi mã của sprint đó về repo này, chậm nhất là chiều thứ 5 cùng sprint. Sprint 2 đã chạy 36/59 ca, 9 ca chạy một phần, dưới mã `TC-OOP*`, `TC-DB-*`. Sprint 3 chỉ chạy 14 ca còn thiếu, danh sách ở [TRACEABILITY](TRACEABILITY.md#ca-sprint-2-đã-có-kết-quả).
 
 Rơ-le (OOP-41) nằm ở Sprint 3 trên Jira, nhưng ca [TC-DEV-01](test-cases/DEV.md#tc-dev-01) xếp Sprint 4, vì cần bộ giả lập nhận lệnh (OOP-36) và bộ này cũng chỉ xong vào cuối Sprint 3. Có sớm thì chạy sớm.
 

@@ -17,7 +17,7 @@ Tài liệu này nói ai làm gì, lúc nào, bằng công cụ nào. Chiến l�
 | Dùng Jenkins để deploy | Pipeline 10 bước, chỉ deploy khi mọi bước trước đạt | [5](#5-pipeline-jenkins) |
 | Plan test cho mỗi tuần | Tuần 3 theo từng ngày, tuần 4–8 theo mục tiêu | [6](#6-kế-hoạch-từng-tuần) |
 | Báo cáo tuần này và tuần trước | Một file mỗi tuần theo [mẫu](templates/WEEKLY-REPORT-TEMPLATE.docx). Đã có [tuần 1](weekly/week-01.docx), [tuần 2](weekly/week-02.docx) | [7](#7-báo-cáo-và-họp-tuần) |
-| Sprint xong trước tối thứ 6 | Chốt code tối thứ 4, đóng sổ 17:00 thứ 6 | [3](#3-nhịp-mỗi-tuần) |
+| Sprint xong trước tối thứ 6 | Chốt code 12:00 thứ 5, đóng sổ 17:00 thứ 6 | [3](#3-nhịp-mỗi-tuần) |
 | Thiết kế test case và unit test | 555 ca trong [test-cases](test-cases/README.md), 50 mục trong [UNIT-TESTS.md](UNIT-TESTS.md) | [6](#6-kế-hoạch-từng-tuần) |
 | Họp tổng kết cuối tuần | 20:00 thứ 6, 45 phút, có biên bản | [7](#7-báo-cáo-và-họp-tuần) |
 | Môi trường trên mỗi máy hoặc GitHub Actions | Dùng cả hai | [4](#4-môi-trường) |
@@ -79,7 +79,7 @@ Phân vai do Test Lead đề xuất, cập nhật ngày 27/12/2026. Trưởng nh
 | **Tester backend** | Unit test Java, ca API, phân quyền, đơn hàng | Trần Hồng Sơn | Trần Văn Ngọc Thắng |
 | **Tester dữ liệu và IoT** | CSDL, RabbitMQ, MQTT, thiết bị, service Python | Trần Văn Ngọc Thắng | Trần Hồng Sơn |
 | **Tester web** | Vitest, Playwright, trình duyệt, khả dụng | Trần Duy Tân | Trần Văn Thái |
-| **Người rà soát** | Đọc ca trước khi chạy, xem bằng chứng, duyệt PR | Xoay vòng mỗi tuần. Tuần 3: Trần Văn Thái | – |
+| **Người rà soát** | Đọc ca trước khi chạy, xem bằng chứng, duyệt PR | Xoay vòng mỗi tuần. Tuần 3: Trần Văn Thái, riêng ca và PR của Trần Văn Thái do Nguyễn Sun Sin duyệt | – |
 
 Quy tắc:
 
@@ -107,14 +107,15 @@ Quy tắc:
 |---|---|---|---|
 | Thứ 7, 09:00 | Họp đầu tuần 30 phút: chia ca, tạo task sửa lỗi từ báo cáo tuần trước | Test Lead | Mỗi task tính năng có một task `kiem-chung` và một người test. Mỗi lỗi phải sửa có mã task Jira |
 | Chủ nhật – thứ 3 | Viết ca và unit test cho tính năng mới, chuẩn bị dữ liệu | Tester | 21:00 thứ 3 người rà soát đã duyệt ca |
-| **Thứ 4, 20:00** | **Chốt code.** Merge vào `main` của OOSD, chạy tay workflow đồng bộ | Người viết tính năng, CI/CD | Pipeline chạy hết, smoke test đạt |
-| Thứ 5 | Chạy mọi ca P1 | Tester | 21:00 Test Lead rà ca chưa chạy, chuyển người nếu cần |
+| Thứ 4 | Chạy ca của tính năng đã merge sớm, chạy unit test | Tester | Ca của tính năng đã merge có kết luận |
+| **Thứ 5, 12:00** | **Chốt code.** Merge vào `main` của OOSD, chạy tay workflow đồng bộ | Người viết tính năng, CI/CD | Pipeline chạy hết, smoke test đạt |
+| Thứ 5, từ 12:00 | Chạy mọi ca P1 còn lại | Tester | 21:00 Test Lead rà ca chưa chạy, chuyển người nếu cần |
 | Thứ 6, 12:00 | Ca P2, chạy lại ca lỗi, hồi quy | Tester | Mọi PR test đã mở |
 | **Thứ 6, 17:00** | **Đóng sổ.** | Test Lead | PR đã duyệt và merge vào `sprint-N`, CSV tổng hợp và Jira đã cập nhật |
 | Thứ 6, 18:00 | Báo cáo tuần, gom lỗi từ mọi `REPORT.docx` | Test Lead | File `weekly/week-NN.docx` có đủ số, đủ lỗi |
 | Thứ 6, 20:00 | Họp tổng kết | Test Lead | Có biên bản, mở PR `sprint-N` → `main` |
 
-**Vì sao đổi giờ chốt code.** Áp dụng từ Sprint 3. Giờ cũ trong [workflow.md](../workflow.md) là 12:00 thứ 5, chỉ còn một ngày rưỡi để test. Hai tuần qua đều trễ, số liệu ở [báo cáo tuần 2](weekly/week-02.docx). Lịch đồng bộ tự động đặt 12:00 thứ 5 nhưng hai lần gần nhất chạy lúc 18:32 và 19:16, nên phải chạy tay. Chốt sớm hơn 16 giờ thì có trọn hai ngày. Phải báo cho người viết tính năng và sửa giờ trong workflow.md ở repo OOSD.
+**Giờ chốt code** là 12:00 thứ 5, giống [workflow.md](../workflow.md), nhóm chốt ngày 27/12/2026. Sau giờ chốt chỉ còn khoảng một ngày để test, nên tính năng nào merge sớm thì đồng bộ tay và test ngay, không đợi tới thứ 5. Lịch đồng bộ tự động cũng đặt 12:00 thứ 5 nhưng hai lần gần nhất chạy lúc 18:32 và 19:16, nên phải chạy tay.
 
 **Khi có nguy cơ trễ**
 
@@ -264,8 +265,8 @@ Sprint 2 không phải chạy lại từ đầu. Trong 59 ca thiết kế, nhóm
 | CN 27/12 | Dựng Jenkins, SonarQube | Kiểm môi trường | Kiểm môi trường | Kiểm môi trường | Chia ca, chuyển OOP-61 sang `Done` |
 | T2 28/12 | Bước 1–4 của pipeline, `unit-tests.yml` | [UT-PND](UNIT-TESTS.md#ut-pnd) | [UT-IOT](UNIT-TESTS.md#ut-iot) | [UT-WEB](UNIT-TESTS.md#ut-web), khung `tests/unit/web/` | [UT-IDN](UNIT-TESTS.md#ut-idn) |
 | T3 29/12 | Bước 5, 6, lượt quét đầu | [UT-LIB](UNIT-TESTS.md#ut-lib), ca POND-05 đến 10 | [UT-PY](UNIT-TESTS.md#ut-py), ca MON-02, 03 | Ca POND-03, 04, 05 trên web | Rà ca, 8 ca AUTH còn thiếu của Sprint 2 |
-| T4 30/12 | Bước 7–10. **20:00 chốt code**, deploy lượt đầu | 2 ca POND còn thiếu của Sprint 2, chạy lại `TC-OOP28-04A` sau khi PR #38 merge | 4 ca DEV, INFRA còn thiếu của Sprint 2 | Chạy lại hồ sơ OOP-49 trên bản đã merge | Theo dõi giờ chốt |
-| T5 31/12 | Nghiệm thu pipeline, ca INFRA-01, 04 | Mọi ca P1 POND | Mọi ca P1 MON | Mọi ca P1 trên web, ca INFRA-03, 05, 09.01 | 21:00 rà nguy cơ trễ |
+| T4 30/12 | Bước 7–10 của pipeline | 2 ca POND còn thiếu của Sprint 2, chạy lại `TC-OOP28-04A` sau khi PR #38 merge | 4 ca DEV, INFRA còn thiếu của Sprint 2 | Chạy lại hồ sơ OOP-49 trên bản đã merge | Nhắc giờ chốt code |
+| T5 31/12 | **12:00 chốt code**, deploy lượt đầu, nghiệm thu pipeline, ca INFRA-01, 04 | Mọi ca P1 POND | Mọi ca P1 MON | Mọi ca P1 trên web, ca INFRA-03, 05, 09.01 | 21:00 rà nguy cơ trễ |
 | T6 01/01 | Hồi quy HQ-H | P2, chạy lại | P2, chạy lại | P2, chạy lại | 17:00 đóng sổ, 20:00 họp trực tuyến |
 
 - Theo quy tắc người viết không tự test:
