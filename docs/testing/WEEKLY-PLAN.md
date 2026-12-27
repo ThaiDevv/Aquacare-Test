@@ -4,7 +4,7 @@
 |---|---|
 | Phiên bản | 0.1 (bản nháp chờ duyệt) |
 | Ngày soạn | 26/12/2026 |
-| Phạm vi | Sprint 3 đến Sprint 8, mỗi sprint một tuần. Kết quả Sprint 1 và 2 ở [báo cáo tuần 2](weekly/week-02.docx) |
+| Phạm vi | Sprint 3 đến Sprint 8, mỗi sprint một tuần. Kết quả Sprint 1 ở [báo cáo tuần 1](weekly/week-01.docx), Sprint 2 ở [báo cáo tuần 2](weekly/week-02.docx) |
 | Người duyệt, ngày duyệt | Để trống tới khi nhóm duyệt |
 
 Tài liệu này nói ai làm gì, lúc nào, bằng công cụ nào. Chiến lược và điều kiện phát hành ở [TEST-PLAN.md](TEST-PLAN.md), các bước của từng ca ở [test-cases](test-cases/README.md).
@@ -16,7 +16,7 @@ Tài liệu này nói ai làm gì, lúc nào, bằng công cụ nào. Chiến l�
 | Chọn SonarQube hoặc CodeceptJS | **SonarQube** | [1](#1-công-cụ) |
 | Dùng Jenkins để deploy | Pipeline 10 bước, chỉ deploy khi mọi bước trước đạt | [5](#5-pipeline-jenkins) |
 | Plan test cho mỗi tuần | Tuần 3 theo từng ngày, tuần 4–8 theo mục tiêu | [6](#6-kế-hoạch-từng-tuần) |
-| Báo cáo tuần này và tuần trước | Một file mỗi tuần theo [mẫu](templates/WEEKLY-REPORT-TEMPLATE.docx). Đã có [tuần 2](weekly/week-02.docx) | [7](#7-báo-cáo-và-họp-tuần) |
+| Báo cáo tuần này và tuần trước | Một file mỗi tuần theo [mẫu](templates/WEEKLY-REPORT-TEMPLATE.docx). Đã có [tuần 1](weekly/week-01.docx), [tuần 2](weekly/week-02.docx) | [7](#7-báo-cáo-và-họp-tuần) |
 | Sprint xong trước tối thứ 6 | Chốt code tối thứ 4, đóng sổ 17:00 thứ 6 | [3](#3-nhịp-mỗi-tuần) |
 | Thiết kế test case và unit test | 555 ca trong [test-cases](test-cases/README.md), 50 mục trong [UNIT-TESTS.md](UNIT-TESTS.md) | [6](#6-kế-hoạch-từng-tuần) |
 | Họp tổng kết cuối tuần | 20:00 thứ 6, 45 phút, có biên bản | [7](#7-báo-cáo-và-họp-tuần) |
