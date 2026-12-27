@@ -1,9 +1,9 @@
 asyncapi: 2.6.0
 info:
   title: AquaCare Events & Device Messaging
-  version: 0.1.0
+  version: 0.2.0
   description: |
-    Hợp đồng bất đồng bộ của AquaCare (bản khung Sprint 1), gồm hai phần:
+    Hợp đồng bất đồng bộ của AquaCare cho Sprint 1–4, gồm hai phần:
 
     1. **Domain events** giữa 7 microservices trên `event-bus` (RabbitMQ, topic exchange `aquacare.events`).
        Tên channel chính là routing key. Mọi sự kiện được ghi vào bảng `outbox_events` của service phát
@@ -27,6 +27,47 @@ servers:
 defaultContentType: application/json
 
 channels:
+  commerce.device.provisioned:
+    servers: [event-bus]
+    description: Thiết bị được cấp cho khách hàng trong danh mục, chưa xác định ao.
+    publish:
+      operationId: publishCommerceDeviceProvisioned
+      summary: svc-commerce-ops phát
+      message: { $ref: '#/components/messages/DeviceProvisioned' }
+    subscribe:
+      operationId: subscribeCommerceDeviceProvisioned
+      summary: svc-pond-config cập nhật danh mục MAC và chủ sở hữu
+      message: { $ref: '#/components/messages/DeviceProvisioned' }
+  pond.mac.bound:
+    servers: [event-bus]
+    publish:
+      operationId: publishPondMacBound
+      summary: svc-pond-config phát khi tạo liên kết ao và MAC
+      message: { $ref: '#/components/messages/MacBound' }
+    subscribe:
+      operationId: subscribePondMacBound
+      summary: svc-iot-device ánh xạ số đo của bo vào ao
+      message: { $ref: '#/components/messages/MacBound' }
+  pond.mac.unbound:
+    servers: [event-bus]
+    publish:
+      operationId: publishPondMacUnbound
+      summary: svc-pond-config phát khi gỡ MAC hoặc xóa ao còn gắn MAC
+      message: { $ref: '#/components/messages/MacUnbound' }
+    subscribe:
+      operationId: subscribePondMacUnbound
+      summary: svc-iot-device chỉ xóa ánh xạ nếu cả MAC và ao còn khớp
+      message: { $ref: '#/components/messages/MacUnbound' }
+  pond.relay-schedule.changed:
+    servers: [event-bus]
+    publish:
+      operationId: publishPondRelayScheduleChanged
+      summary: svc-pond-config phát toàn bộ lịch mới của một rơ-le
+      message: { $ref: '#/components/messages/RelayScheduleChanged' }
+    subscribe:
+      operationId: subscribePondRelayScheduleChanged
+      summary: svc-iot-device kiểm tra liên kết ao và MAC rồi gửi SET_RELAY_SCHEDULE
+      message: { $ref: '#/components/messages/RelayScheduleChanged' }
   pond.sensor-mask.changed:
     servers: [event-bus]
     description: Người dùng Disable/Enable một kênh cảm biến.
@@ -185,6 +226,7 @@ channels:
         oneOf:
           - { $ref: '#/components/messages/MqttSetMask' }
           - { $ref: '#/components/messages/MqttRelay' }
+          - { $ref: '#/components/messages/MqttRelaySchedule' }
           - { $ref: '#/components/messages/MqttFeeder' }
           - { $ref: '#/components/messages/MqttSafetyParams' }
           - { $ref: '#/components/messages/MqttOta' }
@@ -214,6 +256,36 @@ components:
         eventType: { type: string }
         occurredAt: { type: string, format: date-time }
         correlationId: { type: string }
+    MacAddress:
+      type: string
+      pattern: '^([0-9A-F]{2}:){5}[0-9A-F]{2}$'
+    PondMac:
+      type: object
+      required: [pondId, deviceMac]
+      properties:
+        pondId: { type: string, format: uuid }
+        deviceMac: { $ref: '#/components/schemas/MacAddress' }
+    RelaySchedule:
+      type: object
+      required: [startTime, durationSeconds, daysOfWeek]
+      properties:
+        startTime: { type: string, pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' }
+        durationSeconds: { type: integer, minimum: 1 }
+        daysOfWeek:
+          type: array
+          minItems: 1
+          uniqueItems: true
+          description: Thứ Hai là 1, Chủ nhật là 7
+          items: { type: integer, minimum: 1, maximum: 7 }
+    RelayScheduleTable:
+      type: object
+      required: [relay, schedules]
+      properties:
+        relay: { type: string, enum: [PUMP, AERATOR] }
+        schedules:
+          type: array
+          description: Giờ địa phương Việt Nam (UTC+07:00). Mảng rỗng xóa toàn bộ lịch của rơ-le này.
+          items: { $ref: '#/components/schemas/RelaySchedule' }
     SensorChannel:
       type: string
       enum: [PH, TDS, TEMP, LEVEL]
@@ -225,6 +297,46 @@ components:
       enum: [APPLIED, REJECTED_LOCAL, DUPLICATE, TIMEOUT]
 
   messages:
+    DeviceProvisioned:
+      name: DeviceProvisioned
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            required: [deviceMac, ownerUserId, lifecycleStatus]
+            properties:
+              eventType: { const: DeviceProvisioned }
+              deviceMac: { $ref: '#/components/schemas/MacAddress' }
+              ownerUserId: { type: string, format: uuid }
+              lifecycleStatus: { type: string, enum: [IN_STOCK, PACKED, INSTALLED, MAINTENANCE] }
+    MacBound:
+      name: MacBound
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - $ref: '#/components/schemas/PondMac'
+          - type: object
+            properties:
+              eventType: { const: MacBound }
+    MacUnbound:
+      name: MacUnbound
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - $ref: '#/components/schemas/PondMac'
+          - type: object
+            properties:
+              eventType: { const: MacUnbound }
+    RelayScheduleChanged:
+      name: RelayScheduleChanged
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - $ref: '#/components/schemas/PondMac'
+          - $ref: '#/components/schemas/RelayScheduleTable'
+          - type: object
+            properties:
+              eventType: { const: RelayScheduleChanged }
     SensorMaskChanged:
       payload:
         allOf:
@@ -436,6 +548,17 @@ components:
           commandId: { type: string }
           relay: { type: string, enum: [PUMP, AERATOR] }
           on: { type: boolean }
+    MqttRelaySchedule:
+      messageId: MqttRelaySchedule
+      payload:
+        description: Thay lịch của một rơ-le trong bộ nhớ bo để chạy cả khi mất mạng. ACK theo commandId.
+        allOf:
+          - $ref: '#/components/schemas/RelayScheduleTable'
+          - type: object
+            required: [cmd, commandId]
+            properties:
+              cmd: { const: SET_RELAY_SCHEDULE }
+              commandId: { type: string, format: uuid, description: Giữ nguyên khi gửi lại cùng lệnh }
     MqttFeeder:
       payload:
         type: object

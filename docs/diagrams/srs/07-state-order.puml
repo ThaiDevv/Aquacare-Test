@@ -1,0 +1,24 @@
+@startuml
+!pragma layout smetana
+skinparam dpi 170
+
+[*] --> Pending : Khách đặt gói thiết bị
+state "Chờ duyệt" as Pending
+state "Đã hủy" as Cancelled
+state "Đã duyệt\n(Chờ đóng gói)" as Approved
+state "Đã đóng gói\n(Đã gắn Serial/MAC)" as Packed
+state "Đang giao &\nLắp đặt tại ao" as Installing
+state "Tạm hoãn\n(Chờ xếp lịch lại)" as Deferred
+state "Hoàn tất\n(Đang bảo hành)" as Installed
+state "Đang bảo trì\n& Sửa chữa" as Maint
+
+Pending --> Cancelled : Khách hủy /\nAdmin từ chối
+Pending -right-> Approved : Admin duyệt đơn
+Approved -right-> Packed : Kho quét đủ\nmã vạch
+Packed --> Installing : Phân công\nKTV Giao lắp
+Installing --> Deferred : Thiếu điện/WiFi\nhoặc hẹn lại
+Deferred --> Installing : Xếp lịch lại
+Installing -left-> Installed : Nghiệm thu\nhoàn tất
+Installed --> Maint : Phiếu bảo hành /\nChuyển tuyến
+Maint --> Installed : Đóng biên bản\nsửa chữa
+@enduml

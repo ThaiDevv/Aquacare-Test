@@ -1,0 +1,34 @@
+@startuml
+!pragma layout smetana
+skinparam dpi 180
+
+[*] --> Cho : Khởi tạo ao
+state "Chờ kích hoạt" as Cho
+state "Bước 1: Kiểm tra\nCổng an toàn bảng chân trị" as Gate
+state "Bước 2: Đánh giá\nphản xạ đói qua Camera" as Vision
+state "Bước 3: Thử mồi\nvi lượng (viên chìm)" as Bait
+state "Bước 4: Xả xung\n& Ngắt sớm khi cá no" as Meal
+state "Xả trực tiếp\n(Lệnh tay / Hẹn giờ)" as Direct
+state "Cho ăn khẩn cấp\n(Xác nhận 2 bước)" as Emg
+state "Thời gian nghỉ bắt buộc" as Cooldown
+
+Cho --> Gate : Đến khung giờ /\nLệnh tay / Hẹn giờ
+Gate --> Cho : Không đạt an toàn\nhoặc hết hạn mức
+Gate --> Vision : Đạt an toàn\n(Thích ứng)
+Gate --> Direct : Đạt an toàn\n(Tay / Hẹn giờ)
+
+Cho --> Emg : Xác nhận khẩn cấp\n2 bước
+Emg --> Cooldown : Xả xong số xung\nkhẩn cấp
+
+Vision --> Cho : Chưa tụ đàn /\nLỗi camera
+Vision --> Bait : Đàn cá tụ về\nvùng ăn
+
+Bait --> Cooldown : Cá thờ ơ / Kẹt máy /\nLỗi camera
+Bait --> Meal : Cá ăn mồi thử đạt
+
+Meal --> Meal : Còn ăn, không dư đáy\n& còn hạn mức
+Meal --> Cooldown : Đủ khẩu phần / Ngắt sớm /\nLỗi camera
+Direct --> Cooldown : Xả đủ xung /\nBo mạch từ chối
+
+Cooldown --> Cho : Hết thời gian\nnghỉ bắt buộc
+@enduml

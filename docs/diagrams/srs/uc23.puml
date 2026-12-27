@@ -1,0 +1,17 @@
+@startuml
+skinparam dpi 180
+|Người dùng|
+start
+:(1) Chọn đơn hàng đã duyệt trên\nCổng Nhân viên Kho;
+|Hệ thống|
+:(2) Hiển thị danh sách chủng loại &\nsố lượng thiết bị cần đóng gói;
+|Người dùng|
+repeat
+  :(3) Dùng đầu đọc mã vạch / camera quét\ntừng mã định danh Serial/MAC;
+  |Hệ thống|
+  :(4) Đối chiếu khớp chủng loại sản phẩm\n& xác nhận thiết bị đang có trong kho;
+repeat while (Dữ liệu hợp lệ?) is (Không -> Báo lỗi)
+->Hợp lệ;
+:(5) Gắn định danh vào đơn; mở khóa nút\nHoàn tất đóng gói khi quét đủ 100%;
+stop
+@enduml

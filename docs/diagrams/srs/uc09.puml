@@ -1,0 +1,17 @@
+@startuml
+skinparam dpi 180
+|Người dùng|
+start
+:(1) Mở cửa sổ Trợ lý Kỹ thuật\ntrên ao đang theo dõi;
+|Hệ thống|
+:(2) Hiển thị ngữ cảnh chỉ số đo\nhiện thời của ao được chọn;
+|Người dùng|
+repeat
+  :(3) Nhập câu hỏi xử lý sự cố\nhoặc vận hành và gửi;
+  |Hệ thống|
+  :(4) Thu thập chỉ số mới nhất của ao &\ntra cứu tài liệu hướng dẫn chuẩn (SOP);
+repeat while (Dữ liệu hợp lệ?) is (Không -> Báo lỗi)
+->Hợp lệ;
+:(5) Trả lời hướng dẫn từng bước bám sát\nsố liệu ao kèm trích dẫn tài liệu SOP;
+stop
+@enduml

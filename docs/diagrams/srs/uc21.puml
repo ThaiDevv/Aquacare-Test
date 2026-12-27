@@ -1,0 +1,17 @@
+@startuml
+skinparam dpi 180
+|Người dùng|
+start
+:(1) Mở Trung tâm Bảo hành &\nchọn thiết bị gặp sự cố;
+|Hệ thống|
+:(2) Xác minh quyền sở hữu thiết bị &\nkiểm thời hạn bảo hành từ ngày bàn giao;
+|Người dùng|
+repeat
+  :(3) Chọn nhóm lỗi, mô tả triệu chứng,\nđính kèm hình ảnh & gửi phiếu;
+  |Hệ thống|
+  :(4) Kiểm thông tin mô tả bắt buộc &\ndung lượng hình ảnh đính kèm;
+repeat while (Dữ liệu hợp lệ?) is (Không -> Báo lỗi)
+->Hợp lệ;
+:(5) Tạo phiếu bảo hành, tự đính kèm trạng thái\nthiết bị gần nhất & thông báo khách;
+stop
+@enduml

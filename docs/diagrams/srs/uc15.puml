@@ -1,0 +1,29 @@
+@startuml
+skinparam dpi 170
+|Người dùng|
+start
+:(1) Bấm nút đỏ 'Cho ăn khẩn cấp'\ntách biệt trên màn hình cho ăn;
+|Hệ thống|
+:(2) Bước 1: Liệt kê rõ các điều kiện\nan toàn hiện đang vi phạm;
+|Người dùng|
+repeat
+  :(3) Bước 2: Chọn lý do bắt buộc, nhập\nsố xung & nhập lại mật khẩu tài khoản;
+  |Hệ thống|
+  :(4) Kiểm đúng chủ ao, mật khẩu xác thực\nlại & thiết bị đang trực tuyến;
+  if (Hợp lệ?) then (Lỗi)
+    :(4.1) Hiển thị thông báo lỗi;
+  else (Đạt)
+    :(4.2) Hiện hộp thoại xác nhận;
+    |Người dùng|
+    if (Xác nhận?) then (Hủy)
+      :(5.1) Hủy thao tác, giữ nguyên;
+      stop
+    else (Đồng ý)
+      :(5.2) Xác nhận thực hiện;
+      |Hệ thống|
+      :(6) Dừng chu trình cũ, xả đúng số xung,\ncộng hạn mức, ghi Kiểm toán & báo chủ ao;
+      stop
+    endif
+  endif
+repeat while (Sửa dữ liệu)
+@enduml

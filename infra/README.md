@@ -24,11 +24,12 @@ Chạy tại **thư mục gốc của repo**:
 git clone https://github.com/ngnsusinn/aquacare-oosd.git
 cd aquacare-oosd
 cp .env.example .env
+# Bắt buộc: cấu hình khóa công khai RSA-2048 cho Kong (JWT_PUBLIC_KEY hoặc JWT_PUBLIC_KEY_LOCATION) trong .env trước khi khởi chạy (xem Mục 2)
 docker compose up -d
 docker compose ps
 ```
 
-> Khuyến nghị: sửa `RABBITMQ_DEFAULT_PASS` và `MQTT_PASSWORD` trong file `.env` trước khi chạy trên môi trường dùng chung. File `.env` đã được đưa vào `.gitignore`.
+> Lưu ý: `api-gateway` sẽ fail-fast nếu thiếu `JWT_PUBLIC_KEY`/`JWT_PUBLIC_KEY_LOCATION` trong `.env`. Đồng thời nên đổi `RABBITMQ_DEFAULT_PASS` và `MQTT_PASSWORD` trước khi chạy trên môi trường dùng chung. File `.env` đã được đưa vào `.gitignore`.
 
 Khi thành công, `docker compose ps` hiển thị cả 3 container ở trạng thái **`(healthy)`** trong vòng ≤ 2 phút.
 
@@ -40,26 +41,45 @@ docker compose --env-file .env -f infra/docker-compose.yml up -d
 
 ---
 
-## 2. Bảng định tuyến Kong (`infra/kong/kong.yml`)
+## 2. Bảng định tuyến & Bảo mật Kong (`infra/kong/kong.yml.template`)
 
-Định tuyến khớp 1-1 với trường `x-service` trong [`contracts/openapi.yaml`](../contracts/openapi.yaml) và kênh WebSocket live:
+Định tuyến khớp 1-1 với trường `x-service` trong [`contracts/openapi.yaml`](../contracts/openapi.yaml) và kênh WebSocket live. Khi khởi động, `infra/kong/docker-entrypoint.sh` kiểm tra fail-fast các biến `JWT_ISSUER`, `JWT_PUBLIC_KEY` (hoặc `JWT_PUBLIC_KEY_LOCATION`), `KONG_CORS_ORIGINS` (từ chối `*`), `KONG_RATE_LIMIT_MINUTE`, `KONG_AUTH_RATE_LIMIT_MINUTE` rồi render ra `/tmp/kong.rendered.yml` và chạy `kong config parse`.
 
-| Đường dẫn qua Kong | Upstream nội bộ (`aquacare-net`) | Dịch vụ đích |
-|--------------------|----------------------------------|--------------|
-| `/api/v1/auth/*` | `http://svc-identity:8081` | `svc-identity` |
-| `/api/v1/ponds`, `/api/v1/ponds/{pondId}`, `.../layout`, `.../sensors/{channel}` | `http://svc-pond-config:8082` | `svc-pond-config` |
-| `/api/v1/ponds/{pondId}/telemetry`, `/api/v1/ponds/{pondId}/relays/*`, `/api/v1/devices/*` | `http://svc-iot-device:8083` | `svc-iot-device` |
-| `WS/WSS /ws/v1/ponds/{pondId}/live` | `http://svc-iot-device:8083` | `svc-iot-device` |
-| `/api/v1/ponds/{pondId}/feeding/*` | `http://svc-feeding-vision:8084` | `svc-feeding-vision` |
-| `/api/v1/ai/*` | `http://svc-ai-rag:8085` | `svc-ai-rag` |
-| `/api/v1/orders/*`, `/api/v1/warehouse/*`, `/api/v1/tickets/*` | `http://svc-commerce-ops:8086` | `svc-commerce-ops` |
-| `/api/v1/alerts/*` | `http://svc-notification:8087` | `svc-notification` |
+| Đường dẫn qua Kong | Yêu cầu JWT ở Kong | Upstream nội bộ (`aquacare-net`) | Dịch vụ đích |
+|--------------------|--------------------|----------------------------------|--------------|
+| `POST /api/v1/auth/(register\|login\|refresh)` | **Công khai** (rate limit chặt hơn: `KONG_AUTH_RATE_LIMIT_MINUTE`) | `http://svc-identity:8081` | `svc-identity` |
+| `/api/v1/auth/*` (còn lại: `/me`, `/logout`, `/step-up`, ...) | **Bắt buộc RS256 JWT** | `http://svc-identity:8081` | `svc-identity` |
+| `GET /api/v1/packages`, `GET /api/v1/packages/{packageId}` | **Công khai** | `http://svc-commerce-ops:8086` | `svc-commerce-ops` |
+| `/api/v1/packages*` (ghi/sửa/xóa), `/api/v1/orders*`, `/api/v1/warehouse*`, `/api/v1/tickets*` | **Bắt buộc RS256 JWT** | `http://svc-commerce-ops:8086` | `svc-commerce-ops` |
+| `/api/v1/ponds`, `/api/v1/ponds/{pondId}`, `.../layout`, `.../sensors/{channel}`, `.../devices` | **Bắt buộc RS256 JWT** | `http://svc-pond-config:8082` | `svc-pond-config` |
+| `/api/v1/ponds/{pondId}/telemetry`, `/api/v1/ponds/{pondId}/relays/*`, `/api/v1/devices/*` | **Bắt buộc RS256 JWT** | `http://svc-iot-device:8083` | `svc-iot-device` |
+| `WS/WSS /ws/v1/ponds/{pondId}/live` | Xác thực **RS256 JWT + chủ ao** qua gói tin đầu tiên tại `svc-iot-device` | `http://svc-iot-device:8083` | `svc-iot-device` |
+| `/api/v1/ponds/{pondId}/feeding/*` | **Bắt buộc RS256 JWT** | `http://svc-feeding-vision:8084` | `svc-feeding-vision` |
+| `/api/v1/ai/*` | **Bắt buộc RS256 JWT** | `http://svc-ai-rag:8085` | `svc-ai-rag` |
+| `/api/v1/alerts/*` | **Bắt buộc RS256 JWT** | `http://svc-notification:8087` | `svc-notification` |
 
-**Lưu ý phạm vi Sprint 1 (S1-02):**
-- Plugin `correlation-id` tự sinh header `X-Correlation-ID` nếu client không gửi.
-- Plugin JWT của Kong sẽ bổ sung ở **Sprint 2** cùng `svc-identity`.
-- ACL theo địa chỉ MAC của Mosquitto nằm ở task **OOP-6**.
-- MediaMTX sẽ bổ sung ở **Sprint 4**.
+**Thiết lập khóa công khai RSA-2048 cho JWT (OOP-26 + OOP-27):**
+- Tạo cặp khóa ngoài thư mục Git (tuyệt đối không commit `*.pem` / `*.key`):
+  ```bash
+  openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out jwt-private.pem
+  openssl rsa -pubout -in jwt-private.pem -out jwt-public.pem
+  ```
+- Khai báo theo một trong hai cách trong `.env`:
+  - **Cách 1 (PEM trên 1 dòng):** đặt `JWT_PUBLIC_KEY="-----BEGIN PUBLIC KEY-----\n...\n-----END PUBLIC KEY-----"`.
+  - **Cách 2 (Mount file chỉ đọc & dùng đường dẫn *trong container*):** không điền đường dẫn trên máy host vào `.env` (Kong sẽ báo không đọc được file). Hãy mount file PEM chỉ đọc qua `docker-compose.override.yml` rồi trỏ `JWT_PUBLIC_KEY_LOCATION` tới đường dẫn bên trong container:
+    ```yaml
+    # docker-compose.override.yml (ví dụ local, không commit file khóa)
+    services:
+      api-gateway:
+        volumes:
+          - ./secrets/jwt-public.pem:/run/secrets/jwt-public.pem:ro
+    ```
+    ```env
+    # .env
+    JWT_PUBLIC_KEY=
+    JWT_PUBLIC_KEY_LOCATION=/run/secrets/jwt-public.pem
+    ```
+- **Phòng thủ nhiều lớp (`SRS NFR-SEC-001`, `NFR-SEC-002`):** Kong kiểm chữ ký RS256, hạn `exp`, `iss`, giới hạn tần suất (`rate-limiting`) và CORS chặt theo `KONG_CORS_ORIGINS`; đồng thời **mọi microservice Java & Python đều tự xác minh lại JWT, vai trò (6 roles) và quyền chủ ao (`owner_user_id == sub`)**.
 
 ---
 
@@ -76,8 +96,9 @@ docker compose exec event-bus sh -c 'su-exec rabbitmq rabbitmqctl list_exchanges
 curl -i http://127.0.0.1:8000/api/v1/not-found
 curl -ik https://127.0.0.1:8443/api/v1/not-found
 
-# 4. Kiểm tra route có khai báo nhưng service đích chưa chạy -> Kong trả 502/503 (không treo)
+# 4. Kiểm tra bảo vệ JWT: route bảo vệ (/api/v1/alerts) thiếu JWT -> Kong trả 401; route công khai (/api/v1/packages) khi service chưa chạy -> Kong trả 502/503 (không treo)
 curl -i http://127.0.0.1:8000/api/v1/alerts
+curl -i http://127.0.0.1:8000/api/v1/packages
 
 # 5. Kiểm tra Mosquitto TLS + xác thực từ bên trong container
 docker compose exec mqtt-broker sh -c 'mosquitto_sub -h 127.0.0.1 -p 8883 --cafile /mosquitto/certs/ca.crt -u "$MQTT_USERNAME" -P "$MQTT_PASSWORD" -t "\$SYS/broker/version" -C 1 -W 3'

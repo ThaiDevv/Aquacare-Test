@@ -1,0 +1,17 @@
+@startuml
+skinparam dpi 180
+|Người dùng|
+start
+:(1) Mở phiếu bảo hành / sửa chữa\ntrên Cổng KTV Bảo trì;
+|Hệ thống|
+:(2) Hiển thị lịch sử bảo hành, phiên bản\nfirmware & tình trạng kết nối thiết bị;
+|Người dùng|
+repeat
+  :(3) Nhập kết quả chẩn đoán, biện pháp xử lý\n(hoặc đổi mạch mới) & chọn Đóng phiếu;
+  |Hệ thống|
+  :(4) Kiểm bắt buộc đã điền đầy đủ nguyên nhân\nchẩn đoán và nội dung xử lý;
+repeat while (Dữ liệu hợp lệ?) is (Không -> Báo lỗi)
+->Hợp lệ;
+:(5) Lưu biên bản theo Serial, bảo toàn lịch sử\ndữ liệu ao khi đổi mạch & báo khách;
+stop
+@enduml

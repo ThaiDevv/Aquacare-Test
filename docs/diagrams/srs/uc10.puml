@@ -1,0 +1,17 @@
+@startuml
+skinparam dpi 180
+|Người dùng|
+start
+:(1) Mở màn hình Cấu hình Cho ăn\n& Khoanh vùng ăn;
+|Hệ thống|
+:(2) Hiển thị hạn mức hiện hành & ảnh\nchụp mới nhất từ camera vùng ăn;
+|Người dùng|
+repeat
+  :(3) Nhập hạn mức, khung giờ, thời gian nghỉ,\nkhoanh vùng ăn & chạy thử 1 xung;
+  |Hệ thống|
+  :(4) Kiểm hợp lệ tham số, khung vùng ăn,\nngưỡng thị giác & kết quả chạy thử;
+repeat while (Dữ liệu hợp lệ?) is (Không -> Báo lỗi)
+->Hợp lệ;
+:(5) Lưu cấu hình, đồng bộ tham số xuống\nbo mạch & mở khóa chế độ thích ứng;
+stop
+@enduml

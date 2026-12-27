@@ -1,0 +1,17 @@
+@startuml
+skinparam dpi 180
+|Người dùng|
+start
+:(1) Truy cập trang Đăng nhập;
+|Hệ thống|
+:(2) Hiển thị biểu mẫu Đăng nhập;
+|Người dùng|
+repeat
+  :(3) Nhập email, mật khẩu và\nbấm Đăng nhập;
+  |Hệ thống|
+  :(4) Xác thực danh tính & kiểm tra\nquyền truy cập theo vai trò;
+repeat while (Dữ liệu hợp lệ?) is (Không -> Báo lỗi)
+->Hợp lệ;
+:(5) Cấp phiên làm việc, ghi nhật ký\n& chuyển tới đúng cổng vai trò;
+stop
+@enduml

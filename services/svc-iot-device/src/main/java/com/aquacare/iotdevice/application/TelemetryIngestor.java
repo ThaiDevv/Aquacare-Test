@@ -1,6 +1,5 @@
 package com.aquacare.iotdevice.application;
 
-import com.aquacare.iotdevice.IotProperties;
 import com.aquacare.iotdevice.domain.SensorChannel;
 import com.aquacare.iotdevice.domain.TelemetryLog;
 import com.aquacare.iotdevice.domain.TelemetryRecord;
@@ -17,37 +16,34 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 /**
- * Nhận một bản tin telemetry đã hợp lệ: lưu, đẩy tới client đang xem ao, rồi phát
- * TelemetryIngested.
+ * Nhận một bản tin telemetry đã hợp lệ: tra ánh xạ MAC sang ao từ {@code device_runtime_states},
+ * lưu, đẩy tới client đang xem ao, rồi phát {@code TelemetryIngested}.
  */
 @Service
 public class TelemetryIngestor {
 
   private static final Logger LOG = LoggerFactory.getLogger(TelemetryIngestor.class);
 
-  private final IotProperties properties;
+  private final DeviceRuntimeService deviceRuntimeService;
   private final TelemetryLogRepository repository;
   private final LiveTelemetryHub liveHub;
   private final TelemetryEventPublisher events;
 
   public TelemetryIngestor(
-      IotProperties properties,
+      DeviceRuntimeService deviceRuntimeService,
       TelemetryLogRepository repository,
       LiveTelemetryHub liveHub,
       TelemetryEventPublisher events) {
-    this.properties = properties;
+    this.deviceRuntimeService = deviceRuntimeService;
     this.repository = repository;
     this.liveHub = liveHub;
     this.events = events;
   }
 
   public void onTelemetry(String mac, TelemetryRecord record) {
-    Optional<UUID> pond = properties.pondOf(mac);
+    Optional<UUID> pond = deviceRuntimeService.resolvePondId(mac);
     if (pond.isEmpty()) {
-      LOG.warn(
-          "Bỏ telemetry seq={} từ MAC {}: MAC chưa gắn ao trong aquacare.pond-by-mac",
-          record.seq(),
-          mac);
+      LOG.warn("Bỏ telemetry seq={} từ MAC {}: MAC chưa gắn ao", record.seq(), mac);
       return;
     }
     UUID pondId = pond.get();

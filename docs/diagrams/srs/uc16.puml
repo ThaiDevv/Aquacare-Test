@@ -1,0 +1,17 @@
+@startuml
+skinparam dpi 180
+|Người dùng|
+start
+:(1) Gạt công tắc Bơm/Sục khí, bấm\n'Xả N xung' hoặc lập lịch hẹn giờ;
+|Hệ thống|
+:(2) Hiển thị trạng thái chờ phản hồi\nthực tế từ bo mạch;
+|Người dùng|
+repeat
+  :(3) Xác nhận lệnh điều khiển thủ công\nhoặc lưu bảng lịch hẹn giờ;
+  |Hệ thống|
+  :(4) Với máy ăn: kiểm cổng an toàn & hạn mức;\nchờ phản hồi xác nhận trong 3 giây;
+repeat while (Dữ liệu hợp lệ?) is (Không -> Báo lỗi)
+->Hợp lệ;
+:(5) Cập nhật trạng thái đóng/cắt thực tế\n(hoặc hoàn trả công tắc & báo lý do);
+stop
+@enduml

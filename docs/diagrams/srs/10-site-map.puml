@@ -1,0 +1,29 @@
+@startmindmap
+skinparam dpi 180
+* Trang Đăng nhập & Đăng ký\n(Điều hướng theo 6 vai trò)
+** Cổng Người nuôi
+*** Danh sách Ao & Gắn MAC
+*** Bảng Điều khiển Thẻ (Ẩn thẻ / Tắt cảm biến)
+*** Biểu đồ Lịch sử, Dự báo & Trợ lý AI
+*** Cho ăn Thích ứng, Vùng ăn & Video trực tiếp
+*** Điều khiển Thiết bị, Hẹn giờ & Cập nhật OTA
+*** Cửa hàng Thiết bị & Trung tâm Bảo hành
+** Cổng Quản trị viên
+*** Duyệt Đơn hàng
+*** Kho Định danh Serial/MAC
+*** Phát hành Gói Firmware OTA
+*** Phân công Nhân sự & Thống kê Vận hành
+left side
+** Cổng Nhân viên Kho
+*** Danh sách Đơn chờ đóng gói
+*** Quét Mã vạch Serial/MAC xuất kho
+** Cổng KTV Giao lắp
+*** Danh sách Nhiệm vụ hiện trường
+*** Danh mục Kiểm tra & Nghiệm thu bàn giao
+** Cổng KTV Bảo trì
+*** Danh sách Phiếu bảo hành / sửa chữa
+*** Biên bản Chẩn đoán & Đổi bo mạch
+** Cổng Nhân viên CSKH
+*** Hàng đợi Yêu cầu hỗ trợ
+*** Phản hồi & Chuyển tuyến kỹ thuật
+@endmindmap

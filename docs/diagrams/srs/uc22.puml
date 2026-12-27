@@ -1,0 +1,17 @@
+@startuml
+skinparam dpi 180
+|Người dùng|
+start
+:(1) Mở Cổng Quản trị (Đơn hàng /\nKho thiết bị / Phân công / Thống kê);
+|Hệ thống|
+:(2) Hiển thị đơn chờ duyệt, tồn kho định\ndanh & chỉ số vận hành toàn hệ thống;
+|Người dùng|
+repeat
+  :(3) Duyệt đơn hàng, nhập lô Serial/MAC\nmới hoặc phân công nhân sự phụ trách;
+  |Hệ thống|
+  :(4) Kiểm chống trùng Serial/MAC trong kho\n& tính hợp lệ trạng thái đơn/phiếu;
+repeat while (Dữ liệu hợp lệ?) is (Không -> Báo lỗi)
+->Hợp lệ;
+:(5) Cập nhật điều phối tới các cổng nhân sự,\nghi nhật ký & làm mới thống kê;
+stop
+@enduml

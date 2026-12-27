@@ -8,6 +8,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request, status
 from fastapi.responses import JSONResponse
+from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.types import ASGIApp
 
 from .api.health import router as health_router
@@ -15,6 +16,13 @@ from .core.config import Settings
 from .core.correlation import CorrelationIdMiddleware, get_correlation_id
 from .core.database import DatabaseManager
 from .core.logging import configure_logging
+from .core.security import (
+    AuthEnforcementMiddleware,
+    JwtVerifier,
+    PondOwnershipVerifier,
+    UserRole,
+    normalize_http_error,
+)
 
 _logger = logging.getLogger(__name__)
 
@@ -24,11 +32,15 @@ def create_fastapi_app() -> FastAPI:
     settings = Settings.from_env()
     configure_logging(settings.service_name, settings.log_level)
     db_manager = DatabaseManager(settings)
+    jwt_verifier = JwtVerifier(settings)
+    pond_ownership_verifier = PondOwnershipVerifier(settings.pond_config_base_url)
 
     @asynccontextmanager
     async def lifespan(application: FastAPI) -> AsyncIterator[None]:
         application.state.settings = settings
         application.state.db_manager = db_manager
+        application.state.jwt_verifier = jwt_verifier
+        application.state.pond_ownership_verifier = pond_ownership_verifier
         await db_manager.connect_initial()
         try:
             yield
@@ -43,6 +55,16 @@ def create_fastapi_app() -> FastAPI:
         openapi_url=None,
         lifespan=lifespan,
     )
+
+    @application.exception_handler(StarletteHTTPException)
+    async def http_exception_handler(
+        _request: Request, exc: StarletteHTTPException
+    ) -> JSONResponse:
+        return JSONResponse(
+            status_code=exc.status_code,
+            content=normalize_http_error(exc.status_code, exc.detail),
+            headers=exc.headers,
+        )
 
     @application.exception_handler(Exception)
     async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONResponse:
@@ -61,6 +83,13 @@ def create_fastapi_app() -> FastAPI:
             },
         )
 
+    application.add_middleware(
+        AuthEnforcementMiddleware,
+        jwt_verifier=jwt_verifier,
+        pond_ownership_verifier=pond_ownership_verifier,
+        allowed_roles=(UserRole.CUSTOMER,),
+        enforce_pond_ownership=True,
+    )
     application.include_router(health_router)
     return application
 

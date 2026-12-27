@@ -1,1 +1,2 @@
 com.aquacare.common.config.AquaCareCommonAutoConfiguration
+com.aquacare.common.security.AquaCareSecurityAutoConfiguration

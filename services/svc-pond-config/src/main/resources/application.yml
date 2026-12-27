@@ -14,8 +14,36 @@ spring:
     properties:
       hibernate:
         default_schema: pond_config_schema
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
   flyway:
     default-schema: ${FLYWAY_HISTORY_SCHEMA:flyway_admin}
     schemas:
       - pond_config_schema
     table: ${FLYWAY_TABLE:flyway_history_svc_pond_config}
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:${RABBITMQ_DEFAULT_USER:guest}}
+    password: ${RABBITMQ_PASSWORD:${RABBITMQ_DEFAULT_PASS:guest}}
+    virtual-host: ${RABBITMQ_VHOST:${RABBITMQ_DEFAULT_VHOST:/}}
+    connection-timeout: 2s
+    publisher-confirm-type: correlated
+
+aquacare:
+  security:
+    jwt:
+      public-key: ${JWT_PUBLIC_KEY:}
+      public-key-location: ${JWT_PUBLIC_KEY_LOCATION:}
+      jwk-set-uri: ${JWT_JWK_SET_URI:}
+      issuer: ${JWT_ISSUER:}
+  outbox:
+    exchange: ${OUTBOX_EXCHANGE:aquacare.events}
+    poll-delay-ms: ${OUTBOX_POLL_DELAY_MS:500}
+    batch-size: ${OUTBOX_BATCH_SIZE:50}
+    max-retries: ${OUTBOX_MAX_RETRIES:50}
+    base-retry-delay-seconds: ${OUTBOX_BASE_RETRY_DELAY_SECONDS:2}
+    max-retry-delay-seconds: ${OUTBOX_MAX_RETRY_DELAY_SECONDS:60}
+    publish-confirm-timeout-ms: ${OUTBOX_PUBLISH_CONFIRM_TIMEOUT_MS:5000}
+    relay-enabled: ${OUTBOX_RELAY_ENABLED:true}

@@ -11,7 +11,7 @@ export default function NotFoundPage() {
         Đường dẫn bạn truy cập không tồn tại trong hệ thống AquaCare.
       </p>
 
-      <Link to="/farmer" className="primary-button">
+      <Link to="/" className="primary-button">
         Về trang chủ
       </Link>
     </section>

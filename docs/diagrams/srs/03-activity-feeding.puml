@@ -1,0 +1,72 @@
+@startuml
+skinparam dpi 150
+
+|Người nuôi / Lịch|
+start
+if (Nguồn yêu cầu?) then (Khẩn cấp)
+  :Chọn nút đỏ\n"Cho ăn khẩn cấp";
+  :Bước 1: Xem điều kiện\nđang không an toàn;
+  :Bước 2: Chọn lý do,\nsố xung & mật khẩu;
+  |Cho ăn & Thị giác|
+  if (Xác nhận 2 bước\nhợp lệ & đúng chủ ao?) then (Đúng)
+    :Dừng chu trình cũ (nếu có),\nghi Nhật ký kiểm toán;
+    :Gửi yêu cầu xả khẩn cấp;
+  else (Sai / Hủy)
+    :Hủy, không xả;
+    stop
+  endif
+else (Thường)
+  |Cho ăn & Thị giác|
+  :Đọc nhiệt độ, pH, bơm,\nkhung giờ, nghỉ & hạn mức;
+  :Đánh giá Cổng an toàn\nbảng chân trị theo hồ sơ ao;
+  if (Cổng an toàn\ncho phép?) then (Cho phép)
+    if (Chế độ thích ứng?) then (Có)
+      :Đo mật độ tụ đàn &\nđếm viên nền đáy vùng ăn;
+      if (Cá tụ về vùng ăn?) then (Có)
+        :Phát lệnh nhả mồi thử\nvi lượng (viên chìm);
+        :Quan sát ăn mồi thử\ntrong cửa sổ xác nhận;
+        if (Cá ăn mồi đạt?) then (Đạt)
+          repeat
+            :Phát 1 xung bữa chính;
+            :Chờ chìm & đo đàn cá\ncùng viên dư dưới đáy;
+          repeat while (Còn ăn, không dư đáy\n& còn hạn mức?) is (Đúng)
+          ->Dừng sớm / Đủ;
+        else (Thờ ơ / Kẹt)
+          :Hủy chu trình bảo vệ nước;
+        endif
+      else (Chưa đói / Lỗi cam)
+        :Hoãn chu trình an toàn;
+        stop
+      endif
+    else (Tay / Hẹn giờ)
+      :Gửi yêu cầu xả số xung\n(bỏ qua camera);
+    endif
+  else (Chặn)
+    :Ghi & báo lý do chặn;
+    stop
+  endif
+endif
+
+|Điều khiển Thiết bị|
+:Gửi lệnh xả kèm mã\nchống lặp xuống bo mạch;
+
+|Bo mạch Tại Ao|
+if (Lệnh bị lặp?) then (Có)
+  :Bỏ qua lệnh lặp;
+else (Mới)
+  if (Khẩn cấp?) then (Có)
+    :Kẹp giới hạn số xung\n& thời lượng xung tối đa;
+  else (Thường)
+    :Chạy lại Cổng an toàn\ncục bộ bằng số đo tại chỗ;
+  endif
+  if (Được phép?) then (Có)
+    :Đóng rơ-le (timer phần cứng\ntự ngắt), ghi bộ đếm ngày;
+  else (Từ chối)
+    :Không đóng rơ-le &\nbáo từ chối cục bộ;
+  endif
+endif
+
+|Cho ăn & Thị giác|
+:Cộng lượng đã xả vào hạn mức,\nbật thời gian nghỉ & lưu báo cáo;
+stop
+@enduml

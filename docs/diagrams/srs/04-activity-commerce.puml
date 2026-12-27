@@ -1,0 +1,47 @@
+@startuml
+skinparam dpi 150
+
+|Khách hàng|
+start
+:Duyệt gói thiết bị &\nĐặt đơn trực tuyến;
+
+|Quản trị viên|
+:Kiểm tồn kho &\nDuyệt đơn hàng;
+
+|Nhân viên Kho|
+repeat
+  :Quét mã vạch Serial/MAC\ntừng thiết bị trong đơn;
+  if (Đúng loại & còn kho?) then (Đúng)
+    :Gắn định danh vào đơn;
+  else (Sai / Đã xuất)
+    :Báo lỗi đỏ & âm báo,\nyêu cầu quét lại;
+  endif
+repeat while (Đủ 100% thiết bị?) is (Chưa)
+->Đủ 100%;
+:Chốt đóng gói & bàn giao;
+
+|Quản trị viên|
+:Phân công KTV Giao lắp;
+
+|KTV Giao lắp|
+:Vận chuyển tới trại nuôi;
+if (Đủ điện & WiFi?) then (Chưa đủ)
+  :Ghi lý do tạm hoãn\n& xếp lịch lại;
+  stop
+else (Đủ)
+  :Lắp mạch phân cực, camera,\nkhoanh vùng ăn & kiểm kết nối;
+  :Lưu biên bản nghiệm thu;
+endif
+
+|Khách hàng|
+:Kích hoạt thời hạn bảo hành;
+if (Có sự cố?) then (Có)
+  :Gửi phiếu hỗ trợ / bảo hành;
+  |CSKH / Bảo trì|
+  :CSKH tư vấn hoặc\nchuyển tuyến Bảo trì;
+  :KTV chẩn đoán, sửa chữa\nhoặc đổi bo mạch mới;
+  :Lưu biên bản & đóng phiếu;
+else (Ổn định)
+endif
+stop
+@enduml

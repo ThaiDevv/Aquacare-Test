@@ -64,3 +64,12 @@ logging:
   level:
     root: ${LOG_LEVEL:INFO}
     com.aquacare: ${APP_LOG_LEVEL:INFO}
+
+aquacare:
+  security:
+    jwt:
+      public-key: ${JWT_PUBLIC_KEY:}
+      public-key-location: ${JWT_PUBLIC_KEY_LOCATION:}
+      jwk-set-uri: ${JWT_JWK_SET_URI:http://svc-identity:8081/.well-known/jwks.json}
+      issuer: ${JWT_ISSUER:aquacare-identity}
+    pond-config-base-url: ${POND_CONFIG_BASE_URL:http://svc-pond-config:8082}

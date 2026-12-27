@@ -14,6 +14,7 @@ Các thành phần nền giống hệt bên Java (`OOP-4`):
 - **Quy ước `X-Correlation-ID` (`app/core/correlation.py`):**
   - Middleware ASGI `CorrelationIdMiddleware`: dùng lại header `X-Correlation-ID` hợp lệ nếu có, tự sinh UUID v4 nếu thiếu/không hợp lệ, gắn vào `ContextVar`, trả lại trong mọi response header (kể cả `503`), và ghi log JSON (`@timestamp`, `level`, `logger_name`, `service`, `correlationId`, `message`) cho mỗi request.
   - Chuyển tiếp khi gọi dịch vụ khác hoặc phát sự kiện: `inject_correlation_headers(...)`, `create_traced_http_client(...)` (`httpx.AsyncClient` tự gắn `X-Correlation-ID`), và `build_event_envelope(...)` (đúng chuẩn `EventEnvelope` của `contracts/asyncapi.yaml`).
+- **Phân quyền dùng chung (`OOP-27` / `app/core/security.py`):** Cả 2 dịch vụ Python tự xác minh chữ ký/hạn RS256 JWT (`PyJWT` + `cryptography`, hỗ trợ `JWT_PUBLIC_KEY` / `JWT_PUBLIC_KEY_LOCATION` / `JWT_JWK_SET_URI` + `JWT_ISSUER`), kiểm tra 6 vai trò (`require_roles`, `AuthEnforcementMiddleware`) và kiểm quyền chủ ao (`PondOwnershipVerifier`, `require_pond_owner`, gọi `POND_CONFIG_BASE_URL` fail-closed, chuyển tiếp `X-Correlation-ID`). Các đường dẫn `/health/live` và `/health/ready` giữ công khai cho healthcheck.
 - **Dockerfile multi-stage (`python:3.11-slim`):**
   - Cố định phiên bản thư viện trong `requirements.txt` (`==`), build context khép kín trong từng thư mục dịch vụ (khớp trực tiếp với CI `OOP-2`).
   - Chạy bằng user non-root `uid=10001` (`aquacare`), có `HEALTHCHECK` gọi `/health/ready`.

@@ -1,0 +1,2223 @@
+% !TEX program = xelatex
+% ==============================================================================
+% Đặc tả Yêu cầu Phần mềm (SRS) -- Dự án AquaCare (Phiên bản 1.6)
+% Thuần đặc tả yêu cầu nghiệp vụ & hệ thống (không bao gồm mã nguồn/chi tiết code)
+% Toàn bộ sơ đồ UML được vẽ bằng PlantUML (giao diện gốc) tại docs/diagrams/srs/
+% ==============================================================================
+\documentclass[11pt,a4paper]{article}
+
+% ------------------------------------------------------------------------------
+% 1. PACKAGES & FONT CONFIGURATION (XeLaTeX + Carlito UTF-8 Tiếng Việt)
+% ------------------------------------------------------------------------------
+\usepackage{fontspec}
+\setmainfont{Carlito-Regular.ttf}[
+  BoldFont       = Carlito-Bold.ttf,
+  ItalicFont     = Carlito-Italic.ttf,
+  BoldItalicFont = Carlito-BoldItalic.ttf
+]
+\setsansfont{Carlito-Regular.ttf}[
+  BoldFont       = Carlito-Bold.ttf,
+  ItalicFont     = Carlito-Italic.ttf,
+  BoldItalicFont = Carlito-BoldItalic.ttf
+]
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage[a4paper,
+            top=2.5cm,
+            bottom=2.5cm,
+            left=2.0cm,
+            right=2.0cm,
+            headheight=18pt,
+            headsep=14pt,
+            footskip=28pt]{geometry}
+\usepackage{microtype}
+\usepackage[table,dvipsnames]{xcolor}
+\usepackage{graphicx}
+\graphicspath{{docs/diagrams/srs/}{diagrams/srs/}}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{rotating}
+\usepackage{pdflscape}
+\usepackage{pifont}
+\usepackage[normalem]{ulem}
+\usepackage{needspace}
+\usepackage{etoolbox}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{caption}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+
+% ------------------------------------------------------------------------------
+% 2. DOCUMENT METADATA (AQUACARE SRS v1.6)
+% ------------------------------------------------------------------------------
+\newcommand{\docCustomerName}{AquaCare}
+\newcommand{\docProjectName}{Nền tảng IoT \& Thị giác Máy tính}
+\newcommand{\docSystemName}{AQUACARE -- HỆ THỐNG GIÁM SÁT \& CHO ĂN THÍCH ỨNG}
+\newcommand{\docAppName}{Nền tảng Web \& Thiết bị Thông minh AquaCare}
+\newcommand{\docDocCode}{AQUACARE-OOSD-SRS-2026}
+\newcommand{\docOrganization}{Nhóm Phát triển Dự án AquaCare (M1--M6)}
+\newcommand{\docDocType}{Đặc tả Yêu cầu Phần mềm (SRS)}
+\newcommand{\docVersion}{1.6}
+\newcommand{\docAuthor}{Nhóm Dự án AquaCare}
+\newcommand{\docLocationDate}{TP. Hồ Chí Minh, Tháng 12/2026}
+\newcommand{\docLastModified}{27/12/2026}
+
+\newif\ifshowtemplatenotes
+\showtemplatenotesfalse
+
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+
+% ------------------------------------------------------------------------------
+% 3. COLOR PALETTE & HYPERLINK STYLING (THEO CHUẨN TEMPLATE)
+% ------------------------------------------------------------------------------
+\definecolor{HeadingBlue}{HTML}{1F497D}
+\definecolor{RuleBlue}{HTML}{4F81BD}
+\definecolor{TableHeaderGray}{HTML}{D9D9D9}
+\definecolor{TableSubGray}{HTML}{EBEBEB}
+\definecolor{TableBorderGray}{HTML}{A6A6A6}
+\definecolor{TemplateRed}{HTML}{C00000}
+\definecolor{LightBoxBg}{HTML}{F7F8FA}
+\definecolor{SoftRedBg}{HTML}{FFF5F5}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=HeadingBlue,
+  urlcolor=RuleBlue,
+  citecolor=HeadingBlue,
+  pdftitle={Đặc tả Yêu cầu Phần mềm (SRS) - AquaCare v1.6},
+  pdfauthor={Nhóm Phát triển Dự án AquaCare (M1-M6)}
+}
+
+% ------------------------------------------------------------------------------
+% 4. PAGE LAYOUT, HEADER & FOOTER
+% ------------------------------------------------------------------------------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{\fill}
+\setlength{\emergencystretch}{2.0em}
+\renewcommand{\arraystretch}{1.28}
+\arrayrulecolor{TableBorderGray}
+
+\fancypagestyle{srsstyle}{
+  \fancyhf{}
+  \fancyhead[L]{\small\textcolor{black}{\textbf{\docCustomerName}\ -- \docProjectName}}
+  \fancyhead[R]{\small\textcolor{black}{\docDocType}}
+  \fancyfoot[L]{%
+    \footnotesize
+    \hspace{1.2cm}Soạn thảo bởi\hspace{0.8em}\docAuthor\hspace{1.4em}v\docVersion\hspace{1.4em}\thepage/\pageref{LastPage}\\[2pt]
+    Cập nhật lần cuối: \docLastModified\hspace{1.6em}(\docDocCode)
+  }
+  \renewcommand{\headrulewidth}{0.9pt}
+  \renewcommand{\headrule}{{\color{RuleBlue}\hrule width\headwidth height\headrulewidth \vskip-\headrulewidth}}
+  \renewcommand{\footrulewidth}{0pt}
+}
+\pagestyle{srsstyle}
+\fancypagestyle{plain}{\pagestyle{srsstyle}}
+
+% ------------------------------------------------------------------------------
+% 5. SECTION HEADINGS & TABLE OF CONTENTS STYLING
+% ------------------------------------------------------------------------------
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+\titleformat{\section}
+  {\Large\bfseries\color{HeadingBlue}}
+  {\thesection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+
+\titleformat{\subsection}
+  {\large\bfseries\color{HeadingBlue}}
+  {\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{11pt}{4pt}
+\pretocmd{\subsection}{\Needspace{5.0cm}}{}{}
+
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{HeadingBlue}}
+  {\thesubsubsection}{0.6em}{}
+\titlespacing*{\subsubsection}{0pt}{9pt}{3pt}
+\pretocmd{\subsubsection}{\Needspace{4.5cm}}{}{}
+
+\renewcommand{\contentsname}{\Large\bfseries\color{HeadingBlue}MỤC LỤC}
+\renewcommand{\cftsecaftersnum}{.}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecfont}{\normalfont\bfseries}
+\renewcommand{\cftsecpagefont}{\normalfont\bfseries}
+\renewcommand{\cftsubsecfont}{\normalfont}
+\renewcommand{\cftsubsubsecfont}{\small\normalfont}
+\setlength{\cftbeforesecskip}{3.2pt}
+\setlength{\cftbeforesubsecskip}{1.2pt}
+\setlength{\cftbeforesubsubsecskip}{0.5pt}
+
+\captionsetup{
+  font={small,bf},
+  labelfont={bf,color=HeadingBlue},
+  textfont={bf,color=HeadingBlue},
+  labelsep=colon,
+  justification=centering,
+  hypcap=false
+}
+
+% ------------------------------------------------------------------------------
+% 6. BULLET LISTS & COMPACT IN-TABLE LISTS
+% ------------------------------------------------------------------------------
+\setlist[itemize,1]{label=\small\ding{118}, leftmargin=1.5em, itemsep=2.5pt, topsep=3pt, parsep=0pt}
+\setlist[itemize,2]{label=\small\ding{228}, leftmargin=1.5em, itemsep=2pt, topsep=2pt, parsep=0pt}
+\setlist[itemize,3]{label=\tiny\ding{110},  leftmargin=1.4em, itemsep=1pt, topsep=1pt, parsep=0pt}
+
+\makeatletter
+\newcommand{\@tblcompress}{\@minipagetrue}
+\newlist{tblitemize}{itemize}{3}
+\setlist[tblitemize,1]{label=\small\ding{118}, leftmargin=1.25em, itemsep=1.8pt, topsep=2pt, parsep=0pt, partopsep=0pt, before=\@tblcompress, after=\vspace{2pt}}
+\setlist[tblitemize,2]{label=\small\ding{228}, leftmargin=1.25em, itemsep=1.5pt, topsep=1.5pt, parsep=0pt, partopsep=0pt}
+\setlist[tblitemize,3]{label=$\circ$,          leftmargin=1.15em, itemsep=1pt, topsep=1pt, parsep=0pt, partopsep=0pt}
+\makeatother
+
+% ------------------------------------------------------------------------------
+% 7. HELPER MACROS & REUSABLE ENVIRONMENTS (THUẦN ĐẶC TẢ, KHÔNG CODE)
+% ------------------------------------------------------------------------------
+\newcommand{\tplplaceholder}[1]{\textless#1\textgreater}
+\newcommand{\tplvar}[1]{\textless{}\textless#1\textgreater{}\textgreater}
+\newcommand{\fieldref}[1]{[#1]}
+
+% Chèn sơ đồ PlantUML cấp cao có chú thích và nhãn tham chiếu
+\newcommand{\pumlfigure}[5][0.98\textwidth]{%
+  \begin{center}
+    \includegraphics[width=#1, height=#2, keepaspectratio]{#3}
+    \captionof{figure}{#4}
+    \label{#5}
+  \end{center}
+}
+
+% Chèn sơ đồ Hoạt động PlantUML bên trong mỗi Use Case
+\newcommand{\ucflowpuml}[2][7.6cm]{%
+  \par\medskip\noindent
+  \begin{minipage}{\textwidth}
+    {\small\bfseries\color{HeadingBlue}Luồng hoạt động (Activity Flow -- PlantUML)}\par\smallskip
+    \begin{center}
+      \includegraphics[width=0.96\textwidth, height=#1, keepaspectratio]{#2}
+    \end{center}
+  \end{minipage}\par\smallskip
+}
+
+\newcommand{\ucsubhead}[1]{\par\medskip\Needspace{4.5cm}\noindent{\small\bfseries\color{HeadingBlue}#1}\par\smallskip}
+
+% Bảng Metadata cho mỗi Use Case
+\newcommand{\usecasemeta}[5]{%
+  \begin{longtable}{|>{\columncolor{TableSubGray}\bfseries\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{\dimexpr\textwidth-3.6cm-4\tabcolsep-3\arrayrulewidth\relax}|}
+    \hline
+    Mục tiêu:            & #1 \\ \hline
+    Tác nhân:            & #2 \\ \hline
+    Kích hoạt (Trigger): & #3 \\ \hline
+    Điều kiện tiên quyết:& #4 \\ \hline
+    Hậu điều kiện:       & #5 \\ \hline
+  \end{longtable}
+}
+
+% Bảng Quy tắc Nghiệp vụ (3 cột: Bước | Mã BR | Mô tả)
+\newenvironment{brtable}{%
+  \begin{longtable}{|>{\centering\arraybackslash}p{1.05cm}|>{\centering\arraybackslash}p{1.75cm}|>{\raggedright\arraybackslash}p{\dimexpr\textwidth-2.80cm-6\tabcolsep-4\arrayrulewidth\relax}|}
+    \hline
+    \rowcolor{TableHeaderGray}\textbf{Bước} & \textbf{Mã BR} & \textbf{Mô tả Quy tắc Nghiệp vụ \& Tiêu chí Nghiệm thu} \\ \hline
+    \endfirsthead
+    \hline
+    \rowcolor{TableHeaderGray}\textbf{Bước} & \textbf{Mã BR} & \textbf{Mô tả Quy tắc Nghiệp vụ \& Tiêu chí Nghiệm thu} \\ \hline
+    \endhead
+    \hline
+    \endfoot
+}{%
+  \end{longtable}
+}
+
+% Bảng Quy tắc Nghiệp vụ (2 cột: Mã BR | Mô tả)
+\newenvironment{brtabletwo}{%
+  \begin{longtable}{|>{\centering\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{\dimexpr\textwidth-2.0cm-4\tabcolsep-3\arrayrulewidth\relax}|}
+    \hline
+    \rowcolor{TableHeaderGray}\textbf{Mã BR} & \textbf{Mô tả Quy tắc Nghiệp vụ} \\ \hline
+    \endfirsthead
+    \hline
+    \rowcolor{TableHeaderGray}\textbf{Mã BR} & \textbf{Mô tả Quy tắc Nghiệp vụ} \\ \hline
+    \endhead
+    \hline
+    \endfoot
+}{%
+  \end{longtable}
+}
+
+% Khung Mockup Màn hình chuẩn nghiệp vụ (không chứa lệnh LaTeX/code)
+\newcounter{screennum}
+\newcommand{\screenmockup}[3][]{%
+  \refstepcounter{screennum}%
+  \ifx&#1&\else\label{#1}\fi
+  \begin{center}
+    \begin{tcolorbox}[
+      width=0.86\textwidth,
+      colback=LightBoxBg,
+      colframe=TableBorderGray,
+      arc=2pt,
+      boxrule=0.7pt,
+      halign=center,
+      top=10pt, bottom=10pt, left=10pt, right=10pt
+    ]
+      \small\textbf{\color{HeadingBlue}#2}\\[3pt]
+      \scriptsize\textcolor{gray!85!black}{(Khung minh họa bố cục màn hình giao diện người dùng -- cập nhật ảnh chụp thực tế khi hoàn thiện UI)}
+    \end{tcolorbox}
+    \vspace{2pt}
+    {\small\bfseries\color{HeadingBlue}Màn hình \thescreennum: #3}
+  \end{center}
+}
+
+% Tiêu đề cột xoay dọc cho Ma trận Phân quyền
+\newcommand{\rotcol}[1]{\rotatebox{90}{\makebox[2.5cm][c]{\footnotesize\bfseries #1}}}
+
+% ==============================================================================
+% BẮT ĐẦU TÀI LIỆU
+% ==============================================================================
+\begin{document}
+
+% ------------------------------------------------------------------------------
+% TRANG BÌA (TRANG 1)
+% ------------------------------------------------------------------------------
+\thispagestyle{srsstyle}
+
+\vspace*{0.6cm}
+\noindent
+\begin{minipage}[c]{0.48\textwidth}
+  \begin{tcolorbox}[
+    width=4.8cm,
+    colback=HeadingBlue!8,
+    colframe=HeadingBlue,
+    arc=2pt,
+    boxrule=0.8pt,
+    halign=center,
+    top=8pt, bottom=8pt
+  ]
+    {\large\bfseries\color{HeadingBlue}AQUACARE}\\[2pt]
+    {\scriptsize\color{HeadingBlue!85}IoT \& Computer Vision Platform}
+  \end{tcolorbox}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.48\textwidth}
+  \raggedleft
+  \begin{tcolorbox}[
+    width=4.8cm,
+    colback=LightBoxBg,
+    colframe=TableBorderGray,
+    arc=2pt,
+    boxrule=0.7pt,
+    halign=center,
+    top=8pt, bottom=8pt
+  ]
+    {\small\bfseries\color{HeadingBlue}ĐỒ ÁN MÔN HỌC OOSD}\\[2pt]
+    {\scriptsize\textcolor{gray!85!black}{Nhóm 6 Thành viên (M1--M6)}}
+  \end{tcolorbox}
+\end{minipage}
+
+\vspace{3.0cm}
+
+\begin{center}
+  {\LARGE\bfseries\color{HeadingBlue} \docSystemName \par}
+  \vspace{0.7cm}
+  {\LARGE\bfseries Đặc tả Yêu cầu Phần mềm (SRS) \par}
+  \vspace{0.6cm}
+  {\Large\bfseries Cho \docAppName \par}
+  \vspace{0.8cm}
+  {\normalsize\itshape AquaCare -- A Configurable IoT and Computer Vision Platform for Aquaculture\\
+  Monitoring, Adaptive Feeding, and Device Management \par}
+  \vspace{1.2cm}
+  \begin{tcolorbox}[
+    width=0.80\textwidth,
+    colback=LightBoxBg,
+    colframe=RuleBlue,
+    arc=2pt,
+    boxrule=0.8pt,
+    top=8pt, bottom=8pt, left=10pt, right=10pt
+  ]
+    \small
+    \begin{tabularx}{\linewidth}{@{}p{3.4cm}>{\raggedright\arraybackslash}X@{}}
+      \textbf{Mã tài liệu:} & \docDocCode \\
+      \textbf{Phiên bản:} & \textbf{\docVersion} (Cập nhật ngày \docLastModified) \\
+      \textbf{Chuẩn áp dụng:} & IEEE Std 830-1998 \& Biểu mẫu Đặc tả Yêu cầu Chức năng (FRS) \\
+      \textbf{Trạng thái:} & Bản v1.6 -- Đặc tả thuần yêu cầu nghiệp vụ, sơ đồ UML chuẩn PlantUML \\
+    \end{tabularx}
+  \end{tcolorbox}
+\end{center}
+
+\vfill
+
+\begin{center}
+  {\normalsize\bfseries \docLocationDate \par}
+\end{center}
+\vspace{0.6cm}
+\clearpage
+
+% ------------------------------------------------------------------------------
+% TRANG PHÊ DUYỆT & XÁC NHẬN NHÓM (TRANG 2)
+% ------------------------------------------------------------------------------
+\section*{Trang Phê duyệt \& Xác nhận Thống nhất Nhóm}
+\addcontentsline{toc}{section}{Trang Phê duyệt \& Xác nhận Thống nhất Nhóm}
+
+Tài liệu Đặc tả Yêu cầu Phần mềm (\docDocCode, phiên bản \docVersion) do Nhóm Phát triển Dự án AquaCare (06 thành viên M1--M6) thẩm định và thống nhất làm chuẩn mực yêu cầu chung trong suốt lộ trình \textbf{8 Sprint $\times$ 1 tuần}. Chữ ký dưới đây xác nhận từng khối phụ trách đã rà soát và đồng thuận với phạm vi chức năng, yêu cầu chất lượng và tiêu chí nghiệm thu của dự án.
+
+\vspace{0.35cm}
+
+\newcommand{\approvalblock}[3]{%
+  \noindent
+  \begin{tabularx}{\textwidth}{@{}p{3.4cm} >{\raggedright\arraybackslash}p{5.5cm} p{1.6cm} X@{}}
+    \textbf{#1} & #2 & Chữ ký: & \rule{4.4cm}{0.5pt} \\[8pt]
+                & {\small #3} & Ngày: & \rule{1.0cm}{0.5pt}\,/\,\rule{1.0cm}{0.5pt}\,/\,2026
+  \end{tabularx}
+  \vspace{0.42cm}\par
+}
+
+\approvalblock{Khối Kiến trúc \& PM:}{Thành viên M1 -- Trần Văn Thái}{Trưởng nhóm \& Điều phối Hệ thống}
+\approvalblock{Khối Phần cứng \& IoT:}{Thành viên M2 \& M3}{Phụ trách Bo mạch chuẩn hóa, Lưu đệm, OTA \& Video}
+\approvalblock{Khối AI \& Nền tảng Web:}{Thành viên M4 \& M5}{Phụ trách Cho ăn thích ứng, AI/SOP \& Cổng Người nuôi}
+\approvalblock{Khối Vận hành \& QA:}{Thành viên M6}{Phụ trách Thương mại, Cổng Nhân sự \& Kiểm thử nghiệm thu}
+
+\vspace{0.25cm}
+\textbf{Danh sách 06 thành viên Nhóm Phát triển Dự án AquaCare:}
+
+{\small
+\begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}p{0.7cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{Họ và tên} & \textbf{Vai trò} & \textbf{Phạm vi chịu trách nhiệm chính (RACI)} \\ \hline
+  1 & \textbf{Trần Văn Thái} & Trưởng nhóm (M1) & Điều phối dự án 8 Sprint, phân tích hệ thống, cổng an toàn bảng chân trị và thử nghiệm 2 ao mẫu. \\ \hline
+  2 & Trần Văn Ngọc Thắng & Thành viên (M2--M6) & Tham gia các gói công việc theo Ma trận RACI (Phần cứng/IoT, AI/Thị giác, Web/Cổng vận hành, QA). \\ \hline
+  3 & Trần Hồng Sơn & Thành viên (M2--M6) & Tham gia triển khai các hạng mục theo Cấu trúc phân rã công việc (WBS). \\ \hline
+  4 & Trần Duy Tân & Thành viên (M2--M6) & Tham gia triển khai các hạng mục theo Cấu trúc phân rã công việc (WBS). \\ \hline
+  5 & Nguyễn Sun Sin & Thành viên (M2--M6) & Tham gia triển khai các hạng mục theo Cấu trúc phân rã công việc (WBS). \\ \hline
+  6 & Nguyễn Phúc Cẩm Tú & Thành viên (M2--M6) & Tham gia triển khai các hạng mục theo Cấu trúc phân rã công việc (WBS). \\ \hline
+\end{xltabular}
+}
+
+\clearpage
+
+% ------------------------------------------------------------------------------
+% LỊCH SỬ SỬA ĐỔI (TRANG 3)
+% ------------------------------------------------------------------------------
+\section*{Lịch sử Sửa đổi}
+\addcontentsline{toc}{section}{Lịch sử Sửa đổi}
+
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{2.3cm}|>{\centering\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Ngày} & \textbf{Phiên bản} & \textbf{Tác giả} & \textbf{Mô tả thay đổi} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Ngày} & \textbf{Phiên bản} & \textbf{Tác giả} & \textbf{Mô tả thay đổi} \\ \hline
+  \endhead
+  12/12/2026 & 1.0--1.2 & Nhóm Dự án AquaCare & Khởi tạo tài liệu Đặc tả Yêu cầu Phần mềm theo chuẩn IEEE 830 từ Đề cương dự án, xác định các phân hệ nghiệp vụ độc lập, yêu cầu cô lập lỗi và lộ trình phát triển 8 Sprint $\times$ 1 tuần. \\ \hline
+  13/12/2026 & 1.3 & Trần Văn Thái (rà soát) & Bổ sung cơ chế khóa an toàn cho ăn toàn diện: mọi lệnh xả tự động, lệnh tay thường và lịch hẹn giờ đều qua bảng chân trị và trừ hạn mức; thêm chức năng Cho ăn khẩn cấp có xác nhận 2 bước và Nhật ký kiểm toán (UC 15) cùng Khóa an toàn cục bộ ngay trên bo mạch (UC 19); chốt 4 hồ sơ an toàn theo cảm biến lắp đặt và bổ sung đủ 75 kịch bản nghiệm thu. \\ \hline
+  19/12/2026 & 1.4 & Nhóm Dự án AquaCare & Điều chỉnh dải đo độ dẫn điện/chất rắn hòa tan (TDS) của nguyên mẫu thành 0--1.000 ppm để đồng bộ với tài liệu thiết kế phần cứng. \\ \hline
+  25/12/2026 & 1.5 & Nhóm Dự án AquaCare & Chuyển giả định từ thức ăn viên nổi sang \textbf{thức ăn viên chìm} (A-003), camera quan sát thẳng đứng xuống đáy vùng ăn; cập nhật tiêu chí nhận diện viên dư dưới đáy, xử lý lỗi mất tín hiệu camera và tham số thời gian chờ chìm (CAL-005). \\ \hline
+  25/12/2026 & 1.6 & Nhóm Dự án AquaCare & Mở rộng UC 10: cho phép người nuôi khoanh vùng ăn trên ảnh camera, tùy chỉnh ngưỡng thị giác riêng cho từng ao và yêu cầu chạy thử nhận diện đạt mới được bật chế độ cho ăn thích ứng. \\ \hline
+  27/12/2026 & 1.6 (FRS) & Nhóm Dự án AquaCare & Chuẩn hóa tài liệu theo biểu mẫu Đặc tả Yêu cầu Chức năng (FRS): loại bỏ toàn bộ chi tiết mã nguồn/cài đặt kỹ thuật để giữ thuần đặc tả yêu cầu và vẽ lại toàn bộ sơ đồ UML bằng PlantUML giao diện gốc. \\ \hline
+\end{xltabular}
+
+\clearpage
+
+% ------------------------------------------------------------------------------
+% MỤC LỤC
+% ------------------------------------------------------------------------------
+\tableofcontents
+\clearpage
+
+% ==============================================================================
+% MỤC 1: GIỚI THIỆU
+% ==============================================================================
+\section{Giới thiệu}
+\label{sec:introduction}
+
+\subsection{Mục đích}
+\label{sec:purpose}
+
+Tài liệu Đặc tả Yêu cầu Phần mềm (SRS) này quy định đầy đủ, rõ ràng và có thể kiểm chứng các yêu cầu chức năng, yêu cầu phi chức năng, yêu cầu giao diện người dùng và yêu cầu tích hợp bên ngoài của nền tảng \textbf{AquaCare}. Tài liệu chỉ tập trung mô tả \textit{hệ thống cần làm gì và đạt tiêu chuẩn chất lượng nào} (không đi sâu vào mã nguồn hay chi tiết cài đặt kỹ thuật) nhằm:
+\begin{itemize}
+  \item Xác định thống nhất phạm vi mục tiêu nghiệp vụ (BO-01 đến BO-06), danh mục 26 chức năng cốt lõi và ranh giới quyền hạn của 6 vai trò người dùng.
+  \item Mô tả trực quan các luồng nghiệp vụ, vòng đời trạng thái, quy tắc nghiệp vụ và giao diện màn hình thông qua bộ sơ đồ UML chuẩn PlantUML.
+  \item Làm cơ sở duy nhất để thiết kế kỹ thuật, lập trình, đánh giá nghiệm thu bằng 75 kịch bản kiểm thử và đối chiếu phạm vi bàn giao trên 02 mô hình ao thực nghiệm (hệ thống tuần hoàn RAS và bể ươm giống phụ trợ).
+\end{itemize}
+
+\subsection{Tổng quan và Phạm vi Sản phẩm}
+\label{sec:overview}
+
+\textbf{Tên sản phẩm:} \textbf{AquaCare} -- \textit{Nền tảng IoT và Thị giác máy tính có thể cấu hình hỗ trợ giám sát, cho ăn thích ứng và quản lý thiết bị trong nuôi trồng thủy sản.}
+
+\textbf{Mô tả tổng quan:} AquaCare giải quyết hai điểm nghẽn lớn trong nuôi trồng thủy sản hiện đại: (1) sự cứng nhắc của thiết bị giám sát truyền thống thường sinh cảnh báo giả trên các cổng cảm biến bỏ trống và buộc phải nạp lại phần mềm nhúng khi đổi loại ao, và (2) sự lãng phí thức ăn, ô nhiễm đáy ao khi máy cho ăn xả cám theo giờ cố định bất chấp điều kiện nước hay nhu cầu ăn thực tế của đàn cá.
+
+Sản phẩm kết hợp một thiết kế bo mạch điều khiển chuẩn hóa dùng hai vi điều khiển (một bộ đảm nhiệm đo lường và điều khiển thời gian thực, một bộ đảm nhiệm kết nối không dây, lưu đệm ngoại tuyến và cập nhật từ xa) có \textbf{4 cổng cảm biến nước dùng đầu cắm phân cực} (pH, TDS, nhiệt độ nước, mực nước) và \textbf{3 ngõ ra điều khiển tải} (máy bơm nước, máy sục khí, máy cho ăn tự động) với một nền tảng Web thống nhất đa thiết bị.
+
+Trên ứng dụng Web, người nuôi có thể quản lý nhiều hồ sơ ao nuôi khác nhau trên cùng một tài khoản, tự tùy biến giao diện bảng điều khiển dạng thẻ, đồng thời phân tách rõ hai thao tác \textbf{Ẩn thẻ hiển thị (Hide)} và \textbf{Tắt lấy mẫu cảm biến phần cứng (Disable)} mà không cần can thiệp kỹ thuật phần cứng. Đối với ao lắp camera góc nhìn thẳng đứng, hệ thống vận hành chu trình \textbf{cho ăn thích ứng 4 giai đoạn cho thức ăn viên chìm}: (1) kiểm tra khóa an toàn tổng hợp từ bảng chân trị ở cả máy chủ và cục bộ trên bo mạch, (2) đánh giá phản xạ tụ đàn trong vùng ăn do người nuôi khoanh định, (3) nhả mồi thử vi lượng xác thực cá thực sự ăn, và (4) xả thức ăn theo từng xung ngắn kèm ngắt sớm khi cá no hoặc thức ăn dư bắt đầu tích tụ dưới đáy. Bên cạnh đó, hệ thống hỗ trợ xem video trực tiếp độ trễ thấp, lưu đệm dữ liệu ngoại tuyến tối thiểu 72 giờ khi mất WiFi, cập nhật phần mềm thiết bị từ xa an toàn có tự quay lui khi lỗi, dự báo sớm xu hướng suy giảm chất lượng nước bằng trí tuệ nhân tạo, trợ lý tư vấn kỹ thuật bám sát tài liệu hướng dẫn chuẩn (SOP) cùng số liệu thực tế của ao, và hệ sinh thái cửa hàng trực tuyến cùng 5 cổng vận hành nội bộ.
+
+\textbf{Hệ thống Mục tiêu Nghiệp vụ Định lượng (Business Objectives):}
+
+\begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}p{1.4cm}|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Mã BO} & \textbf{Mục tiêu cốt lõi} & \textbf{Chỉ tiêu định lượng \& Giá trị mang lại} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Mã BO} & \textbf{Mục tiêu cốt lõi} & \textbf{Chỉ tiêu định lượng \& Giá trị mang lại} \\ \hline
+  \endhead
+  \textbf{BO-01} & Chuẩn hóa phần cứng, mềm hóa cấu hình & Phục vụ đa dạng loại hình ao/bể bằng 01 thiết kế bo mạch duy nhất; cho phép bật/tắt kênh cảm biến và chỉnh ngưỡng cảnh báo từ xa trong dưới 2 giây mà không phải sửa hay nạp lại phần mềm thiết bị. \\ \hline
+  \textbf{BO-02} & Triệt tiêu cảnh báo giả từ cổng trống & Kênh cảm biến đã chuyển sang chế độ tắt phần cứng (Disable) phát sinh đúng 0 cảnh báo giả (đo thử bằng cách rút đầu dò và để tắt trong 1 giờ), hoàn toàn độc lập với thao tác ẩn thẻ giao diện (Hide). \\ \hline
+  \textbf{BO-03} & Tự động hóa cho ăn chính xác \& an toàn & 100\% lượt xả tự động (thích ứng, hẹn giờ) và lệnh xả tay thông thường đi qua cổng an toàn bảng chân trị và trừ vào hạn mức ngày; ngoại lệ duy nhất là Cho ăn khẩn cấp (UC 15) có xác nhận 2 bước và Nhật ký kiểm toán. Giảm thức ăn dư chìm đáy và cải thiện hiệu quả sử dụng thức ăn. \\ \hline
+  \textbf{BO-04} & Liên tục dữ liệu \& bảo trì không chạm & Bảo toàn 100\% bản ghi đo đạc trong phạm vi bộ đệm ngoại tuyến 72 giờ (17.280 bản ghi) khi đứt WiFi; hỗ trợ cập nhật phần mềm từ xa an toàn với tỷ lệ tự khôi phục phiên bản cũ đạt 100\% khi gặp lỗi. \\ \hline
+  \textbf{BO-05} & Cảnh báo dự phòng \& tư vấn theo ngữ cảnh & Phát cảnh báo sớm trước khi chỉ số nước vượt ngưỡng nguy hiểm bằng mô hình dự báo xu hướng; giải đáp kỹ thuật dựa trên sổ tay hướng dẫn chuẩn (SOP) kết hợp tự động chỉ số đo hiện thời của ao. \\ \hline
+  \textbf{BO-06} & Quản trị khép kín vòng đời thiết bị & Số hóa liền mạch từ đặt mua trực tuyến, đối soát mã vạch Serial/MAC xuất kho, giao lắp nghiệm thu hiện trường đến xử lý bảo hành/bảo trì và chăm sóc khách hàng trên 6 cổng phân quyền rõ ràng. \\ \hline
+\end{xltabular}
+
+\textbf{Các Giả định (Assumptions) và Phụ thuộc (Dependencies):}
+
+\begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}p{1.4cm}|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Mã} & \textbf{Hạng mục} & \textbf{Nội dung \& Tác động nếu không đáp ứng} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Mã} & \textbf{Hạng mục} & \textbf{Nội dung \& Tác động nếu không đáp ứng} \\ \hline
+  \endhead
+  \multicolumn{3}{|l|}{\cellcolor{TableSubGray}\textbf{Các Giả định (Assumptions)}} \\ \hline
+  \textbf{A-001} & Điện lưới \& Phủ sóng WiFi & Khu vực ao nuôi có nguồn điện ổn định cho bo mạch, cơ cấu chấp hành, camera và có phủ sóng WiFi (có thể gián đoạn tạm thời). Nếu mất điện hoàn toàn không có nguồn dự phòng, các thiết bị ngừng chạy và hệ thống chỉ ghi nhận trạng thái mất tín hiệu. \\ \hline
+  \textbf{A-002} & Góc lắp Camera \& Ánh sáng & Camera vùng ăn được gá lắp cố định theo phương thẳng đứng từ trên xuống và có đủ ánh sáng tự nhiên hoặc đèn chiếu sáng trong khung giờ cho ăn. Góc quá nghiêng hoặc thiếu sáng nghiêm trọng sẽ làm giảm độ chính xác nhận diện. \\ \hline
+  \textbf{A-003} & Thức ăn viên chìm \& Đáy vùng ăn & Thức ăn dùng cho chu trình thích ứng là \textbf{viên chìm}, rơi trong một vùng ăn cố định; nước đủ trong để quan sát đáy vùng ăn; đáy trơn và khác màu viên thức ăn. Khi nước đục không nhìn thấy đáy, hệ thống không chạy chu trình thích ứng và người nuôi dùng lệnh tay hoặc lịch hẹn giờ. \\ \hline
+  \textbf{A-004} & Hiệu chuẩn cảm biến định kỳ & Các đầu dò hóa lý (đặc biệt là pH và TDS) được vệ sinh và hiệu chuẩn định kỳ theo tài liệu hướng dẫn chuẩn (SOP) đi kèm sản phẩm để hạn chế sai số trôi điện cực vật lý. \\ \hline
+  \multicolumn{3}{|l|}{\cellcolor{TableSubGray}\textbf{Các Phụ thuộc (Dependencies)}} \\ \hline
+  \textbf{D-001} & Hạ tầng Lưu trữ Đám mây & Dịch vụ lưu trữ dữ liệu và kho tri thức hướng dẫn vận hành cần duy trì ổn định, đồng thời cho phép sao lưu và chuyển đổi sang máy chủ thay thế khi cần thiết mà không làm gián đoạn nghiệp vụ. \\ \hline
+  \textbf{D-002} & Hạ tầng Phát Video \& Máy chủ AI & Máy chủ chuyên dụng xử lý truyền phát video trực tiếp và phân tích thị giác máy tính quyết định độ trễ xem video ($\le 2$ giây) và tốc độ phản hồi nhận diện đàn cá/thức ăn. \\ \hline
+  \textbf{D-003} & Dịch vụ Gửi Tin \& Ngôn ngữ Ngoài & Các cổng gửi Email/Tin nhắn ngoài trình duyệt và dịch vụ xử lý ngôn ngữ tự nhiên cần thiết cho tính năng cảnh báo đa kênh và trợ lý tư vấn kỹ thuật. \\ \hline
+  \textbf{D-004} & Tiến độ Linh kiện Thực nghiệm & Linh kiện phần cứng (bo mạch, 4 cảm biến, đầu cắm phân cực, camera, bể và cá thử nghiệm) phải được đặt mua ngay Tuần 1 và lắp ráp hoàn thiện trong Tuần 2--4 để kịp thu thập dữ liệu thị giác và kiểm chứng trên 2 ao mẫu trong Tuần 5--8. \\ \hline
+\end{xltabular}
+
+\subsection{Đối tượng Độc giả và Đề xuất Đọc}
+\label{sec:audience}
+
+\textbf{\underline{Tài liệu này được biên soạn cho 05 nhóm độc giả chính:}}
+\begin{itemize}
+  \item \textbf{Nhóm Phân tích \& Thiết kế Phần mềm:} Đọc Mục~\ref{sec:high-level-req} (Yêu cầu cấp cao, sơ đồ UML, ma trận phân quyền, sơ đồ trang), Mục~\ref{sec:use-case-specs} (26 Use Cases), Mục~\ref{sec:mockups-screen} (12 màn hình) và Mục~\ref{sec:data-migration} (Mô hình dữ liệu nghiệp vụ) làm đầu vào cho tài liệu thiết kế chi tiết.
+  \item \textbf{Nhóm Phần cứng \& Hệ thống Nhúng:} Tập trung vào Mục~\ref{sec:overview}, UC 4 (tắt cảm biến phần cứng), UC 11 \& UC 19 (khóa an toàn bảng chân trị và khóa cục bộ), UC 16--18 (điều khiển rơ-le, bộ đệm 72 giờ, cập nhật OTA), Mục~\ref{sec:nfr} và Mục~\ref{sec:int-hw} (đặc tả 8 giao diện phần cứng).
+  \item \textbf{Nhóm Trí tuệ Nhân tạo \& Thị giác Máy tính:} Tập trung vào UC 8--14 (dự báo xu hướng nước, trợ lý SOP, khoanh vùng ăn, đánh giá đói, thử mồi vi lượng, ngắt sớm), Mục~\ref{sec:nfr-performance} và Phụ lục~\ref{sec:app-cr-cal} (tham số hiệu chuẩn thực nghiệm CAL-001 đến CAL-005).
+  \item \textbf{Nhóm Kiểm thử \& Đảm bảo Chất lượng (QA):} Sử dụng tiêu chí nghiệm thu trong từng Use Case (Mục~\ref{sec:use-case-specs}), mục tiêu định lượng tại Mục~\ref{sec:nfr}, Danh mục thông báo (Phụ lục~\ref{sec:messages-list}) và Ma trận truy vết 75 kịch bản kiểm thử (Phụ lục~\ref{sec:app-rtm}) để lập kế hoạch kiểm thử nghiệm thu.
+  \item \textbf{Giảng viên Hướng dẫn, Hội đồng Thẩm định \& Chủ trại nuôi:} Tham khảo Mục~\ref{sec:introduction}, Mục~\ref{sec:high-level-req} và Phụ lục~\ref{sec:app-rtm} để rà soát mục tiêu, phạm vi chức năng và tiến độ nghiệm thu hằng tuần trong lộ trình \textbf{8 Sprint $\times$ 1 tuần} (rút gọn từ đề cương 14 tuần cho phù hợp thời lượng học phần thực tế).
+\end{itemize}
+
+\subsection{Thuật ngữ và Từ viết tắt}
+\label{sec:abbreviations}
+
+{\small
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Thuật ngữ / Ký hiệu} & \textbf{Định nghĩa \& Giải thích nghiệp vụ} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Thuật ngữ / Ký hiệu} & \textbf{Định nghĩa \& Giải thích nghiệp vụ} \\ \hline
+  \endhead
+  \fieldref{Tên trường} & Quy ước chỉ một trường nhập liệu, nút bấm hoặc nhãn hiển thị trên màn hình. \\ \hline
+  \tplvar{Biến giá trị} & Quy ước đại diện cho giá trị động được hệ thống tự điền vào thông báo hoặc mẫu thư điện tử. \\ \hline
+  \textbf{Ẩn thẻ (Hide)} & Thao tác chỉ ẩn thẻ thông số khỏi bố cục màn hình chính; thiết bị tại ao vẫn tiếp tục đo, lưu lịch sử và phát cảnh báo như bình thường. \\ \hline
+  \textbf{Bảng chân trị an toàn} & Cơ chế tổng hợp toàn bộ 32 tổ hợp của 5 điều kiện an toàn trước khi cho ăn (theo nguyên lý bộ giải mã 5-sang-32 kết hợp cổng logic HOẶC), đảm bảo không bỏ sót bất kỳ tình huống vi phạm nào. \\ \hline
+  \textbf{Bo mạch chuẩn hóa (Dual-MCU)} & Thiết kế bo mạch điều khiển duy nhất tích hợp hai vi điều khiển chuyên biệt (đo lường/điều khiển thời gian thực và kết nối mạng/lưu đệm/cập nhật từ xa), có 4 cổng cảm biến và 3 ngõ ra rơ-le. \\ \hline
+  \textbf{BR / CBR} & Quy tắc nghiệp vụ chi tiết gắn với từng Use Case (Business Rule) và Quy tắc nghiệp vụ dùng chung toàn hệ thống (Common Business Rule). \\ \hline
+  \textbf{Cho ăn khẩn cấp} & Lệnh xả thức ăn duy nhất được phép vượt qua bảng chân trị và hạn mức ngày trong tình huống đặc biệt (như cho ăn thuốc), bắt buộc xác nhận 2 bước và ghi Nhật ký kiểm toán. \\ \hline
+  \textbf{Cho ăn thích ứng} & Phương thức tự động điều phối cho ăn dựa trên điều kiện an toàn nước, hạn mức ngày, phản xạ tụ đàn qua camera, thử mồi vi lượng và xả xung ngắt sớm. \\ \hline
+  \textbf{Cập nhật OTA} & Cơ chế tải và nâng cấp phần mềm thiết bị từ xa qua mạng không dây có xác thực toàn vẹn và tự quay lui phiên bản cũ nếu xảy ra sự cố. \\ \hline
+  \textbf{Đầu cắm phân cực} & Đầu nối cơ học chỉ cắm vừa theo một chiều duy nhất, ngăn ngừa cắm ngược dây gây chập cháy ngoài môi trường ao ẩm ướt. \\ \hline
+  \textbf{Địa chỉ MAC} & Mã định danh phần cứng duy nhất của mỗi bo mạch điều khiển, dùng để gắn kết 1-1 giữa một bo mạch vật lý và một hồ sơ ao nuôi. \\ \hline
+  \textbf{Hồ sơ an toàn} & Một trong 4 chế độ kiểm tra của cổng an toàn (Đầy đủ cảm biến; Không lắp cảm biến nhiệt độ; Không lắp cảm biến pH; Không lắp cả hai) tùy theo cảm biến thực tế được lắp tại ao. \\ \hline
+  \textbf{Khóa an toàn cục bộ} & Lớp bảo vệ thứ hai vận hành độc lập ngay trên bo mạch tại ao, kiểm tra lại bảng chân trị từ số đo tại chỗ và giới hạn phần cứng trước khi đóng rơ-le máy cho ăn. \\ \hline
+  \textbf{Lưu đệm ngoại tuyến (Flash)} & Cơ chế lưu tạm dữ liệu đo vào bộ nhớ không mất dữ liệu trên bo mạch trong tối thiểu 72 giờ khi rớt WiFi để đồng bộ bù khi có mạng trở lại. \\ \hline
+  \textbf{Mật độ tụ đàn} & Mức độ tập trung của đàn cá bên trong vùng ăn quan sát được qua camera thẳng đứng trong một khoảng thời gian nhất định. \\ \hline
+  \textbf{Mồi thử vi lượng (Micro-bait)} & Lượng thức ăn rất nhỏ (vài viên thức ăn chìm) được xả trước bữa chính để kiểm chứng đàn cá có thực sự đói và chủ động ăn hay không. \\ \hline
+  \textbf{Ngắt sớm khi cá no} & Cơ chế lập tức dừng các xung xả tiếp theo khi camera ghi nhận đàn cá tản khỏi vùng ăn hoặc viên thức ăn dư bắt đầu tích tụ dưới đáy vùng ăn. \\ \hline
+  \textbf{Nhịp tim thiết bị (Heartbeat)} & Tín hiệu báo danh định kỳ do bo mạch gửi về hệ thống để xác nhận thiết bị vẫn có điện và đang trực tuyến. \\ \hline
+  \textbf{RAS} & Hệ thống nuôi trồng thủy sản tuần hoàn kiểm soát chặt chẽ chất lượng nước. \\ \hline
+  \textbf{RBAC} & Cơ chế phân quyền truy cập dựa trên 6 vai trò người dùng tách biệt. \\ \hline
+  \textbf{SOP} & Bộ tài liệu quy trình vận hành và xử lý sự cố chuẩn trong nuôi trồng thủy sản làm nguồn tri thức cho Trợ lý kỹ thuật. \\ \hline
+  \textbf{Tắt cảm biến (Disable)} & Thao tác gửi lệnh xuống bo mạch dừng hẳn việc đọc tín hiệu và tắt kiểm tra cảnh báo trên kênh cảm biến bỏ trống mà không cần nạp lại phần mềm thiết bị. \\ \hline
+  \textbf{TDS} & Tổng chất rắn hòa tan, phản ánh độ dẫn điện và mức độ sạch của nước nuôi (dải đo nguyên mẫu 0--1.000 ppm, có bù nhiệt độ). \\ \hline
+  \textbf{Thời gian nghỉ bắt buộc} & Khoảng thời gian giãn cách tối thiểu giữa hai lần cho ăn liên tiếp giúp cá tiêu hóa tốt và ngăn xả thức ăn dồn dập. \\ \hline
+  \textbf{Trợ lý kỹ thuật RAG} & Trợ lý hội thoại kết hợp tra cứu tài liệu hướng dẫn chuẩn (SOP) với thông số đo trực tiếp của ao đang chọn để đưa ra khuyến nghị sát thực tế. \\ \hline
+  \textbf{Vùng ăn} & Khung chữ nhật do người nuôi khoanh định trên ảnh camera bao quanh vị trí thức ăn rơi, giới hạn phạm vi đánh giá tụ đàn và đếm viên thức ăn dư. \\ \hline
+  \textbf{Xả theo xung} & Kỹ thuật chia bữa ăn chính thành nhiều đợt xả ngắn xen kẽ thời gian chờ để viên thức ăn chìm xuống đáy và cá ăn hết trước khi xả đợt kế tiếp. \\ \hline
+\end{xltabular}
+}
+
+\subsection{Tài liệu Tham chiếu}
+\label{sec:references}
+
+{\small
+\begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{5.2cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Mã} & \textbf{Tên tài liệu tham chiếu} & \textbf{Phiên bản \& Mục đích sử dụng} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Mã} & \textbf{Tên tài liệu tham chiếu} & \textbf{Phiên bản \& Mục đích sử dụng} \\ \hline
+  \endhead
+  \textbf{REF-001} & Chuẩn IEEE Std 830-1998 (\textit{Hướng dẫn Đặc tả Yêu cầu Phần mềm}) & Phiên bản 1998 -- Cơ sở chuẩn hóa tính đầy đủ, nhất quán và kiểm chứng được của các yêu cầu. \\ \hline
+  \textbf{REF-002} & Đề cương Dự án AquaCare (Mục 3.1 \& 3.2) & Phiên bản 1.0 (2026) -- Bối cảnh bài toán, giải pháp đề xuất, yêu cầu gốc và hạng mục bàn giao. \\ \hline
+  \textbf{REF-003} & Tài liệu Phân tích Yêu cầu Hệ thống AquaCare & Phiên bản 1.3 (13/12/2026) -- Phân tích điểm nghẽn thực tiễn, tác nhân, quy tắc cốt lõi và 20 câu chuyện người dùng. \\ \hline
+  \textbf{REF-004} & Cấu trúc Phân rã Công việc (WBS) 8 Sprint $\times$ 1 Tuần & Phiên bản 1.2 (13/12/2026) -- Danh mục 30 đầu việc và phân bổ 1.200 giờ công cho 6 thành viên. \\ \hline
+  \textbf{REF-005} & Ma trận Phân công Trách nhiệm (RACI Matrix) & Phiên bản 1.2 (13/12/2026) -- Quy định trách nhiệm thực thi và phê duyệt nội bộ của nhóm M1--M6. \\ \hline
+  \textbf{REF-006} & Hồ sơ Thiết kế Nguyên lý \& Bảng chân Phần cứng & Phiên bản 1.0 (20/12/2026) -- Đặc tả 4 cổng cảm biến phân cực, 3 ngõ ra rơ-le cách ly và dải đo TDS 0--1.000 ppm. \\ \hline
+  \textbf{REF-007} & Tiêu chuẩn Khả năng Tiếp cận Nội dung Web (W3C WCAG 2.1 Mức AA) & Phiên bản 2.1 -- Chuẩn độ tương phản hiển thị ngoài trời và kích thước vùng chạm trên di động. \\ \hline
+  \textbf{REF-008} & Tài liệu Quy trình Phối hợp Phát triển \& Kiểm chứng & Phiên bản 1.0 (13/12/2026) -- Quy định lịch chốt tuần, đối chiếu kịch bản kiểm thử và quản lý thay đổi. \\ \hline
+\end{xltabular}
+}
+
+\clearpage
+
+% ==============================================================================
+% MỤC 2: YÊU CẦU CẤP CAO (HIGH LEVEL REQUIREMENTS -- SƠ ĐỒ PLANTUML)
+% ==============================================================================
+\section{Yêu cầu Cấp cao}
+\label{sec:high-level-req}
+
+Mục này cung cấp cái nhìn tổng thể về hệ thống AquaCare thông qua bộ sơ đồ UML được xây dựng hoàn toàn bằng \textbf{PlantUML} (giao diện gốc), kèm theo mô tả các nhóm người dùng, ma trận phân quyền và sơ đồ điều hướng màn hình. Các quy tắc xử lý chi tiết của từng chức năng được trình bày tại \textbf{\hyperref[sec:use-case-specs]{Mục 3: Đặc tả Use Case}}.
+
+\subsection{Sơ đồ Quan hệ Đối tượng và Ngữ cảnh Hệ thống}
+\label{sec:object-rel}
+
+Hình~\ref{fig:object-relationship} minh họa mối quan hệ tĩnh giữa 6 nhóm tác nhân người dùng, các đối tượng nghiệp vụ chính và nhóm thành phần nền tảng tại ao. Hình~\ref{fig:system-context} mô tả ranh giới hệ thống AquaCare gồm tầng thiết bị tại ao nuôi, 7 phân hệ chức năng cốt lõi và các dịch vụ bên ngoài.
+
+\pumlfigure[\textwidth]{10.2cm}{01-object-relationship.png}{Sơ đồ Quan hệ Đối tượng Hệ thống AquaCare (PlantUML)}{fig:object-relationship}
+
+\pumlfigure[\textwidth]{11.5cm}{02-system-context.png}{Sơ đồ Ngữ cảnh Hệ thống và Ranh giới Các Phân hệ Chức năng (PlantUML)}{fig:system-context}
+
+\textbf{Mô tả Đối tượng Nghiệp vụ, Tác nhân và Hệ thống Ngoài:}
+
+{\small
+\begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}p{0.7cm}|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{Đối tượng / Tác nhân} & \textbf{Mô tả chức năng, trách nhiệm \& đặc điểm sử dụng} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{Đối tượng / Tác nhân} & \textbf{Mô tả chức năng, trách nhiệm \& đặc điểm sử dụng} \\ \hline
+  \endhead
+  \multicolumn{3}{|l|}{\cellcolor{TableSubGray}\textbf{Đối tượng nghiệp vụ chính}} \\ \hline
+  1 & Hồ sơ Ao nuôi \& Cấu hình Thẻ & Lưu thông tin mô hình ao (bể cá cảnh, bể ươm giống, ao thương phẩm, hệ thống RAS), liên kết 1-1 với địa chỉ MAC thiết bị, bố cục thẻ hiển thị, trạng thái Ẩn thẻ / Tắt cảm biến và ngưỡng cảnh báo từng chỉ số. \\ \hline
+  2 & Dữ liệu Đo đạc, Thiết bị \& OTA & Lưu chuỗi lịch sử đo 4 chỉ số nước (gộp dữ liệu trực tuyến và dữ liệu đồng bộ bù ngoại tuyến), tình trạng kết nối thiết bị, lệnh đóng/cắt 3 rơ-le và lịch sử cập nhật phần mềm từ xa. \\ \hline
+  3 & Hồ sơ \& Phiên Cho ăn & Lưu hạn mức thức ăn ngày, khung giờ, thời gian nghỉ bắt buộc, hồ sơ an toàn, vùng ăn khoanh trên camera, ngưỡng thị giác riêng, kết quả chạy thử, số xung đã xả và lý do kết thúc từng bữa. \\ \hline
+  4 & Đơn hàng, Kho Thiết bị \& Phiếu Bảo hành & Quản lý danh mục gói phần cứng, tồn kho mã định danh Serial/MAC, trạng thái đơn hàng, biên bản nghiệm thu lắp đặt, phiếu yêu cầu bảo hành/hỗ trợ và nhật ký sửa chữa. \\ \hline
+  \multicolumn{3}{|l|}{\cellcolor{TableSubGray}\textbf{6 Nhóm Tác nhân Người dùng (Phân quyền RBAC)}} \\ \hline
+  1 & Khách hàng / Người nuôi & Chủ hộ nuôi cá cảnh, trại ươm giống hoặc trang trại cá thương phẩm/RAS; trình độ tin học phổ thông, sử dụng hằng ngày trên cả điện thoại ngoài ao và máy tính để giám sát, cấu hình thẻ, cho ăn, xem video, mua thiết bị và gửi bảo hành. \\ \hline
+  2 & Quản trị viên & Nhân sự quản trị có trình độ kỹ thuật cao, làm việc hằng ngày để duyệt đơn hàng, quản lý kho mã định danh thiết bị, phân công nhân sự, phát hành gói cập nhật OTA và theo dõi báo cáo thống kê vận hành. \\ \hline
+  3 & Nhân viên Kho & Nhân sự đóng gói và xuất kho (trình độ trung bình), sử dụng hằng ngày theo ca để quét mã vạch Serial/MAC đối chiếu chính xác với đơn hàng đã duyệt trước khi bàn giao vận chuyển. \\ \hline
+  4 & Kỹ thuật viên Giao lắp & Nhân sự hiện trường có kiến thức điện dân dụng và lắp đặt thiết bị; sử dụng trình duyệt di động hằng ngày để giao hàng, lắp đầu cắm phân cực, định vị camera thẳng đứng, khoanh vùng ăn cùng khách và nghiệm thu bàn giao. \\ \hline
+  5 & Kỹ thuật viên Bảo trì & Nhân sự kỹ thuật chuyên sâu về điện tử/cảm biến, làm việc theo phiếu phát sinh để chẩn đoán lỗi, hiệu chuẩn/sửa chữa, ghi nhật ký kỹ thuật và thay đổi bo mạch bảo hành. \\ \hline
+  6 & Nhân viên CSKH & Tư vấn viên chăm sóc khách hàng (trình độ nghiệp vụ hỗ trợ), trực hằng ngày để giải đáp thắc mắc, tra cứu trạng thái đơn/bảo hành và chuyển tuyến sự cố phần cứng sang bộ phận Bảo trì. \\ \hline
+  \multicolumn{3}{|l|}{\cellcolor{TableSubGray}\textbf{Tác nhân Phần cứng \& Dịch vụ Bên ngoài}} \\ \hline
+  1 & Bo mạch Điều khiển tại Ao & Đọc 4 kênh cảm biến nước phân cực, thực thi khóa an toàn cục bộ cho máy cho ăn, đóng/cắt 3 rơ-le tải, gửi tín hiệu nhịp tim, lưu đệm Flash 72 giờ khi mất WiFi và tải bản cập nhật OTA. \\ \hline
+  2 & Camera Quan sát Ao & Cung cấp luồng hình ảnh trực tiếp độ phân giải cao góc nhìn thẳng đứng xuống đáy vùng ăn phục vụ quan sát trên trình duyệt và phân tích cho ăn thích ứng. \\ \hline
+  3 & Dịch vụ Thông báo \& AI Ngôn ngữ Ngoài & Chuyển phát cảnh báo tức thời qua thông báo trình duyệt, thư điện tử, tin nhắn và hỗ trợ sinh câu trả lời tư vấn tự nhiên dựa trên sổ tay SOP. \\ \hline
+\end{xltabular}
+}
+
+\textbf{Chân dung Người dùng Điển hình (User Personas):}
+\begin{itemize}[itemsep=1pt, topsep=2pt]
+  \item \textbf{Anh Minh (Chủ trại thương phẩm \& RAS -- 4 ao đủ 4 cảm biến):} Cần giảm hao hụt thức ăn viên đắt tiền, phát hiện sớm nguy cơ suy giảm chất lượng nước ban đêm, không mất lịch sử khi WiFi chập chờn và xem trực tiếp ao qua điện thoại.
+  \item \textbf{Chị Lan (Chủ cơ sở ươm giống \& bể cá cảnh -- chỉ gắn pH và nhiệt độ):} Muốn giao diện gọn sạch, không bị báo động giả từ 2 cổng cảm biến bỏ trống và tự bật/tắt bằng nút gạt trực quan mà không cần thuê kỹ thuật viên nạp lại thiết bị.
+  \item \textbf{Anh Tuấn (Nhân viên kho xuất hàng):} Cần quét mã vạch gắn chính xác số Serial/MAC của từng bo mạch vào từng đơn hàng nhanh chóng, loại bỏ sai sót ghi chép tay ảnh hưởng bảo hành và kích hoạt ao về sau.
+\end{itemize}
+
+\begin{landscape}
+\subsection{Luồng Nghiệp vụ Chính (UML Activity Diagrams)}
+\label{sec:workflow}
+
+Hình~\ref{fig:wf-feeding} mô tả toàn bộ luồng hoạt động của một lần cho ăn với mọi nguồn lệnh (Thích ứng 4 giai đoạn, Lệnh tay thường, Lịch hẹn giờ và Cho ăn khẩn cấp 2 bước) qua hai lớp khóa an toàn. Hình~\ref{fig:wf-commerce} mô tả chuỗi nghiệp vụ thương mại điện tử, đóng gói kho, giao lắp nghiệm thu và bảo trì/CSKH.
+
+\pumlfigure[\linewidth]{12.4cm}{03-activity-feeding.png}{Sơ đồ Hoạt động UML: Một lần Cho ăn với Mọi Nguồn Lệnh (PlantUML)}{fig:wf-feeding}
+\end{landscape}
+
+\pumlfigure[\textwidth]{18.0cm}{04-activity-commerce.png}{Sơ đồ Hoạt động UML: Chuỗi Thương mại, Kho, Giao lắp và Hậu mãi (PlantUML)}{fig:wf-commerce}
+
+\clearpage
+\subsection{Sơ đồ Chuyển trạng thái (UML State Machine Diagrams)}
+\label{sec:state-transition}
+
+\subsubsection{Máy Trạng thái Chu trình Cho ăn Thích ứng 4 Giai đoạn}
+
+\pumlfigure[0.92\textwidth]{11.5cm}{05-state-feeding.png}{Sơ đồ Chuyển trạng thái UML: Chu trình Cho ăn Thích ứng 4 Giai đoạn (PlantUML)}{fig:state-feeding}
+
+{\small
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{3.9cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Trạng thái hiện tại} & \textbf{Sự kiện / Điều kiện} & \textbf{Trạng thái kế tiếp} & \textbf{Mô tả xử lý \& Tham chiếu} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Trạng thái hiện tại} & \textbf{Sự kiện / Điều kiện} & \textbf{Trạng thái kế tiếp} & \textbf{Mô tả xử lý \& Tham chiếu} \\ \hline
+  \endhead
+  Chờ kích hoạt & Đến khung giờ (chế độ thích ứng bật), bấm xả tay hoặc đến lịch hẹn giờ & Bước 1: Cổng an toàn bảng chân trị & Đánh giá 5 điều kiện an toàn theo hồ sơ an toàn đang áp dụng của ao (\hyperref[uc:11]{UC 11}). \\ \hline
+  Chờ kích hoạt & Chủ ao hoàn tất xác nhận 2 bước cho lệnh khẩn cấp & Cho ăn khẩn cấp & Bỏ qua bảng chân trị và hạn mức ngày, ghi Nhật ký kiểm toán, xả không quá giới hạn khẩn cấp (\hyperref[uc:15]{UC 15}). \\ \hline
+  Bước 1: Cổng an toàn & Không đạt điều kiện bắt buộc hoặc dữ liệu cảm biến đang bật bị quá hạn & Chờ kích hoạt & Chặn tuyệt đối lệnh xả, ghi và hiển thị rõ lý do chặn (\hyperref[uc:11]{UC 11}). \\ \hline
+  Bước 1: Cổng an toàn & Đạt an toàn (thích ứng / lệnh tay hoặc hẹn giờ) & Bước 2: Đánh giá đói / Xả trực tiếp & Chế độ thích ứng chuyển sang quan sát camera; lệnh tay và hẹn giờ bỏ qua camera xả trực tiếp (\hyperref[uc:16]{UC 16}). \\ \hline
+  Bước 2: Đánh giá đói & Mật độ tụ đàn đạt ngưỡng / chưa đạt hoặc lỗi camera & Bước 3: Thử mồi / Chờ kích hoạt & Đạt ngưỡng tụ đàn thì nhả mồi thử vi lượng; lỗi camera dừng an toàn và thông báo (\hyperref[uc:12]{UC 12}). \\ \hline
+  Bước 3: Thử mồi & Cá ăn mồi thử đạt / cá thờ ơ, kẹt máy hoặc lỗi camera & Bước 4: Xả xung / Thời gian nghỉ & Xác nhận đói thì vào bữa chính; ngược lại hủy ngay để bảo vệ độ sạch của nước (\hyperref[uc:12]{UC 12}). \\ \hline
+  Bước 4: Xả xung & Cá tản ra, viên dư đáy vượt ngưỡng, đủ hạn mức hoặc lỗi camera & Thời gian nghỉ bắt buộc & Ngắt sớm an toàn, cộng lượng đã xả vào hạn mức ngày và kích hoạt thời gian nghỉ (\hyperref[uc:13]{UC 13}). \\ \hline
+  Thời gian nghỉ bắt buộc & Hết khoảng thời gian nghỉ tối thiểu cấu hình cho ao & Chờ kích hoạt & Sẵn sàng cho chu trình cho ăn hợp lệ kế tiếp (\hyperref[uc:10]{UC 10}). \\ \hline
+\end{xltabular}
+}
+
+\subsubsection{Máy Trạng thái Kết nối Bo mạch, Lưu đệm Ngoại tuyến \& Cập nhật OTA}
+
+\pumlfigure[0.95\textwidth]{9.5cm}{06-state-device.png}{Sơ đồ Chuyển trạng thái UML: Kết nối Thiết bị, Lưu đệm 72h và Cập nhật OTA (PlantUML)}{fig:state-device}
+
+\subsubsection{Máy Trạng thái Vòng đời Đơn hàng \& Hậu mãi Thiết bị}
+
+\pumlfigure[0.92\textwidth]{9.5cm}{07-state-order.png}{Sơ đồ Chuyển trạng thái UML: Vòng đời Đơn hàng và Bảo hành/Bảo trì (PlantUML)}{fig:state-order}
+
+\subsection{Sơ đồ Use Case (UML Use Case Diagrams)}
+\label{sec:use-case-diagram}
+
+Hai sơ đồ dưới đây mô tả đầy đủ các ca sử dụng và mối quan hệ bao gồm (\tplvar{include}), mở rộng (\tplvar{extend}), tổng quát hóa tác nhân giữa hệ thống AquaCare với Người nuôi, Quản trị viên, 4 bộ phận Nhân sự và các tác nhân phần cứng ngoài.
+
+\pumlfigure[0.96\textwidth]{15.5cm}{08-usecase-farmer.png}{Sơ đồ Use Case UML: Phân hệ Người nuôi (PlantUML)}{fig:uc-farmer}
+
+\pumlfigure[0.92\textwidth]{14.0cm}{09-usecase-staff.png}{Sơ đồ Use Case UML: Phân hệ Quản trị viên và 4 Bộ phận Nhân sự (PlantUML)}{fig:uc-staff}
+
+\textbf{Bảng Danh mục 26 Use Cases (Ánh xạ 1-1 với 26 Yêu cầu Chức năng):}
+
+{\small
+\begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}p{1.2cm}|>{\centering\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Mã UC} & \textbf{Mã Yêu cầu} & \textbf{Tên Use Case} & \textbf{Tóm tắt chức năng \& Mức độ ưu tiên} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Mã UC} & \textbf{Mã Yêu cầu} & \textbf{Tên Use Case} & \textbf{Tóm tắt chức năng \& Mức độ ưu tiên} \\ \hline
+  \endhead
+  \hyperref[uc:1]{UC 1}   & FR-AUTH-001 & Đăng nhập \& Phân quyền 6 vai trò & Xác thực tài khoản bảo mật, bảo vệ dữ liệu riêng từng chủ ao và điều hướng đúng cổng vai trò (Bắt buộc). \\ \hline
+  \hyperref[uc:2]{UC 2}   & FR-POND-001 & Quản lý Đa hồ sơ Ao \& Gắn MAC & Tạo, sửa nhiều hồ sơ ao dưới một tài khoản và gắn kết duy nhất 1-1 với bo mạch qua địa chỉ MAC (Bắt buộc). \\ \hline
+  \hyperref[uc:3]{UC 3}   & FR-POND-002 & Tùy biến Thẻ Bảng điều khiển & Thêm, xóa, đổi kích thước và kéo thả vị trí thẻ cảm biến/thiết bị lưu bền vững theo ao (Bắt buộc). \\ \hline
+  \hyperref[uc:4]{UC 4}   & FR-POND-003 & Ẩn Thẻ (Hide) \& Tắt Cảm biến (Disable) & Tách biệt ẩn hiển thị giao diện với lệnh tắt lấy mẫu phần cứng trên cổng bỏ trống (Bắt buộc). \\ \hline
+  \hyperref[uc:5]{UC 5}   & FR-POND-004 & Cấu hình Ngưỡng \& Kênh Cảnh báo & Thiết lập ngưỡng dưới/trên, độ trễ chống nhiễu và kênh nhận tin độc lập theo từng chỉ số (Bắt buộc). \\ \hline
+  \hyperref[uc:6]{UC 6}   & FR-MON-001  & Xem Số liệu Trực tiếp \& Biểu đồ Lịch sử & Hiển thị chỉ số thời gian thực ($< 1$ giây), trạng thái kết nối và biểu đồ lịch sử gộp dữ liệu bù (Bắt buộc). \\ \hline
+  \hyperref[uc:7]{UC 7}   & FR-MON-002  & Phát Cảnh báo Tức thời Đa kênh & Gửi thông báo qua Web, Email, Tin nhắn kèm chống gửi lặp khi vượt ngưỡng/dự báo/mất mạng (Bắt buộc). \\ \hline
+  \hyperref[uc:8]{UC 8}   & FR-MON-003  & Dự báo Xu hướng Chất lượng Nước & Phân tích chuỗi dữ liệu lịch sử để cảnh báo sớm trước khi chỉ số chạm ngưỡng nguy hiểm (Nên có). \\ \hline
+  \hyperref[uc:9]{UC 9}   & FR-MON-004  & Tư vấn qua Trợ lý Kỹ thuật AI (SOP) & Giải đáp xử lý sự cố bám sát tài liệu SOP kèm tự động lấy thông số thực tế của ao đang chọn (Nên có). \\ \hline
+  \hyperref[uc:10]{UC 10} & FR-FEED-001 & Cấu hình Hạn mức, Vùng ăn \& Chạy thử & Thiết lập hạn mức ngày, khung giờ, thời gian nghỉ, khoanh vùng ăn trên camera và chạy thử nhận diện (Bắt buộc). \\ \hline
+  \hyperref[uc:11]{UC 11} & FR-FEED-002 & Đánh giá Cổng An toàn Bảng Chân trị & Đánh giá 5 điều kiện an toàn theo 4 hồ sơ ao trước mọi lần xả thường (Bắt buộc). \\ \hline
+  \hyperref[uc:12]{UC 12} & FR-FEED-003 & Đánh giá Phản xạ Đói \& Thử Mồi Vi lượng & Quan sát tụ đàn trong vùng ăn và kiểm chứng tiêu thụ mồi thử viên chìm dưới đáy (Bắt buộc). \\ \hline
+  \hyperref[uc:13]{UC 13} & FR-FEED-004 & Xả Xung \& Ngắt sớm khi Cá no & Xả theo từng xung ngắn xen kẽ quan sát và dừng ngay khi cá tản ra hoặc thức ăn dư tích tụ đáy (Bắt buộc). \\ \hline
+  \hyperref[uc:14]{UC 14} & FR-FEED-005 & Xem Video Giám sát Trực tiếp & Phát trực tuyến hình ảnh camera ao độ trễ $\le 2$ giây ngay trên trình duyệt không cài phần mềm phụ (Bắt buộc). \\ \hline
+  \hyperref[uc:15]{UC 15} & FR-FEED-006 & Cho ăn Khẩn cấp Xác nhận 2 Bước & Đường xả đặc biệt duy nhất vượt cổng an toàn, bắt buộc lý do, nhập lại mật khẩu và ghi kiểm toán (Bắt buộc). \\ \hline
+  \hyperref[uc:16]{UC 16} & FR-DEV-001  & Điều khiển Thiết bị Tay \& Hẹn giờ & Điều khiển bơm, sục khí, xả tay/hẹn giờ máy ăn; máy ăn luôn qua cổng an toàn và trừ hạn mức (Bắt buộc). \\ \hline
+  \hyperref[uc:17]{UC 17} & FR-DEV-002  & Nhịp tim Kết nối \& Lưu đệm 72 giờ & Phát hiện mất mạng $\le 90$ giây, lưu đệm bộ nhớ Flash 72 giờ khi mất WiFi và tự đồng bộ bù (Bắt buộc). \\ \hline
+  \hyperref[uc:18]{UC 18} & FR-DEV-003  & Phát hành \& Cập nhật Firmware OTA & Quản trị viên xuất bản gói cập nhật và người nuôi kích hoạt nâng cấp từ xa có tự quay lui khi lỗi (Nên có). \\ \hline
+  \hyperref[uc:19]{UC 19} & FR-DEV-004  & Khóa An toàn Cục bộ trên Bo mạch & Tự chống lệnh lặp, giới hạn xung phần cứng và chạy lại bảng chân trị bằng số đo tại chỗ (Bắt buộc). \\ \hline
+  \hyperref[uc:20]{UC 20} & FR-COM-001  & Duyệt Gói Thiết bị \& Đặt mua & Cửa hàng trực tuyến chọn gói phần cứng, kiểm tồn kho, đặt đơn và theo dõi tiến độ (Bắt buộc). \\ \hline
+  \hyperref[uc:21]{UC 21} & FR-COM-002  & Gửi \& Theo dõi Phiếu Bảo hành & Tạo phiếu sự cố gắn thiết bị đã mua kèm tự động đính kèm trạng thái thiết bị gần nhất (Bắt buộc). \\ \hline
+  \hyperref[uc:22]{UC 22} & FR-ADM-001  & Quản trị Đơn, Kho Serial \& Thống kê & Duyệt đơn, nhập kho định danh Serial/MAC chống trùng, phân công nhân sự và thống kê vận hành (Bắt buộc). \\ \hline
+  \hyperref[uc:23]{UC 23} & FR-OPS-001  & Nhân viên Kho Quét mã Đóng gói & Quét mã vạch đối chiếu đủ 100\% thiết bị trong đơn đã duyệt trước khi xuất kho (Bắt buộc). \\ \hline
+  \hyperref[uc:24]{UC 24} & FR-OPS-002  & KTV Giao lắp Nghiệm thu Hiện trường & Theo dõi nhiệm vụ di động, hoàn thành kiểm tra lắp đặt/vùng ăn và kích hoạt bảo hành (Bắt buộc). \\ \hline
+  \hyperref[uc:25]{UC 25} & FR-OPS-003  & KTV Bảo trì Ghi Nhật ký Sửa chữa & Nhập biên bản chẩn đoán bắt buộc, khắc phục sự cố hoặc đổi bo mạch bảo toàn lịch sử ao (Bắt buộc). \\ \hline
+  \hyperref[uc:26]{UC 26} & FR-OPS-004  & CSKH Xử lý Yêu cầu \& Chuyển tuyến & Khóa nhận phiếu tránh trùng, giải đáp khách hàng hoặc chuyển tuyến sang bộ phận Bảo trì (Nên có). \\ \hline
+\end{xltabular}
+}
+
+\subsection{Ma trận Phân quyền (Permission Matrix)}
+\label{sec:permission-matrix}
+
+\textbf{\underline{Quy ước ký hiệu:}} \textbf{``O''} = Có quyền thực thi trên toàn phạm vi nghiệp vụ; \textbf{``O*''} = Chỉ có quyền thực thi trên tài nguyên của chính mình (ao/đơn hàng thuộc chủ sở hữu, hoặc nhiệm vụ/phiếu được giao cho nhân viên đó); \textbf{``X''} = Không có quyền truy cập (hệ thống chặn và thông báo không đủ quyền).
+
+{\small
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}X|*{8}{>{\centering\arraybackslash}p{0.84cm}|}}
+  \hline
+  \rowcolor{TableHeaderGray}
+  & \multicolumn{6}{c|}{\textbf{6 Vai trò Người dùng (RBAC)}} & \multicolumn{2}{c|}{\textbf{Hệ thống}} \\ \cline{2-9}
+  \rowcolor{TableHeaderGray}
+  \textbf{Chức năng / Phân hệ}
+  & \rotcol{Người nuôi}
+  & \rotcol{Quản trị viên}
+  & \rotcol{Nhân viên Kho}
+  & \rotcol{KTV Giao lắp}
+  & \rotcol{KTV Bảo trì}
+  & \rotcol{Nhân viên CSKH}
+  & \rotcol{Lịch / AI Tự động}
+  & \rotcol{Bo mạch Tại Ao} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}
+  & \multicolumn{6}{c|}{\textbf{6 Vai trò Người dùng (RBAC)}} & \multicolumn{2}{c|}{\textbf{Hệ thống}} \\ \cline{2-9}
+  \rowcolor{TableHeaderGray}
+  \textbf{Chức năng / Phân hệ}
+  & \rotcol{Người nuôi}
+  & \rotcol{Quản trị viên}
+  & \rotcol{Nhân viên Kho}
+  & \rotcol{KTV Giao lắp}
+  & \rotcol{KTV Bảo trì}
+  & \rotcol{Nhân viên CSKH}
+  & \rotcol{Lịch / AI Tự động}
+  & \rotcol{Bo mạch Tại Ao} \\ \hline
+  \endhead
+  \multicolumn{9}{|l|}{\cellcolor{TableSubGray}\textbf{1. Định danh \& Cấu hình Ao nuôi}} \\ \hline
+  \quad Đăng nhập \& Đổi mật khẩu/phiên (UC 1) & O & O & O & O & O & O & X & X \\ \hline
+  \quad Tạo/Sửa hồ sơ ao \& Gắn MAC (UC 2) & O* & O & X & X & X & X & X & X \\ \hline
+  \quad Tùy biến thẻ, Ẩn thẻ \& Tắt cảm biến (UC 3, 4) & O* & X & X & X & X & X & X & O \\ \hline
+  \quad Cài ngưỡng \& kênh cảnh báo (UC 5) & O* & X & X & X & X & X & X & X \\ \hline
+  \multicolumn{9}{|l|}{\cellcolor{TableSubGray}\textbf{2. Giám sát Nước, Dự báo \& Trợ lý Kỹ thuật}} \\ \hline
+  \quad Xem số liệu trực tiếp, lịch sử \& dự báo (UC 6, 8) & O* & O & X & X & O* & X & O & O \\ \hline
+  \quad Nhận cảnh báo đa kênh (UC 7) & O* & X & X & X & X & X & O & X \\ \hline
+  \quad Hỏi đáp Trợ lý Kỹ thuật SOP (UC 9) & O* & X & X & X & O & O & O & X \\ \hline
+  \multicolumn{9}{|l|}{\cellcolor{TableSubGray}\textbf{3. Cho ăn Thích ứng, Video \& Điều khiển Thiết bị}} \\ \hline
+  \quad Cấu hình hạn mức, vùng ăn \& chạy thử (UC 10) & O* & X & X & O* & X & X & X & X \\ \hline
+  \quad Vận hành Cho ăn thích ứng 4 bước (UC 11--13) & O* & X & X & X & X & X & O & O \\ \hline
+  \quad Xem Video trực tiếp từ camera (UC 14) & O* & X & X & O* & X & X & O & X \\ \hline
+  \quad Ra lệnh Cho ăn Khẩn cấp 2 bước (UC 15) & O* & X & X & X & X & X & X & O \\ \hline
+  \quad Điều khiển Bơm/Sục khí/Xả tay \& Hẹn giờ (UC 16) & O* & X & X & X & X & X & O & O \\ \hline
+  \quad Lưu đệm ngoại tuyến, Nhịp tim \& Khóa cục bộ (UC 17, 19) & X & X & X & X & X & X & O & O \\ \hline
+  \quad Phát hành bản cập nhật Firmware OTA (UC 18) & X & O & X & X & X & X & X & X \\ \hline
+  \quad Kích hoạt cập nhật OTA cho thiết bị ao (UC 18) & O* & O & X & X & O* & X & X & O \\ \hline
+  \multicolumn{9}{|l|}{\cellcolor{TableSubGray}\textbf{4. Thương mại Điện tử \& 5 Cổng Vận hành}} \\ \hline
+  \quad Đặt mua gói phần cứng \& Xem đơn (UC 20) & O* & O & X & X & X & O & X & X \\ \hline
+  \quad Tạo \& Theo dõi phiếu bảo hành (UC 21) & O* & O & X & X & O* & O & X & X \\ \hline
+  \quad Duyệt đơn, Kho Serial/MAC, Phân công, Thống kê (UC 22) & X & O & X & X & X & X & X & X \\ \hline
+  \quad Quét mã vạch Serial/MAC đóng gói đơn (UC 23) & X & O & O & X & X & X & X & X \\ \hline
+  \quad Cập nhật giao hàng \& Nghiệm thu lắp đặt (UC 24) & X & O & X & O* & X & X & X & X \\ \hline
+  \quad Ghi chẩn đoán, sửa chữa \& đổi mạch (UC 25) & X & O & X & X & O* & X & X & X \\ \hline
+  \quad Tiếp nhận, trả lời \& chuyển tuyến CSKH (UC 26) & X & O & X & X & X & O* & X & X \\ \hline
+\end{xltabular}
+}
+
+\subsection{Sơ đồ Trang web (Site Map)}
+\label{sec:site-map}
+
+Hình~\ref{fig:site-map} thể hiện cấu trúc điều hướng 3 cấp của ứng dụng Web AquaCare từ Trang Đăng nhập tới 6 cổng nghiệp vụ theo vai trò người dùng.
+
+\pumlfigure[\textwidth]{10.5cm}{10-site-map.png}{Sơ đồ Điều hướng 3 Cấp của Nền tảng Web AquaCare (PlantUML)}{fig:site-map}
+
+{\small
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{3.8cm}|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Cổng / Trang} & \textbf{Mô tả chức năng \& Liên kết màn hình} & \textbf{Quyền truy cập} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Cổng / Trang} & \textbf{Mô tả chức năng \& Liên kết màn hình} & \textbf{Quyền truy cập} \\ \hline
+  \endhead
+  Trang Đăng nhập / Đăng ký & Xác thực tài khoản và tự động chuyển hướng tới đúng cổng theo vai trò (\hyperref[screen:login]{Màn hình 1}). & Mọi người dùng chưa đăng nhập \\ \hline
+  Cổng Người nuôi & Quản lý đa ao \& gắn MAC, Bảng điều khiển thẻ (Ẩn thẻ / Tắt cảm biến), Biểu đồ lịch sử/Dự báo/Trợ lý AI, Cho ăn thích ứng \& Video trực tiếp, Điều khiển thiết bị/OTA, Cửa hàng \& Bảo hành (\hyperref[screen:ponds]{Màn hình 2}--\hyperref[screen:shop]{7}). & Người nuôi (chỉ dữ liệu ao thuộc tài khoản của mình) \\ \hline
+  Cổng Quản trị viên & Duyệt đơn hàng, Quản lý kho định danh Serial/MAC, Phát hành gói cập nhật OTA, Phân công nhân sự và Bảng thống kê vận hành (\hyperref[screen:ops]{Màn hình 8}). & Quản trị viên \\ \hline
+  Cổng Nhân viên Kho & Danh sách đơn đã duyệt chờ đóng gói, giao diện quét mã vạch Serial/MAC đối chiếu từng thiết bị (\hyperref[screen:ops]{Màn hình 8}). & Nhân viên Kho, Quản trị viên \\ \hline
+  Cổng KTV Giao lắp & Danh sách nhiệm vụ giao lắp hiện trường (tối ưu di động), Danh mục kiểm tra lắp đặt, hỗ trợ khoanh vùng ăn và nghiệm thu (\hyperref[screen:ops]{Màn hình 8}). & KTV Giao lắp, Quản trị viên \\ \hline
+  Cổng KTV Bảo trì & Hàng đợi phiếu bảo hành/sửa chữa, tra cứu lịch sử thiết bị, biên bản chẩn đoán và đổi bo mạch mới (\hyperref[screen:ops]{Màn hình 8}). & KTV Bảo trì, Quản trị viên \\ \hline
+  Cổng Nhân viên CSKH & Hàng đợi yêu cầu tư vấn/khiếu nại, khóa tiếp nhận phiếu, tra cứu nhanh đơn/bảo hành và chuyển tuyến kỹ thuật (\hyperref[screen:ops]{Màn hình 8}). & Nhân viên CSKH, Quản trị viên \\ \hline
+\end{xltabular}
+}
+
+\clearpage
+% ==============================================================================
+% MỤC 3: ĐẶC TẢ USE CASE (26 USE CASES THUẦN NGHIỆP VỤ -- SƠ ĐỒ PLANTUML)
+% ==============================================================================
+\section{Đặc tả Use Case}
+\label{sec:use-case-specs}
+
+Mục này đặc tả chi tiết toàn bộ 26 yêu cầu chức năng (FR) dưới dạng \textbf{26 Use Cases chuẩn FRS} (\hyperref[uc:1]{UC 1} đến \hyperref[uc:26]{UC 26}), kèm sơ đồ hoạt động UML vẽ bằng PlantUML, quy tắc nghiệp vụ (\textbf{BR 1}--\textbf{BR 57}), tiêu chí nghiệm thu đo lường được và \textbf{8 Quy tắc nghiệp vụ dùng chung} (\textbf{CBR 1}--\textbf{CBR 8}). Mức độ ưu tiên phân loại theo chuẩn MoSCoW: \textbf{Bắt buộc (Must)} và \textbf{Nên có (Should)}.
+
+% ------------------------------------------------------------------------------
+\subsection{Phân hệ Định danh \& Cấu hình Ao nuôi}
+\label{sec:uc-auth-pond}
+
+\subsubsection{UC 1: Xác thực Người dùng và Phân quyền Truy cập 6 Vai trò (FR-AUTH-001)}
+\label{uc:1}
+
+\usecasemeta
+  {[FR-AUTH-001 -- Bắt buộc] Xác thực danh tính người dùng an toàn và thực thi phân quyền truy cập tách biệt nghiêm ngặt giữa 6 vai trò: Người nuôi, Quản trị viên, Nhân viên Kho, KTV Giao lắp, KTV Bảo trì và Nhân viên CSKH.}
+  {Tất cả 6 vai trò người dùng hệ thống}
+  {Người dùng gửi thông tin đăng nhập tại \hyperref[screen:login]{Màn hình 1} hoặc truy cập các tính năng/tài nguyên cần xác thực.}
+  {Tài khoản đã được đăng ký hợp lệ và không ở trạng thái bị khóa.}
+  {Phiên đăng nhập hợp lệ được thiết lập (phiên ngắn hạn kèm gia hạn an toàn) và chuyển hướng tới đúng cổng giao diện của vai trò.}
+
+\ucflowpuml[7.2cm]{uc01.png}
+
+\ucsubhead{Quy tắc Nghiệp vụ (Business Rules)}
+\begin{brtable}
+(2) & BR 1 & \textbf{\underline{Hiển thị màn hình \& Đăng ký tài khoản:}} Hiển thị \hyperref[screen:login]{Màn hình 1}. Khách hàng có thể tự đăng ký tài khoản mới với vai trò mặc định là Người nuôi; 5 vai trò nhân sự nội bộ chỉ do Quản trị viên cấp phép. \\ \hline
+(4) & BR 2 & \textbf{\underline{Xác thực \& Kiểm soát quyền đa tầng (\hyperref[cbr:5]{CBR 5}):}}
+\begin{tblitemize}
+  \item Bỏ trống trường bắt buộc $\rightarrow$ hiển thị \hyperref[msg:1]{MSG 1}.
+  \item Sai thông tin đăng nhập hoặc tài khoản đang bị khóa $\rightarrow$ từ chối đăng nhập, hiển thị \hyperref[msg:2]{MSG 2} và áp dụng giới hạn số lần thử sai liên tiếp.
+  \item Mọi yêu cầu nghiệp vụ đều được kiểm tra đồng thời tính hợp lệ phiên làm việc, quyền theo vai trò và quyền sở hữu dữ liệu (mỗi chủ ao chỉ thấy và điều khiển ao của chính mình). Truy cập trái phép sang cổng vai trò khác hoặc ao của khách khác bị chặn ngay kèm \hyperref[msg:3]{MSG 3}.
+\end{tblitemize} \\ \hline
+(5) & BR 3 & \textbf{\underline{Nhật ký Kiểm toán \& Tiêu chí Nghiệm thu:}} Tự động ghi Nhật ký kiểm toán (không cho phép sửa hoặc xóa) cho đăng nhập và các thao tác nhạy cảm (cập nhật OTA, thay đổi quyền, gắn địa chỉ MAC, tắt cảm biến an toàn, cho ăn khẩn cấp). \textit{Nghiệm thu:} 6 vai trò điều hướng chính xác vào 6 cổng; 100\% phép thử truy cập chéo dữ liệu ao của khách khác bị từ chối (TC-AUTH-01, TC-AUTH-02). \\ \hline
+\end{brtable}
+
+% ------------------------------------------------------------------------------
+\subsubsection{UC 2: Quản lý Đa hồ sơ Ao nuôi và Gắn kết Bo mạch qua Địa chỉ MAC (FR-POND-001)}
+\label{uc:2}
+
+\usecasemeta
+  {[FR-POND-001 -- Bắt buộc] Cho phép một tài khoản người nuôi tạo, chỉnh sửa, lưu trữ nhiều hồ sơ ao nuôi khác nhau và gắn kết duy nhất 1-1 mỗi hồ sơ ao với một bo mạch điều khiển thông qua địa chỉ MAC.}
+  {Khách hàng / Người nuôi}
+  {Người nuôi chọn tạo mới hoặc chỉnh sửa hồ sơ ao và nhập hoặc quét mã QR địa chỉ MAC tại \hyperref[screen:ponds]{Màn hình 2}.}
+  {Người nuôi đã đăng nhập thành công; địa chỉ MAC thuộc danh mục thiết bị chính hãng đã nhập kho.}
+  {Hồ sơ ao mới được kích hoạt, liên kết duy nhất với địa chỉ MAC tương ứng và sẵn sàng tiếp nhận dữ liệu đo từ bo mạch.}
+
+\ucflowpuml[7.2cm]{uc02.png}
+
+\ucsubhead{Quy tắc Nghiệp vụ (Business Rules)}
+\begin{brtable}
+(2) & BR 4 & \textbf{\underline{Danh sách Đa ao:}} Hiển thị toàn bộ hồ sơ ao thuộc tài khoản hiện tại trên \hyperref[screen:ponds]{Màn hình 2} (tên ao, loại mô hình, trạng thái kết nối, địa chỉ MAC) và hỗ trợ chuyển đổi nhanh giữa các ao. \\ \hline
+(4) & BR 5 & \textbf{\underline{Kiểm tra Địa chỉ MAC \& Chống gắn trùng:}}
+\begin{tblitemize}
+  \item Bỏ trống tên ao, loại mô hình (Bể cá cảnh, Bể ươm giống, Ao thương phẩm, Hệ thống tuần hoàn RAS) hoặc địa chỉ MAC $\rightarrow$ báo \hyperref[msg:1]{MSG 1}.
+  \item Địa chỉ MAC sai định dạng chuẩn 6 cặp ký tự thập lục phân hoặc không có trong danh mục thiết bị chính hãng $\rightarrow$ từ chối gắn kết và báo \hyperref[msg:4]{MSG 4}.
+  \item Địa chỉ MAC đang gắn với một hồ sơ ao hoạt động khác $\rightarrow$ báo xung đột \hyperref[msg:5]{MSG 5} và yêu cầu gỡ liên kết cũ hoặc xác minh quyền sở hữu trước khi chuyển đổi.
+\end{tblitemize} \\ \hline
+(5) & BR 6 & \textbf{\underline{Khởi tạo Cấu hình Mặc định \& Nghiệm thu:}} Khi gắn kết thành công, tự động khởi tạo cấu hình mặc định cho 4 kênh cảm biến nước và 3 ngõ ra điều khiển phù hợp loại mô hình ao, ghi Nhật ký kiểm toán và báo \hyperref[msg:28]{MSG 28}. \textit{Nghiệm thu:} Một tài khoản quản lý đồng thời tối thiểu 2 ao khác nhau (ví dụ RAS và Bể ươm); 100\% trường hợp gắn trùng 1 MAC cho 2 ao đang hoạt động bị ngăn chặn (TC-POND-01, TC-POND-02). \\ \hline
+\end{brtable}
+
+% ------------------------------------------------------------------------------
+\subsubsection{UC 3: Tùy biến Bố cục Thẻ Hiển thị trên Bảng Điều khiển Chính (FR-POND-002)}
+\label{uc:3}
+
+\usecasemeta
+  {[FR-POND-002 -- Bắt buộc] Cho phép người nuôi thêm, xóa, thay đổi kích thước và kéo thả sắp xếp lại vị trí các thẻ thông số cảm biến và công tắc điều khiển thiết bị trên bảng điều khiển của từng ao.}
+  {Khách hàng / Người nuôi}
+  {Người nuôi bật chế độ chỉnh sửa bố cục trên \hyperref[screen:dashboard]{Màn hình 3}, thực hiện sắp xếp thẻ và lưu lại.}
+  {Người nuôi đã đăng nhập và đang xem một hồ sơ ao của mình.}
+  {Bố cục hiển thị mới của ao được lưu bền vững và khôi phục giống hệt nhau trong các lần đăng nhập kế tiếp trên mọi thiết bị.}
+
+\ucflowpuml[6.4cm]{uc03.png}
+
+\ucsubhead{Quy tắc Nghiệp vụ (Business Rules)}
+\begin{brtable}
+(2) & BR 7 & \textbf{\underline{Bố cục Lưới Đáp ứng:}} Tự động sắp xếp lưới hiển thị phù hợp cho cả màn hình máy tính để bàn và điện thoại di động ngoài hiện trường, đảm bảo các thẻ không chồng lấn nhau. \\ \hline
+(4) & BR 8 & \textbf{\underline{Lưu bền vững \& Xử lý Mất mạng:}} Lưu cấu hình bố cục riêng cho từng ao và báo \hyperref[msg:28]{MSG 28}. Nếu mất kết nối mạng trong lúc đang lưu, tạm giữ bố cục trên trình duyệt, thông báo \hyperref[msg:6]{MSG 6} và cho phép thử lưu lại khi mạng phục hồi. \textit{Nghiệm thu:} Tải lại trình duyệt hoặc đăng nhập trên thiết bị khác khôi phục chính xác 100\% bố cục từng ao (TC-POND-03, TC-POND-04). \\ \hline
+\end{brtable}
+
+% ------------------------------------------------------------------------------
+\subsubsection{UC 4: Cơ chế Kép Ẩn Thẻ Giao diện (Hide) và Vô hiệu hóa Cảm biến Phần cứng (Disable) (FR-POND-003)}
+\label{uc:4}
+
+\usecasemeta
+  {[FR-POND-003 -- Bắt buộc] Tách biệt hoàn toàn hai chế độ cho từng kênh cảm biến: (1) Ẩn thẻ (Hide) chỉ ẩn hiển thị trên màn hình trong khi phần cứng vẫn đo và cảnh báo; (2) Tắt cảm biến (Disable) gửi lệnh xuống bo mạch dừng hẳn việc lấy mẫu và tắt kiểm tra cảnh báo mà không cần nạp lại phần mềm thiết bị.}
+  {Khách hàng / Người nuôi; Bo mạch Điều khiển tại Ao}
+  {Người nuôi chọn nút \fieldref{Ẩn thẻ (Hide)} hoặc công tắc \fieldref{Tắt cảm biến phần cứng (Disable)} tại \hyperref[screen:dashboard]{Màn hình 3}.}
+  {Hồ sơ ao đã gắn MAC; người nuôi đang mở bảng cấu hình kênh cảm biến.}
+  {Trạng thái hiển thị giao diện và/hoặc trạng thái lấy mẫu phần cứng trên bo mạch được cập nhật chính xác; hồ sơ an toàn cho ăn được điều chỉnh nếu tắt kênh Nhiệt độ hoặc pH.}
+
+\ucflowpuml[7.8cm]{uc04.png}
+
+\ucsubhead{Quy tắc Nghiệp vụ (Business Rules)}
+\begin{brtable}
+(3) & BR 9 & \textbf{\underline{Quy tắc Ẩn thẻ (Hide) (\hyperref[cbr:2]{CBR 2}):}} Chỉ ẩn thẻ thông số khỏi màn hình bảng điều khiển chính; tuyệt đối không gửi lệnh dừng phần cứng. Bo mạch vẫn tiếp tục đo định kỳ, biểu đồ lịch sử vẫn ghi đầy đủ và cảnh báo vượt ngưỡng vẫn kích hoạt bình thường. \\ \hline
+(4) & BR 10 & \textbf{\underline{Xác nhận khi Tắt kênh Nhiệt độ hoặc pH:}} Vì Nhiệt độ và pH tham gia cổng an toàn cho ăn, nếu người dùng tắt (Disable) một trong hai kênh này, hệ thống bắt buộc hiển thị hộp thoại xác nhận \hyperref[msg:7]{MSG 7} nêu rõ cổng an toàn sẽ không còn kiểm tra chỉ số đó trước khi xả thức ăn. Nếu bấm ``Hủy'', giữ nguyên trạng thái kênh; nếu xác nhận, cập nhật hồ sơ an toàn của ao (\hyperref[uc:11]{UC 11}) và ghi Nhật ký kiểm toán. \\ \hline
+(6) & BR 11 & \textbf{\underline{Đồng bộ lệnh xuống Bo mạch \& Xử lý Ngoại tuyến:}}
+\begin{tblitemize}
+  \item Khi tắt cảm biến (Disable), hệ thống ngừng kiểm tra ngưỡng trên kênh đó và gửi lệnh cập nhật mặt nạ kênh đo xuống bo mạch; bo mạch ngừng đọc cổng đó và gửi phản hồi xác nhận.
+  \item Nếu bo mạch đang ngoại tuyến tại thời điểm thao tác: chuyển kênh sang trạng thái ``Chờ đồng bộ'', lập tức ngừng phát cảnh báo giả, hiển thị \hyperref[msg:8]{MSG 8} và tự đẩy lệnh xuống bo mạch ngay khi thiết bị kết nối lại.
+  \item \textit{Nghiệm thu:} Kênh Ẩn thẻ vẫn ghi lịch sử và bắn cảnh báo; kênh Tắt cảm biến (kể cả khi rút hẳn đầu dò trong 1 giờ) sinh đúng 0 cảnh báo giả (TC-POND-05 đến TC-POND-07, TC-POND-10).
+\end{tblitemize} \\ \hline
+\end{brtable}
+
+% ------------------------------------------------------------------------------
+\subsubsection{UC 5: Cấu hình Ngưỡng Cảnh báo và Kênh Thông báo Độc lập (FR-POND-004)}
+\label{uc:5}
+
+\usecasemeta
+  {[FR-POND-004 -- Bắt buộc] Cho phép thiết lập ngưỡng an toàn tối thiểu/tối đa, thời gian duy trì chống nhiễu và bật/tắt kênh nhận cảnh báo (Web, Email, Tin nhắn) độc lập cho từng chỉ số nước trên từng ao nuôi.}
+  {Khách hàng / Người nuôi}
+  {Người nuôi mở phần cài đặt ngưỡng của một chỉ số nước trên \hyperref[screen:dashboard]{Màn hình 3} và bấm Lưu.}
+  {Người nuôi đã đăng nhập và chọn một hồ sơ ao thuộc tài khoản của mình.}
+  {Cấu hình ngưỡng và kênh nhận thông báo có hiệu lực tức thời mà không cần khởi động lại bo mạch.}
+
+\ucflowpuml[7.2cm]{uc05.png}
+
+\ucsubhead{Quy tắc Nghiệp vụ (Business Rules)}
+\begin{brtable}
+(4) & BR 12 & \textbf{\underline{Kiểm tra Miền giá trị Vật lý:}} Ngưỡng dưới bắt buộc nhỏ hơn ngưỡng trên và nằm trong dải đo vật lý của từng cảm biến (pH từ 0 đến 14; TDS từ 0 đến 1.000 ppm; Nhiệt độ từ 0 đến 60°C; Mực nước không âm). Vi phạm $\rightarrow$ báo lỗi tại chỗ \hyperref[msg:9]{MSG 9} và không cho lưu. \\ \hline
+(5) & BR 13 & \textbf{\underline{Áp dụng Độc lập \& Nghiệm thu:}} Lưu cấu hình riêng biệt theo từng ao và cập nhật ngay cho bộ theo dõi cảnh báo cùng cổng an toàn cho ăn, hiển thị \hyperref[msg:28]{MSG 28}. \textit{Nghiệm thu:} Hai ao nuôi dưới cùng một tài khoản lưu và vận hành hai bộ ngưỡng và hai cấu hình kênh thông báo hoàn toàn độc lập (TC-POND-08, TC-POND-09). \\ \hline
+\end{brtable}
+
+% ------------------------------------------------------------------------------
+\subsection{Phân hệ Giám sát Nước, Dự báo Xu hướng \& Trợ lý Kỹ thuật}
+\label{sec:uc-mon-ai}
+
+\subsubsection{UC 6: Hiển thị Số liệu Thời gian thực, Trạng thái Kết nối và Biểu đồ Lịch sử (FR-MON-001)}
+\label{uc:6}
+
+\usecasemeta
+  {[FR-MON-001 -- Bắt buộc] Hiển thị số liệu đo trực tiếp độ trễ dưới 1 giây, trạng thái trực tuyến/ngoại tuyến của thiết bị và biểu đồ lịch sử biến thiên cho cả 4 chỉ số chất lượng nước (pH, TDS, nhiệt độ, mực nước).}
+  {Khách hàng / Người nuôi; Quản trị viên; KTV Bảo trì}
+  {Người dùng mở Bảng điều khiển Ao (\hyperref[screen:dashboard]{Màn hình 3}) hoặc Biểu đồ Lịch sử (\hyperref[screen:charts]{Màn hình 4}) và chọn mốc thời gian xem.}
+  {Hồ sơ ao đã gắn MAC; người dùng có quyền xem ao đó.}
+  {Số liệu hiện tại (kèm mã màu An toàn / Cảnh báo / Nguy hiểm), trạng thái kết nối và biểu đồ lịch sử tương tác (gộp cả dữ liệu đồng bộ bù ngoại tuyến) hiển thị đầy đủ.}
+
+\ucflowpuml[6.4cm]{uc06.png}
+
+\ucsubhead{Quy tắc Nghiệp vụ (Business Rules)}
+\begin{brtable}
+(2) & BR 14 & \textbf{\underline{Cập nhật Trực tiếp \& Biểu đồ Gộp dữ liệu bù:}} Tự động cập nhật số đo mới lên thẻ hiển thị ngay khi thiết bị gửi về; hiển thị trạng thái Trực tuyến / Ngoại tuyến kèm thời điểm nhận tín hiệu cuối cùng. Biểu đồ hỗ trợ chọn khung 1 giờ, 24 giờ, 7 ngày, 30 ngày hoặc khoảng tùy chọn, đánh dấu phân biệt đoạn dữ liệu đồng bộ bù từ lúc mất mạng. \\ \hline
+(4) & BR 15 & \textbf{\underline{Hiển thị Lỗi Đầu dò \& Nghiệm thu:}} Khi bo mạch báo lỗi đầu dò vật lý (vượt ngoài dải đo hợp lệ), hiển thị rõ trạng thái \hyperref[msg:10]{MSG 10} thay vì vẽ giá trị nhiễu cực đoan làm lệch tỷ lệ biểu đồ. \textit{Nghiệm thu:} Độ trễ hiển thị số đo mới dưới 1 giây; biểu đồ thu phóng và xem chi tiết từng điểm đo cho đủ 4 thông số (TC-MON-01, TC-MON-02). \\ \hline
+\end{brtable}
+
+% ------------------------------------------------------------------------------
+\subsubsection{UC 7: Phát Cảnh báo Tức thời Đa kênh khi Vượt ngưỡng hoặc Mất kết nối (FR-MON-002)}
+\label{uc:7}
+
+\usecasemeta
+  {[FR-MON-002 -- Bắt buộc] Tự động gửi cảnh báo tức thời qua Thông báo trên Web, Thư điện tử (Email) hoặc Tin nhắn khi chỉ số nước đang hoạt động vượt ngưỡng, khi mô hình dự báo phát hiện xu hướng nguy hiểm hoặc khi thiết bị mất kết nối.}
+  {Hệ thống Giám sát \& Thông báo; Khách hàng / Người nuôi (người nhận)}
+  {Ghi nhận chỉ số vượt ngưỡng duy trì quá thời gian chống nhiễu, nhận cảnh báo xu hướng suy giảm hoặc thiết bị quá hạn tín hiệu nhịp tim.}
+  {Kênh cảm biến ở trạng thái đang đo (kể cả khi thẻ đang Ẩn); chủ ao đã bật ít nhất một kênh nhận cảnh báo.}
+  {Lịch sử cảnh báo được ghi nhận và thông báo được gửi đồng thời qua các kênh đã đăng ký.}
+
+\ucflowpuml[5.6cm]{uc07.png}
+
+\ucsubhead{Quy tắc Nghiệp vụ (Business Rules)}
+\begin{brtabletwo}
+BR 16 & \textbf{\underline{Trách nhiệm So ngưỡng \& Chống cảnh báo giả (\hyperref[cbr:3]{CBR 3}):}} Chỉ thực hiện kiểm tra ngưỡng đối với các kênh cảm biến đang bật đo (bao gồm kênh đang Ẩn thẻ); tuyệt đối không phát sinh cảnh báo vượt ngưỡng trên kênh đã Tắt cảm biến phần cứng. \\ \hline
+BR 17 & \textbf{\underline{Chống bão Thông báo, Nội dung \& Thử lại:}} Áp dụng thời gian giãn cách chống gửi lặp hàng loạt cho cùng một sự cố chưa khắc phục. Nội dung thông báo theo mẫu \hyperref[et:1]{ET 1} (vượt ngưỡng/dự báo) hoặc \hyperref[et:2]{ET 2} (mất kết nối), nêu rõ tên ao, thông số, giá trị đo so với ngưỡng, thời điểm và gợi ý kiểm tra nhanh. Nếu kênh gửi ngoài gặp lỗi tạm thời, vẫn hiển thị cảnh báo Web ngay lập tức và tự thử gửi lại tối đa 3 lần. \textit{Nghiệm thu:} Cảnh báo Web xuất hiện trong vòng 3 giây, Email/Tin nhắn phát đi trong vòng 10 giây (TC-MON-03, TC-MON-04). \\ \hline
+\end{brtabletwo}
+
+% ------------------------------------------------------------------------------
+\subsubsection{UC 8: Dự báo Xu hướng Suy giảm Chất lượng Nước (FR-MON-003)}
+\label{uc:8}
+
+\usecasemeta
+  {[FR-MON-003 -- Nên có] Phân tích quỹ đạo biến thiên lịch sử các chỉ số nước trên máy chủ AI chuyên dụng để phát cảnh báo sớm trước khi chất lượng nước vượt qua ngưỡng an toàn tới hạn.}
+  {Hệ thống Dự báo AI; Khách hàng / Người nuôi (người xem)}
+  {Hệ thống đánh giá định kỳ chuỗi lịch sử đo đạc của các kênh cảm biến đang hoạt động.}
+  {Ao đã tích lũy đủ dữ liệu lịch sử tối thiểu để mô hình dự báo hoạt động tin cậy.}
+  {Dải xu hướng dự báo hiển thị trên biểu đồ (\hyperref[screen:charts]{Màn hình 4}) và phát cảnh báo sớm qua đa kênh khi nguy cơ vượt ngưỡng cao.}
+
+\ucflowpuml[5.6cm]{uc08.png}
+
+\ucsubhead{Quy tắc Nghiệp vụ (Business Rules)}
+\begin{brtabletwo}
+BR 18 & \textbf{\underline{Xử lý Tập trung \& Ao mới khởi tạo:}} Toàn bộ tác vụ dự báo chạy trên máy chủ AI chuyên dụng, không ảnh hưởng tốc độ hoạt động của bo mạch tại ao. Đối với ao mới chưa tích lũy đủ dữ liệu lịch sử tối thiểu, hiển thị trạng thái \hyperref[msg:11]{MSG 11} thay vì đưa ra dự báo thiếu căn cứ. \\ \hline
+BR 19 & \textbf{\underline{Phát Cảnh báo Sớm \& Nghiệm thu:}} Khi quỹ đạo dự báo ngắn hạn cho thấy xác suất vượt ngưỡng an toàn cao (dù giá trị thực hiện tại vẫn trong vùng an toàn), kích hoạt cảnh báo sớm theo mẫu \hyperref[et:1]{ET 1}. \textit{Nghiệm thu:} Đưa chuỗi dữ liệu suy giảm dần vào hệ thống phải phát cảnh báo sớm trước thời điểm chạm ngưỡng tới hạn (TC-MON-05, TC-MON-06). \\ \hline
+\end{brtabletwo}
+
+% ------------------------------------------------------------------------------
+\subsubsection{UC 9: Trợ lý Kỹ thuật Tư vấn Tích hợp Số liệu Trực tiếp của Ao (FR-MON-004)}
+\label{uc:9}
+
+\usecasemeta
+  {[FR-MON-004 -- Nên có] Cung cấp trợ lý hội thoại tự động lấy các chỉ số đo hiện thời của ao đang chọn kết hợp tra cứu bộ tài liệu quy trình vận hành chuẩn (SOP) để đưa ra khuyến nghị xử lý sát thực tế.}
+  {Khách hàng / Người nuôi; KTV Bảo trì; Nhân viên CSKH}
+  {Người dùng chọn một ao nuôi, nhập câu hỏi tự nhiên tại cửa sổ Trợ lý kỹ thuật (\hyperref[screen:charts]{Màn hình 4}) và gửi.}
+  {Người dùng đã đăng nhập; kho tài liệu hướng dẫn chuẩn (SOP) đã được cập nhật.}
+  {Câu trả lời hướng dẫn xử lý từng bước hiển thị kèm thông số ao đã dùng để phân tích và nguồn trích dẫn tài liệu SOP.}
+
+\ucflowpuml[7.2cm]{uc09.png}
+
+\ucsubhead{Quy tắc Nghiệp vụ (Business Rules)}
+\begin{brtable}
+(4) & BR 20 & \textbf{\underline{Tự động Tiêm Ngữ cảnh Ao \& Khả năng Chịu lỗi:}} Hệ thống tự động lấy bức tranh trạng thái hiện thời của ao đang chọn (pH, nhiệt độ, TDS, mực nước, cảnh báo đang mở, trạng thái máy bơm/sục khí) mà người dùng không cần nhập tay lại. Nếu bo mạch ao đang mất kết nối, trợ lý ghi chú rõ đang phân tích dựa trên bản ghi đo gần nhất trước lúc rớt mạng. \\ \hline
+(5) & BR 21 & \textbf{\underline{Chống Suy diễn Sai lệch \& Nghiệm thu:}} Mọi câu trả lời kỹ thuật phải bám sát tài liệu SOP và hiển thị rõ nguồn trích dẫn. Nếu câu hỏi nằm ngoài phạm vi thủy sản/AquaCare hoặc thiếu tài liệu đối chứng, thông báo giới hạn tri thức theo \hyperref[msg:12]{MSG 12} và gợi ý chuyển Nhân viên CSKH. \textit{Nghiệm thu:} Trong 20 câu hỏi kiểm thử, 100\% câu trả lời phản ánh đúng số liệu hiện thời của ao kèm trích dẫn SOP trong vòng dưới 5 giây (TC-MON-07, TC-MON-08). \\ \hline
+\end{brtable}
+
+% ------------------------------------------------------------------------------
+\subsection{Phân hệ Cho ăn Thích ứng bằng Thị giác \& Video Trực tiếp}
+\label{sec:uc-feeding-vision}
+
+\subsubsection{UC 10: Cấu hình Hạn mức Ngày, Khung giờ, Thời gian nghỉ, Vùng ăn và Chạy thử Nhận diện (FR-FEED-001)}
+\label{uc:10}
+
+\usecasemeta
+  {[FR-FEED-001 -- Bắt buộc] Thiết lập hạn mức thức ăn ngày, khung giờ cho ăn, lượng thức ăn mỗi xung, thời gian nghỉ bắt buộc cho từng ao; với ao có camera, cho phép khoanh vùng ăn trên hình camera, chỉnh ngưỡng thị giác riêng và bắt buộc chạy thử nhận diện đạt trước khi bật chế độ cho ăn thích ứng.}
+  {Khách hàng / Người nuôi; KTV Giao lắp (hỗ trợ lúc nghiệm thu)}
+  {Người nuôi mở màn hình Cấu hình Cho ăn (\hyperref[screen:feeding]{Màn hình 5}), điều chỉnh tham số hoặc khoanh vùng ăn và chạy thử nhận diện.}
+  {Hồ sơ ao đã tồn tại và gắn MAC; để khoanh vùng ăn và chạy thử, camera vùng ăn phải đang hoạt động.}
+  {Cấu hình được lưu riêng cho từng ao và đồng bộ tham số an toàn xuống bo mạch; chế độ cho ăn thích ứng chỉ mở khi đã xác nhận chạy thử đạt.}
+
+\ucflowpuml[7.2cm]{uc10.png}
+
+\ucsubhead{Quy tắc Nghiệp vụ (Business Rules)}
+\begin{brtable}
+(4) & BR 22 & \textbf{\underline{Kiểm tra Hợp lệ Hạn mức, Khung giờ, Vùng ăn \& Ngưỡng Thị giác:}}
+\begin{tblitemize}
+  \item Hạn mức ngày hoặc thời gian nghỉ bắt buộc $\le 0$, hay khung giờ kết thúc $\le$ giờ bắt đầu / chồng chéo mâu thuẫn $\rightarrow$ báo \hyperref[msg:13]{MSG 13} và không cho lưu.
+  \item Khung vùng ăn chữ nhật lưu theo tỷ lệ trên ảnh camera (không phụ thuộc độ phân giải); khung nằm ngoài ảnh, có kích thước bằng 0 hoặc ngưỡng duy trì tụ đàn lớn hơn/bằng ngưỡng bắt đầu $\rightarrow$ báo \hyperref[msg:14]{MSG 14}. Giá trị mặc định tham chiếu từ CAL-002 và CAL-005.
+  \item Không lấy được ảnh camera khi khoanh vùng hoặc chạy thử $\rightarrow$ báo \hyperref[msg:16]{MSG 16} và giữ nguyên cấu hình cũ.
+\end{tblitemize} \\ \hline
+(5) & BR 23 & \textbf{\underline{Quy trình Chạy thử Nhận diện \& Mở khóa Chế độ Thích ứng:}}
+\begin{tblitemize}
+  \item Khi chạy thử, người nuôi xả một xung bằng lệnh tay thông thường (vẫn đi qua bảng chân trị và trừ hạn mức). Hết thời gian chờ, hệ thống hiển thị ảnh có khung nhận diện, số cá và số viên thức ăn đếm được trong vùng ăn để người nuôi đối chiếu thực tế và xác nhận ``Đạt'' hoặc ``Không đạt''.
+  \item Chỉ cho phép bật chế độ cho ăn thích ứng khi ao đã có vùng ăn và lần chạy thử gần nhất của vùng ăn đó được xác nhận ``Đạt''; nếu thiếu bước nào sẽ từ chối và báo \hyperref[msg:15]{MSG 15}.
+  \item Khi thay đổi vùng ăn: tự động xóa kết quả chạy thử cũ và tắt chế độ thích ứng (lệnh tay và lịch hẹn giờ không bị ảnh hưởng). Khi dời hoặc thay camera, giao diện nhắc khoanh lại và chạy thử lại.
+  \item Bộ đếm lượng thức ăn đã dùng trong ngày tự động đặt lại về 0 đúng mốc 00:00 theo múi giờ trại nuôi (\hyperref[cbr:6]{CBR 6}). \textit{Nghiệm thu:} Hai ao vận hành hai vùng ăn và hai bộ ngưỡng thị giác khác nhau hoàn toàn độc lập (TC-FEED-01, 02, 15--17).
+\end{tblitemize} \\ \hline
+\end{brtable}
+
+% ------------------------------------------------------------------------------
+\subsubsection{UC 11: Đánh giá Khóa Liên động An toàn và Hạn mức bằng Bảng Chân trị (FR-FEED-002)}
+\label{uc:11}
+
+\usecasemeta
+  {[FR-FEED-002 -- Bắt buộc] Trước \textbf{mọi} lệnh xả thức ăn (chu trình thích ứng, lệnh tay thường và lịch hẹn giờ -- chỉ trừ Cho ăn khẩn cấp \hyperref[uc:15]{UC 15}), đánh giá đồng thời 5 điều kiện an toàn thông qua cổng logic tổng hợp vét cạn từ bảng chân trị (Bộ giải mã 5-sang-32 + Cổng HOẶC) dùng thống nhất giữa máy chủ và bo mạch tại ao.}
+  {Hệ thống Cho ăn \& Bo mạch Điều khiển tại Ao}
+  {Đến khung giờ cho ăn thích ứng, người nuôi bấm ``Xả N xung'' hoặc đến giờ hẹn cho ăn.}
+  {Ao đã có cấu hình cho ăn và xác định một trong 4 hồ sơ an toàn theo các cảm biến thực tế được lắp.}
+  {Trả về quyết định Cho phép để tiếp tục xả hoặc Chặn tuyệt đối kèm hồ sơ an toàn và nguyên nhân chi tiết.}
+
+\ucflowpuml[5.6cm]{uc11.png}
+
+\ucsubhead{Quy tắc Nghiệp vụ (Business Rules)}
+\begin{brtabletwo}
+BR 24 & \textbf{\underline{5 Điều kiện An toàn \& 4 Hồ sơ An toàn (\hyperref[cbr:1]{CBR 1}):}} Năm điều kiện gồm: (1) Nhiệt độ nước đạt ngưỡng, (2) Độ pH đạt ngưỡng, (3) Máy bơm nước đang tắt và đã qua thời gian ổn định mặt nước, (4) Trong khung giờ cho phép và đã hết thời gian nghỉ bắt buộc, (5) Còn hạn mức thức ăn trong ngày. Ba điều kiện (3), (4), (5) \textbf{luôn bắt buộc} trong mọi cấu hình; chỉ Nhiệt độ và/hoặc pH được phép bỏ qua khi kênh tương ứng đã được người nuôi Tắt (Disable) có xác nhận (tạo thành 4 hồ sơ an toàn tại Phụ lục~\ref{sec:app-truth-table}). Mọi cấu hình cố gắng nới lỏng 3 điều kiện bắt buộc đều bị từ chối với \hyperref[msg:18]{MSG 18}. \\ \hline
+BR 25 & \textbf{\underline{Nguyên tắc An toàn Đóng khi Thiếu dữ liệu \& Ghi nhận Chặn:}} Nếu dữ liệu Nhiệt độ hoặc pH của kênh đang bật bị quá cũ do mất kết nối, điều kiện đó bị coi là \textbf{Không đạt} và lệnh bị chặn (tuyệt đối không tự chuyển sang chế độ bỏ qua). Khi bị chặn, ghi rõ nguyên nhân và hiển thị \hyperref[msg:17]{MSG 17}. \textit{Nghiệm thu:} Kiểm chứng tự động vét cạn đủ $4 \times 32 = 128$ tổ hợp trạng thái khớp 100\% giữa máy chủ và bo mạch (TC-FEED-03, 04, 14). \\ \hline
+\end{brtabletwo}
+
+% ------------------------------------------------------------------------------
+\subsubsection{UC 12: Đánh giá Phản xạ Đói qua Camera Thẳng đứng và Thử Mồi Vi lượng (FR-FEED-003)}
+\label{uc:12}
+
+\usecasemeta
+  {[FR-FEED-003 -- Bắt buộc] Khi cổng bảng chân trị cho phép ở chế độ thích ứng, phân tích hình ảnh từ camera thẳng đứng trong vùng ăn để đo mật độ tụ đàn cá, sau đó nhả một lượng mồi thử vi lượng (viên chìm) và quan sát phản ứng tiêu thụ trước khi quyết định cấp bữa ăn chính.}
+  {Hệ thống Cho ăn \& Thị giác; Camera Quan sát; Bo mạch Điều khiển tại Ao}
+  {Cổng an toàn bảng chân trị (\hyperref[uc:11]{UC 11}) trả về quyết định Cho phép cho lượt cho ăn thích ứng.}
+  {Ao đã bật chế độ cho ăn thích ứng (đã khoanh vùng ăn và chạy thử đạt); camera thẳng đứng hoạt động bình thường.}
+  {Xác nhận cá đói để chuyển sang xả bữa chính (\hyperref[uc:13]{UC 13}), hoặc hủy chu trình an toàn kèm lưu chỉ số và ảnh phiên thử mồi.}
+
+\ucflowpuml[5.6cm]{uc12.png}
+
+\ucsubhead{Quy tắc Nghiệp vụ (Business Rules)}
+\begin{brtabletwo}
+BR 26 & \textbf{\underline{Đánh giá Tụ đàn \& Nhả Mồi thử Vi lượng:}} Đo mật độ tụ đàn cá bên trong vùng ăn đã khoanh và đếm số viên thức ăn có sẵn dưới đáy vùng ăn để làm mức nền. Nếu mật độ tụ đàn chưa đạt ngưỡng bắt đầu (CAL-002), hoãn chu trình. Nếu đạt, phát một xung mồi thử vi lượng (vài viên thức ăn chìm). \\ \hline
+BR 27 & \textbf{\underline{Xác thực Tiêu thụ, Phòng Kẹt máy \& Lỗi Camera (\hyperref[cbr:7]{CBR 7}):}}
+\begin{tblitemize}
+  \item Trong cửa sổ xác nhận (CAL-005), quan sát đàn cá và đếm số viên mồi thử còn nằm dưới đáy vùng ăn (đã trừ mức nền): nếu cá vẫn tụ và số viên còn lại không vượt ngưỡng cho phép $\rightarrow$ xác nhận cá thực sự đói và chuyển sang \hyperref[uc:13]{UC 13}.
+  \item Nếu cá bỏ qua mồi thử hoặc viên mồi còn lại dưới đáy vượt ngưỡng $\rightarrow$ hủy ngay chu trình để bảo vệ độ sạch của nước.
+  \item Nếu không thấy viên mồi nào rơi xuống nhưng cá cũng không tụ đàn $\rightarrow$ không được coi là cá đã ăn (tránh nhầm khi máy cho ăn bị kẹt) $\rightarrow$ hủy chu trình.
+  \item Mất luồng camera, hình tối/che khuất hoặc nước đục không nhìn thấy đáy vùng ăn $\rightarrow$ dừng an toàn, ghi lý do lỗi camera và thông báo \hyperref[msg:16]{MSG 16}. \textit{Nghiệm thu:} TC-FEED-05 đến TC-FEED-07.
+\end{tblitemize} \\ \hline
+\end{brtabletwo}
+
+% ------------------------------------------------------------------------------
+\subsubsection{UC 13: Xả Thức ăn theo Xung ngắn kèm Ngắt sớm khi Cá no (FR-FEED-004)}
+\label{uc:13}
+
+\usecasemeta
+  {[FR-FEED-004 -- Bắt buộc] Sau khi xác nhận cá đói qua mồi thử vi lượng, xả khẩu phần bữa chính theo từng đợt xung ngắn xen kẽ khoảng nghỉ quan sát và dừng ngay lập tức khi đàn cá tản ra hoặc viên thức ăn dư bắt đầu tích tụ dưới đáy vùng ăn.}
+  {Hệ thống Cho ăn \& Thị giác; Camera Quan sát; Bo mạch Điều khiển tại Ao}
+  {Giai đoạn thử mồi vi lượng (\hyperref[uc:12]{UC 12}) xác nhận đàn cá thực sự thèm ăn.}
+  {Hạn mức thức ăn còn lại trong ngày lớn hơn 0; camera và kết nối điều khiển ổn định.}
+  {Máy cho ăn dừng an toàn, cộng chính xác lượng thức ăn đã xả vào tổng tiêu thụ ngày, kích hoạt thời gian nghỉ bắt buộc và lưu báo cáo bữa ăn.}
+
+\ucflowpuml[5.6cm]{uc13.png}
+
+\ucsubhead{Quy tắc Nghiệp vụ (Business Rules)}
+\begin{brtabletwo}
+BR 28 & \textbf{\underline{Cơ chế Xả Xung \& Ngắt sớm khi Cá no:}} Phát từng xung ngắn xen kẽ thời gian chờ (CAL-005) đủ để viên thức ăn chìm tới đáy và cá tiêu thụ. Sau mỗi xung, đánh giá lại: mật độ đàn cá còn duy trì, số viên thức ăn dư nằm yên dưới đáy (đã trừ mức nền), điều kiện an toàn và hạn mức còn lại. Lập tức dừng xả sớm nếu cá tản xuống dưới ngưỡng duy trì, viên dư dưới đáy đạt ngưỡng ngắt sớm (CAL-002), chạm hạn mức, người dùng bấm dừng khẩn cấp hoặc bo mạch từ chối cục bộ. \\ \hline
+BR 29 & \textbf{\underline{An toàn khi Mất Camera hoặc Rớt Mạng giữa bữa:}} Nếu mất hình ảnh hoặc không nhìn thấy đáy vùng ăn giữa bữa $\rightarrow$ không phát thêm xung nào, ghi lý do lỗi camera và báo \hyperref[msg:16]{MSG 16}. Nếu rớt mạng đột ngột đúng lúc đang xả, bộ hẹn giờ phần cứng độc lập trên bo mạch tự ngắt rơ-le ngay khi hết thời lượng một xung đơn lẻ (không bao giờ treo xả liên tục). \textit{Nghiệm thu:} TC-FEED-08, TC-FEED-09. \\ \hline
+\end{brtabletwo}
+
+% ------------------------------------------------------------------------------
+\subsubsection{UC 14: Phát Trực tuyến Video Giám sát Ao Độ trễ Thấp (FR-FEED-005)}
+\label{uc:14}
+
+\usecasemeta
+  {[FR-FEED-005 -- Bắt buộc] Truyền phát hình ảnh trực tiếp độ trễ thấp ($\le 2$ giây) từ camera giám sát tại ao nuôi ngay trên trình duyệt web của người dùng mà không cần cài đặt phần mềm thứ ba.}
+  {Khách hàng / Người nuôi; KTV Giao lắp; Camera Quan sát}
+  {Người dùng mở khung xem trực tiếp trên \hyperref[screen:feeding]{Màn hình 5}.}
+  {Hồ sơ ao đã cấu hình camera; camera đang có nguồn và kết nối mạng ổn định.}
+  {Video trực tiếp hiển thị mượt mà trên trình duyệt máy tính và di động kèm lớp phủ hiển thị vùng ăn.}
+
+\ucflowpuml[6.4cm]{uc14.png}
+
+\ucsubhead{Quy tắc Nghiệp vụ (Business Rules)}
+\begin{brtable}
+(2) & BR 30 & \textbf{\underline{Quyền Riêng tư Luồng Video:}} Chỉ chủ sở hữu ao (hoặc KTV Giao lắp trong thời gian lắp đặt nghiệm thu ao đó) được cấp phiên xem bảo mật có thời hạn cho luồng camera của ao. \\ \hline
+(4) & BR 31 & \textbf{\underline{Mất tín hiệu Camera \& Nghiệm thu:}} Khi camera mất nguồn hoặc gián đoạn đường truyền, khung phát hiển thị \hyperref[msg:16]{MSG 16} kèm thời điểm kết nối thành công cuối cùng và nút ``Thử kết nối lại''. \textit{Nghiệm thu:} Xem mượt trên các trình duyệt phổ biến không cài plugin bổ trợ; độ trễ hình ảnh đầu-cuối không quá 2 giây (TC-FEED-10, TC-FEED-11). \\ \hline
+\end{brtable}
+
+% ------------------------------------------------------------------------------
+\subsubsection{UC 15: Cho ăn Khẩn cấp có Xác nhận Hai bước và Ghi Nhật ký Kiểm toán (FR-FEED-006)}
+\label{uc:15}
+
+\usecasemeta
+  {[FR-FEED-006 -- Bắt buộc] Cho phép chủ ao ra lệnh xả thức ăn ngay trong tình huống đặc biệt (lỡ bữa do mất điện kéo dài, cho ăn thức ăn trộn thuốc theo chỉ định), là \textbf{con đường duy nhất} được bỏ qua cổng bảng chân trị và hạn mức ngày, với điều kiện xác nhận 2 bước và ghi Nhật ký kiểm toán.}
+  {Khách hàng / Người nuôi (chỉ chủ sở hữu ao); Bo mạch Điều khiển tại Ao}
+  {Chủ ao bấm nút màu đỏ tách riêng \fieldref{Cho ăn khẩn cấp} trên \hyperref[screen:feeding]{Màn hình 5}.}
+  {Chủ ao đã đăng nhập; bo mạch của ao đang trực tuyến.}
+  {Thực thi xả đúng số xung yêu cầu (trong giới hạn phần cứng), cộng vào tổng tiêu thụ ngày, bật thời gian nghỉ, ghi 01 bản ghi Kiểm toán và gửi thông báo xác nhận.}
+
+\ucflowpuml[7.8cm]{uc15.png}
+
+\ucsubhead{Quy tắc Nghiệp vụ (Business Rules)}
+\begin{brtable}
+(2) & BR 32 & \textbf{\underline{Xác nhận Hai bước Bắt buộc (\hyperref[msg:19]{MSG 19}):}}
+\begin{tblitemize}
+  \item Nút đỏ đặt tách biệt hoàn toàn khỏi nút xả thường. Bước 1 liệt kê rõ mọi điều kiện an toàn đang vi phạm (ví dụ: pH vượt ngưỡng, đã vượt hạn mức ngày).
+  \item Bước 2 yêu cầu chọn lý do bắt buộc (Thuốc/Vitamin, Lỡ bữa do sự cố, hoặc Lý do khác kèm mô tả tối thiểu 10 ký tự), nhập số xung (từ 1 đến giới hạn tối đa mỗi lệnh khẩn cấp, mặc định 10 xung) và nhập lại mật khẩu tài khoản.
+\end{tblitemize} \\ \hline
+(4) & BR 33 & \textbf{\underline{Kiểm tra Quyền, Trạng thái Mạng \& Giới hạn Phần cứng:}}
+\begin{tblitemize}
+  \item Nhập sai mật khẩu, quá thời hạn phiên xác nhận 2 phút hoặc hủy ở bước 1/2 $\rightarrow$ hủy lệnh, không xả bất kỳ xung nào (\hyperref[msg:2]{MSG 2}).
+  \item Tài khoản không phải chủ ao hoặc thuộc vai trò khác gọi thao tác này $\rightarrow$ từ chối kèm \hyperref[msg:3]{MSG 3}.
+  \item Bo mạch đang ngoại tuyến $\rightarrow$ \textbf{không xếp hàng} chờ gửi sau (vì xả trễ có thể gây hại), báo \hyperref[msg:20]{MSG 20}.
+  \item Không được bỏ qua giới hạn bảo vệ phần cứng trên bo mạch (thời lượng tối đa từng xung và số xung tối đa mỗi lệnh khẩn cấp -- \hyperref[uc:19]{UC 19}).
+\end{tblitemize} \\ \hline
+(6) & BR 34 & \textbf{\underline{Ghi Kiểm toán \& Thông báo Chủ ao:}} Dừng chu trình thích ứng đang chạy (nếu có), cộng lượng xả vào tổng dùng ngày (phần vượt hạn mức đánh dấu đỏ), bật thời gian nghỉ cho các lượt tự động tiếp theo, ghi Nhật ký kiểm toán đầy đủ (người thực hiện, thời điểm, lý do, trạng thái an toàn lúc bấm, số xung yêu cầu/thực xả) và gửi thông báo theo mẫu \hyperref[et:3]{ET 3}. \textit{Nghiệm thu:} TC-FEED-12, TC-FEED-13. \\ \hline
+\end{brtable}
+% ------------------------------------------------------------------------------
+\subsection{Phân hệ Tự động hóa Thiết bị, Lưu đệm Ngoại tuyến \& Cập nhật OTA}
+\label{sec:uc-device-ota}
+
+\subsubsection{UC 16: Điều khiển Cơ cấu Chấp hành Thủ công và theo Bộ Hẹn giờ (FR-DEV-001)}
+\label{uc:16}
+
+\usecasemeta
+  {[FR-DEV-001 -- Bắt buộc] Cho phép điều khiển máy bơm nước, máy sục khí và máy cho ăn theo chế độ thủ công hoặc lịch hẹn giờ và phản ánh chính xác trạng thái vận hành thực tế. Riêng máy cho ăn, \textbf{mọi lệnh tay và lịch hẹn giờ đều phải qua cổng an toàn bảng chân trị và trừ hạn mức ngày} (\hyperref[uc:11]{UC 11}).}
+  {Khách hàng / Người nuôi; Bo mạch Điều khiển tại Ao}
+  {Người nuôi gạt công tắc bơm/sục khí, bấm ``Xả N xung'' hoặc lưu lịch hẹn giờ trên \hyperref[screen:devices]{Màn hình 6}.}
+  {Ao đã gắn MAC; bo mạch trực tuyến (với lệnh tay) hoặc lịch đã đồng bộ xuống bo mạch (với lịch chạy cục bộ lúc mất mạng).}
+  {Rơ-le đóng/cắt đúng lệnh và giao diện cập nhật trạng thái thực tế theo xác nhận từ bo mạch; lệnh máy cho ăn vi phạm bị chặn kèm lý do rõ ràng.}
+
+\ucflowpuml[7.2cm]{uc16.png}
+
+\ucsubhead{Quy tắc Nghiệp vụ (Business Rules)}
+\begin{brtable}
+(3) & BR 35 & \textbf{\underline{Điều khiển Bơm \& Sục khí (Tay \& Hẹn giờ Cục bộ):}} Khi người dùng gạt công tắc bơm hoặc sục khí, giao diện hiển thị trạng thái chờ ``Đang chuyển trạng thái...'' cho tới khi bo mạch đóng/cắt rơ-le thành công và gửi phản hồi. Lịch hẹn giờ bơm/sục khí được đồng bộ xuống bộ nhớ bo mạch để tự động chạy đúng giờ ngay cả khi mất Internet tạm thời. \\ \hline
+(4) & BR 36 & \textbf{\underline{Điều khiển Máy Cho ăn (Không có công tắc bật liên tục):}}
+\begin{tblitemize}
+  \item Lệnh tay ``Xả N xung'' luôn đi qua cổng an toàn bảng chân trị (\hyperref[uc:11]{UC 11}) và kiểm tra hạn mức còn lại; nếu hợp lệ thì xả đúng số xung và cộng vào tổng tiêu thụ ngày; nếu vi phạm thì chặn và hiển thị rõ lý do \hyperref[msg:17]{MSG 17} (ví dụ: máy bơm vừa tắt chưa đủ thời gian tĩnh).
+  \item Lịch hẹn giờ cho ăn cũng đi qua cổng bảng chân trị (bỏ qua bước đánh giá camera). Bản sao lịch lưu trên bo mạch \textbf{chỉ} tự chạy khi mất mạng và \textbf{chỉ} khi Khóa an toàn cục bộ (\hyperref[uc:19]{UC 19}) cho phép; kết quả xả lúc mất mạng được ghi lưu để đồng bộ bù trừ hạn mức.
+\end{tblitemize} \\ \hline
+(5) & BR 37 & \textbf{\underline{Quá hạn Phản hồi \& Từ chối Cục bộ:}} Nếu quá 3 giây không nhận phản hồi từ bo mạch, hoàn trả trạng thái công tắc thực tế và báo \hyperref[msg:21]{MSG 21}. Nếu bo mạch từ chối cục bộ do số đo tại chỗ khác số đo trên máy chủ, hiển thị lý do từ bo mạch (\hyperref[msg:21]{MSG 21}) và không trừ hạn mức. \textit{Nghiệm thu:} Phản hồi công tắc bơm/sục khí dưới 1 giây; hẹn giờ sục khí vẫn chạy khi tắt WiFi; xả tay và hẹn giờ cho ăn bị chặn khi pH ngoài ngưỡng hoặc hết hạn mức (TC-DEV-01, 02, 10). \\ \hline
+\end{brtable}
+
+% ------------------------------------------------------------------------------
+\subsubsection{UC 17: Giám sát Kết nối, Lưu đệm Ngoại tuyến 72 giờ và Đồng bộ Bù (FR-DEV-002)}
+\label{uc:17}
+
+\usecasemeta
+  {[FR-DEV-002 -- Bắt buộc] Duy trì tín hiệu nhịp tim định kỳ phát hiện sớm sự cố mất nguồn/mất mạng trong vòng $\le 90$ giây, đồng thời lưu đệm toàn bộ mẫu đo vào bộ nhớ không bay hơi trên bo mạch trong tối thiểu 72 giờ khi rớt WiFi và tự đồng bộ bù đầy đủ khi mạng phục hồi.}
+  {Bo mạch Điều khiển tại Ao; Hệ thống Giám sát \& Thông báo}
+  {Bo mạch gửi tín hiệu nhịp tim mỗi 15--30 giây; hoặc phát sinh sự kiện mất WiFi rồi kết nối trở lại.}
+  {Bo mạch đã gắn MAC và có phân vùng bộ đệm ngoại tuyến đủ lưu tối thiểu 72 giờ (17.280 bản ghi ở chu kỳ 60 giây cho 4 kênh).}
+  {Trạng thái Ngoại tuyến được cảnh báo kịp thời; 100\% dữ liệu đo lúc mất mạng được bổ sung đúng mốc thời gian gốc lên biểu đồ lịch sử mà không trùng lặp.}
+
+\ucflowpuml[5.6cm]{uc17.png}
+
+\ucsubhead{Quy tắc Nghiệp vụ (Business Rules)}
+\begin{brtabletwo}
+BR 38 & \textbf{\underline{Phát hiện Mất kết nối (Quá hạn Nhịp tim):}} Hệ thống liên tục theo dõi thời điểm nhận tín hiệu nhịp tim gần nhất của từng thiết bị; nếu vượt quá 90 giây không có tín hiệu, chuyển trạng thái thiết bị sang Ngoại tuyến và phát cảnh báo theo mẫu \hyperref[et:2]{ET 2}. \\ \hline
+BR 39 & \textbf{\underline{Lưu đệm Vòng 72 giờ \& Đồng bộ Bù Không trùng lặp (\hyperref[cbr:4]{CBR 4}):}}
+\begin{tblitemize}
+  \item Trong suốt thời gian rớt WiFi, mọi mẫu đo của các kênh đang bật được gắn mốc thời gian thực và lưu tuần tự vào bộ nhớ đệm bền vững trên bo mạch; nếu mất mạng vượt dung lượng thiết kế 72 giờ, bộ đệm vòng ghi đè dữ liệu cũ nhất để ưu tiên giữ dữ liệu gần hiện tại mà không treo thiết bị, đồng thời báo cờ tràn đệm.
+  \item Khi có mạng lại, bo mạch đẩy từng lô bản ghi tồn đọng theo thứ tự thời gian (không làm nghẽn số liệu trực tiếp hiện tại) và chỉ giải phóng vùng nhớ sau khi máy chủ xác nhận đã lưu an toàn; máy chủ tự khử trùng lặp nếu mạng chập chờn gửi lại.
+  \item \textit{Nghiệm thu:} Ngắt WiFi 30 phút, 6 giờ và thử ghi đủ 17.280 bản ghi đạt 0 bản ghi mất/trùng; 10/10 lần ngắt nguồn phát hiện Ngoại tuyến trong $\le 90$ giây (TC-DEV-03, 04, TC-NFR-10, 11).
+\end{tblitemize} \\ \hline
+\end{brtabletwo}
+
+% ------------------------------------------------------------------------------
+\subsubsection{UC 18: Phát hành và Cập nhật Firmware Từ xa An toàn -- OTA (FR-DEV-003)}
+\label{uc:18}
+
+\usecasemeta
+  {[FR-DEV-003 -- Nên có] Cho phép Quản trị viên đăng tải và phát hành gói cập nhật phần mềm thiết bị đã xác thực toàn vẹn, đồng thời cho phép Người nuôi kích hoạt cập nhật từ xa với cơ chế tự động quay lui phiên bản ổn định cũ (Rollback) nếu quá trình nạp hoặc khởi động mới gặp lỗi.}
+  {Quản trị viên; Khách hàng / Người nuôi; Bo mạch Điều khiển tại Ao}
+  {Quản trị viên phát hành bản cập nhật mới trên Cổng Quản trị; hoặc Người nuôi bấm \fieldref{Cập nhật Firmware} trên \hyperref[screen:devices]{Màn hình 6}.}
+  {Thiết bị đang trực tuyến và không ở giữa lượt xả thức ăn; bo mạch hỗ trợ hai vùng nhớ khởi động dự phòng.}
+  {Thiết bị hoàn tất tự kiểm tra ở phiên bản mới và báo lên giao diện, hoặc tự động quay lui an toàn về phiên bản ổn định trước đó nếu xảy ra lỗi.}
+
+\ucflowpuml[7.8cm]{uc18.png}
+
+\ucsubhead{Quy tắc Nghiệp vụ (Business Rules)}
+\begin{brtable}
+(2) & BR 40 & \textbf{\underline{Phát hành Bản cập nhật (Quản trị viên):}} Quản trị viên tải lên tệp cập nhật kèm số hiệu phiên bản, loại vi điều khiển đích và ghi chú thay đổi. Hệ thống tạo mã kiểm tra toàn vẹn, ghi Nhật ký kiểm toán và thông báo phiên bản mới cho các thiết bị đang chạy bản cũ theo mẫu \hyperref[et:4]{ET 4}. \\ \hline
+(4) & BR 41 & \textbf{\underline{Xác thực Toàn vẹn \& Tự động Quay lui An toàn:}}
+\begin{tblitemize}
+  \item Không cho kích hoạt cập nhật khi thiết bị đang ngoại tuyến hoặc đang ở giữa chu trình xả thức ăn.
+  \item Bo mạch tải gói cập nhật vào vùng nhớ dự phòng, kiểm tra khớp mã toàn vẹn; nếu tải gián đoạn hoặc tệp sai toàn vẹn $\rightarrow$ hủy chuyển vùng khởi động, giữ nguyên bản cũ và báo \hyperref[msg:22]{MSG 22}.
+  \item Khi khởi động thử phiên bản mới, thiết bị tự kiểm tra kết nối mạng và liên lạc nội bộ; nếu lỗi treo hoặc mất kết nối $\rightarrow$ tự quay lui phiên bản ổn định cũ, gửi mã chẩn đoán và thông báo mẫu \hyperref[et:4]{ET 4}. \textit{Nghiệm thu:} 10/10 phép thử lỗi (5 lần gói hỏng toàn vẹn, 5 lần ngắt điện giữa chừng) thiết bị đều khôi phục hoặc giữ nguyên bản cũ an toàn (TC-DEV-05, 06, TC-NFR-11).
+\end{tblitemize} \\ \hline
+\end{brtable}
+
+% ------------------------------------------------------------------------------
+\subsubsection{UC 19: Thực thi Khóa An toàn Cục bộ Máy Cho ăn trên Bo mạch (FR-DEV-004)}
+\label{uc:19}
+
+\usecasemeta
+  {[FR-DEV-004 -- Bắt buộc] Lớp bảo vệ an toàn thứ hai hoạt động độc lập ngay trên bo mạch tại ao trước khi đóng rơ-le máy cho ăn, đảm bảo sự cố phần mềm máy chủ, lệnh gửi lặp, lệnh bất hợp lệ hoặc tình trạng mất mạng không bao giờ làm máy xả sai.}
+  {Bo mạch Điều khiển tại Ao (Khóa an toàn cục bộ)}
+  {Bo mạch nhận yêu cầu kích hoạt rơ-le máy cho ăn từ mạng hoặc đến giờ hẹn cục bộ trong lúc đang mất mạng.}
+  {Tham số an toàn của ao (hồ sơ an toàn, ngưỡng nhiệt độ/pH, khung giờ, thời gian nghỉ, hạn mức xung ngày, độ dài xung tối đa, giới hạn khẩn cấp) đã được đồng bộ vào bộ nhớ bền vững trên bo mạch.}
+  {Rơ-le máy cho ăn chỉ đóng khi đạt đủ các bước kiểm tra cục bộ; mỗi yêu cầu đều có phản hồi kết quả (Đã xả / Từ chối cục bộ / Bỏ qua lệnh lặp).}
+
+\ucflowpuml[5.6cm]{uc19.png}
+
+\ucsubhead{Quy tắc Nghiệp vụ (Business Rules)}
+\begin{brtabletwo}
+BR 42 & \textbf{\underline{4 Lớp Bảo vệ Cục bộ trên Bo mạch:}}
+\begin{tblitemize}
+  \item \textbf{Chống lệnh gửi lặp:} Ghi nhớ 32 mã lệnh gần nhất đã xử lý; nếu nhận lại mã lệnh đã thực thi thì bỏ qua không đóng rơ-le.
+  \item \textbf{Giới hạn phần cứng:} Thời lượng mỗi xung bị giới hạn không vượt mức tối đa (mặc định 3 giây -- CAL-004) và được ngắt bằng bộ hẹn giờ phần cứng độc lập.
+  \item \textbf{Bảng chân trị tại chỗ (áp dụng cho lệnh thường và lịch hẹn giờ ngoại tuyến):} Tự tính lại 5 điều kiện từ mẫu đo cảm biến tại chỗ không cũ quá 60 giây, trạng thái máy bơm, đồng hồ thời gian thực và bộ đếm xung ngày trong bộ nhớ bền vững; từ chối nếu không đạt hồ sơ an toàn của ao.
+  \item \textbf{Lệnh khẩn cấp:} Bỏ qua kiểm tra bảng chân trị nhưng vẫn bắt buộc chống lệnh lặp, giới hạn độ dài xung và không vượt quá số xung tối đa mỗi lệnh khẩn cấp (mặc định 10 xung).
+\end{tblitemize} \\ \hline
+BR 43 & \textbf{\underline{An toàn Đóng khi Bo mới hoặc Thiếu dữ liệu:}} Bo mạch mới chưa từng nhận tham số an toàn sẽ từ chối mọi lệnh xả thường. Mẫu cảm biến tại chỗ cũ quá 60 giây hoặc đầu dò báo lỗi bị coi là Không đạt; mất giờ chuẩn sau mất điện khiến điều kiện khung giờ/nghỉ là Không đạt cho tới khi đồng bộ lại giờ. Cấu hình an toàn vi phạm 3 điều kiện bắt buộc bị từ chối và giữ cấu hình cũ (\hyperref[msg:18]{MSG 18}). \textit{Nghiệm thu:} Gửi thẳng lệnh xả khi pH ngoài ngưỡng bị từ chối cục bộ; gửi trùng lệnh chỉ xả 1 xung; xung vượt mức tối đa tự ngắt đúng giới hạn phần cứng (TC-DEV-07 đến TC-DEV-09). \\ \hline
+\end{brtabletwo}
+
+% ------------------------------------------------------------------------------
+\subsection{Phân hệ Thương mại Điện tử, Quản trị \& 4 Cổng Nhân sự}
+\label{sec:uc-commerce-ops}
+
+\subsubsection{UC 20: Duyệt Danh mục Gói Thiết bị và Đặt mua Trực tuyến (FR-COM-001)}
+\label{uc:20}
+
+\usecasemeta
+  {[FR-COM-001 -- Bắt buộc] Cho phép khách hàng xem danh mục các gói phần cứng AquaCare và phụ kiện (cảm biến, camera), thêm vào giỏ hàng, đặt mua trực tuyến và theo dõi trạng thái đơn hàng.}
+  {Khách hàng / Người nuôi}
+  {Khách hàng mở Cửa hàng thiết bị (\hyperref[screen:shop]{Màn hình 7}), chọn gói sản phẩm và xác nhận đặt hàng.}
+  {Khách hàng đã đăng nhập; gói sản phẩm còn số lượng tồn kho khả dụng.}
+  {Đơn hàng được khởi tạo ở trạng thái ``Chờ duyệt'', thông báo tới Quản trị viên và hiển thị trang theo dõi tiến độ đơn hàng cho khách.}
+
+\ucflowpuml[7.2cm]{uc20.png}
+
+\ucsubhead{Quy tắc Nghiệp vụ (Business Rules)}
+\begin{brtable}
+(4) & BR 44 & \textbf{\underline{Kiểm tra Thông tin Giao lắp \& Tồn kho:}} Thiếu thông tin người nhận hoặc địa chỉ trại lắp đặt $\rightarrow$ báo \hyperref[msg:1]{MSG 1}. Số lượng đặt vượt quá tồn kho khả dụng tại thời điểm chốt đơn $\rightarrow$ báo \hyperref[msg:23]{MSG 23} và không cho tạo đơn vượt tồn kho (trừ khi Quản trị viên cho phép đặt trước). \\ \hline
+(5) & BR 45 & \textbf{\underline{Vòng đời Đơn hàng \& Nghiệm thu:}} Đơn tạo mới mang mã đơn duy nhất và trạng thái ``Chờ duyệt'' (lộ trình: Chờ duyệt $\rightarrow$ Đang đóng gói kho $\rightarrow$ Đang giao \& lắp đặt $\rightarrow$ Hoàn tất), gửi xác nhận mẫu \hyperref[et:5]{ET 5}. \textit{Nghiệm thu:} TC-COM-01, TC-COM-02. \\ \hline
+\end{brtable}
+
+% ------------------------------------------------------------------------------
+\subsubsection{UC 21: Gửi và Theo dõi Phiếu Yêu cầu Bảo trì / Bảo hành Thiết bị (FR-COM-002)}
+\label{uc:21}
+
+\usecasemeta
+  {[FR-COM-002 -- Bắt buộc] Cho phép khách hàng tạo và theo dõi phiếu yêu cầu bảo trì kỹ thuật hoặc bảo hành gắn trực tiếp với thiết bị/ao nuôi đã mua trên tài khoản cá nhân.}
+  {Khách hàng / Người nuôi}
+  {Khách hàng mở Trung tâm Bảo hành trên \hyperref[screen:shop]{Màn hình 7}, chọn thiết bị gặp sự cố và gửi yêu cầu.}
+  {Thiết bị thuộc quyền sở hữu của khách hàng và đã hoàn tất bàn giao lắp đặt.}
+  {Phiếu yêu cầu kỹ thuật được khởi tạo ở trạng thái ``Mới tạo'', tự đính kèm tình trạng kết nối/phiên bản phần mềm gần nhất của thiết bị và đẩy tới hàng đợi điều phối.}
+
+\ucflowpuml[7.2cm]{uc21.png}
+
+\ucsubhead{Quy tắc Nghiệp vụ (Business Rules)}
+\begin{brtable}
+(4) & BR 46 & \textbf{\underline{Xác minh Sở hữu \& Kiểm dữ liệu Biểu mẫu:}} Xác minh số Serial thuộc khách hàng và tự tính tình trạng còn/hết hạn bảo hành từ ngày nghiệm thu lắp đặt. Bỏ trống mô tả triệu chứng bắt buộc hoặc ảnh đính kèm vượt dung lượng cho phép $\rightarrow$ báo \hyperref[msg:1]{MSG 1} và chặn gửi. \\ \hline
+(5) & BR 47 & \textbf{\underline{Đính kèm Chẩn đoán \& Theo dõi:}} Tự động gắn trạng thái kết nối và phiên bản phần mềm gần nhất của bo mạch vào phiếu, gửi thông báo mẫu \hyperref[et:6]{ET 6} và hiển thị dòng thời gian xử lý cho khách hàng. \textit{Nghiệm thu:} TC-COM-03. \\ \hline
+\end{brtable}
+
+% ------------------------------------------------------------------------------
+\subsubsection{UC 22: Quản trị Duyệt đơn, Kho Serial/MAC, Phân công Nhân sự \& Thống kê (FR-ADM-001)}
+\label{uc:22}
+
+\usecasemeta
+  {[FR-ADM-001 -- Bắt buộc] Cung cấp Cổng Quản trị tổng hợp giúp Quản trị viên xét duyệt đơn đặt hàng, quản lý kho mã định danh Serial/MAC xuất xưởng, phân công nhân sự các bộ phận và xem bảng thống kê phân tích vận hành.}
+  {Quản trị viên}
+  {Quản trị viên thực hiện thao tác trên Cổng Quản trị (\hyperref[screen:ops]{Màn hình 8}).}
+  {Người dùng đã đăng nhập với vai trò Quản trị viên.}
+  {Đơn hàng được điều phối xuyên suốt 4 cổng nhân sự; kho định danh Serial/MAC hợp lệ được cập nhật; bảng thống kê vận hành phản ánh đúng thực tế.}
+
+\ucflowpuml[7.2cm]{uc22.png}
+
+\ucsubhead{Quy tắc Nghiệp vụ (Business Rules)}
+\begin{brtable}
+(4) & BR 48 & \textbf{\underline{Nhập kho Định danh Chống trùng lặp:}} Khi nhập lô bo mạch xuất xưởng mới, hệ thống kiểm tra tính duy nhất của từng số Serial và địa chỉ MAC; nếu phát hiện bản ghi trùng với dữ liệu đã có trong kho $\rightarrow$ chặn dòng lỗi và hiển thị \hyperref[msg:27]{MSG 27}. Thiết bị nhập kho hợp lệ ngay lập tức khả dụng để đóng gói và gắn kết ao. \\ \hline
+(5) & BR 49 & \textbf{\underline{Điều phối Nhân sự \& Thống kê Vận hành:}} Duyệt đơn hàng đẩy sang hàng đợi Nhân viên Kho (\hyperref[uc:23]{UC 23}); phân công KTV Giao lắp cho đơn đã đóng gói (\hyperref[uc:24]{UC 24}) và KTV Bảo trì cho phiếu sự cố (\hyperref[uc:25]{UC 25}); theo dõi vòng đời từng thiết bị (Trong kho $\rightarrow$ Đã đóng gói $\rightarrow$ Đang hoạt động $\rightarrow$ Đang bảo trì), tổng số ao/bo mạch đang trực tuyến, tỷ lệ phiên bản firmware OTA, doanh số và tiến độ xử lý phiếu. Ghi Nhật ký kiểm toán cho mọi thao tác duyệt và nhập kho. \textit{Nghiệm thu:} TC-ADM-01, TC-ADM-02. \\ \hline
+\end{brtable}
+
+% ------------------------------------------------------------------------------
+\subsubsection{UC 23: Nhân viên Kho Quét Mã vạch Serial/MAC Đóng gói Đơn hàng (FR-OPS-001)}
+\label{uc:23}
+
+\usecasemeta
+  {[FR-OPS-001 -- Bắt buộc] Cho phép Nhân viên Kho sử dụng đầu đọc mã vạch hoặc camera di động quét mã định danh Serial/MAC từng thiết bị đối chiếu chính xác với đơn hàng đã duyệt trước khi xác nhận xuất kho.}
+  {Nhân viên Kho; Quản trị viên}
+  {Nhân viên Kho mở một đơn hàng ở trạng thái ``Đã duyệt'' trên Cổng Kho (\hyperref[screen:ops]{Màn hình 8}) và quét mã vạch thiết bị.}
+  {Đơn hàng đã được Quản trị viên duyệt; các thiết bị được quét đang ở trạng thái ``Sẵn sàng trong kho''.}
+  {100\% hạng mục phần cứng trong đơn được gắn đúng mã Serial/MAC; trạng thái thiết bị chuyển sang ``Đã xuất theo đơn'' và đơn sẵn sàng bàn giao vận chuyển.}
+
+\ucflowpuml[7.2cm]{uc23.png}
+
+\ucsubhead{Quy tắc Nghiệp vụ (Business Rules)}
+\begin{brtable}
+(4) & BR 50 & \textbf{\underline{Phát hiện Quét sai mã Tức thời:}} Quét nhầm chủng loại sản phẩm không nằm trong đơn, hoặc quét mã Serial đã xuất cho đơn hàng khác / đang bảo trì $\rightarrow$ phát âm báo cùng cảnh báo đỏ \hyperref[msg:24]{MSG 24} và từ chối ghi nhận mã sai. \\ \hline
+(5) & BR 51 & \textbf{\underline{Điều kiện Hoàn tất Đóng gói:}} Nút \fieldref{Hoàn tất đóng gói \& Bàn giao giao lắp} chỉ được mở khóa khi đã quét khớp đủ 100\% số lượng thiết bị có định danh trong đơn; lập biên bản đóng gói điện tử, ghi Nhật ký kiểm toán và chuyển trạng thái đơn sang ``Đã đóng gói''. \textit{Nghiệm thu:} TC-OPS-01, TC-OPS-02. \\ \hline
+\end{brtable}
+
+% ------------------------------------------------------------------------------
+\subsubsection{UC 24: KTV Giao lắp Theo dõi và Nghiệm thu Lắp đặt Hiện trường (FR-OPS-002)}
+\label{uc:24}
+
+\usecasemeta
+  {[FR-OPS-002 -- Bắt buộc] Cung cấp danh sách nhiệm vụ giao hàng và lắp đặt cho KTV Giao lắp trên trình duyệt di động để cập nhật tiến độ di chuyển, hoàn thành danh mục kiểm tra lắp đặt tại ao và xác nhận bàn giao nghiệm thu.}
+  {Kỹ thuật viên Giao lắp}
+  {KTV mở nhiệm vụ được phân công trên Cổng Giao lắp (\hyperref[screen:ops]{Màn hình 8}) và cập nhật từng mốc hiện trường.}
+  {Đơn hàng đã hoàn tất đóng gói và được phân công cho KTV đó.}
+  {Hồ sơ nghiệm thu lắp đặt được lưu, đơn hàng chuyển sang ``Hoàn tất'' và kích hoạt mốc thời hạn bảo hành thiết bị.}
+
+\ucflowpuml[6.4cm]{uc24.png}
+
+\ucsubhead{Quy tắc Nghiệp vụ (Business Rules)}
+\begin{brtable}
+(3) & BR 52 & \textbf{\underline{Danh mục Kiểm tra Nghiệm thu Bắt buộc:}} Cập nhật tiến độ theo lộ trình: Đã phân công $\rightarrow$ Đang vận chuyển $\rightarrow$ Đang lắp đặt tại ao $\rightarrow$ Đã nghiệm thu bàn giao. Danh mục kiểm tra gồm: đấu nối đầu cắm phân cực an toàn, lắp camera thẳng đứng bao quát vùng ăn, khoanh vùng ăn và chạy thử nhận diện cùng khách hàng (\hyperref[uc:10]{UC 10}), kết nối WiFi nhận tín hiệu nhịp tim đầu tiên. \\ \hline
+(4) & BR 53 & \textbf{\underline{Xử lý Tạm hoãn Hiện trường:}} Nếu khách hẹn lại hoặc ao chưa đủ hạ tầng điện/WiFi, KTV chuyển trạng thái ``Tạm hoãn / Cần xử lý lại'' kèm ghi chú nguyên nhân bắt buộc (\hyperref[msg:1]{MSG 1}) để Quản trị viên và CSKH sắp lịch lại. Hoàn tất bàn giao $\rightarrow$ kích hoạt mốc bảo hành và gửi mẫu \hyperref[et:5]{ET 5}. \textit{Nghiệm thu:} TC-OPS-03. \\ \hline
+\end{brtable}
+
+% ------------------------------------------------------------------------------
+\subsubsection{UC 25: KTV Bảo trì Tiếp nhận và Ghi Nhật ký Sửa chữa (FR-OPS-003)}
+\label{uc:25}
+
+\usecasemeta
+  {[FR-OPS-003 -- Bắt buộc] Cho phép KTV Bảo trì tiếp nhận phiếu sửa chữa/bảo hành được phân công, tra cứu lịch sử thiết bị, ghi nhận chẩn đoán và biện pháp khắc phục, hỗ trợ đổi bo mạch bảo hành mới và đóng phiếu kỹ thuật.}
+  {Kỹ thuật viên Bảo trì}
+  {KTV mở phiếu bảo hành/sửa chữa được giao trên Cổng Bảo trì (\hyperref[screen:ops]{Màn hình 8}) và cập nhật biên bản kỹ thuật.}
+  {Phiếu sự cố đã được phân công cho KTV đó.}
+  {Biên bản sửa chữa được lưu vào hồ sơ vòng đời số Serial; nếu đổi bo mạch mới, lịch sử dữ liệu nước cũ của ao được bảo toàn trọn vẹn và thông báo hoàn tất gửi tới khách.}
+
+\ucflowpuml[7.2cm]{uc25.png}
+
+\ucsubhead{Quy tắc Nghiệp vụ (Business Rules)}
+\begin{brtable}
+(4) & BR 54 & \textbf{\underline{Bắt buộc Biên bản Chẩn đoán khi Đóng phiếu:}} Nếu KTV chọn đóng phiếu ở trạng thái ``Đã khắc phục'' nhưng bỏ trống nguyên nhân gốc hoặc biện pháp xử lý $\rightarrow$ từ chối đóng và báo \hyperref[msg:25]{MSG 25}. \\ \hline
+(5) & BR 55 & \textbf{\underline{Bảo toàn Lịch sử Ao khi Đổi Bo mạch Bảo hành:}} Cho phép cập nhật liên kết số Serial/MAC của bo mạch thay thế sang hồ sơ ao hiện có của khách mà không làm mất lịch sử đo chất lượng nước trước đó; lưu nhật ký sửa chữa theo trình tự thời gian và gửi mẫu \hyperref[et:6]{ET 6}. \textit{Nghiệm thu:} TC-OPS-04, TC-OPS-05. \\ \hline
+\end{brtable}
+
+% ------------------------------------------------------------------------------
+\subsubsection{UC 26: Nhân viên CSKH Xử lý Yêu cầu Hỗ trợ và Chuyển tuyến Kỹ thuật (FR-OPS-004)}
+\label{uc:26}
+
+\usecasemeta
+  {[FR-OPS-004 -- Nên có] Cung cấp giao diện cho Nhân viên CSKH tiếp nhận, phân loại, phản hồi các câu hỏi/khiếu nại của khách hàng, tra cứu nhanh đơn hàng/bảo hành và chuyển tuyến thành phiếu bảo trì khi phát hiện lỗi phần cứng.}
+  {Nhân viên Hỗ trợ Khách hàng (CSKH)}
+  {Nhân viên CSKH mở hàng đợi yêu cầu trên Cổng CSKH (\hyperref[screen:ops]{Màn hình 8}), nhận phiếu và phản hồi hoặc chuyển tuyến.}
+  {Đăng nhập với vai trò Nhân viên CSKH; có yêu cầu hỗ trợ đang chờ xử lý.}
+  {Phản hồi được đồng bộ tới tài khoản khách hàng hoặc phiếu kỹ thuật được khởi tạo chuyển sang bộ phận Bảo trì/Giao lắp.}
+
+\ucflowpuml[6.4cm]{uc26.png}
+
+\ucsubhead{Quy tắc Nghiệp vụ (Business Rules)}
+\begin{brtable}
+(2) & BR 56 & \textbf{\underline{Khóa Tiếp nhận Phiếu Chống Trùng lặp:}} Khi hai nhân viên CSKH mở cùng một phiếu mới, hệ thống áp dụng khóa tiếp nhận cho người nhận trước; người mở sau nhận thông báo \hyperref[msg:26]{MSG 26} nhằm tránh trả lời chồng chéo. \\ \hline
+(4) & BR 57 & \textbf{\underline{Chuyển tuyến Bảo trì \& Lưu chỉ số:}} Cho phép tra cứu trạng thái đơn hàng/bảo hành của khách để trả lời chính xác, hoặc chuyển tuyến phiếu sang hàng đợi Bảo trì/Giao lắp khi cần can thiệp phần cứng (đồng bộ mẫu \hyperref[et:6]{ET 6}) và ghi nhận thời gian xử lý phiếu. \textit{Nghiệm thu:} TC-OPS-06. \\ \hline
+\end{brtable}
+
+% ------------------------------------------------------------------------------
+\subsection{Quy tắc Nghiệp vụ Dùng chung (Common Business Rules)}
+\label{sec:common-br}
+
+\textbf{\uline{Các quy tắc nghiệp vụ nền tảng dưới đây áp dụng thống nhất xuyên suốt toàn bộ hệ thống AquaCare:}}
+
+\begin{brtabletwo}
+\phantomsection\label{cbr:1}\textbf{CBR 1} & \textbf{Nguyên tắc Bất biến Cổng An toàn Cho ăn:} Mọi lượt xả thức ăn thông thường (thích ứng, lệnh tay, hẹn giờ -- chỉ trừ Cho ăn khẩn cấp \hyperref[uc:15]{UC 15}) phải qua cổng logic bảng chân trị chạy thống nhất cả trên máy chủ và cục bộ trên bo mạch. Ba điều kiện \textit{Máy bơm tắt đủ thời gian tĩnh}, \textit{Trong khung giờ \& hết thời gian nghỉ} và \textit{Còn hạn mức ngày} luôn bắt buộc; chỉ điều kiện \textit{Nhiệt độ} và/hoặc \textit{pH} được phép bỏ qua khi kênh tương ứng đã Tắt cảm biến phần cứng có xác nhận. \\ \hline
+\phantomsection\label{cbr:2}\textbf{CBR 2} & \textbf{Phân tách Tuyệt đối giữa Ẩn thẻ (Hide) và Tắt cảm biến (Disable):} Ẩn thẻ chỉ ẩn khỏi giao diện trong khi bo mạch vẫn đo, lưu lịch sử và phát cảnh báo; Tắt cảm biến dừng hoàn toàn việc đọc cổng cảm biến trên bo mạch và tắt kiểm tra ngưỡng (bảo đảm 0 cảnh báo giả trên cổng bỏ trống). \\ \hline
+\phantomsection\label{cbr:3}\textbf{CBR 3} & \textbf{Đầu mối Duy nhất Điều khiển Thiết bị \& Đánh giá Ngưỡng:} Mọi lệnh điều khiển phần cứng (kể cả lệnh phát sinh từ cho ăn thích ứng hay lịch hẹn giờ) đều đi qua một đầu mối kiểm soát thiết bị duy nhất để đảm bảo ghi nhận đầy đủ và ngăn chặn gửi lệnh trái phép; việc so ngưỡng cảnh báo cũng được thực hiện nhất quán tại một điểm duy nhất. \\ \hline
+\phantomsection\label{cbr:4}\textbf{CBR 4} & \textbf{Chống Trùng lặp Dữ liệu \& Lệnh điều khiển:} Hệ thống bảo đảm xử lý chống trùng lặp đối với mọi bản tin đồng bộ dữ liệu ngoại tuyến, thông báo cảnh báo và lệnh kích hoạt máy cho ăn khi mạng chập chờn gửi lặp lại nhiều lần. \\ \hline
+\phantomsection\label{cbr:5}\textbf{CBR 5} & \textbf{Cô lập Quyền Truy cập \& Nhật ký Kiểm toán Bất biến:} Mỗi khách hàng chỉ truy cập được ao, camera, đơn hàng và phiếu bảo hành của riêng mình; 5 vai trò nội bộ chỉ truy cập đúng cổng nghiệp vụ được cấp phép. Nhật ký kiểm toán của các thao tác nhạy cảm không cho phép sửa hoặc xóa. \\ \hline
+\phantomsection\label{cbr:6}\textbf{CBR 6} & \textbf{Chuẩn Thời gian, Đặt lại Hạn mức \& Đơn vị Đo lường:} Hiển thị mốc thời gian theo múi giờ địa phương của trại nuôi (mặc định Việt Nam GMT+7); bộ đếm tiêu thụ thức ăn trong ngày tự động đặt lại về 0 lúc 00:00 mỗi ngày. Hệ đơn vị chuẩn: pH (2 chữ số thập phân), TDS (ppm, dải nguyên mẫu 0--1.000 ppm), Nhiệt độ (°C, 1 chữ số thập phân), Mực nước (cm hoặc \%), Khối lượng thức ăn (gam hoặc kg). \\ \hline
+\phantomsection\label{cbr:7}\textbf{CBR 7} & \textbf{Quy tắc Thức ăn Viên Chìm \& An toàn Camera (A-003):} Chu trình thích ứng áp dụng cho thức ăn viên chìm và đếm số viên dư dưới đáy vùng ăn (sau khi trừ mức nền đo trước bữa). Khi mất tín hiệu camera, hình bị che/tối hoặc không quan sát được đáy vùng ăn, chu trình thích ứng phải dừng ngay lập tức và không ảnh hưởng tới lệnh tay hay lịch hẹn giờ. \\ \hline
+\phantomsection\label{cbr:8}\textbf{CBR 8} & \textbf{Truy xuất Xuyên suốt Vòng đời Thiết bị theo Serial/MAC:} Mỗi bo mạch xuất xưởng phải được định danh duy nhất qua số Serial và địa chỉ MAC, liên kết liên tục từ khâu nhập kho, quét mã đóng gói đơn hàng, nghiệm thu kích hoạt bảo hành đến mọi lần bảo trì hoặc thay thế bo mạch mới. \\ \hline
+\end{brtabletwo}
+
+\clearpage
+
+% ==============================================================================
+% MỤC 4: ĐẶC TẢ MÀN HÌNH (MOCKUPS SCREEN -- UI-001 ĐẾN UI-012)
+% ==============================================================================
+\section{Đặc tả Màn hình (Mockups Screen)}
+\label{sec:mockups-screen}
+
+Mục này đặc tả 12 màn hình giao diện người dùng (UI-001 đến UI-012) của nền tảng Web AquaCare, ánh xạ trực tiếp tới 26 Use Cases tại \textbf{\hyperref[sec:use-case-specs]{Mục 3}}. Toàn bộ giao diện đáp ứng đa kích thước màn hình (máy tính để bàn từ 1280$\times$720 đến 2560$\times$1440 và điện thoại/máy tính bảng từ 360$\times$640 đến 1024$\times$1366), vùng chạm tối thiểu 44$\times$44 điểm ảnh và độ tương phản đạt chuẩn WCAG 2.1 Mức AA.
+
+\subsection{Màn hình Đăng nhập, Đăng ký \& Điều hướng Vai trò (UI-001)}
+\label{sec:screen-login}
+
+Cổng vào chung cho cả 6 vai trò người dùng; sau khi đăng nhập thành công, hệ thống tự động chuyển hướng tới đúng cổng làm việc của vai trò tương ứng.
+
+\screenmockup[screen:login]{UI-001 -- Biểu mẫu Đăng nhập, Đăng ký Tài khoản \& Chọn Ngôn ngữ}{Trang Đăng nhập \& Điều hướng Vai trò}
+
+{\small
+\begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}p{0.55cm}|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{2.2cm}|>{\centering\arraybackslash}p{1.2cm}|>{\centering\arraybackslash}p{1.3cm}|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{Thành phần} & \textbf{Kiểu điều khiển} & \textbf{Sửa} & \textbf{Bắt buộc} & \textbf{Mặc định} & \textbf{Mô tả \& Liên kết Use Case} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{Thành phần} & \textbf{Kiểu điều khiển} & \textbf{Sửa} & \textbf{Bắt buộc} & \textbf{Mặc định} & \textbf{Mô tả \& Liên kết Use Case} \\ \hline
+  \endhead
+  1 & Email / Tên ĐN & Ô văn bản đơn dòng & Có & Có & Trống & Định dạng email hợp lệ; hiển thị \hyperref[msg:1]{MSG 1} nếu để trống. \\ \hline
+  2 & Mật khẩu & Ô mật khẩu & Có & Có & Trống & Che ký tự kèm biểu tượng ẩn/hiện mật khẩu. \\ \hline
+  3 & Ngôn ngữ & Danh sách chọn & Có & Không & Tiếng Việt & Cho phép chuyển đổi giao diện giữa Tiếng Việt và Tiếng Anh. \\ \hline
+  4 & Đăng nhập & Nút chính & N/A & N/A & Kích hoạt & Kích hoạt \hyperref[uc:1]{UC 1}; tự động mở đúng cổng vai trò tương ứng. \\ \hline
+\end{xltabular}
+}
+
+\subsection{Màn hình Quản lý Danh sách Ao \& Gắn kết Địa chỉ MAC (UI-002)}
+\label{sec:screen-ponds}
+
+Cho phép người nuôi xem danh sách toàn bộ ao của tài khoản, chuyển đổi nhanh giữa các ao nuôi khác nhau và tạo/cập nhật hồ sơ ao gắn kết 1-1 với địa chỉ MAC bo mạch.
+
+\screenmockup[screen:ponds]{UI-002 -- Danh sách Hồ sơ Ao nuôi \& Biểu mẫu Nhập / Quét mã QR Địa chỉ MAC}{Quản lý Đa hồ sơ Ao \& Gắn kết MAC}
+
+{\small
+\begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}p{0.55cm}|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{2.2cm}|>{\centering\arraybackslash}p{1.2cm}|>{\centering\arraybackslash}p{1.3cm}|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{Thành phần} & \textbf{Kiểu điều khiển} & \textbf{Sửa} & \textbf{Bắt buộc} & \textbf{Mặc định} & \textbf{Mô tả \& Liên kết Use Case} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{Thành phần} & \textbf{Kiểu điều khiển} & \textbf{Sửa} & \textbf{Bắt buộc} & \textbf{Mặc định} & \textbf{Mô tả \& Liên kết Use Case} \\ \hline
+  \endhead
+  1 & Danh sách Ao & Lưới thẻ / Bảng & Không & N/A & Theo tài khoản & Hiển thị tên ao, loại mô hình, trạng thái kết nối và địa chỉ MAC gắn kết. \\ \hline
+  2 & Tên ao \& Mô hình & Văn bản + Danh sách & Có & Có & Hệ thống RAS & Chọn Bể cá cảnh, Bể ươm giống, Ao thương phẩm hoặc Hệ thống tuần hoàn RAS. \\ \hline
+  3 & Địa chỉ MAC & Văn bản + Quét QR & Có & Có & Trống & Nhập tay hoặc quét nhãn QR trên bo mạch; kiểm hợp lệ và chống gắn trùng (\hyperref[uc:2]{UC 2}). \\ \hline
+  4 & Địa chỉ Camera & Ô văn bản & Có & Không & Trống & Thông tin kết nối camera giám sát/thị giác của ao (nếu có lắp). \\ \hline
+  5 & Lưu hồ sơ ao & Nút chính & N/A & N/A & Kích hoạt & Kích hoạt \hyperref[uc:2]{UC 2}; khởi tạo cấu hình mặc định 4 cảm biến và 3 ngõ ra điều khiển. \\ \hline
+\end{xltabular}
+}
+
+\subsection{Bảng Điều khiển Dạng thẻ Tùy biến \& Cơ chế Ẩn thẻ / Tắt cảm biến (UI-003, UI-004)}
+\label{sec:screen-dashboard}
+
+Màn hình giám sát chính của từng ao nuôi, hiển thị lưới thẻ kéo thả linh hoạt cùng bảng cấu hình kênh cảm biến phân tách rõ nút \fieldref{Ẩn thẻ (Hide)}, công tắc \fieldref{Tắt cảm biến phần cứng (Disable)} và cài đặt ngưỡng cảnh báo.
+
+\screenmockup[screen:dashboard]{UI-003 \& UI-004 -- Lưới Thẻ Cảm biến/Thiết bị Kéo thả, Nhãn Trực tuyến \& Bảng Cấu hình Hide/Disable}{Bảng Điều khiển Dạng thẻ Tùy biến \& Cấu hình Cảm biến}
+
+{\small
+\begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}p{0.55cm}|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{2.2cm}|>{\centering\arraybackslash}p{1.2cm}|>{\centering\arraybackslash}p{1.3cm}|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{Thành phần} & \textbf{Kiểu điều khiển} & \textbf{Sửa} & \textbf{Bắt buộc} & \textbf{Mặc định} & \textbf{Mô tả \& Liên kết Use Case} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{Thành phần} & \textbf{Kiểu điều khiển} & \textbf{Sửa} & \textbf{Bắt buộc} & \textbf{Mặc định} & \textbf{Mô tả \& Liên kết Use Case} \\ \hline
+  \endhead
+  1 & Lưới Thẻ Thông số & Lưới kéo thả & Có & N/A & Bố cục đã lưu & Thẻ pH, TDS, Nhiệt độ, Mực nước, trạng thái kết nối và công tắc tải; hỗ trợ thêm, xóa, đổi cỡ và sắp xếp vị trí (\hyperref[uc:3]{UC 3}, \hyperref[uc:6]{UC 6}). \\ \hline
+  2 & Nút \fieldref{Ẩn thẻ (Hide)} & Nút gạt + Chú giải & Có & N/A & Hiện thẻ & Chú giải rõ: chỉ ẩn khỏi giao diện, phần cứng vẫn đo và cảnh báo (\hyperref[uc:4]{UC 4}). \\ \hline
+  3 & Công tắc \fieldref{Disable} & Nút gạt + Hộp thoại & Có & N/A & Đang đo & Chú giải rõ: dừng lấy mẫu trên bo mạch; hiện hộp thoại \hyperref[msg:7]{MSG 7} nếu tắt Nhiệt độ hoặc pH (\hyperref[uc:4]{UC 4}). \\ \hline
+  4 & Ngưỡng \& Kênh cảnh báo & Ô số + Hộp kiểm & Có & Có (nếu bật) & Theo mô hình & Thiết lập ngưỡng dưới/trên, độ trễ chống nhiễu và chọn kênh Web/Email/Tin nhắn độc lập (\hyperref[uc:5]{UC 5}). \\ \hline
+\end{xltabular}
+}
+
+\subsection{Màn hình Biểu đồ Lịch sử, Dự báo Xu hướng \& Trợ lý Kỹ thuật (UI-005, UI-008)}
+\label{sec:screen-charts}
+
+Cung cấp biểu đồ chuỗi thời gian 4 chỉ số nước, đánh dấu đoạn dữ liệu đồng bộ bù từ ngoại tuyến, dải dự báo xu hướng suy giảm và cửa sổ hỏi đáp Trợ lý kỹ thuật tích hợp số liệu hiện thời của ao.
+
+\screenmockup[screen:charts]{UI-005 \& UI-008 -- Biểu đồ Lịch sử (có vùng đồng bộ bù \& dải dự báo) + Khung Trợ lý Kỹ thuật SOP}{Biểu đồ Lịch sử, Dự báo Xu hướng \& Trợ lý Kỹ thuật}
+
+{\small
+\begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}p{0.55cm}|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{2.2cm}|>{\centering\arraybackslash}p{1.2cm}|>{\centering\arraybackslash}p{1.3cm}|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{Thành phần} & \textbf{Kiểu điều khiển} & \textbf{Sửa} & \textbf{Bắt buộc} & \textbf{Mặc định} & \textbf{Mô tả \& Liên kết Use Case} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{Thành phần} & \textbf{Kiểu điều khiển} & \textbf{Sửa} & \textbf{Bắt buộc} & \textbf{Mặc định} & \textbf{Mô tả \& Liên kết Use Case} \\ \hline
+  \endhead
+  1 & Bộ lọc Thời gian & Nhóm nút / Lịch & Có & Có & 24 giờ & Chọn 1 giờ, 24 giờ, 7 ngày, 30 ngày hoặc khoảng ngày tùy chọn (\hyperref[uc:6]{UC 6}). \\ \hline
+  2 & Biểu đồ Đường & Biểu đồ tương tác & Không & N/A & Các kênh bật & Thu phóng, xem giá trị từng mốc, đánh dấu đoạn đồng bộ bù và dải dự báo xu hướng (\hyperref[uc:6]{UC 6}, \hyperref[uc:8]{UC 8}). \\ \hline
+  3 & Thanh Ngữ cảnh Ao & Thẻ chỉ đọc & Không & N/A & Chỉ số hiện tại & Hiển thị pH, nhiệt độ, TDS, mực nước và trạng thái bơm/sục khí đang dùng cho tư vấn (\hyperref[uc:9]{UC 9}). \\ \hline
+  4 & Ô Hỏi đáp Trợ lý & Văn bản nhiều dòng & Có & Có & Trống & Nhập câu hỏi và nhận câu trả lời từng bước kèm trích dẫn tài liệu hướng dẫn chuẩn SOP (\hyperref[uc:9]{UC 9}). \\ \hline
+\end{xltabular}
+}
+
+\subsection{Màn hình Cho ăn Thích ứng, Vùng ăn, Video Trực tiếp \& Cho ăn Khẩn cấp (UI-006)}
+\label{sec:screen-feeding}
+
+Trung tâm điều phối cho ăn của từng ao: khung phát video trực tiếp có lớp phủ vùng ăn, công cụ khoanh vùng ăn và chạy thử nhận diện, nhãn hồ sơ an toàn hiện hành, thanh tiến trình 4 bước và nút đỏ Cho ăn khẩn cấp đặt tách biệt.
+
+\screenmockup[screen:feeding]{UI-006 -- Khung Video Trực tiếp + Công cụ Khoanh Vùng ăn \& Chạy thử + Thanh 4 Bước + Nút Đỏ Cho ăn Khẩn cấp}{Cho ăn Thích ứng, Khoanh Vùng ăn \& Video Trực tiếp}
+
+{\small
+\begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}p{0.55cm}|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{2.2cm}|>{\centering\arraybackslash}p{1.2cm}|>{\centering\arraybackslash}p{1.3cm}|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{Thành phần} & \textbf{Kiểu điều khiển} & \textbf{Sửa} & \textbf{Bắt buộc} & \textbf{Mặc định} & \textbf{Mô tả \& Liên kết Use Case} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{Thành phần} & \textbf{Kiểu điều khiển} & \textbf{Sửa} & \textbf{Bắt buộc} & \textbf{Mặc định} & \textbf{Mô tả \& Liên kết Use Case} \\ \hline
+  \endhead
+  1 & Khung Video Trực tiếp & Trình phát web & Không & N/A & Tự phát & Độ trễ $\le 2$ giây, hiển thị lớp phủ khung vùng ăn và trạng thái nhận diện đàn cá (\hyperref[uc:14]{UC 14}). \\ \hline
+  2 & Khoanh Vùng ăn \& Chạy thử & Khung kéo + Nút & Có & Có (nếu bật thích ứng) & Theo ao & Kéo khung chữ nhật quanh vùng thức ăn rơi, chỉnh ngưỡng thị giác, xả thử 1 xung và xác nhận Đạt/Không đạt (\hyperref[uc:10]{UC 10}). \\ \hline
+  3 & Hồ sơ An toàn \& Tiến trình 4 bước & Nhãn trạng thái & Không & N/A & Đầy đủ cảm biến & Hiển thị hồ sơ an toàn hiện hành, danh sách điều kiện đang kiểm và tiến trình 4 giai đoạn cho ăn (\hyperref[uc:11]{UC 11}--\hyperref[uc:13]{13}). \\ \hline
+  4 & Hạn mức, Khung giờ \& Bật Thích ứng & Biểu mẫu + Nút gạt & Có & Có & Mặc định hiệu chuẩn & Cài hạn mức ngày, khung giờ, thời gian nghỉ, xem lượng đã dùng trong ngày và bật/tắt chế độ thích ứng (\hyperref[uc:10]{UC 10}). \\ \hline
+  5 & Nút \fieldref{Cho ăn khẩn cấp} & Nút cảnh báo (Đỏ) & N/A & N/A & Đặt tách biệt & Mở hộp thoại xác nhận 2 bước kèm danh sách điều kiện không an toàn, chọn lý do và nhập lại mật khẩu (\hyperref[uc:15]{UC 15}). \\ \hline
+\end{xltabular}
+}
+
+\subsection{Bảng Điều khiển Thiết bị, Hẹn giờ \& Cập nhật Firmware OTA (UI-007)}
+\label{sec:screen-devices}
+
+Màn hình điều khiển 3 cơ cấu chấp hành, quản lý lịch hẹn giờ và theo dõi phiên bản/tiến độ nâng cấp phần mềm thiết bị từ xa.
+
+\screenmockup[screen:devices]{UI-007 -- Công tắc Bơm/Sục khí, Nút Xả N Xung Máy Ăn, Trình Lập lịch Hẹn giờ \& Thanh Tiến độ Cập nhật OTA}{Điều khiển Thiết bị, Hẹn giờ \& Cập nhật OTA}
+
+{\small
+\begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}p{0.55cm}|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{2.2cm}|>{\centering\arraybackslash}p{1.2cm}|>{\centering\arraybackslash}p{1.3cm}|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{Thành phần} & \textbf{Kiểu điều khiển} & \textbf{Sửa} & \textbf{Bắt buộc} & \textbf{Mặc định} & \textbf{Mô tả \& Liên kết Use Case} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{Thành phần} & \textbf{Kiểu điều khiển} & \textbf{Sửa} & \textbf{Bắt buộc} & \textbf{Mặc định} & \textbf{Mô tả \& Liên kết Use Case} \\ \hline
+  \endhead
+  1 & Công tắc Bơm \& Sục khí & Công tắc có phản hồi & Có & N/A & Theo thiết bị & Hiển thị ``Đang chuyển trạng thái...'' đến khi bo mạch xác nhận trong 3 giây (\hyperref[uc:16]{UC 16}). \\ \hline
+  2 & Nút \fieldref{Xả N xung} & Ô số + Nút bấm & Có & N/A & 1 xung & Dành cho máy cho ăn (không bật liên tục); đi qua bảng chân trị và hiển thị lý do nếu bị chặn (\hyperref[uc:16]{UC 16}). \\ \hline
+  3 & Bảng Lịch Hẹn giờ & Trình lập lịch & Có & Không & Trống & Cài đặt giờ bật, thời lượng và ngày lặp cho bơm/sục khí/máy cho ăn (\hyperref[uc:16]{UC 16}). \\ \hline
+  4 & Khu vực Cập nhật OTA & Thẻ phiên bản + Tiến độ & N/A & N/A & Phiên bản hiện hành & Xem phiên bản hiện tại, ghi chú bản mới, bấm kích hoạt và theo dõi 4 bước tiến độ (\hyperref[uc:18]{UC 18}). \\ \hline
+\end{xltabular}
+}
+
+\subsection{Cửa hàng Thiết bị Trực tuyến \& Trung tâm Bảo hành (UI-009)}
+\label{sec:screen-shop}
+
+Cổng mua sắm và hậu mãi giúp khách hàng xem gói phần cứng, đặt đơn, theo dõi giao lắp và gửi phiếu bảo hành/bảo trì gắn trực tiếp với thiết bị đã mua.
+
+\screenmockup[screen:shop]{UI-009 -- Danh mục Gói Phần cứng AquaCare, Giỏ hàng, Theo dõi Đơn hàng \& Biểu mẫu Phiếu Bảo hành}{Cửa hàng Thiết bị Trực tuyến \& Trung tâm Bảo hành}
+
+{\small
+\begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}p{0.55cm}|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{2.2cm}|>{\centering\arraybackslash}p{1.2cm}|>{\centering\arraybackslash}p{1.3cm}|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{Thành phần} & \textbf{Kiểu điều khiển} & \textbf{Sửa} & \textbf{Bắt buộc} & \textbf{Mặc định} & \textbf{Mô tả \& Liên kết Use Case} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{Thành phần} & \textbf{Kiểu điều khiển} & \textbf{Sửa} & \textbf{Bắt buộc} & \textbf{Mặc định} & \textbf{Mô tả \& Liên kết Use Case} \\ \hline
+  \endhead
+  1 & Danh mục Gói Thiết bị & Lưới sản phẩm & Không & N/A & Sản phẩm đang bán & Gói cơ bản Bể ươm (2 cảm biến), Gói toàn diện RAS/Thương phẩm (4 cảm biến + Camera) kèm tồn kho (\hyperref[uc:20]{UC 20}). \\ \hline
+  2 & Biểu mẫu Đặt hàng & Biểu mẫu thanh toán & Có & Có & Địa chỉ hồ sơ & Nhập người nhận, địa chỉ trại lắp đặt, phương thức thanh toán và ghi chú khảo sát ao (\hyperref[uc:20]{UC 20}). \\ \hline
+  3 & Tiến độ Đơn hàng & Dòng thời gian & Không & N/A & Theo đơn & Chờ duyệt $\rightarrow$ Đang đóng gói kho $\rightarrow$ Đang giao \& lắp đặt $\rightarrow$ Hoàn tất. \\ \hline
+  4 & Biểu mẫu Bảo hành & Biểu mẫu gửi phiếu & Có & Có & Thiết bị sở hữu & Chọn số Serial/ao gặp sự cố, phân loại lỗi, mô tả triệu chứng và tải ảnh đính kèm (\hyperref[uc:21]{UC 21}). \\ \hline
+\end{xltabular}
+}
+
+\subsection{Hệ thống 5 Cổng Vận hành Nội bộ (UI-010, UI-011, UI-012)}
+\label{sec:screen-ops}
+
+Tập hợp 5 cổng giao diện phân quyền chuyên biệt phục vụ hoạt động thương mại, kho vận, lắp đặt hiện trường, bảo trì và chăm sóc khách hàng.
+
+\screenmockup[screen:ops]{UI-010, UI-011, UI-012 -- Cổng Kho Quét mã vạch, Cổng Di động Giao lắp/Bảo trì, Cổng CSKH \& Bảng Thống kê Admin}{Hệ thống 5 Cổng Quản trị \& Vận hành Nhân sự}
+
+{\small
+\begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}p{0.55cm}|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{Cổng / Mã UI} & \textbf{Thành phần chính} & \textbf{Mô tả chức năng \& Liên kết Use Case} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{Cổng / Mã UI} & \textbf{Thành phần chính} & \textbf{Mô tả chức năng \& Liên kết Use Case} \\ \hline
+  \endhead
+  1 & Cổng Nhân viên Kho (UI-010) & Danh sách đơn đã duyệt + Ô nhận máy quét / Camera QR & Đối chiếu mã vạch Serial/MAC từng thiết bị; phát âm báo đỏ nếu quét sai; mở nút chốt đóng gói khi khớp đủ 100\% (\hyperref[uc:23]{UC 23}). \\ \hline
+  2 & Cổng KTV Giao lắp (UI-011) & Danh sách nhiệm vụ di động + Bảng kiểm nghiệm thu & Xem địa chỉ trại, danh sách Serial đã đóng gói; tick danh mục kiểm tra lắp đặt/vùng ăn/nhịp tim; hỗ trợ báo tạm hoãn kèm lý do (\hyperref[uc:24]{UC 24}). \\ \hline
+  3 & Cổng KTV Bảo trì (UI-011) & Hàng đợi phiếu + Biên bản sửa chữa \& Đổi MAC & Tra cứu lịch sử Serial/firmware; yêu cầu điền đủ chẩn đoán \& biện pháp xử lý trước khi đóng; hỗ trợ đổi bo mạch giữ nguyên lịch sử ao (\hyperref[uc:25]{UC 25}). \\ \hline
+  4 & Cổng Nhân viên CSKH (UI-012) & Hàng đợi yêu cầu + Khóa nhận phiếu + Chuyển tuyến & Khóa phiếu khi tiếp nhận tránh trùng; tra cứu nhanh đơn/bảo hành; nút chuyển tuyến thành phiếu Bảo trì (\hyperref[uc:26]{UC 26}). \\ \hline
+  5 & Cổng Quản trị viên (UI-012) & Duyệt đơn, Kho Serial, Phát hành OTA, Thống kê & Duyệt đơn hàng, nhập lô Serial/MAC chống trùng, phát hành gói cập nhật OTA, phân công nhân sự và xem biểu đồ vận hành (\hyperref[uc:18]{UC 18}, \hyperref[uc:22]{UC 22}). \\ \hline
+\end{xltabular}
+}
+
+\clearpage
+% ==============================================================================
+% MỤC 5: YÊU CẦU PHI CHỨC NĂNG (NON-FUNCTIONAL REQUIREMENTS -- 18 NFR)
+% ==============================================================================
+\section{Yêu cầu Phi chức năng}
+\label{sec:nfr}
+
+Mục này quy định 18 yêu cầu chất lượng định lượng (NFR) và các ràng buộc thiết yếu của nền tảng AquaCare, làm căn cứ kiểm chứng nghiệm thu tại \textbf{\hyperref[sec:app-rtm]{Phụ lục 9.4}}.
+
+\subsection{Yêu cầu Hiệu năng (Performance Requirements)}
+\label{sec:nfr-performance}
+
+{\small
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{2.7cm}|>{\raggedright\arraybackslash}p{4.1cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Mã / Hạng mục} & \textbf{Chỉ số đo lường} & \textbf{Mục tiêu định lượng \& Cách kiểm chứng} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Mã / Hạng mục} & \textbf{Chỉ số đo lường} & \textbf{Mục tiêu định lượng \& Cách kiểm chứng} \\ \hline
+  \endhead
+  \textbf{NFR-PERF-001}\newline Độ trễ IoT Thời gian thực (Bắt buộc) &
+    \begin{tblitemize}
+      \item Độ trễ truyền thông 2 chiều (mức phần trăm thứ 95)
+      \item Mẫu đo: 50 lệnh rơ-le \& 100 mẫu đo cảm biến
+    \end{tblitemize} &
+    Độ trễ đầu-cuối \textbf{dưới 1,0 giây} từ lúc bấm công tắc trên Web đến khi nhận xác nhận từ bo mạch, hoặc từ lúc bo mạch gửi mẫu đo đến khi hiển thị lên màn hình (TC-NFR-01). \\ \hline
+  \textbf{NFR-PERF-002}\newline Video, AI Thị giác \& Tải trang (Bắt buộc) &
+    \begin{tblitemize}
+      \item Độ trễ phát video trực tiếp
+      \item Tốc độ xử lý khung hình vùng ăn
+      \item Thời gian tải biểu đồ 24 giờ \& Trợ lý AI
+    \end{tblitemize} &
+    Toàn bộ tác vụ thị giác máy tính và dự báo chạy trên máy chủ chuyên dụng (không làm chậm bo mạch tại ao). Độ trễ video \textbf{$\le 2,0$ giây}; tốc độ nhận diện vùng ăn \textbf{$\ge 5$ khung hình/giây}; tải biểu đồ 24 giờ \textbf{$< 2,0$ giây}; phản hồi đầu tiên của Trợ lý SOP \textbf{$< 5,0$ giây} (TC-NFR-02). \\ \hline
+  \textbf{NFR-PERF-003}\newline Chịu tải Đồng thời (Nên có) &
+    \begin{tblitemize}
+      \item Số thiết bị mô phỏng kết nối cùng lúc
+      \item Tần suất bản tin \& Số người dùng đồng thời
+    \end{tblitemize} &
+    Thử tải liên tục trong 15 phút trên môi trường trình diễn: \textbf{500 bo mạch mô phỏng} gửi đều đặn ($\ge 100$ mẫu đo/giây) không bị ngắt kết nối và \textbf{50 người dùng Web đồng thời} với tỷ lệ yêu cầu lỗi \textbf{dưới 1\%} (TC-NFR-03). \\ \hline
+  \textbf{NFR-PERF-004}\newline Tài nguyên Bo mạch tại Ao (Bắt buộc) &
+    \begin{tblitemize}
+      \item Mức sử dụng bộ nhớ đỉnh
+      \item Tải xử lý trung bình của hai vi điều khiển
+    \end{tblitemize} &
+    Khi bật đủ 4 kênh cảm biến và duy trì kết nối mã hóa liên tục trong 1 giờ: bộ nhớ tiêu thụ đỉnh \textbf{dưới 75\%} dung lượng khả dụng; tải xử lý trung bình \textbf{dưới 65\%}, không gây trễ nhịp đo đạc (TC-NFR-04). \\ \hline
+  \textbf{NFR-PORT-001}\newline Khả chuyển Đa nền tảng (Nên có) &
+    \begin{tblitemize}
+      \item Hệ điều hành \& Trình duyệt Web
+      \item Không yêu cầu cài phần mềm phụ
+    \end{tblitemize} &
+    Vận hành đầy đủ 100\% chức năng cốt lõi ở cả chiều ngang và dọc trên Windows, macOS, Linux, Android, iOS qua 2 phiên bản mới nhất của Chrome, Edge, Firefox và Safari mà không cần cài ứng dụng hay tiện ích mở rộng ngoài (TC-NFR-16). \\ \hline
+\end{xltabular}
+}
+
+\subsection{Yêu cầu An toàn Phần cứng \& Sinh học (Safety Requirements)}
+\label{sec:nfr-safety}
+
+{\small
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{3.9cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Hạng mục An toàn} & \textbf{Biện pháp Bảo vệ} & \textbf{Đặc tả yêu cầu bắt buộc} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Hạng mục An toàn} & \textbf{Biện pháp Bảo vệ} & \textbf{Đặc tả yêu cầu bắt buộc} \\ \hline
+  \endhead
+  An toàn Điện -- Nước Hiện trường & Bo mạch chuẩn hóa, đầu cắm phân cực \& rơ-le cách ly quang & Mọi cấu hình ao đều dùng duy nhất 01 thiết kế bo mạch chuẩn hóa (4 cổng cảm biến, 3 ngõ ra tải); 100\% đầu nối phải là đầu cắm phân cực chống cắm ngược gây chập điện ngoài ao ẩm ướt. \\ \hline
+  An toàn Sinh học Hai tầng & Bảng chân trị vét cạn đồng nhất (Máy chủ + Bo mạch) & Ba điều kiện bơm tĩnh, khung giờ/thời gian nghỉ và hạn mức ngày luôn bắt buộc trong mọi hồ sơ an toàn; khi cảm biến đang bật mất dữ liệu hoặc bo mạch mới chưa có tham số, hệ thống tự chuyển trạng thái đóng an toàn (chặn xả). \\ \hline
+  Chống Xả Treo khi Mất mạng & Bộ hẹn giờ phần cứng độc lập \& Giới hạn khẩn cấp & Rơ-le máy cho ăn tự động ngắt bằng bộ hẹn giờ phần cứng sau tối đa 3 giây mỗi xung (mặc định CAL-004), tuyệt đối không treo xả liên tục khi rớt mạng; lệnh khẩn cấp giới hạn tối đa 10 xung mỗi lần. \\ \hline
+  An toàn Cập nhật Phần mềm Thiết bị & Vùng nhớ dự phòng kép \& Xác thực toàn vẹn & Xác minh tính toàn vẹn tệp trước khi nạp; tự quay lui phiên bản ổn định cũ trong 100\% trường hợp lỗi tải, mất điện giữa chừng hoặc lỗi khởi động (10/10 phép thử). \\ \hline
+\end{xltabular}
+}
+
+\subsection{Yêu cầu Bảo mật (Security Requirements)}
+\label{sec:nfr-security}
+
+{\small
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{2.7cm}|>{\raggedright\arraybackslash}p{4.1cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Mã / Hạng mục} & \textbf{Phạm vi Bảo vệ} & \textbf{Đặc tả bảo mật \& Tiêu chí kiểm chứng} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Mã / Hạng mục} & \textbf{Phạm vi Bảo vệ} & \textbf{Đặc tả bảo mật \& Tiêu chí kiểm chứng} \\ \hline
+  \endhead
+  \textbf{NFR-SEC-001}\newline Xác thực Đa tầng (Bắt buộc) & Phiên làm việc người dùng \& Định danh riêng từng bo mạch & Mọi phiên Web được xác thực bằng mã phiên ngắn hạn kết hợp gia hạn an toàn (tự từ chối phiên hết hạn/giả mạo); mỗi bo mạch sử dụng thông tin xác thực riêng gắn địa chỉ MAC và chỉ được truyền dữ liệu cho chính mã thiết bị của mình (TC-NFR-05). \\ \hline
+  \textbf{NFR-SEC-002}\newline Phân quyền \& Cô lập Dữ liệu (Bắt buộc) & Phân quyền 6 vai trò RBAC \& Cô lập kho dữ liệu các phân hệ & Tách biệt tuyệt đối quyền hạn giữa 6 vai trò và giữa các chủ ao; dữ liệu của từng phân hệ nghiệp vụ được cô lập riêng biệt sao cho sự cố tại một phân hệ không thể đọc hoặc thay đổi dữ liệu của phân hệ khác; trình duyệt không kết nối trực tiếp vào kho lưu trữ (TC-NFR-06). \\ \hline
+  \textbf{NFR-SEC-003}\newline Mã hóa \& Toàn vẹn (Bắt buộc) & Lưu lượng mạng công cộng, Mật khẩu \& Gói OTA & Mã hóa 100\% kết nối qua mạng công cộng (Web, dữ liệu thời gian thực, kết nối thiết bị, tải OTA); mật khẩu người dùng được lưu ở dạng băm bảo mật một chiều; mọi bản cập nhật OTA được xác thực toàn vẹn trước khi nạp (TC-NFR-07). \\ \hline
+  \textbf{NFR-SEC-004}\newline Nhật ký Kiểm toán (Nên có) & Truy vết thao tác nhạy cảm (không thể sửa/xóa) & Ghi đầy đủ Nhật ký kiểm toán cho 7 nhóm thao tác nhạy cảm (đăng nhập, gắn MAC, tắt cảm biến an toàn, phát hành OTA, kích hoạt OTA, quét xuất kho, cho ăn khẩn cấp); không cho phép chỉnh sửa hoặc xóa lịch sử kiểm toán (TC-NFR-08). \\ \hline
+\end{xltabular}
+}
+
+\subsection{Thuộc tính Chất lượng Phần mềm \& Ràng buộc Dự án}
+\label{sec:nfr-quality}
+
+{\small
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{3.9cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Mã / Thuộc tính} & \textbf{Tiêu chí Đo lường} & \textbf{Mục tiêu định lượng \& Cách kiểm chứng} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Mã / Thuộc tính} & \textbf{Tiêu chí Đo lường} & \textbf{Mục tiêu định lượng \& Cách kiểm chứng} \\ \hline
+  \endhead
+  \multicolumn{3}{|l|}{\cellcolor{TableSubGray}\textbf{Độ tin cậy, Sẵn sàng \& Cô lập Lỗi}} \\ \hline
+  \textbf{NFR-REL-001}\newline Độ sẵn sàng \& Khôi phục (Bắt buộc) & Chạy liên tục 72 giờ \& Diễn tập khôi phục sao lưu & Trong 72 giờ kiểm tra liên tục mỗi 30 giây, chức năng giám sát và điều khiển lõi không gián đoạn quá \textbf{5 phút}; thời gian khôi phục sau sự cố (RTO) \textbf{$\le 30$ phút}; điểm khôi phục (RPO) \textbf{$\le 24$ giờ} với dữ liệu giao dịch và \textbf{0 mất mát} đối với dữ liệu cảm biến trong bộ đệm ngoại tuyến (TC-NFR-09). \\ \hline
+  \textbf{NFR-REL-002}\newline Bảo toàn Ngoại tuyến (Bắt buộc) & Dung lượng lưu đệm 72 giờ \& Tỷ lệ bảo toàn & Bộ đệm bền vững trên bo mạch chứa đủ \textbf{17.280 bản ghi} (72 giờ đo mỗi phút cho 4 kênh); số bản ghi bị mất hoặc trùng lặp bằng \textbf{0} trong cả 3 phép thử: ghi đủ 17.280 mẫu, ngắt WiFi thật 30 phút và 6 giờ (TC-NFR-10). \\ \hline
+  \textbf{NFR-REL-003}\newline Ngoại tuyến \& Quay lui OTA (Bắt buộc) & Thời gian phát hiện mất mạng \& Tỷ lệ khôi phục OTA & 10/10 lần ngắt nguồn/mạng cảnh báo Ngoại tuyến trong \textbf{$\le 90$ giây}; 10/10 lần thử lỗi OTA tự khôi phục hoặc giữ nguyên bản ổn định cũ (TC-NFR-11). \\ \hline
+  \textbf{NFR-REL-004}\newline Cô lập Lỗi Phân hệ (Bắt buộc) & Duy trì chức năng lõi khi phân hệ phụ dừng & Khi dừng hẳn phân hệ Trợ lý AI hoặc Thương mại trong 10 phút: \textbf{0} bản ghi cảm biến bị mất, 100\% lệnh đóng/cắt thiết bị vẫn phản hồi bình thường; phân hệ phụ tự ngắt mạch dự phòng trong \textbf{$\le 2,0$ giây}; gửi lặp 1.000 sự kiện sinh đúng \textbf{0} bản ghi trùng (TC-MICRO-01, 02). \\ \hline
+  \multicolumn{3}{|l|}{\cellcolor{TableSubGray}\textbf{Tính khả dụng \& Khả năng tiếp cận}} \\ \hline
+  \textbf{NFR-USA-001}\newline Dễ tự cấu hình (Bắt buộc) & Thời gian thao tác của 5 người dùng mới & Người nuôi không có kiến thức kỹ thuật tự hoàn thành tùy biến thẻ, chỉnh ngưỡng và tắt (Disable) một cổng cảm biến trống trong \textbf{$\le 3$ phút} không cần hỗ trợ (TC-NFR-12). \\ \hline
+  \textbf{NFR-USA-002}\newline Tiếp cận WCAG 2.1 AA (Nên có) & Điểm tiếp cận, độ tương phản \& thông báo rõ ràng & Điểm kiểm tra khả năng tiếp cận \textbf{$\ge 90/100$}; độ tương phản chữ/nền ngoài trời \textbf{$\ge 4,5:1$}; 100\% màn hình có chú giải phân biệt Ẩn thẻ và Tắt cảm biến, không hiển thị mã lỗi hệ thống thô cho người dùng (TC-NFR-13). \\ \hline
+  \multicolumn{3}{|l|}{\cellcolor{TableSubGray}\textbf{Khả năng bảo trì, Linh hoạt \& Nâng cấp Độc lập}} \\ \hline
+  \textbf{NFR-MAINT-001}\newline Linh hoạt Mô hình Ao (Bắt buộc) & Thay đổi cấu hình ao không can thiệp kỹ thuật & Chuyển một bo mạch từ Ao tuần hoàn RAS (4 cảm biến) sang Bể ươm giống (2 cảm biến) thực hiện hoàn toàn trên giao diện Web với \textbf{0 lần sửa đổi hay nạp lại phần mềm thiết bị} (TC-NFR-14). \\ \hline
+  \textbf{NFR-MAINT-002}\newline Tiêu chuẩn Kiểm chứng (Nên có) & Độ bao phủ kiểm thử nghiệp vụ \& hợp đồng giao tiếp & Đạt \textbf{100\%} bao phủ 128 trạng thái bảng chân trị an toàn, \textbf{100\%} hợp đồng giao tiếp giữa các phân hệ và \textbf{$\ge 80\%$} các quy tắc nghiệp vụ cốt lõi (TC-NFR-15). \\ \hline
+  \textbf{NFR-MAINT-003}\newline Nâng cấp Độc lập \& Truy vết (Bắt buộc) & Khởi động lại từng phân hệ không ảnh hưởng phần còn lại & Nâng cấp hoặc khởi động lại một phân hệ gây \textbf{0 lỗi} cho các phân hệ còn lại (phân hệ đang nâng cấp gián đoạn $\le 30$ giây); 100\% phân hệ báo cáo được tình trạng sẵn sàng và truy vết xuyên suốt được 20/20 giao dịch liên phân hệ mẫu (TC-MICRO-03, 04). \\ \hline
+  \multicolumn{3}{|l|}{\cellcolor{TableSubGray}\textbf{Bản địa hóa, Quyền riêng tư \& Tiến độ Dự án}} \\ \hline
+  Bản địa hóa \& Pháp lý & Song ngữ Việt--Anh, quyền riêng tư Camera \& Bảo hành & Hỗ trợ đầy đủ Tiếng Việt (mặc định) và chuyển đổi Tiếng Anh; bảo vệ luồng video bằng phiên có thời hạn; chỉ thu thập dữ liệu nghiên cứu trên bể thí nghiệm hoặc có sự đồng thuận rõ của chủ trại; lưu vết đầy đủ lịch sử bảo hành theo số Serial/MAC. \\ \hline
+  Ràng buộc Phạm vi \& Tiến độ & 8 Sprint $\times$ 1 tuần, 06 thành viên, 02 ao thực nghiệm & Tổng quỹ công 1.200 giờ (khoảng 25 giờ/tuần/người); nếu tiến độ trễ, các yêu cầu mức \textit{Nên có} (UC 8, UC 9, UC 18, UC 26, NFR-PERF-003) được ưu tiên điều chỉnh trước. Nghiệm thu thực tế đồng thời trên tối thiểu 02 kịch bản ao khác nhau (01 hệ thống RAS và 01 bể ươm giống). \\ \hline
+\end{xltabular}
+}
+
+\clearpage
+
+% ==============================================================================
+% MỤC 6: CÁC YÊU CẦU GIAO DIỆN & HÀNH VI CHUNG (OTHER REQUIREMENTS)
+% ==============================================================================
+\section{Các Yêu cầu Giao diện \& Hành vi Chung}
+\label{sec:other-req}
+
+Mục này quy định các quy tắc tương tác dùng chung trên toàn bộ 6 cổng giao diện của ứng dụng Web AquaCare.
+
+\subsection{Kiểm soát Trường Nhập liệu Chung (Common Field Controls)}
+\label{sec:common-field-controls}
+
+{\small
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{3.1cm}|>{\raggedright\arraybackslash}p{3.9cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Loại trường} & \textbf{Định dạng / Ràng buộc} & \textbf{Quy tắc kiểm tra giao diện} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Loại trường} & \textbf{Định dạng / Ràng buộc} & \textbf{Quy tắc kiểm tra giao diện} \\ \hline
+  \endhead
+  Địa chỉ MAC & 6 cặp ký tự thập lục phân cách nhau bởi dấu hai chấm & Tự chuẩn hóa chữ hoa, hỗ trợ nhập tay hoặc quét mã QR/mã vạch; hiển thị \hyperref[msg:4]{MSG 4} khi sai định dạng. \\ \hline
+  Ngưỡng Chỉ số Nước & pH (2 thập phân); Nhiệt độ (1 thập phân); TDS (số nguyên) & Kiểm tra ngưỡng dưới nhỏ hơn ngưỡng trên và thuộc dải đo vật lý; hiển thị \hyperref[msg:9]{MSG 9} nếu sai. \\ \hline
+  Khung Vùng ăn & Hình chữ nhật nằm trọn trong ảnh camera & Kích thước chiều rộng và chiều cao lớn hơn 0, không vượt ra ngoài biên ảnh; báo \hyperref[msg:14]{MSG 14} khi sai. \\ \hline
+  Ngày giờ \& Khung giờ & Ngày/Tháng/Năm Giờ:Phút (giờ địa phương GMT+7) & Kiểm tra giờ bắt đầu trước giờ kết thúc và các khung giờ trong ngày không chồng chéo mâu thuẫn (\hyperref[msg:13]{MSG 13}). \\ \hline
+  Văn bản \& Ghi chú & Tự cắt khoảng trắng dư đầu và cuối chuỗi & Không chấp nhận nội dung chỉ gồm khoảng trắng; lý do ``Khác'' trong Cho ăn khẩn cấp yêu cầu tối thiểu 10 ký tự. \\ \hline
+\end{xltabular}
+}
+
+\subsection{Cấu hình Thông báo Chung (Common Messages Configuration)}
+\label{sec:common-messages}
+
+{\small
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Loại thông báo} & \textbf{Quy chuẩn hiển thị \& Tương tác} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Loại thông báo} & \textbf{Quy chuẩn hiển thị \& Tương tác} \\ \hline
+  \endhead
+  Lỗi tại chỗ (In-line Error) &
+    \begin{tblitemize}
+      \item Chữ nghiêng màu đỏ hiển thị ngay bên dưới trường nhập sai và tô viền đỏ ô nhập liệu đó.
+      \item Kích hoạt ngay khi người dùng rời khỏi ô nhập liệu hoặc bấm nút Lưu/Gửi.
+    \end{tblitemize} \\ \hline
+  Lỗi trong trường (In-field Error) &
+    \begin{tblitemize}
+      \item Hiển thị ngắn gọn ngay trong ô nhập sai; tự biến mất khi người dùng nhấp lại vào ô để chỉnh sửa.
+      \item Minh họa: \raisebox{-0.32\height}{%
+        \begin{tikzpicture}
+          \node[draw=TemplateRed!80, fill=SoftRedBg, inner sep=3.5pt, align=left, minimum width=5.2cm] {
+            {\tiny\textcolor{TemplateRed!80}{Địa chỉ MAC bo mạch}}\\[-2pt]
+            {\scriptsize\textcolor{gray!85}{Sai định dạng 6 cặp ký tự thập lục phân}}
+          };
+        \end{tikzpicture}}
+    \end{tblitemize} \\ \hline
+  Hộp thoại Lỗi (Error Pop-up) &
+    \begin{tblitemize}
+      \item Hộp thoại nổi giải thích rõ nguyên nhân và hướng xử lý bằng ngôn ngữ dễ hiểu kèm nút ``Đóng''.
+      \item Nhấp ra nền ngoài không đóng hộp thoại; chỉ nút ``Đóng'' quay lại màn hình hiện tại.
+    \end{tblitemize} \\ \hline
+  Hộp thoại Xác nhận (Confirmation) &
+    \begin{tblitemize}
+      \item Áp dụng cho thao tác tác động lớn: tắt cảm biến Nhiệt độ/pH (\hyperref[msg:7]{MSG 7}), Cho ăn khẩn cấp 2 bước (\hyperref[msg:19]{MSG 19}), cập nhật OTA, xóa hồ sơ ao.
+      \item Chỉ đóng khi người dùng chọn ``Xác nhận'' hoặc ``Hủy''.
+    \end{tblitemize} \\ \hline
+  Thông báo Nhanh (Toast) &
+    \begin{tblitemize}
+      \item Thanh thông báo nhỏ góc màn hình, tự ẩn sau 6--10 giây khi lưu cấu hình hoặc hoàn tất thao tác.
+    \end{tblitemize} \\ \hline
+  Biểu ngữ Cảnh báo Thiết bị &
+    \begin{tblitemize}
+      \item Dải cảnh báo cố định đầu trang khi bo mạch ngoại tuyến, cảm biến báo lỗi đầu dò hoặc camera mất tín hiệu.
+    \end{tblitemize} \\ \hline
+\end{xltabular}
+}
+
+\subsection{Hiển thị Cột Bảng (View Columns Display)}
+\label{sec:view-columns}
+
+Áp dụng thống nhất cho tất cả bảng danh sách (Đơn hàng, Kho Serial/MAC, Phiếu bảo hành, Lịch sử bữa ăn, Nhật ký cảnh báo):
+\begin{itemize}
+  \item Nội dung vượt quá độ rộng cột được rút gọn bằng dấu ``\ldots''; di chuột lên sẽ hiển thị khung chú thích chứa đầy đủ nội dung ô.
+  \item Tiêu đề cột sắp xếp hiển thị 3 trạng thái:
+    Chưa sắp xếp \raisebox{-0.22\height}{\begin{tikzpicture}\node[fill=TableSubGray, draw=TableBorderGray, inner xsep=5pt, inner ysep=2.5pt, font=\scriptsize] {\textcolor{gray!85!black}{TÊN CỘT}\hspace{3pt}\textcolor{gray!55}{$\updownarrow$}};\end{tikzpicture}},
+    Tăng dần \raisebox{-0.22\height}{\begin{tikzpicture}\node[fill=TableSubGray, draw=TableBorderGray, inner xsep=5pt, inner ysep=2.5pt, font=\scriptsize] {\textcolor{gray!85!black}{TÊN CỘT}\hspace{3pt}\textcolor{black}{$\blacktriangle$}};\end{tikzpicture}},
+    Giảm dần \raisebox{-0.22\height}{\begin{tikzpicture}\node[fill=TableSubGray, draw=TableBorderGray, inner xsep=5pt, inner ysep=2.5pt, font=\scriptsize] {\textcolor{gray!85!black}{TÊN CỘT}\hspace{3pt}\textcolor{black}{$\blacktriangledown$}};\end{tikzpicture}}.
+\end{itemize}
+
+\subsection{Phân trang (Pagination)}
+\label{sec:pagination}
+
+\begin{itemize}
+  \item Khi thực hiện tìm kiếm/lọc mới hoặc thay đổi số dòng mỗi trang (mặc định 20 dòng/trang), danh sách làm mới và trở về trang 1.
+  \item Trang đầu vô hiệu hóa nút ``\textless{}\textless'' và ``\textless''; trang cuối vô hiệu hóa ``\textgreater'' và ``\textgreater{}\textgreater''; hiển thị tổng số bản ghi khớp điều kiện bên trái và ô nhập nhanh số trang muốn nhảy tới.
+  \item Minh họa:\quad
+    \raisebox{-0.28\height}{\begin{tikzpicture}[
+      pbtn/.style={draw=TableBorderGray, fill=TableSubGray, minimum width=0.56cm, minimum height=0.50cm, font=\scriptsize, inner sep=1pt}
+    ]
+      \node[font=\scriptsize, text=gray!80!black] (cnt) at (0,0) {182 bản ghi};
+      \node[pbtn, text=gray!60, right=4pt of cnt] (b1) {\textless{}\textless};
+      \node[pbtn, text=gray!60, right=2pt of b1]  (b2) {\textless};
+      \node[draw=TableBorderGray, fill=white, minimum width=0.90cm, minimum height=0.50cm, font=\scriptsize\bfseries, right=3pt of b2] (cur) {1};
+      \node[font=\scriptsize, text=gray!80!black, right=3pt of cur] (tot) {/ 10};
+      \node[pbtn, right=3pt of tot] (b3) {\textgreater};
+      \node[pbtn, right=2pt of b3]  (b4) {\textgreater{}\textgreater};
+    \end{tikzpicture}}
+\end{itemize}
+
+\subsection{Thành phần Tìm kiếm \& Lọc (Search Component)}
+\label{sec:search-component}
+
+\begin{itemize}
+  \item Ô tìm kiếm đơn dòng hỗ trợ tìm theo chuỗi con (không phân biệt hoa thường) trên mã đơn hàng, số Serial/MAC, tên ao, tên khách hàng hoặc mã phiếu bảo trì.
+  \item Kết hợp bộ lọc nhanh theo trạng thái, loại mô hình ao và khoảng thời gian; xóa trắng từ khóa sẽ tự khôi phục danh sách mặc định.
+\end{itemize}
+
+\subsection{Tác vụ Hàng loạt (Bulk Action)}
+\label{sec:bulk-action}
+
+\begin{itemize}
+  \item Áp dụng tại Cổng Quản trị (nhập/xuất lô mã định danh thiết bị, xuất báo cáo đơn hàng) và Màn hình Biểu đồ lịch sử (xuất dữ liệu đo phục vụ đối chiếu và nghiên cứu).
+  \item Cột đầu tiên có hộp kiểm chọn nhiều bản ghi; chọn hộp kiểm tiêu đề chỉ chọn toàn bộ dòng trên trang hiện hành; các nút tác vụ hàng loạt chỉ bật khi đã chọn ít nhất 01 dòng.
+\end{itemize}
+
+\clearpage
+
+% ==============================================================================
+% MỤC 7: TÍCH HỢP HỆ THỐNG & GIAO DIỆN BÊN NGOÀI (INTEGRATION)
+% ==============================================================================
+\section{Tích hợp Hệ thống \& Giao diện Bên ngoài}
+\label{sec:integration}
+
+Mục này mô tả các giao diện phần cứng tại hiện trường và các hệ thống/dịch vụ bên ngoài mà nền tảng AquaCare phải kết nối để hoàn thành yêu cầu nghiệp vụ.
+
+\subsection{Giao diện Phần cứng tại Ao Nuôi (HW-001 đến HW-008)}
+\label{sec:int-hw}
+
+{\small
+\begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Mã HW} & \textbf{Thành phần Phần cứng} & \textbf{Đặc tả yêu cầu vật lý \& Chức năng đo/điều khiển} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Mã HW} & \textbf{Thành phần Phần cứng} & \textbf{Đặc tả yêu cầu vật lý \& Chức năng đo/điều khiển} \\ \hline
+  \endhead
+  \textbf{HW-001} & Cổng Cảm biến pH & Cổng đọc tín hiệu đầu dò độ pH nước qua đầu cắm phân cực chống cắm ngược; dải đo 0,00--14,00 pH. \\ \hline
+  \textbf{HW-002} & Cổng Cảm biến TDS & Cổng đọc tín hiệu tổng chất rắn hòa tan có bù nhiệt độ qua đầu cắm phân cực; dải đo nguyên mẫu 0--1.000 ppm. \\ \hline
+  \textbf{HW-003} & Cổng Cảm biến Nhiệt độ & Cổng đọc đầu dò nhiệt độ nước chống thấm qua đầu cắm phân cực; dải đo 0,0°C--60,0°C. \\ \hline
+  \textbf{HW-004} & Cổng Cảm biến Mực nước & Cổng đo mực nước ao/bể chống thấm qua đầu cắm phân cực, phản ánh chiều cao (cm) hoặc tỷ lệ phần trăm mực nước. \\ \hline
+  \textbf{HW-005} & Cụm 3 Ngõ ra Rơ-le & 3 ngõ ra cách ly quang dùng đầu nối nguồn phân cực để đóng/cắt độc lập: Máy bơm nước, Máy sục khí và Máy cho ăn tự động. \\ \hline
+  \textbf{HW-006} & Liên kết Nội bộ Dual-MCU & Đường truyền nối tiếp giữa bộ điều khiển đo lường thời gian thực và bộ kết nối mạng, đảm bảo truyền đúng mặt nạ bật/tắt cảm biến, số đo và gói cập nhật có kiểm tra lỗi. \\ \hline
+  \textbf{HW-007} & Bộ nhớ Lưu đệm Ngoại tuyến & Bộ nhớ không mất dữ liệu trên bo mạch đủ lưu cấu hình an toàn, 2 vùng khởi động cập nhật OTA dự phòng và tối thiểu 72 giờ dữ liệu đo khi mất WiFi. \\ \hline
+  \textbf{HW-008} & Camera IP Quan sát Ao & Camera ngoài trời chống nước (chuẩn IP66 trở lên), độ phân giải tối thiểu 1080p, gá lắp hướng thẳng đứng từ trên xuống bao quát trọn vùng ăn. \\ \hline
+\end{xltabular}
+}
+
+\subsection{Tích hợp Hệ thống và Dịch vụ Bên ngoài}
+\label{sec:int-ext}
+
+{\small
+\begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}p{0.7cm}|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{Hệ thống / Dịch vụ ngoài} & \textbf{Chiều trao đổi} & \textbf{Mục đích tích hợp \& Yêu cầu tin cậy} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{Hệ thống / Dịch vụ ngoài} & \textbf{Chiều trao đổi} & \textbf{Mục đích tích hợp \& Yêu cầu tin cậy} \\ \hline
+  \endhead
+  1 & Bo mạch Điều khiển AquaCare tại Ao & Hai chiều (mã hóa) & Truyền số đo cảm biến thời gian thực ($< 1$ giây), tín hiệu nhịp tim, lô dữ liệu đồng bộ bù 72 giờ; nhận lệnh đóng/cắt rơ-le, lệnh tắt cảm biến (Disable), tham số an toàn và gói cập nhật OTA có xác nhận hai chiều. \\ \hline
+  2 & Camera IP \& Cổng Truyền phát Video & Một chiều vào nền tảng $\rightarrow$ Trình duyệt & Thu nhận hình ảnh từ camera ngoài ao, phát trực tiếp độ trễ $\le 2$ giây lên trình duyệt (có bảo vệ phiên theo chủ ao) và cấp khung hình vùng ăn cho bộ đánh giá cho ăn thích ứng. \\ \hline
+  3 & Cổng Gửi Thông báo Đa kênh (Web, Email, Tin nhắn) & Một chiều từ hệ thống ra ngoài & Chuyển phát tức thời cảnh báo vượt ngưỡng, cảnh báo dự báo xu hướng, cảnh báo mất kết nối thiết bị, xác nhận cho ăn khẩn cấp và cập nhật đơn hàng/bảo hành (thử gửi lại khi lỗi tạm thời). \\ \hline
+  4 & Dịch vụ Trí tuệ Nhân tạo Ngôn ngữ & Hai chiều & Hỗ trợ Trợ lý kỹ thuật tổng hợp câu trả lời tư vấn tự nhiên dựa chặt chẽ trên đoạn tài liệu hướng dẫn chuẩn (SOP) và chỉ số hiện thời của ao. \\ \hline
+  5 & Đầu đọc Mã vạch / Camera Thiết bị Kho & Một chiều vào Cổng Kho & Thu nhận nhanh mã định danh Serial/MAC của thiết bị tại kho giúp nhân viên đối chiếu chính xác với đơn hàng và loại bỏ sai sót nhập tay. \\ \hline
+\end{xltabular}
+}
+
+\clearpage
+
+% ==============================================================================
+% MỤC 8: MÔ HÌNH DỮ LIỆU NGHIỆP VỤ & CHUYỂN ĐỔI / ĐỒNG BỘ DỮ LIỆU
+% ==============================================================================
+\section{Mô hình Dữ liệu Nghiệp vụ \& Đồng bộ Dữ liệu}
+\label{sec:data-migration}
+
+AquaCare là nền tảng xây dựng mới hoàn toàn nên không thực hiện di trú dữ liệu từ hệ thống cũ. Mục này mô tả các nhóm thực thể dữ liệu nghiệp vụ cốt lõi, phạm vi khởi tạo dữ liệu ban đầu và quy tắc ánh xạ khi đồng bộ dữ liệu từ thiết bị biên và tài liệu vận hành vào hệ thống.
+
+\subsection{Danh mục Thực thể Dữ liệu Nghiệp vụ}
+\label{sec:data-entities}
+
+Dữ liệu của từng miền nghiệp vụ được phân tách độc lập để bảo đảm an toàn, dễ bảo trì và cô lập lỗi:
+
+{\small
+\begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}p{0.6cm}|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{Nhóm Dữ liệu Nghiệp vụ} & \textbf{Thông tin chính được lưu trữ} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{Nhóm Dữ liệu Nghiệp vụ} & \textbf{Thông tin chính được lưu trữ} \\ \hline
+  \endhead
+  1 & Tài khoản, Vai trò \& Kiểm toán & Thông tin người dùng, 6 vai trò phân quyền, trạng thái tài khoản và Nhật ký kiểm toán bất biến cho mọi thao tác nhạy cảm. \\ \hline
+  2 & Hồ sơ Ao \& Cấu hình Giao diện & Thông tin ao/bể, địa chỉ MAC gắn kết 1-1, bố cục vị trí/kích thước thẻ hiển thị, cờ Ẩn thẻ (Hide) tách biệt với cờ Tắt cảm biến (Disable), ngưỡng an toàn min/max và kênh nhận cảnh báo. \\ \hline
+  3 & Chuỗi Đo đạc, Lệnh Thiết bị \& OTA & Lịch sử chỉ số nước kèm mốc thời gian đo thực tế và cờ đánh dấu dữ liệu đồng bộ bù, trạng thái trực tuyến/nhịp tim, nhật ký lệnh rơ-le cùng phản hồi bo mạch, danh mục phiên bản và tiến độ cập nhật OTA. \\ \hline
+  4 & Hồ sơ \& Lịch sử Cho ăn & Hạn mức thức ăn ngày, lượng đã tiêu thụ trong ngày, khung giờ, thời gian nghỉ bắt buộc, hồ sơ an toàn, tọa độ tỷ lệ vùng ăn, ngưỡng thị giác riêng, mốc chạy thử đạt gần nhất, số xung xả, số viên dư cuối và lý do kết thúc từng phiên. \\ \hline
+  5 & Tri thức Hướng dẫn (SOP) \& Hội thoại & Các phân đoạn tài liệu quy trình vận hành chuẩn kèm mã tài liệu trích dẫn và lịch sử hỏi đáp của người dùng cùng bản chụp chỉ số ao tại thời điểm hỏi. \\ \hline
+  6 & Thương mại, Kho Serial \& Bảo hành & Danh mục gói phần cứng, tồn kho mã định danh Serial/MAC và trạng thái vòng đời, đơn hàng, biên bản giao lắp hiện trường, phiếu bảo hành/CSKH và nhật ký sửa chữa. \\ \hline
+  7 & Lịch sử Cảnh báo Đa kênh & Nội dung cảnh báo, nguồn phát sinh (vượt ngưỡng / dự báo / mất mạng), mức độ nghiêm trọng và trạng thái gửi qua từng kênh Web/Email/Tin nhắn. \\ \hline
+\end{xltabular}
+}
+
+\subsection{Phạm vi Khởi tạo \& Đồng bộ Dữ liệu (Migration \& Sync Scope)}
+\label{sec:migration-scope}
+
+\begin{itemize}
+  \item \textbf{Dữ liệu Khởi tạo Ban đầu:} Thiết lập tài khoản Quản trị viên gốc, 6 nhóm vai trò phân quyền, danh mục các gói phần cứng tiêu chuẩn (Gói Bể ươm giống, Gói Ao thương phẩm/RAS), danh sách mã định danh Serial/MAC lô thiết bị xuất xưởng và bộ tài liệu hướng dẫn vận hành chuẩn (SOP) phục vụ Trợ lý kỹ thuật.
+  \item \textbf{Đồng bộ Dữ liệu Đo Ngoại tuyến từ Bo mạch:} Tiếp nhận toàn bộ các bản ghi đo lưu tạm trong bộ nhớ đệm 72 giờ của bo mạch (tối thiểu 17.280 bản ghi) ngay khi kết nối WiFi phục hồi và ghép nối liền mạch vào biểu đồ lịch sử.
+  \item \textbf{Khả năng Sao lưu \& Di chuyển Hạ tầng Lưu trữ:} Toàn bộ dữ liệu nghiệp vụ phải cho phép sao lưu định kỳ hằng ngày và khôi phục hoàn chỉnh sang máy chủ thay thế trong vòng không quá 30 phút (NFR-REL-001) mà không cần thay đổi logic nghiệp vụ.
+\end{itemize}
+
+\subsection{Ánh xạ Dữ liệu Đầu vào và Đồng bộ (Data Mapping)}
+\label{sec:data-mapping}
+
+{\small
+\begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}p{0.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{Nguồn Dữ liệu Đầu vào} & \textbf{Thực thể Đích trong Hệ thống} & \textbf{Quy tắc Chuyển đổi \& Kiểm tra Toàn vẹn} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{Nguồn Dữ liệu Đầu vào} & \textbf{Thực thể Đích trong Hệ thống} & \textbf{Quy tắc Chuyển đổi \& Kiểm tra Toàn vẹn} \\ \hline
+  \endhead
+  1 & Bản ghi lưu đệm ngoại tuyến từ bo mạch (mã MAC, kênh, giá trị, giờ đo) & Chuỗi dữ liệu lịch sử chất lượng nước của ao & Quy đổi đơn vị đo chuẩn, giữ nguyên mốc thời gian đo thực tế tại ao, gắn nhãn dữ liệu đồng bộ bù và loại bỏ bản ghi gửi lặp. \\ \hline
+  2 & Bộ tài liệu hướng dẫn kỹ thuật nuôi trồng \& bảo trì (SOP) & Kho tri thức phục vụ Trợ lý kỹ thuật & Phân tách theo từng mục hướng dẫn rõ ràng kèm tên và mã tài liệu gốc để hiển thị trích dẫn chính xác trong câu trả lời. \\ \hline
+  3 & Danh sách xuất xưởng / Tem mã vạch phần cứng (Serial, MAC) & Kho định danh thiết bị \& Danh sách MAC hợp lệ & Chuẩn hóa định dạng chữ hoa, chặn hoàn toàn mã trùng lặp (\hyperref[msg:27]{MSG 27}) và đặt trạng thái sẵn sàng trong kho. \\ \hline
+  4 & Thay đổi ngưỡng cảnh báo \& Tắt cảm biến từ Cổng Người nuôi & Hồ sơ giám sát cảnh báo \& Hồ sơ an toàn cho ăn & Tự động cập nhật đồng bộ sang bộ kiểm tra ngưỡng, bộ cổng an toàn và đồng bộ tham số xuống bo mạch tại ao. \\ \hline
+\end{xltabular}
+}
+
+\clearpage
+
+% ==============================================================================
+% MỤC 9: PHỤ LỤC (APPENDICES)
+% ==============================================================================
+\section{Phụ lục}
+\label{sec:appendices}
+
+\subsection{Danh mục Thông báo Hệ thống (Messages List)}
+\label{sec:messages-list}
+
+Quy chuẩn trình bày của từng loại thông báo xem tại \textbf{\hyperref[sec:common-messages]{Mục 6.2: Cấu hình Thông báo Chung}}. Mọi thông báo đều viết bằng ngôn ngữ nghiệp vụ rõ ràng cho người dùng cuối, không hiển thị mã lỗi kỹ thuật thô.
+
+{\small
+\begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}p{0.7cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{3.2cm}|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{Mã \& Nội dung Thông báo} & \textbf{Loại thông báo} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{Mã \& Nội dung Thông báo} & \textbf{Loại thông báo} \\ \hline
+  \endhead
+  1  & \textbf{MSG 1}\phantomsection\label{msg:1} Vui lòng nhập đầy đủ thông tin cho trường bắt buộc này. & Lỗi tại chỗ \\ \hline
+  2  & \textbf{MSG 2}\phantomsection\label{msg:2} Thông tin đăng nhập hoặc mật khẩu xác thực không chính xác, phiên làm việc đã hết hạn hoặc tài khoản đang bị khóa. & Hộp thoại Lỗi \\ \hline
+  3  & \textbf{MSG 3}\phantomsection\label{msg:3} Bạn không có quyền truy cập chức năng hoặc dữ liệu ao nuôi này. & Hộp thoại Lỗi \\ \hline
+  4  & \textbf{MSG 4}\phantomsection\label{msg:4} Địa chỉ MAC không đúng định dạng chuẩn hoặc không có trong danh mục thiết bị chính hãng. & Lỗi tại chỗ \\ \hline
+  5  & \textbf{MSG 5}\phantomsection\label{msg:5} Địa chỉ MAC này đang được gắn với một hồ sơ ao đang hoạt động khác; vui lòng gỡ liên kết cũ trước khi chuyển đổi. & Hộp thoại Lỗi \\ \hline
+  6  & \textbf{MSG 6}\phantomsection\label{msg:6} Mất kết nối mạng khi lưu bố cục; cấu hình được giữ tạm trên trình duyệt và sẽ đồng bộ lại khi có mạng. & Thông báo Nhanh \\ \hline
+  7  & \textbf{MSG 7}\phantomsection\label{msg:7} Cổng an toàn cho ăn sẽ chuyển hồ sơ an toàn và \textbf{không còn kiểm tra} chỉ số \tplvar{Nhiệt độ / pH} trước khi xả thức ăn. Bạn có chắc chắn muốn tắt cảm biến này? & Hộp thoại Xác nhận \\ \hline
+  8  & \textbf{MSG 8}\phantomsection\label{msg:8} Bo mạch đang ngoại tuyến; kênh chuyển sang ``Chờ đồng bộ'', đã ngừng cảnh báo giả và sẽ tự cập nhật xuống thiết bị khi có mạng lại. & Thông báo Nhanh \\ \hline
+  9  & \textbf{MSG 9}\phantomsection\label{msg:9} Ngưỡng dưới phải nhỏ hơn ngưỡng trên và nằm trong dải đo vật lý hợp lệ của cảm biến. & Lỗi tại chỗ \\ \hline
+  10 & \textbf{MSG 10}\phantomsection\label{msg:10} Đầu dò kênh \tplvar{Tên kênh} đang báo lỗi tín hiệu vượt dải đo; vui lòng kiểm tra đầu cắm phân cực hoặc hiệu chuẩn lại đầu dò. & Biểu ngữ Thiết bị \\ \hline
+  11 & \textbf{MSG 11}\phantomsection\label{msg:11} Đang thu thập dữ liệu lịch sử cơ sở cho mô hình dự báo xu hướng nước của ao. & Thông báo Nhanh \\ \hline
+  12 & \textbf{MSG 12}\phantomsection\label{msg:12} Câu hỏi nằm ngoài phạm vi thủy sản/AquaCare hoặc chưa có tài liệu hướng dẫn đối chứng; bạn có muốn chuyển phiếu cho Nhân viên CSKH? & Thông báo Nhanh \\ \hline
+  13 & \textbf{MSG 13}\phantomsection\label{msg:13} Hạn mức ngày, thời gian nghỉ bắt buộc phải lớn hơn 0 và các khung giờ cho ăn không được ngược hoặc chồng chéo nhau. & Lỗi tại chỗ \\ \hline
+  14 & \textbf{MSG 14}\phantomsection\label{msg:14} Khung vùng ăn nằm ngoài ảnh camera, có kích thước bằng 0 hoặc ngưỡng duy trì tụ đàn lớn hơn/bằng ngưỡng bắt đầu. & Lỗi tại chỗ \\ \hline
+  15 & \textbf{MSG 15}\phantomsection\label{msg:15} Chưa thể bật chế độ cho ăn thích ứng: ao phải được khoanh vùng ăn và có lần chạy thử nhận diện gần nhất xác nhận ``Đạt''. & Hộp thoại Lỗi \\ \hline
+  16 & \textbf{MSG 16}\phantomsection\label{msg:16} Không nhận được tín hiệu Camera hoặc không quan sát được đáy vùng ăn; chu trình cho ăn thích ứng đã dừng an toàn. & Biểu ngữ Thiết bị \\ \hline
+  17 & \textbf{MSG 17}\phantomsection\label{msg:17} Lệnh xả thức ăn bị cổng an toàn từ chối (Hồ sơ: \tplvar{Hồ sơ an toàn}; Lý do: \tplvar{Nguyên nhân chi tiết}). & Hộp thoại Lỗi \\ \hline
+  18 & \textbf{MSG 18}\phantomsection\label{msg:18} Cấu hình an toàn không hợp lệ vì vi phạm các điều kiện bắt buộc (bơm tĩnh, khung giờ/thời gian nghỉ, hạn mức); hệ thống giữ nguyên cấu hình cũ. & Hộp thoại Lỗi \\ \hline
+  19 & \textbf{MSG 19}\phantomsection\label{msg:19} CẢNH BÁO: Các điều kiện \tplvar{Danh sách vi phạm} hiện không đạt an toàn. Lệnh Cho ăn khẩn cấp sẽ bỏ qua cổng an toàn, ghi Nhật ký kiểm toán và yêu cầu nhập lại mật khẩu. & Hộp thoại Xác nhận \\ \hline
+  20 & \textbf{MSG 20}\phantomsection\label{msg:20} Thiết bị đang ngoại tuyến; lệnh Cho ăn khẩn cấp không được xếp hàng chờ và chưa được gửi đi. & Hộp thoại Lỗi \\ \hline
+  21 & \textbf{MSG 21}\phantomsection\label{msg:21} Thiết bị không phản hồi sau 3 giây hoặc đã từ chối thực thi cục bộ (\tplvar{Lý do}); trạng thái hiển thị đã được hoàn trả về trạng thái thực tế. & Hộp thoại Lỗi \\ \hline
+  22 & \textbf{MSG 22}\phantomsection\label{msg:22} Quá trình tải hoặc xác thực toàn vẹn gói cập nhật OTA chưa hoàn tất -- thiết bị vẫn hoạt động an toàn ở phiên bản cũ. & Hộp thoại Lỗi \\ \hline
+  23 & \textbf{MSG 23}\phantomsection\label{msg:23} Số lượng đặt vượt quá tồn kho khả dụng (\tplvar{Số lượng còn lại}); vui lòng điều chỉnh giỏ hàng. & Hộp thoại Lỗi \\ \hline
+  24 & \textbf{MSG 24}\phantomsection\label{msg:24} Mã vạch Serial/MAC quét không đúng chủng loại trong đơn hàng hoặc thiết bị đã xuất kho / đang bảo trì. & Hộp thoại Lỗi \\ \hline
+  25 & \textbf{MSG 25}\phantomsection\label{msg:25} Vui lòng nhập đầy đủ nguyên nhân chẩn đoán và biện pháp xử lý trước khi đóng phiếu bảo trì. & Lỗi tại chỗ \\ \hline
+  26 & \textbf{MSG 26}\phantomsection\label{msg:26} Phiếu hỗ trợ này hiện đang được nhân viên \tplvar{Tên nhân viên} tiếp nhận xử lý. & Thông báo Nhanh \\ \hline
+  27 & \textbf{MSG 27}\phantomsection\label{msg:27} Số Serial hoặc địa chỉ MAC bị trùng lặp với thiết bị đã có trong kho tại dòng \tplvar{Số dòng}. & Lỗi tại chỗ \\ \hline
+  28 & \textbf{MSG 28}\phantomsection\label{msg:28} Thao tác đã hoàn tất và lưu dữ liệu thành công. & Thông báo Nhanh \\ \hline
+\end{xltabular}
+}
+
+\subsection{Mẫu Thư điện tử \& Thông báo Đa kênh (Email \& Notification Templates)}
+\label{sec:email-templates}
+
+\phantomsection\label{et:1}
+\textbf{ET 1:} Cảnh báo Vượt ngưỡng Chất lượng Nước hoặc Cảnh báo Sớm Xu hướng (\hyperref[uc:7]{UC 7}, \hyperref[uc:8]{UC 8}).
+{\small
+\begin{xltabular}{\textwidth}{|>{\columncolor{TableSubGray}\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  Người nhận & Chủ ao (gửi qua Web, Email, Tin nhắn theo cài đặt độc lập từng chỉ số) \\ \hline
+  Tiêu đề & [AquaCare Cảnh báo] \tplvar{Vượt ngưỡng / Dự báo sớm} -- \tplvar{Tên ao} (\tplvar{Tên chỉ số}) \\ \hline
+  Nội dung &
+    Kính gửi \tplvar{Họ tên người nuôi},\par\smallskip
+    Hệ thống ghi nhận cảnh báo tại ao \textbf{\tplvar{Tên ao}} vào lúc \tplvar{Giờ địa phương}: chỉ số \textbf{\tplvar{Tên chỉ số}} đạt \textbf{\tplvar{Giá trị đo}} (ngưỡng an toàn đã cài: [\tplvar{Ngưỡng dưới} -- \tplvar{Ngưỡng trên}]).\par\smallskip
+    Gợi ý kiểm tra nhanh: \tplvar{Khuyến nghị từ SOP}. Vui lòng mở Bảng điều khiển hoặc trao đổi với Trợ lý kỹ thuật để xử lý kịp thời. \\ \hline
+\end{xltabular}
+}
+
+\phantomsection\label{et:2}
+\textbf{ET 2:} Cảnh báo Thiết bị Mất kết nối (\hyperref[uc:7]{UC 7}, \hyperref[uc:17]{UC 17}).
+{\small
+\begin{xltabular}{\textwidth}{|>{\columncolor{TableSubGray}\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  Người nhận & Chủ ao \\ \hline
+  Tiêu đề & [AquaCare Thiết bị] Bo mạch \tplvar{Địa chỉ MAC} tại \tplvar{Tên ao} đã mất kết nối \\ \hline
+  Nội dung &
+    Hệ thống không nhận được tín hiệu nhịp tim từ bo mạch \tplvar{Địa chỉ MAC} tại ao \textbf{\tplvar{Tên ao}} quá 90 giây kể từ \tplvar{Thời điểm kết nối cuối}.\par\smallskip
+    Trong thời gian mất WiFi, các mẫu đo vẫn đang được lưu an toàn vào bộ đệm cục bộ (72 giờ) và sẽ tự động đồng bộ bù khi có mạng trở lại. Vui lòng kiểm tra nguồn điện và bộ phát WiFi tại ao. \\ \hline
+\end{xltabular}
+}
+
+\phantomsection\label{et:3}
+\textbf{ET 3:} Xác nhận Thực thi Cho ăn Khẩn cấp (\hyperref[uc:15]{UC 15}).
+{\small
+\begin{xltabular}{\textwidth}{|>{\columncolor{TableSubGray}\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  Người nhận & Chủ ao \\ \hline
+  Tiêu đề & [AquaCare Kiểm toán] Đã thực thi Cho ăn Khẩn cấp tại \tplvar{Tên ao} \\ \hline
+  Nội dung &
+    Tài khoản \tplvar{Email chủ ao} đã xác nhận lệnh \textbf{Cho ăn khẩn cấp} xả \textbf{\tplvar{Số xung thực xả}} xung lúc \tplvar{Giờ Ngày} với lý do: \textit{\tplvar{Lý do đã chọn}} (mã kiểm toán: \tplvar{Mã kiểm toán}). Lượng thức ăn đã được cộng vào tổng tiêu thụ ngày và bật thời gian nghỉ bắt buộc. \\ \hline
+\end{xltabular}
+}
+
+\phantomsection\label{et:4}
+\textbf{ET 4:} Thông báo Bản cập nhật Firmware OTA / Kết quả Nâng cấp (\hyperref[uc:18]{UC 18}).
+{\small
+\begin{xltabular}{\textwidth}{|>{\columncolor{TableSubGray}\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  Người nhận & Chủ ao có thiết bị tương ứng (và Quản trị viên khi xảy ra quay lui do lỗi) \\ \hline
+  Tiêu đề & [AquaCare OTA] Bản cập nhật \tplvar{Số phiên bản} -- Trạng thái: \tplvar{Sẵn sàng / Thành công / Đã quay lui} \\ \hline
+  Nội dung &
+    Bản cập nhật phần mềm thiết bị \textbf{\tplvar{Số phiên bản}} cho bo mạch \tplvar{Địa chỉ MAC} đã chuyển trạng thái \textbf{\tplvar{Trạng thái}}. Nội dung ghi chú / chẩn đoán: \tplvar{Mô tả thay đổi hoặc lý do quay lui}. \\ \hline
+\end{xltabular}
+}
+
+\phantomsection\label{et:5}
+\textbf{ET 5:} Xác nhận Đơn hàng, Xuất kho Định danh \& Nghiệm thu Giao lắp (\hyperref[uc:20]{UC 20}, \hyperref[uc:23]{UC 23}, \hyperref[uc:24]{UC 24}).
+{\small
+\begin{xltabular}{\textwidth}{|>{\columncolor{TableSubGray}\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  Người nhận & Khách hàng đặt mua (đồng gửi Điều phối Quản trị) \\ \hline
+  Tiêu đề & [AquaCare Đơn hàng] Đơn \tplvar{Mã đơn} -- Cập nhật trạng thái: \tplvar{Trạng thái mới} \\ \hline
+  Nội dung &
+    Đơn hàng \textbf{\tplvar{Mã đơn}} của quý khách đã chuyển sang trạng thái \textbf{\tplvar{Trạng thái mới}}. Danh sách thiết bị đã gắn định danh: \tplvar{Danh sách Serial/MAC}; Kỹ thuật viên phụ trách: \tplvar{Tên KTV}. Mốc bảo hành chính thức được kích hoạt từ ngày hoàn tất nghiệm thu tại ao. \\ \hline
+\end{xltabular}
+}
+
+\phantomsection\label{et:6}
+\textbf{ET 6:} Tiếp nhận, Chuyển tuyến \& Hoàn tất Bảo hành / Bảo trì / CSKH (\hyperref[uc:21]{UC 21}, \hyperref[uc:25]{UC 25}, \hyperref[uc:26]{UC 26}).
+{\small
+\begin{xltabular}{\textwidth}{|>{\columncolor{TableSubGray}\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  Người nhận & Khách hàng sở hữu thiết bị (và bộ phận Bảo trì khi chuyển tuyến) \\ \hline
+  Tiêu đề & [AquaCare Hậu mãi] Phiếu \tplvar{Mã phiếu} (Serial \tplvar{Số Serial}) -- \tplvar{Trạng thái} \\ \hline
+  Nội dung &
+    Phiếu hỗ trợ/bảo hành \textbf{\tplvar{Mã phiếu}} gắn với thiết bị \tplvar{Số Serial} đã được cập nhật trạng thái \textbf{\tplvar{Trạng thái}}. Kết quả chẩn đoán \& xử lý: \tplvar{Biên bản kỹ thuật}. Nếu có đổi bo mạch bảo hành, địa chỉ MAC mới \tplvar{MAC mới} đã được gắn kết giữ nguyên toàn bộ lịch sử dữ liệu của ao. \\ \hline
+\end{xltabular}
+}
+
+\subsection{Bảng Chân trị Cổng An toàn Cho ăn (Mức Logic Nghiệp vụ)}
+\label{sec:app-truth-table}
+
+Để đảm bảo 100\% lượt xả thức ăn thông thường không bỏ sót bất kỳ nhánh kiểm tra nào, cổng khóa an toàn (\hyperref[uc:11]{UC 11} trên máy chủ và \hyperref[uc:19]{UC 19} cục bộ trên bo mạch) được tổng hợp đầy đủ từ toàn bộ $2^5 = 32$ tổ hợp trạng thái của 5 điều kiện nhị phân:
+(1) \textbf{Nhiệt độ đạt ngưỡng}, (2) \textbf{Độ pH đạt ngưỡng}, (3) \textbf{Máy bơm tắt đủ thời gian tĩnh}, (4) \textbf{Trong khung giờ \& hết thời gian nghỉ bắt buộc}, và (5) \textbf{Còn hạn mức thức ăn trong ngày}.
+
+\pumlfigure[\textwidth]{4.5cm}{11-safety-gate-logic.png}{Mô hình Logic Tổ hợp Cổng An toàn Cho ăn: Bộ Giải mã 5-sang-32 + Cổng HOẶC (PlantUML)}{fig:safety-gate-logic}
+
+{\small
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\centering\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Hồ sơ An toàn} & \textbf{Loại ao áp dụng} & \textbf{Điều kiện được bỏ qua} & \textbf{Quy tắc cho phép xả thức ăn} \\ \hline
+  \textbf{Đầy đủ cảm biến} & Ao có cả cảm biến nhiệt độ và pH (ao RAS, ao thương phẩm, bể ươm) & Không có & Chỉ cho phép khi \textbf{cả 5/5 điều kiện} đều đạt (1/32 tổ hợp hợp lệ). \\ \hline
+  \textbf{Không lắp cảm biến nhiệt độ} & Bể cá cảnh trong nhà đã tắt kênh nhiệt độ có xác nhận & Nhiệt độ nước & Cho phép khi \textbf{4 điều kiện còn lại} (pH, bơm tĩnh, khung giờ/nghỉ, hạn mức) đều đạt (2/32 tổ hợp hợp lệ). \\ \hline
+  \textbf{Không lắp cảm biến pH} & Ao/bể đã tắt kênh pH có xác nhận & Độ pH & Cho phép khi \textbf{4 điều kiện còn lại} (Nhiệt độ, bơm tĩnh, khung giờ/nghỉ, hạn mức) đều đạt (2/32 tổ hợp hợp lệ). \\ \hline
+  \textbf{Không lắp cả nhiệt độ \& pH} & Bể không gắn cả hai cảm biến nhiệt độ và pH (đã tắt có xác nhận) & Nhiệt độ và Độ pH & Cho phép khi \textbf{3 điều kiện bắt buộc} (bơm tĩnh, khung giờ/nghỉ, hạn mức) đều đạt (4/32 tổ hợp hợp lệ). \\ \hline
+\end{xltabular}
+}
+
+\textit{Quy tắc bất biến:} Cả 28/32 tổ hợp vi phạm ít nhất một trong 3 điều kiện bắt buộc (\textit{bơm tĩnh}, \textit{khung giờ/thời gian nghỉ}, \textit{hạn mức ngày}) đều bị chặn tuyệt đối trong tất cả 4 hồ sơ an toàn. Toàn bộ $4 \times 32 = 128$ trường hợp được kiểm chứng vét cạn tự động.
+
+\subsection{Ma trận Truy vết Yêu cầu (Requirements Traceability Matrix -- RTM)}
+\label{sec:app-rtm}
+
+\subsubsection{Truy vết Mục tiêu Nghiệp vụ tới Các Yêu cầu Hệ thống}
+
+{\small
+\begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}p{1.3cm}|>{\raggedright\arraybackslash}p{4.8cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Mã BO} & \textbf{Mục tiêu Nghiệp vụ} & \textbf{Yêu cầu đáp ứng (UC / FR \& NFR)} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Mã BO} & \textbf{Mục tiêu Nghiệp vụ} & \textbf{Yêu cầu đáp ứng (UC / FR \& NFR)} \\ \hline
+  \endhead
+  \textbf{BO-01} & Chuẩn hóa phần cứng, mềm hóa cấu hình không cần nạp lại & UC 2--5 (FR-POND-001--004), UC 16, 18 (FR-DEV-001, 003), NFR-MAINT-001, NFR-USA-001--002, NFR-PORT-001 \\ \hline
+  \textbf{BO-02} & Tách biệt Ẩn thẻ \& Tắt cảm biến; 0 cảnh báo giả cổng trống & UC 3--5 (FR-POND-002--004), UC 6--7 (FR-MON-001--002), NFR-PERF-001 \\ \hline
+  \textbf{BO-03} & Cho ăn an toàn 2 tầng bảng chân trị + Thị giác + Khẩn cấp 2 bước & UC 10--15 (FR-FEED-001--006), UC 16, 19 (FR-DEV-001, 004), NFR-PERF-002, 004, NFR-SEC-004 \\ \hline
+  \textbf{BO-04} & Lưu đệm ngoại tuyến 72h, cô lập lỗi phân hệ \& OTA quay lui & UC 6--7 (FR-MON-001--002), UC 17--19 (FR-DEV-002--004), NFR-REL-001--004, NFR-MAINT-002--003, NFR-SEC-003, NFR-PERF-003 \\ \hline
+  \textbf{BO-05} & Dự báo sớm suy giảm nước \& Trợ lý kỹ thuật theo SOP & UC 7--9 (FR-MON-002--004), NFR-PERF-002 \\ \hline
+  \textbf{BO-06} & Cửa hàng trực tuyến \& 5 cổng vận hành phân quyền 6 vai trò & UC 1 (FR-AUTH-001), UC 20--26 (FR-COM-001--002, FR-OPS-001--004, FR-ADM-001), NFR-SEC-001--002, 004 \\ \hline
+\end{xltabular}
+}
+
+\subsubsection{Truy vết Yêu cầu tới 75 Kịch bản Kiểm thử Nghiệm thu (TC-*)}
+
+{\small
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Yêu cầu / UC} & \textbf{Mã Kịch bản} & \textbf{Nội dung xác minh nghiệm thu (Thuận, Âm \& Biên)} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Yêu cầu / UC} & \textbf{Mã Kịch bản} & \textbf{Nội dung xác minh nghiệm thu (Thuận, Âm \& Biên)} \\ \hline
+  \endhead
+  FR-AUTH-001 (UC 1) & TC-AUTH-01, 02 & Đăng nhập điều hướng đúng 6 cổng vai trò; thử truy cập chéo vai trò hoặc đọc ao của khách khác bị từ chối. \\ \hline
+  FR-POND-001 (UC 2) & TC-POND-01, 02 & Tạo 2 ao (RAS \& Bể ươm) dưới 1 tài khoản; thử gắn trùng 1 địa chỉ MAC cho 2 ao đang hoạt động bị chặn. \\ \hline
+  FR-POND-002 (UC 3) & TC-POND-03, 04 & Thêm, xóa, đổi cỡ, kéo thả thẻ trên máy tính và di động; tải lại trang khôi phục 100\% bố cục. \\ \hline
+  FR-POND-003 (UC 4) & TC-POND-05--07, 10 & Ẩn thẻ vẫn ghi lịch sử \& cảnh báo; Tắt cảm biến rút đầu dò 1 giờ sinh 0 cảnh báo; tắt khi mất mạng tự đồng bộ khi có mạng; tắt Nhiệt độ/pH bắt buộc hộp thoại xác nhận hồ sơ an toàn. \\ \hline
+  FR-POND-004 (UC 5) & TC-POND-08, 09 & Hai ao dùng 2 bộ ngưỡng và kênh nhận tin độc lập; nhập ngưỡng dưới $\ge$ ngưỡng trên hoặc ngoài dải vật lý bị chặn. \\ \hline
+  FR-MON-001 (UC 6) & TC-MON-01, 02 & Số đo mới cập nhật $< 1$ giây; biểu đồ lịch sử thu phóng đủ 4 chỉ số và hiển thị đúng trạng thái lỗi đầu dò. \\ \hline
+  FR-MON-002 (UC 7) & TC-MON-03, 04 & Giả lập pH vượt ngưỡng kiểm chứng thông báo Web/Email/Tin nhắn và chống gửi lặp liên tục. \\ \hline
+  FR-MON-003 (UC 8) & TC-MON-05, 06 & Chuỗi số liệu suy giảm dần kích hoạt cảnh báo sớm trước khi chạm ngưỡng; ao mới báo đang thu thập dữ liệu cơ sở. \\ \hline
+  FR-MON-004 (UC 9) & TC-MON-07, 08 & 20 câu hỏi kiểm thử phản ánh đúng số đo hiện tại của ao kèm trích dẫn SOP; câu hỏi ngoài phạm vi không suy diễn sai. \\ \hline
+  FR-FEED-001 (UC 10) & TC-FEED-01, 02, 15--17 & Lưu hạn mức, khung giờ, thời gian nghỉ, tự đặt lại 00:00; 2 ao 2 vùng ăn/ngưỡng độc lập; chưa chạy thử đạt không bật được chế độ thích ứng; đổi vùng ăn tự tắt thích ứng nhưng tay/hẹn giờ vẫn chạy. \\ \hline
+  FR-FEED-002 (UC 11) & TC-FEED-03, 04, 14 & Kiểm đủ 128 tổ hợp (4 hồ sơ $\times$ 32 trạng thái) ở cả máy chủ và bo mạch; dữ liệu cũ tự chặn an toàn; từ chối cấu hình vi phạm 3 điều kiện bắt buộc. \\ \hline
+  FR-FEED-003 (UC 12) & TC-FEED-05--07 & Thử bể thật: cá đói ăn mồi thử $\rightarrow$ bữa chính; cá no / cám dư đáy $\rightarrow$ hủy; kẹt máy không ra mồi $\rightarrow$ hủy; mất camera $\rightarrow$ dừng an toàn. \\ \hline
+  FR-FEED-004 (UC 13) & TC-FEED-08, 09 & Xả xung và ngắt sớm khi cá tản hoặc cám dư đáy; rút camera giữa bữa không xả thêm; ngắt mạng đột ngột bộ hẹn giờ phần cứng tự ngắt an toàn. \\ \hline
+  FR-FEED-005 (UC 14) & TC-FEED-10, 11 & Độ trễ video trực tiếp $\le 2$ giây; rút nguồn camera hiển thị thông báo mất tín hiệu và nút thử lại. \\ \hline
+  FR-FEED-006 (UC 15) & TC-FEED-12, 13 & Khi pH ngoài ngưỡng, lệnh khẩn cấp đủ 2 bước vẫn xả đúng số xung và ghi đúng 1 bản ghi kiểm toán; hủy hoặc sai mật khẩu không xả; tài khoản khác bị từ chối. \\ \hline
+  FR-DEV-001 (UC 16) & TC-DEV-01, 02, 10 & Công tắc bơm/sục khí phản hồi $< 1$ giây; lịch hẹn giờ sục khí vẫn chạy khi tắt WiFi; xả tay và hẹn giờ máy ăn bị chặn khi pH lỗi hoặc hết hạn mức. \\ \hline
+  FR-DEV-002 (UC 17) & TC-DEV-03, 04 & Ngắt WiFi 30 phút đồng bộ bù 0\% mất/trùng bản ghi; tắt nguồn phát hiện Ngoại tuyến trong $\le 90$ giây. \\ \hline
+  FR-DEV-003 (UC 18) & TC-DEV-05, 06 & Nâng cấp OTA hợp lệ thành công; 10/10 lần thử lỗi (sai toàn vẹn, ngắt điện giữa chừng) quay lui hoặc giữ bản cũ an toàn. \\ \hline
+  FR-DEV-004 (UC 19) & TC-DEV-07--09 & Gửi thẳng lệnh xả lúc pH ngoài ngưỡng bị từ chối cục bộ; lệnh trùng chỉ xả 1 xung; xung vượt giới hạn tự ngắt đúng mức phần cứng; hẹn giờ ngoại tuyến chạm hạn mức không xả. \\ \hline
+  FR-COM-001--002 (UC 20--21) & TC-COM-01--03 & Đặt đơn thành công và chặn vượt tồn kho; tạo phiếu bảo hành gắn thiết bị đã mua và theo dõi tiến độ. \\ \hline
+  FR-OPS-001--004 (UC 23--26) & TC-OPS-01--06 & Kho quét mã khớp đơn (báo đỏ mã sai/đã xuất); KTV giao lắp hoàn tất kiểm tra hiện trường; KTV bảo trì bắt buộc chẩn đoán; CSKH khóa phiếu và chuyển tuyến. \\ \hline
+  FR-ADM-001 (UC 22) & TC-ADM-01, 02 & Admin nhập lô Serial/MAC (chặn trùng), duyệt đơn, phân công nhân sự và kiểm tra số liệu thống kê. \\ \hline
+  NFR-REL-004, MAINT-003 & TC-MICRO-01--04 & Dừng phân hệ phụ 10 phút: 0 mất số đo/lệnh rơ-le, ngắt mạch dự phòng $\le 2$ giây, 1.000 sự kiện lặp sinh 0 trùng; khởi động lại 1 phân hệ không gây lỗi phân hệ khác; truy vết được 20/20 giao dịch mẫu. \\ \hline
+  NFR-PERF-001--004 & TC-NFR-01--04 & P95 $< 1$ giây; Video/CV/Biểu đồ/Trợ lý AI; thử tải 500 bo mạch mô phỏng + 50 người dùng trong 15 phút; bộ nhớ bo mạch $< 75\%$, tải xử lý $< 65\%$. \\ \hline
+  NFR-SEC-001--004 & TC-NFR-05--08 & Phiên hết hạn/giả mạo bị chặn; cô lập dữ liệu giữa phân hệ; mã hóa kết nối, mật khẩu và toàn vẹn OTA; đủ 7 bản ghi kiểm toán bất biến. \\ \hline
+  NFR-REL-001--003 & TC-NFR-09--11 & Chạy liên tục 72 giờ và diễn tập khôi phục sao lưu $\le 30$ phút; ghi đủ 17.280 bản ghi + mất mạng 30 phút và 6 giờ; 10 lần ngoại tuyến $\le 90$ giây và 10 lần OTA quay lui. \\ \hline
+  NFR-USA-001--002, MAINT-001--002, PORT-001 & TC-NFR-12--16 & 5 người mới tự cấu hình $\le 3$ phút; tiếp cận $\ge 90/100$; đổi RAS sang Bể ươm 0 lần sửa/nạp phần mềm; độ bao phủ kiểm thử nghiệp vụ; kiểm 4 trình duyệt ngang/dọc. \\ \hline
+\end{xltabular}
+}
+
+\subsubsection{Ma trận Phụ thuộc Giữa Các Yêu cầu Chính}
+
+{\small
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{5.4cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Yêu cầu} & \textbf{Phụ thuộc vào} & \textbf{Là tiền đề cho} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Yêu cầu} & \textbf{Phụ thuộc vào} & \textbf{Là tiền đề cho} \\ \hline
+  \endhead
+  FR-AUTH-001 (UC 1) & -- (Nền tảng gốc) & Toàn bộ các chức năng UC 2 đến UC 26 \\ \hline
+  FR-ADM-001 (UC 22) & UC 1 & UC 2 (danh mục MAC hợp lệ), UC 23--25 \\ \hline
+  FR-POND-001 (UC 2) & UC 1, UC 22 & UC 3--6, UC 10, UC 16 \\ \hline
+  FR-POND-003/004 (UC 4--5) & UC 2 & UC 6--8, UC 11 \\ \hline
+  FR-FEED-002 (UC 11) & UC 4, UC 5, UC 6, UC 10 & UC 12, UC 16 (nhánh máy cho ăn), UC 19 \\ \hline
+  FR-DEV-004 (UC 19) & UC 5, UC 10, UC 11 & UC 12, UC 13, UC 15 \\ \hline
+  FR-COM-001 / OPS-001 & UC 1, UC 22 & UC 24, UC 21 $\rightarrow$ UC 25--26 \\ \hline
+\end{xltabular}
+}
+
+\subsection{Quy trình Quản lý Thay đổi \& Tham số Hiệu chuẩn Thực nghiệm}
+\label{sec:app-cr-cal}
+
+\textbf{Quy trình Kiểm soát Thay đổi Yêu cầu (8 Sprint $\times$ 1 tuần):}
+\begin{itemize}
+  \item \textbf{Bước 1 -- Ghi nhận Yêu cầu Thay đổi (CR):} Ghi rõ mã yêu cầu bị ảnh hưởng, phân hệ chịu tác động, lý do nghiệp vụ/kỹ thuật và mức ưu tiên.
+  \item \textbf{Bước 2 -- Đánh giá Tác động Toàn diện:} Xem xét ảnh hưởng tới bo mạch chuẩn hóa, các giao diện liên phân hệ, phân công nhân sự (RACI) và quỹ thời gian các tuần còn lại.
+  \item \textbf{Bước 3 -- Thống nhất Định kỳ Hằng tuần:} Mọi thay đổi tác động đến phần cứng, giao diện giữa các phân hệ hoặc yêu cầu mức \textit{Bắt buộc} được Trưởng nhóm (M1) chốt tại buổi rà soát cuối tuần sau khi tham vấn các thành viên chịu trách nhiệm liên quan.
+  \item \textbf{Bước 4 -- Cập nhật Truy vết:} Cập nhật Lịch sử sửa đổi, Ma trận truy vết yêu cầu (Phụ lục~\ref{sec:app-rtm}) và bộ kịch bản kiểm thử nghiệm thu tương ứng.
+\end{itemize}
+
+\textbf{Danh mục Tham số Hiệu chuẩn Thực nghiệm (CAL-001 đến CAL-005 -- tinh chỉnh ở Tuần 5--7):}
+
+{\small
+\begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}p{1.7cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\centering\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Mã CAL} & \textbf{Tham số Hiệu chuẩn} & \textbf{Phụ trách} & \textbf{Mức khởi điểm mặc định \& Kế hoạch đo kiểm} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Mã CAL} & \textbf{Tham số Hiệu chuẩn} & \textbf{Phụ trách} & \textbf{Mức khởi điểm mặc định \& Kế hoạch đo kiểm} \\ \hline
+  \endhead
+  \textbf{CAL-001} & Thời lượng xung mồi thử \& Hệ số quy đổi sang gam thức ăn & M2 \& M4 & Mặc định 0,5 giây cho mồi thử (người nuôi chỉnh được tại \hyperref[uc:10]{UC 10}); cân đo hiệu chuẩn thực tế ở Tuần 5. \\ \hline
+  \textbf{CAL-002} & Ngưỡng mật độ tụ đàn cá \& Số viên dư đáy ngắt sớm & M4 & Chỉnh riêng theo từng ao: đề xuất khởi điểm tụ đàn bắt đầu $\ge 50\%$, duy trì $\ge 30\%$; mồi thử đạt khi còn tối đa 1 viên; ngắt bữa chính khi dư từ 3 viên dưới đáy -- tinh chỉnh trên 2 bể mẫu ở Tuần 5--7. \\ \hline
+  \textbf{CAL-003} & Thời gian chờ ổn định mặt nước sau khi tắt máy bơm & M2 \& M6 & Mặc định 120 giây trong cấu hình ao -- đo xác nhận thực tế độ lặng mặt nước ở Tuần 7. \\ \hline
+  \textbf{CAL-004} & Giới hạn phần cứng máy cho ăn trên bo mạch & M2 \& M4 & Mặc định thời lượng xung tối đa 3 giây, số xung tối đa mỗi lệnh khẩn cấp là 10 xung; hạn mức xung ngày quy đổi từ hạn mức gam theo CAL-001 -- đo kiểm ở Tuần 5. \\ \hline
+  \textbf{CAL-005} & Cửa sổ xác nhận mồi thử \& Khoảng nghỉ sau mỗi xung bữa chính & M4 & Chỉnh riêng từng ao theo \hyperref[uc:10]{UC 10}. Đề xuất khởi điểm: 20 giây cho mồi thử, 15 giây sau mỗi xung bữa chính -- đo thời gian chìm và ăn thực tế ở Tuần 5. \\ \hline
+\end{xltabular}
+}
+
+\end{document}

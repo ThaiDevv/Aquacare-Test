@@ -1,0 +1,17 @@
+@startuml
+skinparam dpi 180
+|Người dùng|
+start
+:(1) Chọn chỉ số nước cần cài đặt\nngưỡng cảnh báo;
+|Hệ thống|
+:(2) Hiển thị biểu mẫu ngưỡng dưới/trên,\nđộ trễ & kênh nhận thông báo;
+|Người dùng|
+repeat
+  :(3) Nhập ngưỡng an toàn, chọn kênh\n(Web/Email/Tin nhắn) & bấm Lưu;
+  |Hệ thống|
+  :(4) Kiểm ngưỡng dưới < ngưỡng trên\n& thuộc dải đo vật lý cảm biến;
+repeat while (Dữ liệu hợp lệ?) is (Không -> Báo lỗi)
+->Hợp lệ;
+:(5) Lưu cấu hình ngưỡng độc lập cho ao\n& áp dụng ngay không cần khởi động lại;
+stop
+@enduml

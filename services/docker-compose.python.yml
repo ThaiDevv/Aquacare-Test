@@ -19,6 +19,11 @@ services:
       DB_PASSWORD: ${DB_PASSWORD_FEEDING_VISION:?Missing DB_PASSWORD_FEEDING_VISION in .env}
       DB_SEARCH_PATH: ${DB_SEARCH_PATH_FEEDING_VISION:-}
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      JWT_ISSUER: ${JWT_ISSUER:-aquacare-identity}
+      JWT_PUBLIC_KEY: ${JWT_PUBLIC_KEY:-}
+      JWT_PUBLIC_KEY_LOCATION: ${JWT_PUBLIC_KEY_LOCATION:-}
+      JWT_JWK_SET_URI: ${JWT_JWK_SET_URI:-http://svc-identity:8081/.well-known/jwks.json}
+      POND_CONFIG_BASE_URL: ${POND_CONFIG_BASE_URL:-http://svc-pond-config:8082}
     expose:
       - "8084"
     ports:
@@ -58,6 +63,11 @@ services:
       DB_PASSWORD: ${DB_PASSWORD_AI_RAG:?Missing DB_PASSWORD_AI_RAG in .env}
       DB_SEARCH_PATH: ${DB_SEARCH_PATH_AI_RAG:-}
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      JWT_ISSUER: ${JWT_ISSUER:-aquacare-identity}
+      JWT_PUBLIC_KEY: ${JWT_PUBLIC_KEY:-}
+      JWT_PUBLIC_KEY_LOCATION: ${JWT_PUBLIC_KEY_LOCATION:-}
+      JWT_JWK_SET_URI: ${JWT_JWK_SET_URI:-http://svc-identity:8081/.well-known/jwks.json}
+      POND_CONFIG_BASE_URL: ${POND_CONFIG_BASE_URL:-http://svc-pond-config:8082}
     expose:
       - "8085"
     ports:

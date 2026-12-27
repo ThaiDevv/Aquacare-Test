@@ -1,0 +1,29 @@
+@startuml
+skinparam dpi 170
+|Người dùng|
+start
+:(1) Admin phát hành bản mới / Người nuôi\nchọn Cập nhật Firmware từ xa;
+|Hệ thống|
+:(2) Kiểm thiết bị trực tuyến, không đang xả\nthức ăn & hiển thị thông tin bản mới;
+|Người dùng|
+repeat
+  :(3) Người nuôi bấm xác nhận bắt đầu\nnâng cấp firmware từ xa;
+  |Hệ thống|
+  :(4) Bo mạch tải bản cập nhật vào vùng nhớ\ndự phòng & kiểm tra toàn vẹn tệp;
+  if (Hợp lệ?) then (Lỗi)
+    :(4.1) Hiển thị thông báo lỗi;
+  else (Đạt)
+    :(4.2) Hiện hộp thoại xác nhận;
+    |Người dùng|
+    if (Xác nhận?) then (Hủy)
+      :(5.1) Hủy thao tác, giữ nguyên;
+      stop
+    else (Đồng ý)
+      :(5.2) Xác nhận thực hiện;
+      |Hệ thống|
+      :(6) Khởi động tự kiểm tra chốt phiên bản mới\n(hoặc tự quay lui phiên bản cũ nếu lỗi);
+      stop
+    endif
+  endif
+repeat while (Sửa dữ liệu)
+@enduml

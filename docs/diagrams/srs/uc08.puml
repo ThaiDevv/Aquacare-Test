@@ -1,0 +1,9 @@
+@startuml
+skinparam dpi 180
+|Hệ thống Phân tích Dự báo Xu hướng Nước|
+start
+:(1) Thu thập chuỗi lịch sử các kênh cảm biến\nđang bật trên máy chủ AI chuyên dụng;
+:(2) Kiểm tra đủ dữ liệu cơ sở & ước lượng\nquỹ đạo chất lượng nước ngắn hạn;
+:(3) Hiển thị dải dự báo trên biểu đồ &\nphát cảnh báo sớm khi nguy cơ vượt ngưỡng;
+stop
+@enduml

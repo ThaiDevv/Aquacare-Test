@@ -108,11 +108,11 @@ Trước **mọi** lệnh xả thức ăn — chu trình thích ứng, lệnh ta
 
 ### 3.3 Quy trình Cho Ăn Thích Ứng 4 Giai Đoạn Khép Kín
 1. **Giai đoạn 1 – Kiểm tra khóa liên động & hạn mức (`Safety Interlock & Quota Gate`):** Đánh giá bảng chân trị $F_{\text{safe}}$. Nếu $F_{\text{safe}} = 0$, từ chối chu trình và ghi nhật ký lý do chặn (mã minterm).
-2. **Giai đoạn 2 – Đánh giá phản xạ đói qua thị giác (`Vision Hunger Reflex Assessment`):** Camera thẳng đứng phân tích chuỗi khung hình trong cửa sổ thời gian $\Delta t_{\text{observe}}$ để đo mật độ đàn cá (schooling density) và mức độ tụ tập mặt nước tại vùng cho ăn. Nếu chỉ số đói đạt ngưỡng -> sang Giai đoạn 3.
+2. **Giai đoạn 2 – Đánh giá phản xạ đói qua thị giác (`Vision Hunger Reflex Assessment`):** Camera thẳng đứng phân tích chuỗi khung hình trong cửa sổ thời gian $\Delta t_{\text{observe}}$ để đo mật độ đàn cá (schooling density) tại vùng cho ăn và đếm số viên thức ăn có sẵn dưới đáy để làm mức nền. Nếu chỉ số đói đạt ngưỡng -> sang Giai đoạn 3.
 3. **Giai đoạn 3 – Xác thực bằng mồi thử vi lượng (`Micro-bait Verification`):** Nhả một xung cực ngắn gồm vài viên thức ăn thử và quan sát phản ứng đớp mồi trong cửa sổ $\Delta t_{\text{bait}}$.
-   - Nếu tốc độ tiêu thụ mồi cao / cá quẫy đớp mạnh -> Xác nhận cá thực sự đói -> sang Giai đoạn 4.
-   - Nếu cá thờ ơ, viên mồi còn nguyên trên mặt nước -> **Hủy ngay lập tức (`Abort`)** để tránh ô nhiễm nước và đánh dấu chống lặp nhờ thời gian chờ.
-4. **Giai đoạn 4 – Xả khẩu phần theo xung & Ngắt sớm khi no (`Pulsed Dispensing & Early Satiation Shutoff`):** Xả từng đợt ngắn xen kẽ khoảng dừng quan sát. Chu trình kết thúc khi đạt một trong các điều kiện dừng: (a) Đàn cá tản ra khỏi vùng cho ăn, (b) Phát hiện viên thức ăn dư tích tụ trên mặt nước vượt ngưỡng, (c) Chạm hạn mức khẩu phần bữa/ngày, hoặc (d) Có lệnh dừng khẩn cấp/biến động thông số an toàn.
+   - Nếu cá vẫn tụ tại vùng ăn và số viên mồi còn lại không vượt ngưỡng -> Xác nhận cá thực sự đói -> sang Giai đoạn 4.
+   - Nếu cá thờ ơ hoặc viên mồi còn nằm dưới đáy vùng ăn vượt ngưỡng -> **Hủy ngay lập tức (`Abort`)** để tránh ô nhiễm nước và đánh dấu chống lặp nhờ thời gian chờ.
+4. **Giai đoạn 4 – Xả khẩu phần theo xung & Ngắt sớm khi no (`Pulsed Dispensing & Early Satiation Shutoff`):** Xả từng đợt ngắn xen kẽ khoảng dừng quan sát. Chu trình kết thúc khi đạt một trong các điều kiện dừng: (a) Đàn cá tản ra khỏi vùng cho ăn, (b) Phát hiện viên thức ăn dư tích tụ dưới đáy vùng ăn vượt ngưỡng, (c) Chạm hạn mức khẩu phần bữa/ngày, (d) Có lệnh dừng khẩn cấp/biến động thông số an toàn, hoặc (e) Mất hình camera hoặc không nhìn thấy đáy vùng ăn (`CAMERA_ERROR`).
 
 **Ba nguồn lệnh xả khác ngoài chu trình thích ứng:**
 | Nguồn lệnh | Qua bảng chân trị? | Trừ hạn mức? | Qua camera? | Ghi chú |
@@ -162,7 +162,7 @@ Trước **mọi** lệnh xả thức ăn — chu trình thích ứng, lệnh ta
 | **US-06** | Người nuôi | Như một người nuôi, tôi muốn xem số liệu thời gian thực, trạng thái kết nối thiết bị và biểu đồ lịch sử của pH, TDS, nhiệt độ, mực nước để theo dõi biến động môi trường ao. | Must | FR-MON-001 |
 | **US-07** | Người nuôi | Như một người nuôi, tôi muốn nhận cảnh báo sớm từ mô hình học máy khi xu hướng chất lượng nước đang xấu dần trước khi chạm ngưỡng nguy hiểm để kịp thời xử lý phòng ngừa. | Should | FR-MON-003 |
 | **US-08** | Người nuôi | Như một người nuôi gặp sự cố nước đục hoặc pH biến động, tôi muốn hỏi chatbot kỹ thuật và được chatbot tự động đọc thông số ao hiện tại để tư vấn hướng xử lý chuẩn SOP. | Should | FR-MON-004 |
-| **US-09** | Người nuôi | Như một người nuôi cá thương phẩm, tôi muốn cấu hình hạn mức thức ăn ngày, khung giờ cho ăn và thời gian nghỉ giữa các bữa để kiểm soát chi phí thức ăn chặt chẽ. | Must | FR-FEED-001 |
+| **US-09** | Người nuôi | Như một người nuôi cá thương phẩm, tôi muốn cấu hình hạn mức thức ăn ngày, khung giờ cho ăn, thời gian nghỉ giữa các bữa và khoanh vùng ăn trên hình camera để kiểm soát chi phí thức ăn chặt chẽ và dùng được chế độ thích ứng cho từng ao. | Must | FR-FEED-001 |
 | **US-10** | Người nuôi | Như một người nuôi, tôi muốn hệ thống tự động kiểm tra an toàn nước, quan sát độ đói của cá qua camera, nhả mồi thử vi lượng và tự ngắt khi cá no để không còn thức ăn dư làm bẩn nước. | Must | FR-FEED-002, FR-FEED-003, FR-FEED-004 |
 | **US-11** | Người nuôi | Như một người nuôi ở xa trại, tôi muốn xem luồng video trực tiếp độ trễ thấp từ camera ao ngay trên trình duyệt web để kiểm tra tình trạng thực tế bất cứ lúc nào. | Must | FR-FEED-005 |
 | **US-12** | Người nuôi | Như một người nuôi, tôi muốn bật/tắt máy bơm, máy sục khí thủ công hoặc hẹn giờ, và xả máy cho ăn theo số xung hoặc theo lịch (vẫn qua cổng an toàn), rồi thấy ngay trạng thái chạy thực tế hoặc lý do bị chặn trên giao diện. | Must | FR-DEV-001, FR-DEV-004 |

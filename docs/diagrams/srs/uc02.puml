@@ -1,0 +1,17 @@
+@startuml
+skinparam dpi 180
+|Người dùng|
+start
+:(1) Mở trang Quản lý Danh sách Ao;
+|Hệ thống|
+:(2) Hiển thị danh sách ao hiện có\n& nút Tạo ao mới;
+|Người dùng|
+repeat
+  :(3) Nhập thông tin ao, đường dẫn camera\n& địa chỉ MAC bo mạch;
+  |Hệ thống|
+  :(4) Kiểm định dạng MAC, danh mục\nchính hãng & chống trùng lặp;
+repeat while (Dữ liệu hợp lệ?) is (Không -> Báo lỗi)
+->Hợp lệ;
+:(5) Lưu hồ sơ ao, liên kết 1-1 với MAC\n& khởi tạo cấu hình mặc định;
+stop
+@enduml

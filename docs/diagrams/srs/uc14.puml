@@ -1,0 +1,13 @@
+@startuml
+skinparam dpi 180
+|Người dùng|
+start
+:(1) Mở khung xem Video trực tiếp\ncủa ao nuôi;
+|Hệ thống|
+:(2) Xác thực quyền xem ao & cấp phiên\ntruyền phát video bảo mật;
+|Người dùng|
+:(3) Trình duyệt kết nối luồng trực tiếp\nkhông cần cài phần mềm bổ trợ;
+|Hệ thống|
+:(4) Hiển thị video độ trễ <= 2 giây kèm\nlớp phủ vùng ăn (hoặc báo mất tín hiệu);
+stop
+@enduml

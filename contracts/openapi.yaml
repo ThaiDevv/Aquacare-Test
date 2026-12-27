@@ -1,14 +1,14 @@
 openapi: 3.1.0
 info:
   title: AquaCare Public API (qua api-gateway)
-  version: 0.1.0
+  version: 0.2.2
   description: |
     Hợp đồng REST Bắc – Nam giữa SPA React và 7 microservices, đi qua `api-gateway` (Kong).
-    Đây là bản khung (Sprint 1): đủ đường dẫn, tham số và lược đồ chính để các nhóm làm song song.
+    Hợp đồng Sprint 1 và các phần mở rộng cho Sprint 2–4.
     Trường `x-service` ở mỗi operation cho biết Kong định tuyến tới service nào.
 
     Quy ước chung:
-    - Mọi request (trừ `/auth/login`, `/auth/refresh`) gửi `Authorization: Bearer <JWT>`. Kong kiểm chữ ký,
+    - Mọi request (trừ đăng ký, đăng nhập, làm mới token và xem gói thiết bị) gửi `Authorization: Bearer <JWT>`. Kong kiểm chữ ký,
       service kiểm `role` và quyền sở hữu tài nguyên.
     - Mọi request nên gửi `X-Correlation-ID`; Kong tự sinh nếu thiếu.
     - Lệnh thay đổi trạng thái thiết bị gửi kèm `Idempotency-Key`.
@@ -29,6 +29,31 @@ tags:
   - name: notification
 
 paths:
+  /auth/register:
+    post:
+      operationId: postAuthRegister
+      tags: [identity]
+      x-service: svc-identity
+      summary: Đăng ký tài khoản CUSTOMER (FR-AUTH-001)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Registration' }
+      responses:
+        '201':
+          description: Đã tạo tài khoản, đăng nhập tại `/auth/login`
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/UserProfile'
+                  - type: object
+                    properties:
+                      role: { const: CUSTOMER }
+        '409': { description: Email đã đăng ký }
+        '422': { $ref: '#/components/responses/UnprocessableEntity' }
   /auth/login:
     post:
       operationId: postAuthLogin
@@ -53,6 +78,7 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/TokenPair' }
         '401': { $ref: '#/components/responses/Unauthorized' }
+        '422': { $ref: '#/components/responses/UnprocessableEntity' }
         '429': { description: Thử sai quá nhiều lần }
   /auth/refresh:
     post:
@@ -76,6 +102,40 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/TokenPair' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '422': { $ref: '#/components/responses/UnprocessableEntity' }
+  /auth/logout:
+    post:
+      operationId: postAuthLogout
+      tags: [identity]
+      x-service: svc-identity
+      summary: Thu hồi refresh token của phiên hiện tại
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [refreshToken]
+              properties:
+                refreshToken: { type: string, minLength: 1 }
+      responses:
+        '204': { description: Đã đăng xuất }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/UnprocessableEntity' }
+  /auth/me:
+    get:
+      operationId: getAuthMe
+      tags: [identity]
+      x-service: svc-identity
+      summary: Trả thông tin tài khoản theo sub của JWT cho cả sáu vai trò
+      responses:
+        '200':
+          description: Tài khoản hiện tại
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/UserProfile' }
         '401': { $ref: '#/components/responses/Unauthorized' }
   /auth/step-up:
     post:
@@ -105,6 +165,8 @@ paths:
                   stepUpToken: { type: string }
                   expiresInSeconds: { type: integer, example: 120 }
         '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/UnprocessableEntity' }
 
   /ponds:
     get:
@@ -120,11 +182,14 @@ paths:
               schema:
                 type: array
                 items: { $ref: '#/components/schemas/Pond' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
     post:
       operationId: postPonds
       tags: [pond-config]
       x-service: svc-pond-config
       summary: Tạo hồ sơ ao và gắn bo mạch qua MAC (FR-POND-001)
+      description: Khởi tạo 4 kênh, 3 rơ-le và ngưỡng mặc định theo loại ao. Phát MacBound khi tạo thành công.
       requestBody:
         required: true
         content:
@@ -136,8 +201,10 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Pond' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
         '409': { description: MAC đang gắn với một ao khác }
-        '422': { description: MAC sai định dạng hoặc không có trong danh mục thiết bị }
+        '422': { $ref: '#/components/responses/InvalidMac' }
   /ponds/{pondId}:
     parameters: [ { $ref: '#/components/parameters/PondId' } ]
     get:
@@ -151,8 +218,166 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Pond' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
-        '404': { description: Không tìm thấy }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/UnprocessableEntity' }
+    patch:
+      operationId: patchPond
+      tags: [pond-config]
+      x-service: svc-pond-config
+      summary: Sửa hồ sơ ao của người dùng, giữ nguyên liên kết MAC
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PondUpdate' }
+      responses:
+        '200':
+          description: Hồ sơ sau khi sửa
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Pond' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/UnprocessableEntity' }
+    delete:
+      operationId: deletePond
+      tags: [pond-config]
+      x-service: svc-pond-config
+      summary: Xóa ao của người dùng
+      description: Nếu còn bo mạch, gỡ liên kết và ghi MacUnbound vào Outbox cùng giao dịch.
+      responses:
+        '204': { description: Đã xóa ao }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/UnprocessableEntity' }
+  /ponds/{pondId}/mac:
+    parameters: [ { $ref: '#/components/parameters/PondId' } ]
+    put:
+      operationId: putPondMac
+      tags: [pond-config]
+      x-service: svc-pond-config
+      summary: Gắn một MAC trong danh mục vào ao của người dùng
+      description: |
+        Kiểm tra liên kết một-một trong cùng giao dịch ghi Outbox. Gắn lại đúng cặp hiện tại
+        trả 204, không phát lại MacBound. Để thay bo mạch, gỡ MAC cũ trước.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [deviceMac]
+              properties:
+                deviceMac: { $ref: '#/components/schemas/MacAddress' }
+      responses:
+        '204': { description: MAC đã gắn với ao }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { description: Ao đã gắn bo khác hoặc MAC đang gắn với ao khác }
+        '422': { $ref: '#/components/responses/InvalidMac' }
+    delete:
+      operationId: deletePondMac
+      tags: [pond-config]
+      x-service: svc-pond-config
+      summary: Gỡ MAC khỏi ao của người dùng
+      description: Chỉ phát MacUnbound khi có liên kết bị gỡ. Ao đã gỡ MAC vẫn trả 204.
+      responses:
+        '204': { description: Ao không còn liên kết MAC }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/UnprocessableEntity' }
+  /ponds/{pondId}/mac/{expectedMac}:
+    parameters:
+      - { $ref: '#/components/parameters/PondId' }
+      - name: expectedMac
+        in: path
+        required: true
+        schema: { $ref: '#/components/schemas/MacAddress' }
+    delete:
+      operationId: deleteConfirmedPondMac
+      tags: [pond-config]
+      x-service: svc-pond-config
+      summary: Chỉ gỡ bo có MAC đã được xác nhận
+      description: Kiểm tra MAC trong giao dịch khóa hồ sơ ao. Nếu liên kết thay đổi, giữ nguyên hồ sơ và không phát MacUnbound.
+      responses:
+        '204': { description: Đã gỡ đúng bo được xác nhận }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409':
+          description: Ao đã đổi bo hoặc không còn bo. Tải lại hồ sơ và xác nhận lại trước khi gỡ.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+              example:
+                code: MAC_BINDING_CHANGED
+                message: Liên kết bo đã thay đổi. Hãy kiểm tra lại MAC trước khi gỡ.
+        '422': { $ref: '#/components/responses/UnprocessableEntity' }
+  /ponds/{pondId}/camera/token:
+    parameters: [ { $ref: '#/components/parameters/PondId' } ]
+    post:
+      operationId: postPondCameraToken
+      tags: [pond-config]
+      x-service: svc-pond-config
+      summary: Cấp token xem camera cho chủ ao (FR-FEED-005)
+      description: Token chỉ dùng cho luồng của ao này tại Media Gateway. Không trả địa chỉ RTSP gốc.
+      responses:
+        '200':
+          description: Phiên xem ngắn hạn, ưu tiên WebRTC và dự phòng LL-HLS
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CameraSession' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { description: Không tìm thấy ao hoặc ao chưa cấu hình camera }
+        '422': { $ref: '#/components/responses/UnprocessableEntity' }
+  /ponds/{pondId}/relay-schedules/{relay}:
+    parameters:
+      - $ref: '#/components/parameters/PondId'
+      - name: relay
+        in: path
+        required: true
+        schema: { type: string, enum: [PUMP, AERATOR] }
+    get:
+      operationId: getPondRelaySchedules
+      tags: [pond-config]
+      x-service: svc-pond-config
+      summary: Đọc lịch đã lưu của bơm hoặc sục khí (FR-DEV-001)
+      responses:
+        '200':
+          description: Lịch cấu hình của một rơ-le
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RelaySchedules' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/UnprocessableEntity' }
+    put:
+      operationId: putPondRelaySchedules
+      tags: [pond-config]
+      x-service: svc-pond-config
+      summary: Thay toàn bộ lịch của một rơ-le, gửi danh sách rỗng để xóa lịch
+      description: Phát RelayScheduleChanged để svc-iot-device đồng bộ lịch xuống bo qua MQTT.
+      parameters: [ { $ref: '#/components/parameters/IdempotencyKey' } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RelaySchedules' }
+      responses:
+        '202': { description: Đã lưu lịch và chờ bo xác nhận đồng bộ }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { description: Ao chưa gắn bo mạch }
+        '422': { $ref: '#/components/responses/UnprocessableEntity' }
   /ponds/{pondId}/layout:
     parameters: [ { $ref: '#/components/parameters/PondId' } ]
     put:
@@ -169,6 +394,10 @@ paths:
               items: { $ref: '#/components/schemas/WidgetCard' }
       responses:
         '204': { description: Đã lưu }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/UnprocessableEntity' }
   /ponds/{pondId}/sensors/{channel}:
     parameters:
       - $ref: '#/components/parameters/PondId'
@@ -204,6 +433,9 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/SensorChannelConfig' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
         '409': { description: 'Kênh đang dùng cho cổng an toàn cho ăn, cần xác nhận (FR-POND-003)' }
         '422': { description: Ngưỡng không hợp lệ (min >= max hoặc ngoài dải đo) }
 
@@ -226,6 +458,10 @@ paths:
               schema:
                 type: array
                 items: { $ref: '#/components/schemas/TelemetryPoint' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/UnprocessableEntity' }
   /ponds/{pondId}/relays/{relay}:
     parameters:
       - $ref: '#/components/parameters/PondId'
@@ -251,7 +487,59 @@ paths:
                 "on": { type: boolean }
       responses:
         '202': { description: 'Đã gửi lệnh, chờ ACK qua WebSocket' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/UnprocessableEntity' }
         '504': { description: Bo mạch không phản hồi trong 3 giây }
+  /devices/firmware-releases:
+    get:
+      operationId: getFirmwareReleases
+      tags: [iot-device]
+      x-service: svc-iot-device
+      summary: Liệt kê các phiên bản đã phát hành để chọn releaseId khi cập nhật OTA
+      parameters:
+        - { name: targetMcu, in: query, schema: { $ref: '#/components/schemas/TargetMcu' } }
+      responses:
+        '200':
+          description: Các bản đã phát hành cho CUSTOMER và ADMIN
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/FirmwareRelease' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/UnprocessableEntity' }
+    post:
+      operationId: postFirmwareRelease
+      tags: [iot-device]
+      x-service: svc-iot-device
+      summary: ADMIN tải lên và phát hành firmware (FR-DEV-003)
+      description: Xác minh chữ ký gói, tính SHA-256 và ghi audit OTA_RELEASED khi phát hành.
+      parameters:
+        - name: X-Step-Up-Token
+          in: header
+          required: true
+          description: Token còn hạn từ `/auth/step-up` với purpose `OTA_RELEASE`.
+          schema: { type: string, minLength: 1 }
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema: { $ref: '#/components/schemas/FirmwareUpload' }
+            encoding:
+              firmware: { contentType: application/octet-stream }
+      responses:
+        '201':
+          description: Đã phát hành
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/FirmwareRelease' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { description: Phiên bản đã tồn tại }
+        '422': { description: 'Gói firmware, chữ ký hoặc thông tin phiên bản không hợp lệ' }
   /devices/{mac}/ota-jobs:
     parameters:
       - name: mac
@@ -273,9 +561,42 @@ paths:
               properties:
                 releaseId: { type: string, format: uuid }
       responses:
-        '202': { description: Đã tạo OTA job }
+        '202':
+          description: Đã tạo OTA job, dùng id để tra cứu tiến trình
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OtaJob' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
         '409': { description: Thiết bị offline hoặc đang trong xung cho ăn }
+        '422': { $ref: '#/components/responses/UnprocessableEntity' }
 
+  /devices/{mac}/ota-jobs/{jobId}:
+    parameters:
+      - name: mac
+        in: path
+        required: true
+        schema: { $ref: '#/components/schemas/MacAddress' }
+      - name: jobId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      operationId: getDeviceOtaJob
+      tags: [iot-device]
+      x-service: svc-iot-device
+      summary: Chủ thiết bị xem tiến trình và kết quả cập nhật OTA
+      responses:
+        '200':
+          description: Trạng thái của tác vụ trên đúng thiết bị
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OtaJob' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/UnprocessableEntity' }
   /ponds/{pondId}/feeding/profile:
     parameters: [ { $ref: '#/components/parameters/PondId' } ]
     get:
@@ -289,6 +610,10 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/FeedingProfile' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/UnprocessableEntity' }
     put:
       operationId: putPondsFeedingProfile
       tags: [feeding-vision]
@@ -301,6 +626,9 @@ paths:
             schema: { $ref: '#/components/schemas/FeedingProfile' }
       responses:
         '200': { description: OK }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
         '422': { description: Khung giờ chồng chéo hoặc hạn mức <= 0 }
   /ponds/{pondId}/feeding/manual-pulses:
     parameters: [ { $ref: '#/components/parameters/PondId' } ]
@@ -325,11 +653,15 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/FeedingSessionRef' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
         '409':
           description: Cổng an toàn chặn
           content:
             application/json:
               schema: { $ref: '#/components/schemas/GateBlocked' }
+        '422': { $ref: '#/components/responses/UnprocessableEntity' }
   /ponds/{pondId}/feeding/emergency:
     parameters: [ { $ref: '#/components/parameters/PondId' } ]
     post:
@@ -363,7 +695,9 @@ paths:
               schema: { $ref: '#/components/schemas/FeedingSessionRef' }
         '401': { description: Thiếu hoặc hết hạn step_up token }
         '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
         '409': { description: 'Thiết bị đang offline, lệnh không được xếp hàng' }
+        '422': { $ref: '#/components/responses/UnprocessableEntity' }
   /ponds/{pondId}/feeding/sessions:
     parameters: [ { $ref: '#/components/parameters/PondId' } ]
     get:
@@ -379,6 +713,10 @@ paths:
               schema:
                 type: array
                 items: { $ref: '#/components/schemas/FeedingSession' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/UnprocessableEntity' }
 
   /ai/chat:
     post:
@@ -414,7 +752,47 @@ paths:
                       properties:
                         manualCode: { type: string }
                         excerpt: { type: string }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/UnprocessableEntity' }
 
+  /packages:
+    get:
+      operationId: getPackages
+      tags: [commerce-ops]
+      x-service: svc-commerce-ops
+      summary: Xem danh mục gói thiết bị và tồn kho khả dụng (FR-COM-001)
+      security: []
+      responses:
+        '200':
+          description: Danh mục công khai, trả mảng rỗng nếu chưa có gói
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/HardwarePackage' }
+        '429': { description: Vượt giới hạn tần suất truy cập danh mục }
+  /packages/{packageId}:
+    get:
+      operationId: getPackage
+      tags: [commerce-ops]
+      x-service: svc-commerce-ops
+      summary: Xem chi tiết một gói thiết bị
+      security: []
+      parameters:
+        - name: packageId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Thông tin gói dùng khi đặt hàng
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/HardwarePackage' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/UnprocessableEntity' }
   /orders:
     get:
       operationId: getOrders
@@ -429,6 +807,8 @@ paths:
               schema:
                 type: array
                 items: { $ref: '#/components/schemas/Order' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
     post:
       operationId: postOrders
       tags: [commerce-ops]
@@ -458,7 +838,11 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Order' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
         '409': { description: Vượt số lượng tồn kho }
+        '422': { $ref: '#/components/responses/UnprocessableEntity' }
   /orders/{orderId}/approve:
     parameters: [ { $ref: '#/components/parameters/OrderId' } ]
     post:
@@ -468,7 +852,10 @@ paths:
       summary: Admin duyệt đơn (FR-ADM-001), phát OrderApproved
       responses:
         '200': { description: OK }
+        '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/UnprocessableEntity' }
   /warehouse/orders/{orderId}/scan:
     parameters: [ { $ref: '#/components/parameters/OrderId' } ]
     post:
@@ -495,6 +882,9 @@ paths:
                 properties:
                   matched: { type: boolean }
                   remainingItems: { type: integer }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
         '422': { description: Sai loại thiết bị hoặc mã đã xuất }
   /tickets:
     post:
@@ -515,6 +905,10 @@ paths:
                 description: { type: string }
       responses:
         '201': { description: Đã tạo }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/UnprocessableEntity' }
 
   /alerts:
     get:
@@ -522,8 +916,12 @@ paths:
       tags: [notification]
       x-service: svc-notification
       summary: Lịch sử cảnh báo của các ao thuộc người dùng
+      description: Sắp xếp theo triggeredAt mới nhất trước. Khoảng lọc từ from (bao gồm) đến to (không bao gồm).
       parameters:
         - { name: pondId, in: query, schema: { type: string, format: uuid } }
+        - { name: from, in: query, schema: { type: string, format: date-time } }
+        - { name: to, in: query, schema: { type: string, format: date-time } }
+        - { name: severity, in: query, schema: { type: string, enum: [INFO, WARNING, CRITICAL] } }
       responses:
         '200':
           description: OK
@@ -532,6 +930,10 @@ paths:
               schema:
                 type: array
                 items: { $ref: '#/components/schemas/Alert' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/UnprocessableEntity' }
 
 components:
   securitySchemes:
@@ -557,12 +959,27 @@ components:
       schema: { type: string, format: uuid }
   responses:
     Unauthorized:
-      description: Thiếu, sai hoặc hết hạn JWT
+      description: Thông tin xác thực thiếu hoặc sai, tài khoản bị khóa, token hết hạn hoặc đã bị thu hồi
       content:
         application/json:
           schema: { $ref: '#/components/schemas/Error' }
     Forbidden:
       description: Vai trò không được phép hoặc không phải chủ tài nguyên
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    NotFound:
+      description: Không tìm thấy tài nguyên được yêu cầu
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    UnprocessableEntity:
+      description: Tham số hoặc nội dung yêu cầu thiếu trường bắt buộc, sai kiểu hoặc sai giá trị
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    InvalidMac:
+      description: MAC sai định dạng hoặc không có trong danh mục thiết bị
       content:
         application/json:
           schema: { $ref: '#/components/schemas/Error' }
@@ -574,6 +991,22 @@ components:
         code: { type: string }
         message: { type: string, description: 'Câu thông báo bằng ngôn ngữ nghiệp vụ, không lộ lỗi hệ thống thô' }
         correlationId: { type: string }
+    Registration:
+      type: object
+      additionalProperties: false
+      required: [email, password, fullName]
+      properties:
+        email: { type: string, format: email }
+        password: { type: string, minLength: 8, writeOnly: true }
+        fullName: { type: string, minLength: 1 }
+    UserProfile:
+      type: object
+      required: [id, email, fullName, role]
+      properties:
+        id: { type: string, format: uuid }
+        email: { type: string, format: email }
+        fullName: { type: string }
+        role: { $ref: '#/components/schemas/UserRole' }
     TokenPair:
       type: object
       required: [accessToken, refreshToken, role]
@@ -627,8 +1060,17 @@ components:
         pondType: { $ref: '#/components/schemas/PondType' }
         deviceMac: { $ref: '#/components/schemas/MacAddress' }
         cameraStreamUrl: { type: string }
+    PondUpdate:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        pondName: { type: string, minLength: 1 }
+        pondType: { $ref: '#/components/schemas/PondType' }
+        cameraStreamUrl: { type: [string, 'null'], format: uri, description: Gửi null để gỡ camera }
     Pond:
       type: object
+      description: Khi ao đã gỡ bo, bỏ trường deviceMac trong phản hồi.
       properties:
         id: { type: string, format: uuid }
         pondName: { type: string }
@@ -640,6 +1082,79 @@ components:
         layout:
           type: array
           items: { $ref: '#/components/schemas/WidgetCard' }
+    CameraSession:
+      type: object
+      required: [token, expiresAt, webRtcUrl, llHlsUrl]
+      properties:
+        token: { type: string, minLength: 1 }
+        expiresAt: { type: string, format: date-time }
+        webRtcUrl: { type: string, format: uri, pattern: '^https://' }
+        llHlsUrl: { type: string, format: uri, pattern: '^https://' }
+    RelaySchedules:
+      type: object
+      required: [schedules]
+      properties:
+        schedules:
+          type: array
+          description: Giờ địa phương Việt Nam (UTC+07:00). Mảng rỗng xóa toàn bộ lịch của rơ-le này.
+          items: { $ref: '#/components/schemas/RelaySchedule' }
+    RelaySchedule:
+      type: object
+      required: [startTime, durationSeconds, daysOfWeek]
+      properties:
+        startTime: { type: string, pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' }
+        durationSeconds: { type: integer, minimum: 1 }
+        daysOfWeek:
+          type: array
+          minItems: 1
+          uniqueItems: true
+          description: Thứ Hai là 1, Chủ nhật là 7
+          items: { type: integer, minimum: 1, maximum: 7 }
+    TargetMcu:
+      type: string
+      enum: [ESP32, STM32_BUNDLE]
+    VersionTag:
+      type: string
+      description: Phiên bản phát hành, ví dụ v1.2.0
+      pattern: '^v?(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'
+    FirmwareUpload:
+      type: object
+      required: [versionTag, targetMcu, releaseNotes, firmware]
+      properties:
+        versionTag: { $ref: '#/components/schemas/VersionTag' }
+        targetMcu: { $ref: '#/components/schemas/TargetMcu' }
+        releaseNotes: { type: string, minLength: 1 }
+        firmware: { type: string, format: binary, minLength: 1, description: Tệp .bin đã ký }
+    FirmwareRelease:
+      type: object
+      required: [id, versionTag, targetMcu, releaseNotes, sha256]
+      properties:
+        id: { type: string, format: uuid }
+        versionTag: { $ref: '#/components/schemas/VersionTag' }
+        targetMcu: { $ref: '#/components/schemas/TargetMcu' }
+        releaseNotes: { type: string }
+        sha256: { type: string, pattern: '^[0-9a-fA-F]{64}$' }
+    OtaJob:
+      type: object
+      required: [id, deviceMac, releaseId, status, updatedAt]
+      properties:
+        id: { type: string, format: uuid }
+        deviceMac: { $ref: '#/components/schemas/MacAddress' }
+        releaseId: { type: string, format: uuid }
+        status: { type: string, enum: [PENDING, DOWNLOADING, FLASHING, SUCCEEDED, ROLLED_BACK, FAILED] }
+        progressPercent: { type: integer, minimum: 0, maximum: 100 }
+        errorCode: { type: string, description: Mã chẩn đoán khi hủy cập nhật hoặc rollback }
+        updatedAt: { type: string, format: date-time }
+    HardwarePackage:
+      type: object
+      required: [id, packageCode, name, unitPrice, stockQty]
+      properties:
+        id: { type: string, format: uuid, description: Giá trị packageId khi tạo đơn }
+        packageCode: { type: string, minLength: 1 }
+        name: { type: string, minLength: 1 }
+        description: { type: string }
+        unitPrice: { type: number, minimum: 0 }
+        stockQty: { type: integer, minimum: 0 }
     TelemetryPoint:
       type: object
       properties:
@@ -701,7 +1216,7 @@ components:
         minterm: { type: integer }
         pulsesDispensed: { type: integer }
         dispensedGrams: { type: number }
-        endReason: { type: string, enum: [COMPLETED, BLOCKED_SAFETY, BLOCKED_LOCAL, NO_APPETITE, EARLY_SATIATION] }
+        endReason: { type: string, enum: [COMPLETED, BLOCKED_SAFETY, BLOCKED_LOCAL, NO_APPETITE, EARLY_SATIATION, CAMERA_ERROR] }
         startedAt: { type: string, format: date-time }
     Order:
       type: object

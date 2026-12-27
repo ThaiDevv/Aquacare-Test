@@ -1,0 +1,13 @@
+@startuml
+skinparam dpi 180
+|Người dùng|
+start
+:(1) Mở danh sách nhiệm vụ giao lắp\nđược phân công trên di động;
+|Hệ thống|
+:(2) Hiển thị địa chỉ trại, liên hệ khách\n& danh sách mã thiết bị đã đóng gói;
+|Người dùng|
+:(3) Cập nhật di chuyển, hoàn thành kiểm tra\nlắp đặt, khoanh vùng ăn & bàn giao;
+|Hệ thống|
+:(4) Lưu biên bản nghiệm thu hiện trường,\nchuyển đơn Hoàn tất & kích hoạt bảo hành;
+stop
+@enduml

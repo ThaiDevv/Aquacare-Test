@@ -14,6 +14,9 @@ spring:
     properties:
       hibernate:
         default_schema: iot_device_schema
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
   flyway:
     default-schema: ${FLYWAY_HISTORY_SCHEMA:flyway_admin}
     schemas:
@@ -23,10 +26,20 @@ spring:
   rabbitmq:
     host: ${RABBITMQ_HOST:localhost}
     port: ${RABBITMQ_PORT:5672}
-    username: ${RABBITMQ_USERNAME:guest}
-    password: ${RABBITMQ_PASSWORD:guest}
-    virtual-host: ${RABBITMQ_VHOST:/}
+    username: ${RABBITMQ_USERNAME:${RABBITMQ_DEFAULT_USER:guest}}
+    password: ${RABBITMQ_PASSWORD:${RABBITMQ_DEFAULT_PASS:guest}}
+    virtual-host: ${RABBITMQ_VHOST:${RABBITMQ_DEFAULT_VHOST:/}}
     connection-timeout: 2s
+    publisher-confirm-type: correlated
+    listener:
+      simple:
+        default-requeue-rejected: false
+        retry:
+          enabled: true
+          initial-interval: 1000ms
+          max-attempts: 3
+          multiplier: 2.0
+          max-interval: 10000ms
 
 aquacare:
   mqtt:
@@ -35,8 +48,18 @@ aquacare:
     password: ${MQTT_PASSWORD}
     client-id: ${MQTT_CLIENT_ID:svc-iot-device}
   ws:
-    allowed-origin-patterns: ${WS_ALLOWED_ORIGIN_PATTERNS:http://localhost:[*],http://127.0.0.1:[*]}
-  # Ánh xạ MAC → logical_pond_id tạm thời (Sprint 2 lấy từ svc-pond-config). Hai MAC là bo mạch giả lập dev của OOP-6.
-  pond-by-mac:
-    A1B2C3D4E5F6: 11111111-1111-4111-8111-111111111111
-    B1B2C3D4E5F6: 22222222-2222-4222-8222-222222222222
+    allowed-origin-patterns: ${WS_ALLOWED_ORIGIN_PATTERNS:http://localhost:5173,http://127.0.0.1:5173}
+  heartbeat:
+    offline-timeout-seconds: ${HEARTBEAT_OFFLINE_TIMEOUT_SECONDS:90}
+    offline-check-interval-ms: ${HEARTBEAT_OFFLINE_CHECK_INTERVAL_MS:5000}
+    reboot-tolerance-seconds: ${HEARTBEAT_REBOOT_TOLERANCE_SECONDS:5}
+    detector-enabled: ${HEARTBEAT_DETECTOR_ENABLED:true}
+  outbox:
+    exchange: ${OUTBOX_EXCHANGE:aquacare.events}
+    poll-delay-ms: ${OUTBOX_POLL_DELAY_MS:500}
+    batch-size: ${OUTBOX_BATCH_SIZE:50}
+    max-retries: ${OUTBOX_MAX_RETRIES:50}
+    base-retry-delay-seconds: ${OUTBOX_BASE_RETRY_DELAY_SECONDS:2}
+    max-retry-delay-seconds: ${OUTBOX_MAX_RETRY_DELAY_SECONDS:60}
+    publish-confirm-timeout-ms: ${OUTBOX_PUBLISH_CONFIRM_TIMEOUT_MS:5000}
+    relay-enabled: ${OUTBOX_RELAY_ENABLED:true}

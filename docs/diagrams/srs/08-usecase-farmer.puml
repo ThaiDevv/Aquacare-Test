@@ -1,0 +1,58 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam dpi 200
+
+actor "Người nuôi" as Farmer
+actor "Bo mạch Điều khiển\ntại Ao" as Board <<system>>
+actor "Camera Quan sát" as Cam <<system>>
+
+rectangle "Hệ thống AquaCare -- Phân hệ Người nuôi" {
+  usecase "UC 1: Đăng nhập\n& Phân quyền" as UC1
+  usecase "UC 2: Quản lý đa ao\n& gắn định danh MAC" as UC2
+  usecase "UC 3: Tùy biến thẻ\nbảng điều khiển" as UC3
+  usecase "UC 4a: Ẩn thẻ hiển thị\n(Hide)" as UC4a
+  usecase "UC 4b: Tắt cảm biến\nphần cứng (Disable)" as UC4b
+  usecase "UC 5: Cài ngưỡng &\nkênh nhận cảnh báo" as UC5
+  usecase "UC 6, 8: Xem chỉ số trực tiếp,\nbiểu đồ & dự báo xu hướng" as UC6
+  usecase "UC 7: Nhận cảnh báo\nđa kênh" as UC7
+  usecase "UC 9: Hỏi đáp Trợ lý\nkỹ thuật AI (SOP)" as UC9
+  usecase "UC 10: Cấu hình hạn mức,\nkhung giờ & vùng ăn" as UC10
+  usecase "UC 11, 19: Kiểm tra cổng\nan toàn bảng chân trị" as UC11
+  usecase "UC 12, 13: Cho ăn thích ứng\n4 giai đoạn (viên chìm)" as UC12
+  usecase "UC 14: Xem video\ntrực tiếp độ trễ thấp" as UC14
+  usecase "UC 15: Cho ăn khẩn cấp\n(xác nhận 2 bước)" as UC15
+  usecase "UC 16: Điều khiển bơm,\nsục khí & xả tay/hẹn giờ" as UC16
+  usecase "UC 18: Kích hoạt cập nhật\nfirmware từ xa (OTA)" as UC18
+  usecase "UC 20, 21: Đặt mua thiết bị\n& gửi phiếu bảo hành" as UC20
+}
+
+Farmer --> UC2
+Farmer --> UC3
+Farmer --> UC5
+Farmer --> UC6
+Farmer --> UC9
+Farmer --> UC10
+Farmer --> UC12
+Farmer --> UC14
+Farmer --> UC15
+Farmer --> UC16
+Farmer --> UC18
+Farmer --> UC20
+UC7 --> Farmer
+
+UC2 ..> UC1 : <<include>>
+UC6 ..> UC1 : <<include>>
+UC4a .> UC3 : <<extend>>
+UC4b .> UC3 : <<extend>>
+UC12 ..> UC11 : <<include>>
+UC16 ..> UC11 : <<include>>
+
+UC4b --> Board
+UC11 --> Board
+UC15 --> Board
+UC16 --> Board
+UC18 --> Board
+Cam --> UC12
+Cam --> UC14
+@enduml

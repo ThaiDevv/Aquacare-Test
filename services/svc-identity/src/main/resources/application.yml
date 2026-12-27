@@ -14,8 +14,63 @@ spring:
     properties:
       hibernate:
         default_schema: identity_schema
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    deserialization:
+      fail-on-unknown-properties: true
   flyway:
     default-schema: ${FLYWAY_HISTORY_SCHEMA:flyway_admin}
     schemas:
       - identity_schema
     table: ${FLYWAY_TABLE:flyway_history_svc_identity}
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:${RABBITMQ_DEFAULT_USER:guest}}
+    password: ${RABBITMQ_PASSWORD:${RABBITMQ_DEFAULT_PASS:guest}}
+    virtual-host: ${RABBITMQ_VHOST:${RABBITMQ_DEFAULT_VHOST:/}}
+    connection-timeout: 2s
+    listener:
+      simple:
+        default-requeue-rejected: false
+        retry:
+          enabled: true
+          initial-interval: 1000ms
+          max-attempts: 3
+          multiplier: 2.0
+          max-interval: 10000ms
+
+aquacare:
+  security:
+    jwt:
+      private-key: ${JWT_PRIVATE_KEY:}
+      private-key-location: ${JWT_PRIVATE_KEY_LOCATION:}
+      public-key: ${JWT_PUBLIC_KEY:}
+      public-key-location: ${JWT_PUBLIC_KEY_LOCATION:}
+      issuer: ${JWT_ISSUER:aquacare-identity}
+      key-id: ${JWT_KEY_ID:}
+      allow-ephemeral-key: ${JWT_ALLOW_EPHEMERAL_KEY:false}
+      access-token-ttl-seconds: ${JWT_ACCESS_TOKEN_TTL_SECONDS:900}
+      refresh-token-ttl-seconds: ${JWT_REFRESH_TOKEN_TTL_SECONDS:604800}
+      step-up-token-ttl-seconds: ${JWT_STEP_UP_TOKEN_TTL_SECONDS:120}
+    argon2:
+      salt-length: ${ARGON2_SALT_LENGTH:16}
+      hash-length: ${ARGON2_HASH_LENGTH:32}
+      parallelism: ${ARGON2_PARALLELISM:1}
+      memory-kb: ${ARGON2_MEMORY_KB:16384}
+      iterations: ${ARGON2_ITERATIONS:2}
+      max-concurrent-hashes: ${ARGON2_MAX_CONCURRENT_HASHES:4}
+    lockout:
+      max-failed-attempts: ${LOGIN_MAX_FAILED_ATTEMPTS:5}
+      lockout-seconds: ${LOGIN_LOCKOUT_SECONDS:900}
+    seed:
+      enabled: ${SEED_USERS_ENABLED:false}
+      password: ${SEED_USER_PASSWORD:}
+  audit:
+    consumer:
+      enabled: ${AUDIT_CONSUMER_ENABLED:true}
+      exchange: ${AUDIT_EVENTS_EXCHANGE:aquacare.events}
+      routing-key: ${AUDIT_ROUTING_KEY:audit.sensitive-action.performed}
+      queue: ${AUDIT_QUEUE:svc-identity.audit.sensitive-action.performed}
+      dlq: ${AUDIT_DLQ:svc-identity.audit.sensitive-action.performed.dlq}

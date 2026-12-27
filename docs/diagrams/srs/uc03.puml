@@ -1,0 +1,13 @@
+@startuml
+skinparam dpi 180
+|Người dùng|
+start
+:(1) Bật chế độ tùy biến trên\nBảng điều khiển ao;
+|Hệ thống|
+:(2) Mở khóa lưới bố cục kéo thả\n& thư viện thẻ hiển thị;
+|Người dùng|
+:(3) Thêm/xóa thẻ, kéo thả vị trí\n& đổi kích thước thẻ;
+|Hệ thống|
+:(4) Kiểm tra không chồng lấn &\nlưu bền vững bố cục cho ao;
+stop
+@enduml

@@ -1,0 +1,57 @@
+@startuml
+!pragma layout smetana
+skinparam dpi 165
+
+together {
+  actor "Người nuôi" as Farmer
+  actor "Quản trị viên" as Admin
+  actor "Nhân sự Vận hành\n(Kho, Giao lắp, Bảo trì, CSKH)" as Staff
+}
+
+package "Hệ thống Nền tảng Web & Quản lý AquaCare" {
+  rectangle "Xác thực &\nPhân quyền (6 vai trò)" as ModAuth
+  rectangle "Quản lý Đa Ao &\nBảng Điều khiển Thẻ" as ModPond
+  rectangle "Giám sát Nước,\nĐiều khiển & OTA" as ModIoT
+  rectangle "Cho ăn Thích ứng\n& Video Trực tiếp" as ModFeed
+  rectangle "Dự báo Xu hướng &\nTrợ lý Kỹ thuật AI" as ModAI
+  rectangle "Cửa hàng, Kho,\nGiao lắp & Bảo hành" as ModBiz
+  rectangle "Cảnh báo Đa kênh" as ModNotif
+}
+
+package "Tầng Thiết bị Tại Ao Nuôi" {
+  rectangle "4 Cảm biến Nước\n(pH, TDS, Nhiệt độ, Mực nước)" as Sens
+  rectangle "Bo mạch Điều khiển Chuẩn hóa\n(Đo lường, Khóa an toàn, Đệm 72h)" as Board
+  rectangle "3 Cơ cấu Chấp hành\n(Bơm, Sục khí, Máy cho ăn)" as Act
+  rectangle "Camera Quan sát Ao\n(Góc nhìn thẳng đứng)" as Cam
+}
+
+together {
+  cloud "Dịch vụ Thông báo Ngoài\n(Web, Email, Tin nhắn)" as ExtNotif
+  cloud "Dịch vụ Ngôn ngữ AI\n(Hỗ trợ Trợ lý SOP)" as ExtAI
+}
+
+Farmer --> ModAuth
+Admin --> ModAuth
+Staff --> ModAuth
+Farmer <--> ModPond : Cấu hình ao
+Farmer <--> ModFeed : Cho ăn / Video
+Farmer <--> ModAI : Hỏi đáp SOP
+Farmer <--> ModBiz : Mua / Bảo hành
+Admin <--> ModBiz : Duyệt / Phân công
+Admin --> ModIoT : Phát hành OTA
+Staff <--> ModBiz : Kho / Lắp / Sửa / CSKH
+
+ModPond --> ModIoT : Ngưỡng & Bật/Tắt
+ModIoT <--> ModFeed : Chỉ số & Xả ăn
+ModIoT --> ModAI : Dữ liệu đo
+ModIoT --> ModNotif : Vượt ngưỡng / Offline
+ModAI --> ModNotif : Cảnh báo sớm
+
+Sens --> Board : Đầu cắm phân cực
+Board --> Act : Đóng/cắt tải
+Board <--> ModIoT : Dữ liệu, lệnh & OTA
+Cam --> ModFeed : Luồng hình ảnh
+
+ModAI <--> ExtAI : Sinh tư vấn
+ModNotif --> ExtNotif : Chuyển phát
+@enduml

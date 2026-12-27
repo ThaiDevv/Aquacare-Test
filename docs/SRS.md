@@ -7,11 +7,11 @@
 | **Tên dự án (Tiếng Việt)** | AquaCare – Nền tảng IoT và Thị giác máy tính có thể cấu hình hỗ trợ giám sát, cho ăn thích ứng và quản lý thiết bị trong nuôi trồng thủy sản |
 | **Tên dự án (Tiếng Anh)** | AquaCare – A Configurable IoT and Computer Vision Platform for Aquaculture Monitoring, Adaptive Feeding, and Device Management |
 | **Mã tài liệu** | AQUACARE-OOSD-SRS-2026 |
-| **Phiên bản tài liệu** | 1.4 |
-| **Ngày ban hành** | 19/12/2026 |
+| **Phiên bản tài liệu** | 1.6 |
+| **Ngày ban hành** | 25/12/2026 |
 | **Nhóm tác giả** | Nhóm Phát triển Dự án AquaCare (6 thành viên `M1` – `M6`, danh sách họ tên và MSSV tại [README](../README.md#7-thành-viên-nhóm)) |
 | **Chuẩn áp dụng** | IEEE Std 830-1998 & Tiêu chuẩn Kiến trúc Microservices (DDD Bounded Contexts, Database-per-Service, Event-Driven) |
-| **Trạng thái** | Bản v1.4 cập nhật yêu cầu phần cứng HW-002 |
+| **Trạng thái** | Bản v1.6 bổ sung cấu hình vùng ăn và ngưỡng thị giác riêng cho từng ao |
 
 ## Lịch Sử Sửa Đổi
 
@@ -20,6 +20,8 @@
 | 1.0 – 1.2 | 12/12/2026 | Nhóm Dự án AquaCare | Các bản nháp nội bộ soạn trong cùng ngày, gộp lại thành một dòng: khởi tạo SRS theo IEEE 830 từ Đề cương (Mục 3.1 & 3.2), chuyển sang kiến trúc **Microservices** (API Gateway, Event Bus, 7 dịch vụ *Schema-per-Service*, Saga/Outbox, Circuit Breaker, OpenTelemetry) và lộ trình **8 Sprint × 1 tuần**. |
 | 1.3 | 13/12/2026 | Trần Văn Thái (rà soát) | Vá khóa an toàn cho ăn: mọi lệnh FEEDER (tay, hẹn giờ) qua bảng chân trị và trừ hạn mức, thêm `FR-FEED-006` (cho ăn khẩn cấp có xác nhận và nhật ký) và `FR-DEV-004` (khóa an toàn cục bộ trên STM32); lệnh xả chỉ đi qua `svc-iot-device`. Supabase chỉ còn là PostgreSQL được host sẵn (bỏ Supabase Auth/Realtime/RLS phía client). Chốt công nghệ: Spring Boot, FastAPI, RabbitMQ, Kong, Mosquitto. Bảng chân trị dùng **4 hồ sơ an toàn** theo cảm biến được lắp (mặt nạ minterm khác nhau, thêm `CON-ARCH-002`). Giao việc so ngưỡng cho `svc-iot-device`. Viết lại các chỉ tiêu không đo được, thêm ca kiểm thử riêng cho từng NFR, sơ đồ lớp theo từng service, use case UML và activity diagram. |
 | 1.4 | 19/12/2026 | Nhóm Dự án AquaCare | Điều chỉnh dải đo TDS của nguyên mẫu theo TDS Meter V1.0 và đồng bộ HW-002 với OOP-10. |
+| 1.5 | 25/12/2026 | Nhóm Dự án AquaCare | Đổi giả định từ thức ăn viên nổi sang **viên chìm** (`A-003`), camera vẫn nhìn thẳng đứng từ trên xuống. Thức ăn dư được đếm ở đáy vùng ăn thay vì trên mặt nước (`FR-FEED-003`, `FR-FEED-004`, `CAL-002`). Thêm `CAL-005`, lý do kết thúc `CAMERA_ERROR` và trường `residual_pellets` của phiên cho ăn. |
+| 1.6 | 25/12/2026 | Nhóm Dự án AquaCare | Mở rộng `FR-FEED-001`: người nuôi khoanh vùng ăn trên hình camera, chỉnh ngưỡng thị giác riêng cho từng ao và phải chạy thử đạt mới bật được chế độ cho ăn thích ứng. Thêm `TC-FEED-15` đến `TC-FEED-17`, cập nhật `UI-006`, `FR-FEED-003`, `FR-OPS-002`, `CAL-002`, `CAL-005`. |
 
 ---
 
@@ -353,7 +355,7 @@ flowchart LR
 |-------------|-------------------|----------------------------------|
 | **A-001** | Khu vực lắp đặt tại trại nuôi có nguồn điện lưới/dự phòng ổn định cho bo mạch, máy bơm, sục khí, máy cho ăn và có phủ sóng WiFi 2.4 GHz (dù có thể gián đoạn tạm thời). | Nếu mất điện hoàn toàn và không có UPS, các cơ cấu chấp hành và camera sẽ ngừng hoạt động (hệ thống đám mây chỉ phát hiện được trạng thái mất heartbeat). |
 | **A-002** | Camera giám sát vùng cho ăn được lắp đặt cố định theo phương thẳng đứng từ trên xuống, có đủ ánh sáng tự nhiên hoặc đèn chiếu sáng ban ngày trong khung giờ cho ăn. | Nếu góc lắp quá nghiêng hoặc thiếu sáng nghiêm trọng, độ chính xác phát hiện mật độ đàn cá và hạt mồi thử vi lượng sẽ suy giảm. |
-| **A-003** | Người nuôi sử dụng loại thức ăn viên nổi (floating pellets) hoặc thức ăn có thời gian nổi đủ lâu trong giai đoạn thử mồi vi lượng và xả xung. | Nếu dùng thức ăn chìm tức thì, camera bề mặt không thể đếm chính xác lượng thức ăn dư tích tụ trên mặt nước (chỉ đánh giá được qua chuyển động quẫy đớp của đàn cá). |
+| **A-003** | Thức ăn dùng cho chu trình thích ứng là **viên chìm** (sinking pellets), rơi trong một vùng ăn cố định. Nước đủ trong để camera nhìn thấy đáy vùng ăn; đáy trơn và khác màu viên thức ăn. | Nếu nước đục hoặc đáy có sỏi, phân cá, cặn dễ nhầm với viên thức ăn, số viên dư đếm được sẽ sai. Khi không nhìn thấy đáy vùng ăn thì không chạy chu trình thích ứng; người nuôi dùng lệnh tay hoặc lịch hẹn giờ. |
 | **A-004** | Các đầu dò cảm biến hóa lý (đặc biệt là đầu dò điện cực pH và TDS) được hiệu chuẩn định kỳ theo quy trình hướng dẫn SOP đi kèm sản phẩm. | Sai số trôi điện cực vật lý theo thời gian có thể làm lệch giá trị đo thực tế dù mạch ADC và phần mềm hoạt động chính xác. |
 
 ### Các Phụ Thuộc (Dependencies)
@@ -380,7 +382,7 @@ flowchart LR
 | **UI-003** | Bảng Điều khiển Dạng thẻ Tùy biến (Modular Card Dashboard) | Lưới hiển thị các thẻ widget cảm biến (pH, TDS, nhiệt độ, mực nước, trạng thái kết nối) và công tắc thiết bị; hỗ trợ thêm, xóa, thay đổi kích thước (resize) và kéo thả sắp xếp vị trí thẻ. |
 | **UI-004** | Bảng Điều khiển Kép `Hide` vs `Disable` & Cài đặt Cảnh báo | Cung cấp hai nút tác vụ tách biệt rõ ràng kèm nhãn giải thích: **Ẩn thẻ (`Hide`)** và **Tắt cảm biến phần cứng (`Disable`)**, đi kèm biểu mẫu cài đặt ngưỡng min/max và kênh thông báo độc lập cho từng thông số. |
 | **UI-005** | Màn hình Biểu đồ Lịch sử & Cảnh báo Dự báo ML | Biểu đồ chuỗi thời gian tương tác (theo giờ/ngày/tuần), đánh dấu các vùng dữ liệu đồng bộ bù từ offline và hiển thị dải dự báo xu hướng suy giảm chất lượng nước. |
-| **UI-006** | Màn hình Cho ăn Thích ứng & Xem Video Trực tiếp | Khung phát video trực tiếp độ trễ thấp tích hợp lớp phủ (overlay) trạng thái vùng cho ăn, bảng cấu hình hạn mức/khung giờ/thời gian nghỉ, nhãn **hồ sơ an toàn hiện hành** (`FULL`/`NO_TEMP`/`NO_PH`/`NO_TEMP_NO_PH`) kèm danh sách điều kiện đang được kiểm, thanh tiến trình 4 bước cho ăn thích ứng và nút **Cho ăn khẩn cấp** màu đỏ đặt tách biệt, mở hộp xác nhận hai bước (`FR-FEED-006`). |
+| **UI-006** | Màn hình Cho ăn Thích ứng & Xem Video Trực tiếp | Khung phát video trực tiếp độ trễ thấp tích hợp lớp phủ (overlay) trạng thái vùng cho ăn, công cụ khoanh vùng ăn và chạy thử nhận diện (`FR-FEED-001`), bảng cấu hình hạn mức/khung giờ/thời gian nghỉ, nhãn **hồ sơ an toàn hiện hành** (`FULL`/`NO_TEMP`/`NO_PH`/`NO_TEMP_NO_PH`) kèm danh sách điều kiện đang được kiểm, thanh tiến trình 4 bước cho ăn thích ứng và nút **Cho ăn khẩn cấp** màu đỏ đặt tách biệt, mở hộp xác nhận hai bước (`FR-FEED-006`). |
 | **UI-007** | Bảng Điều khiển Thiết bị, Hẹn giờ & Cập nhật OTA | Công tắc bật/tắt thủ công có phản hồi trạng thái chạy thực tế cho bơm, sục khí, máy cho ăn (riêng máy cho ăn chỉ có nút "Xả 1 xung" và hiển thị lý do khi bị cổng an toàn chặn); trình lập lịch hẹn giờ và nút kích hoạt nâng cấp firmware OTA kèm thanh tiến độ. |
 | **UI-008** | Cửa sổ Trợ lý Kỹ thuật RAG Chatbot | Khung hội thoại trực tuyến hiển thị ngữ cảnh thông số hiện tại của ao đang chọn, trả lời tư vấn xử lý sự cố kèm trích dẫn quy trình SOP. |
 | **UI-009** | Cửa hàng Thiết bị Trực tuyến & Trung tâm Bảo hành | Trang danh mục gói phần cứng AquaCare, giỏ hàng, đặt mua trực tuyến, theo dõi tiến độ giao lắp và biểu mẫu gửi phiếu yêu cầu bảo trì/bảo hành. |
@@ -722,32 +724,43 @@ flowchart LR
 
 ### 3.2.4 Phân Hệ Cho Ăn Thích Ứng Bằng Thị Giác Máy Tính & Giám Sát Video Trực Tiếp
 
-#### FR-FEED-001: Cấu Hình Hạn Mức Thức Ăn Ngày, Khung Giờ và Thời Gian Nghỉ Bắt Buộc Giữa Các Bữa
+#### FR-FEED-001: Cấu Hình Hạn Mức Thức Ăn Ngày, Khung Giờ, Thời Gian Nghỉ Bắt Buộc và Vùng Ăn
 
 | Thuộc tính | Giá trị |
 |------------|---------|
 | **Mã yêu cầu** | FR-FEED-001 |
-| **Mô tả** | Hệ thống phải cho phép người nuôi cấu hình tổng hạn mức thức ăn tối đa trong ngày, các khung giờ được phép cho ăn, lượng thức ăn mỗi xung/bữa và khoảng thời gian nghỉ bắt buộc (compulsory cooldown interval) giữa hai lần cho ăn liên tiếp cho từng ao nuôi. |
+| **Mô tả** | Hệ thống phải cho phép người nuôi cấu hình tổng hạn mức thức ăn tối đa trong ngày, các khung giờ được phép cho ăn, lượng thức ăn mỗi xung/bữa và khoảng thời gian nghỉ bắt buộc (compulsory cooldown interval) giữa hai lần cho ăn liên tiếp cho từng ao nuôi. Với ao có camera, người nuôi khoanh được vùng ăn trên hình camera, chỉnh được ngưỡng thị giác và phải chạy thử nhận diện đạt trước khi bật chế độ cho ăn thích ứng. |
 | **Độ ưu tiên** | Must (P1 - Critical) |
 | **Nguồn gốc** | Đề cương Mục 3.2.b, 3.2.c (Adaptive feeding configuration) – Liên kết BO-03 |
 | **Trạng thái** | Proposed |
 
 **Đầu vào (Inputs):**
 - Hạn mức ngày $Q_{\text{daily\_max}}$ (gam hoặc tổng thời gian/số xung xả đã hiệu chuẩn), danh sách khung giờ cho ăn `[start_time, end_time]`, thời gian nghỉ tối thiểu giữa hai bữa $T_{\text{cooldown}}$ (phút) và cấu hình thời lượng xung mồi thử / xung xả chính.
+- Vùng ăn: một khung chữ nhật `{x, y, width, height}` trên hình camera, lưu theo tỷ lệ `0..1` của khung hình để không phụ thuộc độ phân giải.
+- Ngưỡng thị giác của ao: ngưỡng bắt đầu và ngưỡng duy trì mật độ tụ đàn, số viên còn lại tối đa sau mồi thử, số viên dư để ngắt sớm, thời gian chờ sau mồi thử và sau mỗi xung. Giá trị mặc định lấy từ `CAL-002`, `CAL-005`.
 
 **Xử lý (Processing):**
 1. Kiểm tra tính hợp lệ của các khung giờ (không chồng chéo mâu thuẫn, giá trị hạn mức và thời gian nghỉ lớn hơn 0).
 2. Lưu cấu hình cho ao nuôi và đồng bộ các tham số hạn mức/khóa thời gian với bộ điều phối cho ăn thích ứng.
+3. **Khoanh vùng ăn:** Hiển thị ảnh chụp mới nhất từ camera để người nuôi kéo khung chữ nhật quanh chỗ thức ăn rơi. Khung phải có kích thước lớn hơn 0 và nằm trọn trong hình.
+4. **Chạy thử nhận diện:** Người nuôi xả một xung bằng lệnh tay `MANUAL`. Lệnh này vẫn qua bảng chân trị và trừ hạn mức như bình thường (`FR-DEV-001`). Hết thời gian chờ, hệ thống hiển thị ảnh có khung nhận diện, số cá và số viên thức ăn đếm được trong vùng ăn để người nuôi so với thực tế rồi xác nhận *Đạt* hoặc *Không đạt*.
+5. **Bật chế độ thích ứng:** Chỉ cho bật khi ao đã có vùng ăn và lần chạy thử gần nhất của vùng ăn đó được xác nhận *Đạt*. Đổi vùng ăn thì xóa kết quả chạy thử và tự tắt chế độ thích ứng; lệnh tay và lịch hẹn giờ không bị ảnh hưởng. Khi camera bị dời hoặc thay, giao diện nhắc người nuôi khoanh lại và chạy thử lại.
 
 **Đầu ra (Outputs):**
 - Lịch và hạn mức cho ăn có hiệu lực, hiển thị lượng thức ăn đã dùng trong ngày ($Q_{\text{used}} / Q_{\text{daily\_max}}$) và thời gian đếm ngược tới lần cho ăn hợp lệ tiếp theo.
+- Vùng ăn, ngưỡng thị giác, thời điểm chạy thử đạt gần nhất và trạng thái bật/tắt chế độ thích ứng của ao.
 
 **Xử lý lỗi (Error Handling):**
 - Khung giờ kết thúc nhỏ hơn giờ bắt đầu hoặc hạn mức âm/bằng 0: Từ chối lưu và chỉ rõ trường nhập liệu sai.
+- Vùng ăn nằm ngoài hình hoặc có kích thước bằng 0, ngưỡng duy trì lớn hơn hoặc bằng ngưỡng bắt đầu: Từ chối lưu và chỉ rõ trường sai.
+- Không lấy được hình camera khi khoanh vùng hoặc chạy thử: Báo lỗi camera, giữ cấu hình cũ và không ghi nhận kết quả chạy thử.
+- Bật chế độ thích ứng khi chưa có vùng ăn hoặc chưa chạy thử đạt: Từ chối và nêu bước còn thiếu.
 
 **Tiêu chí nghiệm thu (Acceptance Criteria):**
 - [ ] Người dùng thiết lập và cập nhật được hạn mức ngày, nhiều khung giờ trong ngày và thời gian nghỉ bắt buộc cho riêng từng ao nuôi.
 - [ ] Bộ đếm lượng thức ăn tích lũy trong ngày tự động đặt lại (reset) đúng mốc `00:00` theo múi giờ trại nuôi và lưu vết lịch sử tiêu thụ theo ngày.
+- [ ] Hai ao có vùng ăn và ngưỡng thị giác khác nhau; đổi cấu hình của ao này không làm thay đổi ao kia và không phải sửa mã nguồn.
+- [ ] Ao chưa chạy thử đạt hoặc vừa đổi vùng ăn thì không chạy chu trình thích ứng, nhưng lệnh tay và lịch hẹn giờ vẫn hoạt động.
 
 ---
 
@@ -804,30 +817,33 @@ Ví dụ hồ sơ `NO_TEMP`: $m_{15} = 01111_2$ (nhiệt độ "không đạt" v
 | Thuộc tính | Giá trị |
 |------------|---------|
 | **Mã yêu cầu** | FR-FEED-003 |
-| **Mô tả** | Khi cổng an toàn bảng chân trị cho phép, hệ thống phải phân tích luồng hình ảnh từ camera thẳng đứng để đánh giá mật độ tụ đàn và hành vi gom mặt nước của cá trong một cửa sổ thời gian, sau đó nhả một lượng mồi thử vi lượng (vài viên thức ăn) và quan sát phản ứng tiêu thụ trước khi quyết định cấp khẩu phần ăn chính. |
+| **Mô tả** | Khi cổng an toàn bảng chân trị cho phép, hệ thống phải phân tích luồng hình ảnh từ camera thẳng đứng để đánh giá mật độ tụ đàn và hành vi gom về vùng ăn của cá trong một cửa sổ thời gian, sau đó nhả một lượng mồi thử vi lượng (vài viên thức ăn) và quan sát phản ứng tiêu thụ trước khi quyết định cấp khẩu phần ăn chính. |
 | **Độ ưu tiên** | Must (P1 - Critical) |
 | **Nguồn gốc** | Đề cương Mục 3.2.a, 3.2.b, 3.2.c (Vision hunger reflex & Micro-bait verification) – Liên kết BO-03 |
 | **Trạng thái** | Proposed |
 
 **Đầu vào (Inputs):**
 - Chuỗi khung hình thời gian thực từ camera góc nhìn thẳng đứng tại vùng cho ăn và tín hiệu `ALLOW` từ `FR-FEED-002`.
+- Vùng ăn và ngưỡng thị giác của ao (`FR-FEED-001`); ao phải đang bật chế độ thích ứng.
 
 **Xử lý (Processing):**
-1. **Đánh giá phản xạ đói sơ bộ:** Mô hình thị giác trên máy chủ AI theo dõi chuyển động đàn cá qua cửa sổ thời gian quan sát để tính chỉ số mật độ tụ đàn (schooling density) và hoạt động mặt nước. Nếu chưa đạt ngưỡng tụ đàn, hoãn chu trình cho ăn.
+1. **Đánh giá phản xạ đói sơ bộ:** Mô hình thị giác trên máy chủ AI theo dõi chuyển động đàn cá qua cửa sổ thời gian quan sát để tính chỉ số mật độ tụ đàn (schooling density) tại vùng ăn. Đồng thời đếm số viên thức ăn đã có sẵn dưới đáy vùng ăn để làm mức nền. Nếu chưa đạt ngưỡng tụ đàn, hoãn chu trình cho ăn.
 2. **Phát lệnh mồi thử vi lượng (`Micro-bait`):** Nếu đàn cá có dấu hiệu tụ tập, `svc-feeding-vision` phát sự kiện `FeedPulseRequested {source: ADAPTIVE, pulse_ms: micro_bait_pulse_ms}`; `svc-iot-device` chuyển thành lệnh MQTT xuống bo mạch và trả kết quả qua sự kiện `FeedPulseResult`.
-3. **Quan sát xác thực:** Phân tích phản ứng mặt nước và tốc độ biến mất của viên mồi thử trong cửa sổ xác nhận ngắn:
-   - Nếu cá lao tới đớp và tiêu thụ mồi nhanh chóng -> Xác nhận cá thực sự đói (`APPETITE_CONFIRMED`) -> Chuyển sang `FR-FEED-004`.
-   - Nếu cá bỏ qua mồi thử, viên cám trôi nổi không được ăn -> Hủy ngay chu trình cho ăn (`CYCLE_ABORTED`) để bảo vệ độ sạch của nước.
+3. **Quan sát xác thực:** Trong cửa sổ xác nhận (`CAL-005`), theo dõi đàn cá và số viên mồi thử còn nằm dưới đáy vùng ăn, đã trừ mức nền:
+   - Nếu cá vẫn tụ tại vùng ăn **và** số viên còn lại không vượt ngưỡng -> Xác nhận cá thực sự đói (`APPETITE_CONFIRMED`) -> Chuyển sang `FR-FEED-004`.
+   - Nếu cá bỏ qua mồi thử hoặc viên mồi còn nằm dưới đáy vượt ngưỡng -> Hủy ngay chu trình cho ăn (`CYCLE_ABORTED`) để bảo vệ độ sạch của nước.
+   - Không thấy viên mồi nào nhưng cá cũng không tụ thì không được coi là cá đã ăn (máy cho ăn có thể bị kẹt) -> Hủy chu trình.
 
 **Đầu ra (Outputs):**
 - Quyết định `PROCEED_PRIMARY_MEAL` hoặc `ABORT_NO_APPETITE` kèm bản ghi nhật ký chỉ số hoạt động thị giác và ảnh chụp/thống kê phiên thử mồi.
 
 **Xử lý lỗi (Error Handling):**
-- Mất luồng hình ảnh từ camera thẳng đứng hoặc khung hình bị che khuất/tối đen bất thường: Tự động hủy chế độ cho ăn thích ứng bằng thị giác, thông báo lỗi camera cho người nuôi và không tự ý xả khẩu phần lớn.
+- Mất luồng hình ảnh từ camera thẳng đứng, khung hình bị che khuất/tối đen bất thường hoặc không nhìn thấy đáy vùng ăn: Kết thúc phiên với lý do `CAMERA_ERROR`, tự động hủy chế độ cho ăn thích ứng bằng thị giác, thông báo lỗi camera cho người nuôi và không tự ý xả khẩu phần lớn.
 
 **Tiêu chí nghiệm thu (Acceptance Criteria):**
 - [ ] Trường hợp cá chỉ bơi ngang qua ngẫu nhiên nhưng không ăn mồi thử vi lượng, hệ thống hủy chu trình 100% và không xả khẩu phần bữa chính.
 - [ ] Trường hợp cá phản ứng đớp mồi thử mạnh vượt ngưỡng xác nhận, hệ thống tự động chuyển sang giai đoạn xả bữa chính.
+- [ ] Trường hợp máy cho ăn không nhả được mồi (không thấy viên nào, cá không tụ), hệ thống hủy chu trình và không xả khẩu phần bữa chính.
 
 ---
 
@@ -836,7 +852,7 @@ Ví dụ hồ sơ `NO_TEMP`: $m_{15} = 01111_2$ (nhiệt độ "không đạt" v
 | Thuộc tính | Giá trị |
 |------------|---------|
 | **Mã yêu cầu** | FR-FEED-004 |
-| **Mô tả** | Sau khi xác nhận cá thèm ăn qua mồi thử vi lượng, hệ thống phải xả khẩu phần ăn chính thành từng đợt xung ngắn xen kẽ thời gian chờ tiêu thụ, và phải lập tức dừng xả sớm nếu camera phát hiện đàn cá đã tản ra hoặc viên thức ăn dư bắt đầu tích tụ trên mặt nước. |
+| **Mô tả** | Sau khi xác nhận cá thèm ăn qua mồi thử vi lượng, hệ thống phải xả khẩu phần ăn chính thành từng đợt xung ngắn xen kẽ thời gian chờ tiêu thụ, và phải lập tức dừng xả sớm nếu camera phát hiện đàn cá đã tản ra hoặc viên thức ăn dư bắt đầu tích tụ dưới đáy vùng ăn. |
 | **Độ ưu tiên** | Must (P1 - Critical) |
 | **Nguồn gốc** | Đề cương Mục 3.2.b, 3.2.c (Pulsed dispensing with early satiation shutoff) – Liên kết BO-03 |
 | **Trạng thái** | Proposed |
@@ -845,8 +861,8 @@ Ví dụ hồ sơ `NO_TEMP`: $m_{15} = 01111_2$ (nhiệt độ "không đạt" v
 - Trạng thái `APPETITE_CONFIRMED` từ `FR-FEED-003`, luồng khung hình vùng cho ăn liên tục sau mỗi xung xả và hạn mức khẩu phần còn lại của bữa/ngày.
 
 **Xử lý (Processing):**
-1. Phát lệnh kích hoạt máy cho ăn theo từng xung định lượng ngắn (mỗi xung là một sự kiện `FeedPulseRequested` gửi qua `svc-iot-device`), mỗi xung cách nhau một khoảng nghỉ ngắn để cá tiêu thụ viên thức ăn. Nếu `FeedPulseResult` báo bo mạch từ chối (`REJECTED_LOCAL`, xem `FR-DEV-004`), dừng bữa ăn và ghi lý do.
-2. Sau mỗi xung, mô hình phát hiện đối tượng đánh giá đồng thời: (a) mật độ đàn cá còn duy trì tại vùng ăn và (b) số lượng/tỷ lệ viên thức ăn dư (residual pellets) còn nổi tích tụ trên mặt nước, đồng thời kiểm tra lại điều kiện an toàn và hạn mức tích lũy.
+1. Phát lệnh kích hoạt máy cho ăn theo từng xung định lượng ngắn (mỗi xung là một sự kiện `FeedPulseRequested` gửi qua `svc-iot-device`), mỗi xung cách nhau một khoảng nghỉ (`CAL-005`) đủ để viên thức ăn chìm tới đáy và cá tiêu thụ. Nếu `FeedPulseResult` báo bo mạch từ chối (`REJECTED_LOCAL`, xem `FR-DEV-004`), dừng bữa ăn và ghi lý do.
+2. Hết khoảng nghỉ sau mỗi xung, mô hình phát hiện đối tượng đánh giá đồng thời: (a) mật độ đàn cá còn duy trì tại vùng ăn và (b) số lượng/tỷ lệ viên thức ăn dư (residual pellets) nằm yên dưới đáy vùng ăn, đã trừ mức nền đo trước bữa, đồng thời kiểm tra lại điều kiện an toàn và hạn mức tích lũy.
 3. Ngắt chu trình cho ăn ngay lập tức (`EARLY_SATIATION_SHUTOFF`) khi xảy ra bất kỳ điều kiện nào sau đây: đàn cá tản ra dưới ngưỡng duy trì, số viên thức ăn dư vượt ngưỡng cho phép, chạm hạn mức bữa/ngày, hoặc người dùng bấm dừng khẩn cấp.
 4. Cộng lượng thức ăn thực tế đã xả vào tổng tiêu thụ trong ngày $Q_{\text{used}}$ và kích hoạt bộ đếm thời gian nghỉ bắt buộc (`cooldown`).
 
@@ -854,11 +870,13 @@ Ví dụ hồ sơ `NO_TEMP`: $m_{15} = 01111_2$ (nhiệt độ "không đạt" v
 - Lệnh dừng máy cho ăn an toàn, báo cáo kết thúc bữa ăn (số xung đã xả, khối lượng ước tính, lý do kết thúc: *Đủ khẩu phần* hay *Ngắt sớm do cá đã no*).
 
 **Xử lý lỗi (Error Handling):**
+- Mất luồng hình ảnh, khung hình tối/bị che hoặc không nhìn thấy đáy vùng ăn giữa bữa: Không phát thêm xung, kết thúc phiên với lý do `CAMERA_ERROR` và thông báo cho người nuôi.
 - Mất kết nối mạng giữa máy chủ AI và bo mạch đúng lúc đang trong bữa ăn: Trên STM32/ESP32 mỗi lệnh xả xung đều có **thời lượng tự ngắt phần cứng tối đa (hardware pulse timeout)** độc lập — rơ-le máy cho ăn tự động ngắt ngay khi hết một xung ngắn (vài giây), tuyệt đối không bao giờ bị treo ở trạng thái xả liên tục.
 
 **Tiêu chí nghiệm thu (Acceptance Criteria):**
 - [ ] Thức ăn được nhả theo từng đợt ngắt quãng đúng cấu hình thay vì xả ồ ạt một lần.
-- [ ] Khi phát hiện thức ăn thừa tích tụ hoặc đàn cá tản khỏi vùng cho ăn, hệ thống dừng các xung tiếp theo ngay trong chu kỳ đánh giá hiện hành.
+- [ ] Khi phát hiện thức ăn thừa tích tụ dưới đáy vùng ăn hoặc đàn cá tản khỏi vùng cho ăn, hệ thống dừng các xung tiếp theo ngay trong chu kỳ đánh giá hiện hành.
+- [ ] Khi rút nguồn camera giữa bữa, không có xung nào được phát thêm và phiên ghi lý do `CAMERA_ERROR`.
 - [ ] Khi ngắt mạng đột ngột giữa xung xả, rơ-le máy cho ăn trên bo mạch tự động đóng ngắt an toàn khi hết thời lượng xung đơn lẻ.
 
 ---
@@ -1166,7 +1184,7 @@ Ví dụ hồ sơ `NO_TEMP`: $m_{15} = 01111_2$ (nhiệt độ "không đạt" v
 | **Trạng thái** | Proposed |
 
 **Đầu vào (Inputs):**
-- Nhiệm vụ giao lắp được phân công, cập nhật trạng thái di chuyển, checklist lắp đặt (đấu nối đầu cắm phân cực, định vị camera thẳng đứng, kết nối WiFi nhận heartbeat đầu tiên) và xác nhận bàn giao.
+- Nhiệm vụ giao lắp được phân công, cập nhật trạng thái di chuyển, checklist lắp đặt (đấu nối đầu cắm phân cực, định vị camera thẳng đứng, khoanh vùng ăn và chạy thử nhận diện cùng khách hàng, kết nối WiFi nhận heartbeat đầu tiên) và xác nhận bàn giao.
 
 **Xử lý (Processing):**
 1. Hiển thị danh sách nhiệm vụ giao lắp được gán cho kỹ thuật viên kèm địa chỉ, liên hệ khách hàng và danh sách serial thiết bị đã đóng gói từ kho.
@@ -1519,13 +1537,14 @@ Ví dụ hồ sơ `NO_TEMP`: $m_{15} = 01111_2$ (nhiệt độ "không đạt" v
 | **Database/Schema-per-Service** | Nguyên tắc kiến trúc bắt buộc mỗi microservice sở hữu kho/lược đồ dữ liệu riêng biệt, chỉ truy cập được thông qua API hoặc sự kiện của chính dịch vụ đó. |
 | **Decoder and OR-Gate Architecture** | Kiến trúc tổng hợp hàm logic tổ hợp gồm bộ giải mã $n$ đầu vào thành $2^n$ đường tích chuẩn (minterms) nối với cổng OR, cài đặt đủ mọi dòng của bảng chân trị. Trong phần mềm, bộ giải mã + cổng OR tương đương việc tra bit thứ $k$ của một mặt nạ $2^n$ bit. |
 | **Don't-care Variable (Biến không quan tâm)** | Biến đầu vào của bảng chân trị mà giá trị `0` hay `1` đều cho cùng kết quả. Trong AquaCare chỉ `TEMP_OK`, `PH_OK` được là biến không quan tâm, khi ao không lắp cảm biến tương ứng (`CON-ARCH-002`). |
-| **Early Satiation Shutoff** | Cơ chế ngắt sớm chu trình xả thức ăn ngay khi thuật toán thị giác phát hiện đàn cá đã tản khỏi vùng ăn hoặc hạt thức ăn thừa bắt đầu tích tụ trên mặt nước. |
+| **Early Satiation Shutoff** | Cơ chế ngắt sớm chu trình xả thức ăn ngay khi thuật toán thị giác phát hiện đàn cá đã tản khỏi vùng ăn hoặc hạt thức ăn thừa bắt đầu tích tụ dưới đáy vùng ăn. |
 | **Safety Profile (Hồ sơ an toàn)** | Một trong 4 cấu hình `FULL`, `NO_TEMP`, `NO_PH`, `NO_TEMP_NO_PH` quyết định tập minterm được phép của bảng chân trị cho ăn (`FR-FEED-002`). |
 | **Emergency Feed Override (Cho ăn khẩn cấp)** | Lệnh xả thức ăn duy nhất được phép bỏ qua bảng chân trị và hạn mức ngày; bắt buộc xác nhận hai bước, ghi nhật ký kiểm toán và vẫn bị giới hạn phần cứng (`FR-FEED-006`). |
 | **Local Feeder Interlock (Khóa an toàn cục bộ)** | Lớp kiểm tra trên firmware STM32 chạy lại cùng bảng chân trị bằng dữ liệu đo tại chỗ trước khi đóng rơ-le máy cho ăn, độc lập với cloud (`FR-DEV-004`). |
 | **Heartbeat** | Gói tin báo danh định kỳ dung lượng nhỏ do ESP32 gửi lên máy chủ để xác nhận thiết bị vẫn đang có điện và duy trì kết nối mạng. |
 | **Non-volatile Flash Buffering** | Cơ chế ghi tạm các bản ghi cảm biến vào bộ nhớ Flash không bị mất dữ liệu khi rớt mạng hoặc mất nguồn, phục vụ đồng bộ bù khi có kết nối trở lại. |
-| **Overhead Camera** | Camera được lắp đặt phía trên mặt nước với góc nhìn chiếu thẳng đứng xuống vùng cho ăn để quan sát mật độ tụ đàn và viên thức ăn nổi. |
+| **Feeding Zone (Vùng ăn)** | Khung chữ nhật người nuôi khoanh trên hình camera, bao quanh chỗ thức ăn rơi. Mật độ tụ đàn và số viên thức ăn dư chỉ tính trong vùng này. |
+| **Overhead Camera** | Camera được lắp đặt phía trên mặt nước với góc nhìn chiếu thẳng đứng xuống vùng cho ăn để quan sát mật độ tụ đàn và viên thức ăn chìm dưới đáy vùng ăn. |
 | **Pulsed Dispensing (Xả theo xung)** | Kỹ thuật chia nhỏ bữa ăn chính thành nhiều đợt nhả thức ăn ngắn xen kẽ khoảng dừng quan sát để cá kịp ăn hết trước khi nhả đợt tiếp theo. |
 | **Rollback Safety** | Khả năng tự động khôi phục và khởi động lại bằng phiên bản firmware ổn định trước đó khi bản cập nhật OTA mới bị lỗi toàn vẹn hoặc thất bại khi tự kiểm tra. |
 | **Saga & Transactional Outbox** | Tổ hợp mẫu thiết kế duy trì tính nhất quán dữ liệu cuối cùng giữa nhiều microservices thông qua chuỗi sự kiện bất đồng bộ được ghi an toàn từ bảng `outbox_events`. |
@@ -1808,6 +1827,10 @@ erDiagram
         int allowed_minterm_mask "Sinh từ safety_profile, đồng bộ xuống STM32"
         int emergency_max_pulses
         jsonb feeder_timer_schedules
+        jsonb feeding_zone "x, y, width, height theo tỷ lệ 0..1"
+        jsonb vision_thresholds "Ngưỡng và thời gian chờ riêng của ao"
+        timestamp vision_verified_at "Null khi chưa chạy thử đạt"
+        boolean adaptive_enabled
     }
 
     FEEDING_SESSIONS {
@@ -1816,10 +1839,11 @@ erDiagram
         string trigger_source "ADAPTIVE|MANUAL|TIMER|EMERGENCY"
         int truth_table_minterm
         float schooling_score
+        int residual_pellets "Số viên dư lần đo cuối, đã trừ mức nền"
         boolean micro_bait_passed
         int pulses_dispensed
         float dispensed_grams
-        string end_reason "COMPLETED|BLOCKED_SAFETY|BLOCKED_LOCAL|NO_APPETITE|EARLY_SATIATION"
+        string end_reason "COMPLETED|BLOCKED_SAFETY|BLOCKED_LOCAL|NO_APPETITE|EARLY_SATIATION|CAMERA_ERROR"
         timestamp started_at
     }
 
@@ -1940,7 +1964,7 @@ erDiagram
 stateDiagram-v2
     [*] --> Idle_Waiting : Khởi tạo bộ điều phối ao
 
-    Idle_Waiting --> Stage1_TruthTableGate : Đến khung giờ thích ứng / Lệnh tay "Xả N xung" / Lịch hẹn giờ cho ăn
+    Idle_Waiting --> Stage1_TruthTableGate : Đến khung giờ và ao đã bật chế độ thích ứng / Lệnh tay "Xả N xung" / Lịch hẹn giờ cho ăn
     Stage1_TruthTableGate --> Idle_Waiting : F_safe = 0 (Vi phạm pH, Nhiệt độ, Bơm vừa chạy, Cooldown hoặc hết Quota)
     Stage1_TruthTableGate --> Stage2_VisionHungerCheck : F_safe = 1 và nguồn lệnh ADAPTIVE
     Stage1_TruthTableGate --> Direct_Dispense : F_safe = 1 và nguồn lệnh MANUAL / TIMER (bỏ qua camera)
@@ -1950,14 +1974,17 @@ stateDiagram-v2
     Emergency_Dispense --> Cooldown_Lock : Xả xong (tối đa emergency_max_pulses)
 
     Stage2_VisionHungerCheck --> Idle_Waiting : Mật độ tụ đàn thấp sau cửa sổ quan sát
+    Stage2_VisionHungerCheck --> Idle_Waiting : Lỗi camera (CAMERA_ERROR)
     Stage2_VisionHungerCheck --> Stage3_MicroBaitTest : Phát hiện cá gom đàn tại vùng ăn
 
     Stage3_MicroBaitTest --> Cooldown_Lock : Cá bỏ qua mồi thử (Hủy ngay để bảo vệ nước)
+    Stage3_MicroBaitTest --> Cooldown_Lock : Lỗi camera (CAMERA_ERROR)
     Stage3_MicroBaitTest --> Stage4_PulsedDispensing : Cá đớp mồi thử nhanh (Xác nhận đói thực sự)
 
     Stage4_PulsedDispensing --> Stage4_ObserveInterval : Hoàn tất 1 xung xả ngắn
     Stage4_ObserveInterval --> Stage4_PulsedDispensing : Cá vẫn quẫy ăn & Không có cám dư & Còn Quota
     Stage4_ObserveInterval --> Cooldown_Lock : Ngắt sớm (Đàn cá tản ra / Cám dư tích tụ) hoặc Đủ khẩu phần
+    Stage4_ObserveInterval --> Cooldown_Lock : Lỗi camera (CAMERA_ERROR)
 
     Cooldown_Lock --> Idle_Waiting : Hết thời gian nghỉ bắt buộc (Compulsory Cooldown)
 ```
@@ -2311,8 +2338,32 @@ classDiagram
         +int cooldownMinutes
         +SafetyProfile safetyProfile
         +int emergencyMaxPulses
+        +FeedingZone feedingZone
+        +VisionThresholds visionThresholds
+        +Instant visionVerifiedAt
+        +boolean adaptiveEnabled
         +remainingQuota() float
+        +changeFeedingZone(zone) void
+        +confirmVisionCheck() void
+        +enableAdaptive() void
         +onSensorMaskChanged(event) void
+    }
+    class FeedingZone {
+        <<value object>>
+        +float x
+        +float y
+        +float width
+        +float height
+        +contains(point) boolean
+    }
+    class VisionThresholds {
+        <<value object>>
+        +float schoolingStart
+        +float schoolingHold
+        +int maxBaitLeft
+        +int residualStop
+        +int baitWaitSeconds
+        +int pulseWaitSeconds
     }
     class SafetyProfile {
         <<enumeration>>
@@ -2367,12 +2418,15 @@ classDiagram
     class EmergencyPolicy
     class HungerDetector {
         <<interface>>
-        +schoolingScore(frames) float
-        +residualPellets(frame) int
+        +schoolingScore(frames, zone) float
+        +residualPellets(frames, zone) int
     }
     class OnnxFishDetector
     FeedingProfile --> TruthTableSafetyGate
     FeedingProfile --> SafetyProfile
+    FeedingProfile *-- FeedingZone
+    FeedingProfile *-- VisionThresholds
+    HungerDetector ..> FeedingZone
     MintermMaskBuilder ..> SafetyProfile
     TruthTableSafetyGate ..> MintermMaskBuilder : lấy mặt nạ
     TruthTableSafetyGate ..> SafetyInputs
@@ -2741,10 +2795,10 @@ sequenceDiagram
 | **FR-MON-002** | `TC-MON-03`, `TC-MON-04` | Giả lập pH vượt ngưỡng để xác minh thông báo Web/Email/Messaging và cơ chế chống gửi lặp liên tục. |
 | **FR-MON-003** | `TC-MON-05`, `TC-MON-06` | Đưa chuỗi dữ liệu suy giảm dần vào mô hình Time-series ML để xác nhận phát cảnh báo sớm trước khi chạm ngưỡng; kiểm tra ao mới chưa đủ dữ liệu lịch sử. |
 | **FR-MON-004** | `TC-MON-07`, `TC-MON-08` | Đặt câu hỏi xử lý nước, kiểm tra log xác nhận thông số ao hiện tại được tiêm tự động và có trích dẫn SOP; hỏi ngoài phạm vi không sinh thông tin bịa đặt. |
-| **FR-FEED-001** | `TC-FEED-01`, `TC-FEED-02` | Lưu hạn mức ngày, khung giờ, thời gian nghỉ; kiểm tra tự động reset bộ đếm hạn mức qua mốc ngày mới. |
+| **FR-FEED-001** | `TC-FEED-01`, `TC-FEED-02`, `TC-FEED-15`, `TC-FEED-16`, `TC-FEED-17` | Lưu hạn mức ngày, khung giờ, thời gian nghỉ; kiểm tra tự động reset bộ đếm hạn mức qua mốc ngày mới; lưu vùng ăn và ngưỡng khác nhau cho 2 ao, vùng ăn nằm ngoài hình hoặc ngưỡng ngược bị từ chối; chưa chạy thử đạt thì không bật được chế độ thích ứng, lệnh tay chạy thử vẫn bị chặn khi cổng an toàn không cho phép; đổi vùng ăn thì chế độ thích ứng tự tắt, lệnh tay và hẹn giờ vẫn chạy. |
 | **FR-FEED-002** | `TC-FEED-03`, `TC-FEED-04`, `TC-FEED-14` | Chạy kiểm thử tự động đủ `4 × 32 = 128` dòng (4 hồ sơ an toàn) trên cả bản Python (cloud) và bản C (firmware), kết quả mong đợi sinh độc lập từ luật; kiểm tra fail-safe chặn cho ăn khi dữ liệu cảm biến của kênh đang bật bị cũ; `Disable` kênh `TEMP` có xác nhận thì hồ sơ chuyển sang `NO_TEMP`, hủy hộp thoại thì hồ sơ giữ `FULL`; mặt nạ có bit ngoài `0x80808080` bị từ chối. |
-| **FR-FEED-003** | `TC-FEED-05`, `TC-FEED-06`, `TC-FEED-07` | Thử nghiệm trên bể thật: cá đói đớp mồi thử -> vào bữa chính; cá no bỏ qua mồi thử -> hủy ngay chu trình; mất luồng camera -> tự hủy an toàn. |
-| **FR-FEED-004** | `TC-FEED-08`, `TC-FEED-09` | Xác nhận xả theo xung và ngắt sớm khi cá tản/cám dư nổi; rút mạng đột ngột giữa lúc xả để xác nhận hardware pulse timeout tự ngắt rơ-le. |
+| **FR-FEED-003** | `TC-FEED-05`, `TC-FEED-06`, `TC-FEED-07` | Thử nghiệm trên bể thật: cá đói đớp mồi thử -> vào bữa chính; cá no bỏ qua mồi thử, viên mồi còn dưới đáy -> hủy ngay chu trình; máy cho ăn không nhả mồi -> hủy; mất luồng camera -> tự hủy an toàn, ghi `CAMERA_ERROR`. |
+| **FR-FEED-004** | `TC-FEED-08`, `TC-FEED-09` | Xác nhận xả theo xung và ngắt sớm khi cá tản/cám dư dưới đáy vùng ăn; rút nguồn camera giữa bữa -> không phát thêm xung; rút mạng đột ngột giữa lúc xả để xác nhận hardware pulse timeout tự ngắt rơ-le. |
 | **FR-FEED-005** | `TC-FEED-10`, `TC-FEED-11` | Đo độ trễ luồng video trực tiếp WebRTC `<= 2s`; rút nguồn camera kiểm tra thông báo mất tín hiệu. |
 | **FR-FEED-006** | `TC-FEED-12`, `TC-FEED-13` | Khi pH mô phỏng ngoài ngưỡng, lệnh khẩn cấp đủ 2 bước vẫn xả đúng số xung và tạo đúng 1 bản ghi audit; hủy ở bước 1/2 hoặc sai mật khẩu thì không có xung nào; tài khoản không phải chủ ao bị `403`. |
 | **FR-DEV-001** | `TC-DEV-01`, `TC-DEV-02`, `TC-DEV-10` | Bật/tắt thủ công bơm/sục khí phản hồi `< 1s`; ngắt WiFi xác minh lịch hẹn giờ sục khí cục bộ vẫn chạy đúng giờ; nút "Xả N xung" và lịch hẹn giờ cho ăn bị chặn khi pH ngoài ngưỡng hoặc hết hạn mức. |
@@ -2787,11 +2841,11 @@ sequenceDiagram
 | **FR-POND-003** | `FR-POND-001` | `FR-MON-001`, `FR-MON-002`, `FR-FEED-002` |
 | **FR-POND-004** | `FR-POND-001` | `FR-MON-002`, `FR-MON-003`, `FR-FEED-002` |
 | **FR-MON-001** | `FR-POND-001`, `FR-POND-003` | `FR-MON-002`, `FR-MON-003`, `FR-MON-004`, `FR-FEED-002` |
-| **FR-FEED-001** | `FR-POND-001` | `FR-FEED-002`, `FR-FEED-004` |
+| **FR-FEED-001** | `FR-POND-001` | `FR-FEED-002`, `FR-FEED-003`, `FR-FEED-004` |
 | **FR-FEED-002** | `FR-POND-003`, `FR-POND-004`, `FR-MON-001`, `FR-FEED-001` | `FR-FEED-003`, `FR-DEV-001` (nhánh máy cho ăn), `FR-DEV-004` |
 | **FR-FEED-006** | `FR-AUTH-001`, `FR-FEED-001`, `FR-DEV-004` | – |
 | **FR-DEV-004** | `FR-FEED-001`, `FR-FEED-002`, `FR-POND-004` | `FR-FEED-003`, `FR-FEED-004`, `FR-FEED-006` |
-| **FR-FEED-003** | `FR-FEED-002`, `FR-FEED-005` | `FR-FEED-004` |
+| **FR-FEED-003** | `FR-FEED-001`, `FR-FEED-002`, `FR-FEED-005` | `FR-FEED-004` |
 | **FR-COM-001** | `FR-AUTH-001` | `FR-ADM-001`, `FR-OPS-001`, `FR-COM-002` |
 | **FR-OPS-001** | `FR-COM-001`, `FR-ADM-001` | `FR-OPS-002`, `FR-COM-002` |
 | **FR-COM-002** | `FR-AUTH-001`, `FR-OPS-001` | `FR-OPS-003`, `FR-OPS-004` |
@@ -2826,6 +2880,7 @@ Các ngưỡng tham số vận hành dưới đây đã được thiết lập g
 | Mã hạng mục | Mô tả tham số hiệu chuẩn thực nghiệm | Phụ trách | Trạng thái hiện tại |
 |-------------|--------------------------------------|-----------|---------------------|
 | **CAL-001** | Thời lượng xung mồi thử vi lượng (`Micro-bait pulse`) và hệ số quy đổi thời gian quay động cơ sang gam thức ăn theo kích cỡ hạt cám. | `M2` (STM32) & `M4` (`svc-feeding-vision`) | Đã có cấu hình mặc định (`500 ms` cho mồi thử, cho phép hiệu chuẩn trên UI tại `FR-FEED-001`) – Đo kiểm thực tế ở **Sprint 5 (Tuần 5)**. |
-| **CAL-002** | Ngưỡng mật độ tụ đàn cá (`schooling_score`) và ngưỡng số lượng hạt thức ăn dư trên mặt nước để kích hoạt ngắt sớm. | `M4` (`svc-feeding-vision`) | Đã thiết lập biến môi trường cấu hình động trên container AI – Tinh chỉnh trên tập dữ liệu bể RAS và bể ươm ở **Sprint 5 – Sprint 7 (Tuần 5–7)**. |
-| **CAL-003** | Độ dài cửa sổ thời gian tĩnh sau khi tắt máy bơm nước (`PUMP_QUIET` stabilization delay) trước khi đánh giá camera mặt nước. | `M2` (Nhúng) & `M6` (QA) | Đã đặt mặc định cơ sở `120 giây` trong cấu hình ao – Xác nhận thực nghiệm độ lặng mặt nước ở **Sprint 7 (Tuần 7)**. |
+| **CAL-002** | Ngưỡng mật độ tụ đàn cá (`schooling_score`) và ngưỡng số lượng hạt thức ăn dư dưới đáy vùng ăn để kích hoạt ngắt sớm. | `M4` (`svc-feeding-vision`) | Giá trị mặc định đặt bằng biến môi trường trên container AI, mỗi ao chỉnh riêng được theo `FR-FEED-001`. Mức khởi điểm đề xuất, **chưa đo trên bể**: bắt đầu thử mồi khi `schooling_score >= 0.5`, ngắt khi `< 0.3`; mồi thử đạt khi còn tối đa `1` viên; ngắt bữa chính khi dư từ `3` viên – Tinh chỉnh trên tập dữ liệu bể RAS và bể ươm ở **Sprint 5 – Sprint 7 (Tuần 5–7)**. |
+| **CAL-003** | Độ dài cửa sổ thời gian tĩnh sau khi tắt máy bơm nước (`PUMP_QUIET` stabilization delay) trước khi đánh giá hình ảnh camera qua mặt nước. | `M2` (Nhúng) & `M6` (QA) | Đã đặt mặc định cơ sở `120 giây` trong cấu hình ao – Xác nhận thực nghiệm độ lặng mặt nước ở **Sprint 7 (Tuần 7)**. |
 | **CAL-004** | Độ dài xung tối đa `max_pulse_ms`, hạn mức xung ngày `daily_pulse_cap` trên STM32 và số xung tối đa mỗi lệnh khẩn cấp `emergency_max_pulses`. | `M2` (STM32) & `M4` (`svc-feeding-vision`) | Mặc định `max_pulse_ms = 3000 ms`, `emergency_max_pulses = 10`; `daily_pulse_cap` quy đổi từ hạn mức gam theo hệ số của `CAL-001` – Đo kiểm ở **Sprint 5 (Tuần 5)**. |
+| **CAL-005** | Cửa sổ xác nhận mồi thử và khoảng nghỉ sau mỗi xung bữa chính, đủ để viên thức ăn chìm tới đáy và cá tiêu thụ. | `M4` (`svc-feeding-vision`) | Mỗi ao chỉnh riêng được theo `FR-FEED-001`. Mức khởi điểm đề xuất, **chưa đo trên bể**: `20 giây` cho mồi thử, `15 giây` cho mỗi xung bữa chính – Đo thời gian chìm và thời gian ăn ở **Sprint 5 (Tuần 5)**. |

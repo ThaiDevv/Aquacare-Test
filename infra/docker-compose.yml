@@ -3,9 +3,10 @@ services:
     image: kong:3.8
     container_name: aquacare-api-gateway
     restart: unless-stopped
+    entrypoint: ["sh", "/usr/local/bin/aquacare-kong-entrypoint.sh"]
+    command: ["kong", "docker-start"]
     environment:
       KONG_DATABASE: "off"
-      KONG_DECLARATIVE_CONFIG: /etc/kong/kong.yml
       KONG_PROXY_LISTEN: "0.0.0.0:8000, 0.0.0.0:8443 ssl"
       KONG_ADMIN_LISTEN: "off"
       KONG_STATUS_LISTEN: "127.0.0.1:8100"
@@ -15,12 +16,19 @@ services:
       KONG_DNS_ORDER: "LAST,A,CNAME"
       KONG_DNS_NOT_FOUND_TTL: "1"
       KONG_DNS_ERROR_TTL: "1"
+      KONG_CORS_ORIGINS: ${KONG_CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+      KONG_RATE_LIMIT_MINUTE: ${KONG_RATE_LIMIT_MINUTE:-120}
+      KONG_AUTH_RATE_LIMIT_MINUTE: ${KONG_AUTH_RATE_LIMIT_MINUTE:-20}
+      JWT_ISSUER: ${JWT_ISSUER:-aquacare-identity}
+      JWT_PUBLIC_KEY: ${JWT_PUBLIC_KEY:-}
+      JWT_PUBLIC_KEY_LOCATION: ${JWT_PUBLIC_KEY_LOCATION:-}
     ports:
       # Local dev HTTP/WS only (loopback); external/network traffic must use HTTPS/WSS (NFR-SEC-003)
       - "127.0.0.1:${KONG_HTTP_PORT:-8000}:8000"
       - "${KONG_HTTPS_PORT:-8443}:8443"
     volumes:
-      - ./kong/kong.yml:/etc/kong/kong.yml:ro,z
+      - ./kong/docker-entrypoint.sh:/usr/local/bin/aquacare-kong-entrypoint.sh:ro,z
+      - ./kong/kong.yml.template:/etc/kong/kong.yml.template:ro,z
     healthcheck:
       test: ["CMD", "kong", "health"]
       interval: 10s
@@ -76,6 +84,7 @@ services:
       MQTT_PASSWORD: ${MQTT_PASSWORD:?Missing MQTT_PASSWORD in .env (copy from .env.example)}
       MQTT_TLS_EXTRA_SAN: ${MQTT_TLS_EXTRA_SAN:-}
       MQTT_TLS_HEALTHCHECK_HOST: ${MQTT_TLS_HEALTHCHECK_HOST:-}
+      MQTT_NODE_ACCOUNTS: ${MQTT_NODE_ACCOUNTS:-}
     ports:
       - "${MOSQUITTO_TLS_PORT:-8883}:8883"
     # Plain MQTT port 1883 stays internal to aquacare-net (never exposed to host)

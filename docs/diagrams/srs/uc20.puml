@@ -1,0 +1,17 @@
+@startuml
+skinparam dpi 180
+|Người dùng|
+start
+:(1) Truy cập Cửa hàng thiết bị AquaCare;
+|Hệ thống|
+:(2) Hiển thị danh mục gói phần cứng,\nthông số kỹ thuật & số lượng tồn kho;
+|Người dùng|
+repeat
+  :(3) Chọn gói thiết bị, thêm vào giỏ,\nnhập địa chỉ trại & đặt đơn;
+  |Hệ thống|
+  :(4) Kiểm thông tin giao lắp bắt buộc &\nsố lượng tồn kho khả dụng;
+repeat while (Dữ liệu hợp lệ?) is (Không -> Báo lỗi)
+->Hợp lệ;
+:(5) Khởi tạo đơn 'Chờ duyệt', gửi thông báo\nxác nhận & hiển thị lộ trình theo dõi;
+stop
+@enduml

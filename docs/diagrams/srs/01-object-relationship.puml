@@ -1,0 +1,47 @@
+@startuml
+!pragma layout smetana
+skinparam dpi 180
+
+together {
+  actor "Khách hàng /\nNgười nuôi" as Farmer
+  actor "Quản trị viên" as Admin
+  actor "Nhân viên Kho" as WH
+  actor "KTV Giao lắp" as DLV
+  actor "KTV Bảo trì" as MNT
+  actor "Nhân viên CSKH" as SUP
+}
+
+together {
+  rectangle "Hồ sơ Ao nuôi\n& Cấu hình Thẻ" as Pond
+  rectangle "Phiên Cho ăn\nThích ứng & AI" as Feed
+  rectangle "Đơn hàng &\nKho Thiết bị" as Order
+  rectangle "Phiếu Bảo hành\n& Hỗ trợ" as Ticket
+}
+
+package "Hạ tầng Thiết bị & Tri thức Nền" {
+  rectangle "Bo mạch Điều khiển\nChuẩn hóa tại Ao" as Board
+  rectangle "Dữ liệu Đo đạc,\nLưu đệm & OTA" as Tele
+  rectangle "Camera Quan sát\n& Vùng ăn" as Cam
+  rectangle "Kho Tài liệu\nHướng dẫn SOP" as SOP
+  rectangle "Cảnh báo Đa kênh\n& Nhật ký Kiểm toán" as Alert
+}
+
+Farmer --> Pond : Cấu hình /\nẨn / Tắt
+Farmer --> Feed : Hạn mức /\nVùng ăn / Khẩn cấp
+Farmer --> Order : Đặt mua
+Farmer --> Ticket : Bảo hành
+Admin --> Order : Duyệt đơn /\nNhập MAC
+Admin --> Tele : Phát hành\nOTA
+WH --> Order : Quét mã\nđóng gói
+DLV --> Order : Giao lắp &\nnghiệm thu
+MNT --> Ticket : Sửa chữa /\nĐổi mạch
+SUP --> Ticket : Phản hồi /\nChuyển tuyến
+
+Pond -right- Feed
+Order -right- Ticket
+Board --> Pond : Số đo & Rơ-le
+Tele --> Pond : Lịch sử & OTA
+Cam --> Feed : Hình ảnh vùng ăn
+SOP --> Feed : Tư vấn kỹ thuật
+Alert --> Farmer : Cảnh báo tức thời
+@enduml

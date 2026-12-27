@@ -1,0 +1,9 @@
+@startuml
+skinparam dpi 180
+|Khóa An toàn Cục bộ trên Bo mạch Tại Ao|
+start
+:(1) Kiểm chống lệnh gửi lặp & giới hạn độ dài\nxung tối đa bằng bộ hẹn giờ phần cứng;
+:(2) Với lệnh thường & hẹn giờ ngoại tuyến:\nchạy lại bảng chân trị bằng số đo tại chỗ;
+:(3) Chỉ đóng rơ-le khi đạt mọi điều kiện,\nghi bộ đếm ngày vào Flash & gửi phản hồi;
+stop
+@enduml

@@ -1,0 +1,29 @@
+@startuml
+skinparam dpi 170
+|Người dùng|
+start
+:(1) Chọn kênh cảm biến trên\nbảng cấu hình ao;
+|Hệ thống|
+:(2) Hiển thị hai tùy chọn độc lập:\nẨn thẻ (Hide) và Tắt cảm biến (Disable);
+|Người dùng|
+repeat
+  :(3) Chọn Ẩn thẻ hoặc Vô hiệu hóa\nlấy mẫu cảm biến phần cứng;
+  |Hệ thống|
+  :(4) Kiểm tra kênh có tham gia\ncổng an toàn (Nhiệt độ/pH)?;
+  if (Hợp lệ?) then (Lỗi)
+    :(4.1) Hiển thị thông báo lỗi;
+  else (Đạt)
+    :(4.2) Hiện hộp thoại xác nhận;
+    |Người dùng|
+    if (Xác nhận?) then (Hủy)
+      :(5.1) Hủy thao tác, giữ nguyên;
+      stop
+    else (Đồng ý)
+      :(5.2) Xác nhận thực hiện;
+      |Hệ thống|
+      :(6) Cập nhật giao diện hoặc gửi lệnh ngắt\nlấy mẫu & tính lại hồ sơ an toàn;
+      stop
+    endif
+  endif
+repeat while (Sửa dữ liệu)
+@enduml

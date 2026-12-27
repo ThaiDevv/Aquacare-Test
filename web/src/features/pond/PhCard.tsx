@@ -1,3 +1,4 @@
+import './pond.css';
 import { usePondPh } from './usePondPh';
 import PondArt from './PondArt';
 
@@ -26,8 +27,8 @@ const clock = new Intl.DateTimeFormat('vi-VN', {
   day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh',
 });
 
-export default function PhCard({ pondId, token }: { pondId: string; token: string }) {
-  const { connection, sample, lastMeasuredAt } = usePondPh(pondId, token);
+export default function PhCard({ pondId, token, mac }: { pondId: string; token?: string; mac?: string }) {
+  const { connection, sample, lastMeasuredAt } = usePondPh(pondId, token, mac);
   const value = sample?.ph;
   const fault = value === null;
   const display = value?.toFixed(2);

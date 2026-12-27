@@ -1,0 +1,2150 @@
+% ==============================================================================
+% Functional Requirements Specification (SRS) -- Reusable LaTeX Template
+% Based on the Corporate Functional Requirements Specification Template (v0.7)
+% Compatible with pdfLaTeX (default on Overleaf and TeX Live 2024/2026)
+% ==============================================================================
+\documentclass[11pt,a4paper]{article}
+
+% ------------------------------------------------------------------------------
+% 1. PACKAGES & ENCODING
+% ------------------------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[sfdefault]{carlito}          % Calibri-compatible sans-serif font
+\usepackage[a4paper,
+            top=2.5cm,
+            bottom=2.5cm,
+            left=2.0cm,
+            right=2.0cm,
+            headheight=18pt,
+            headsep=14pt,
+            footskip=28pt]{geometry}
+\usepackage{microtype}
+\usepackage[table,dvipsnames]{xcolor}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xltabular}                   % Multi-page tables with auto-width X cols
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{rotating}                    % Vertical headers for Permission Matrix
+\usepackage{pdflscape}                   % Optional landscape pages (e.g. wide mockups)
+\usepackage{pifont}                      % Wingdings-style bullets (\ding{118}, \ding{228})
+\usepackage{amssymb}                     % Math/UI symbols (\blacktriangle, \blacktriangledown)
+\usepackage[normalem]{ulem}              % Wrappable underlines (\uline)
+\usepackage{needspace}                   % Prevent orphaned headings before tables/diagrams
+\usepackage{etoolbox}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{caption}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, shapes.symbols, fit, calc, backgrounds}
+\usepackage[hidelinks]{hyperref}
+
+% ------------------------------------------------------------------------------
+% 2. DOCUMENT METADATA (EDIT THIS BLOCK FOR YOUR PROJECT)
+% ------------------------------------------------------------------------------
+\newcommand{\docCustomerName}{[Customer Name]}
+\newcommand{\docProjectName}{[Project Name]}
+\newcommand{\docSystemName}{[CUSTOMER NAME -- SYSTEM NAME]}
+\newcommand{\docAppName}{\tplvar{App Name}}
+\newcommand{\docOrganization}{[Organization Name]}
+\newcommand{\docDocType}{Functional Requirements Specification}
+\newcommand{\docVersion}{0.7}
+\newcommand{\docAuthor}{[Author Name]}
+\newcommand{\docLocationDate}{[City, Month Year]}
+\newcommand{\docLastModified}{DD/MM/YYYY HH:mm:ss}
+
+% Toggle red <Template only: ...> instruction callouts:
+%   \showtemplatenotestrue   -> show template authoring hints (default)
+%   \showtemplatenotesfalse  -> hide all template hints for final delivery
+\newif\ifshowtemplatenotes
+\showtemplatenotestrue
+
+% ------------------------------------------------------------------------------
+% 3. COLOR PALETTE & HYPERLINK STYLING
+% ------------------------------------------------------------------------------
+\definecolor{HeadingBlue}{HTML}{1F497D}
+\definecolor{RuleBlue}{HTML}{4F81BD}
+\definecolor{TableHeaderGray}{HTML}{D9D9D9}
+\definecolor{TableSubGray}{HTML}{EBEBEB}
+\definecolor{TableBorderGray}{HTML}{A6A6A6}
+\definecolor{TemplateRed}{HTML}{C00000}
+\definecolor{ActorOrange}{HTML}{E08245}
+\definecolor{ActorBorder}{HTML}{B35B24}
+\definecolor{ObjectBlue}{HTML}{6F9BC7}
+\definecolor{ObjectBorder}{HTML}{3F6A96}
+\definecolor{LightBoxBg}{HTML}{F7F8FA}
+\definecolor{SoftRedBg}{HTML}{FFF5F5}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=HeadingBlue,
+  urlcolor=RuleBlue,
+  citecolor=HeadingBlue,
+  pdftitle={Requirement Specifications Template},
+  pdfauthor={Business Analyst}
+}
+
+% ------------------------------------------------------------------------------
+% 4. PAGE LAYOUT, HEADER & FOOTER
+% ------------------------------------------------------------------------------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{\fill}
+\renewcommand{\arraystretch}{1.3}
+\arrayrulecolor{TableBorderGray}
+
+\fancypagestyle{srsstyle}{
+  \fancyhf{}
+  \fancyhead[L]{\small\textcolor{black}{\docCustomerName\ \docProjectName\hspace{1.4em}\docDocType}}
+  \fancyfoot[L]{%
+    \footnotesize
+    \hspace{1.4cm}Prepared By\hspace{0.8em}\docAuthor\hspace{1.4em}\docVersion\hspace{1.4em}\thepage/\pageref{LastPage}\\[2pt]
+    Last modified on \docLastModified
+  }
+  \renewcommand{\headrulewidth}{0.9pt}
+  \renewcommand{\headrule}{{\color{RuleBlue}\hrule width\headwidth height\headrulewidth \vskip-\headrulewidth}}
+  \renewcommand{\footrulewidth}{0pt}
+}
+\pagestyle{srsstyle}
+\fancypagestyle{plain}{\pagestyle{srsstyle}}
+
+% ------------------------------------------------------------------------------
+% 5. SECTION HEADINGS & TABLE OF CONTENTS STYLING
+% ------------------------------------------------------------------------------
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+\titleformat{\section}
+  {\Large\bfseries\color{HeadingBlue}}
+  {\thesection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+
+\titleformat{\subsection}
+  {\large\bfseries\color{HeadingBlue}}
+  {\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{11pt}{4pt}
+\pretocmd{\subsection}{\Needspace{7.5cm}}{}{}
+
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{HeadingBlue}}
+  {\thesubsubsection}{0.6em}{}
+\titlespacing*{\subsubsection}{0pt}{9pt}{3pt}
+\pretocmd{\subsubsection}{\Needspace{6.0cm}}{}{}
+
+% Table of Contents styling to match the reference template
+\renewcommand{\contentsname}{\Large\bfseries\color{HeadingBlue}TABLE OF CONTENTS}
+\renewcommand{\cftsecaftersnum}{.}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecfont}{\normalfont}
+\renewcommand{\cftsecpagefont}{\normalfont}
+\renewcommand{\cftsubsecfont}{\normalfont}
+\renewcommand{\cftsubsubsecfont}{\normalfont}
+\setlength{\cftbeforesecskip}{5pt}
+\setlength{\cftbeforesubsecskip}{3pt}
+\setlength{\cftbeforesubsubsecskip}{2pt}
+
+% Caption styling (bold dark slate, matching "Figure 1:" in reference PDF)
+\captionsetup{
+  font={small,bf},
+  labelfont={bf,color=HeadingBlue},
+  textfont={bf,color=HeadingBlue},
+  labelsep=colon,
+  justification=centering,
+  hypcap=false
+}
+
+% ------------------------------------------------------------------------------
+% 6. BULLET LISTS & COMPACT IN-TABLE LISTS
+% ------------------------------------------------------------------------------
+\setlist[itemize,1]{label=\small\ding{118}, leftmargin=1.5em, itemsep=3pt, topsep=3pt, parsep=0pt}
+\setlist[itemize,2]{label=\small\ding{228}, leftmargin=1.5em, itemsep=2pt, topsep=2pt, parsep=0pt}
+\setlist[itemize,3]{label=\tiny\ding{110},  leftmargin=1.4em, itemsep=1pt, topsep=1pt, parsep=0pt}
+
+\makeatletter
+\newcommand{\@tblcompress}{\@minipagetrue}
+\newlist{tblitemize}{itemize}{3}
+\setlist[tblitemize,1]{label=\small\ding{118}, leftmargin=1.3em, itemsep=2pt, topsep=2pt, parsep=0pt, partopsep=0pt, before=\@tblcompress, after=\vspace{2pt}}
+\setlist[tblitemize,2]{label=\small\ding{228}, leftmargin=1.3em, itemsep=1.5pt, topsep=1.5pt, parsep=0pt, partopsep=0pt}
+\setlist[tblitemize,3]{label=$\circ$,          leftmargin=1.2em, itemsep=1pt, topsep=1pt, parsep=0pt, partopsep=0pt}
+\makeatother
+
+% ------------------------------------------------------------------------------
+% 7. HELPER MACROS & REUSABLE ENVIRONMENTS
+% ------------------------------------------------------------------------------
+% Literal <...> and <<...>> without T1 French guillemet ligatures
+\newcommand{\tplplaceholder}[1]{\textless#1\textgreater}
+\newcommand{\tplvar}[1]{\textless{}\textless#1\textgreater{}\textgreater}
+\newcommand{\fieldref}[1]{[#1]}
+\newcommand{\screenref}[1]{\textit{\tplvar{#1}}}
+
+% Red italic <Template only: ...> callout (hideable via \showtemplatenotesfalse)
+\newcommand{\templatenote}[1]{%
+  \ifshowtemplatenotes
+    {\color{TemplateRed}\itshape\textbf{\textless Template only:} #1\textgreater\par}%
+  \fi
+}
+\newcommand{\templatenoteinline}[1]{%
+  \ifshowtemplatenotes
+    {\color{TemplateRed}\itshape\textbf{\textless Template only:} #1\textgreater}%
+  \fi
+}
+\newcommand{\templatesuggestion}[1]{%
+  \ifshowtemplatenotes
+    {\color{TemplateRed}\textless#1\textgreater\par}%
+  \fi
+}
+
+% Mini sub-headings used inside Use Case sections ("Activity Flows", "Business Rules")
+\newcommand{\ucsubhead}[1]{\par\medskip\Needspace{5.5cm}\noindent{\small\bfseries\color{HeadingBlue}#1}\par\smallskip}
+\newcommand{\ucflowblock}[2]{\par\medskip\noindent\begin{minipage}{\textwidth}{\small\bfseries\color{HeadingBlue}#1}\par\smallskip #2\end{minipage}\par\smallskip}
+
+% Use Case Summary Metadata Table (Objective, Actor, Trigger, Pre-condition, Post-condition)
+\newcommand{\usecasemeta}[5]{%
+  \begin{longtable}{|>{\columncolor{TableSubGray}\bfseries\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{\dimexpr\textwidth-3.2cm-4\tabcolsep-3\arrayrulewidth\relax}|}
+    \hline
+    Objective:      & #1 \\ \hline
+    Actor:          & #2 \\ \hline
+    Trigger:        & #3 \\ \hline
+    Pre-condition:  & #4 \\ \hline
+    Post-condition: & #5 \\ \hline
+  \end{longtable}
+}
+
+% Business Rules Table (3 columns: Step | BR Code | Description)
+\newenvironment{brtable}{%
+  \begin{longtable}{|>{\centering\arraybackslash}p{1.0cm}|>{\centering\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{\dimexpr\textwidth-2.65cm-6\tabcolsep-4\arrayrulewidth\relax}|}
+    \hline
+    \rowcolor{TableHeaderGray}\textbf{Step} & \textbf{BR Code} & \textbf{Description} \\ \hline
+    \endfirsthead
+    \hline
+    \rowcolor{TableHeaderGray}\textbf{Step} & \textbf{BR Code} & \textbf{Description} \\ \hline
+    \endhead
+    \hline
+    \endfoot
+}{%
+  \end{longtable}
+}
+
+% Business Rules Table (2 columns: BR Code | Description -- for Scheduled Jobs & CBR)
+\newenvironment{brtabletwo}{%
+  \begin{longtable}{|>{\centering\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{\dimexpr\textwidth-2.0cm-4\tabcolsep-3\arrayrulewidth\relax}|}
+    \hline
+    \rowcolor{TableHeaderGray}\textbf{BR Code} & \textbf{Description} \\ \hline
+    \endfirsthead
+    \hline
+    \rowcolor{TableHeaderGray}\textbf{BR Code} & \textbf{Description} \\ \hline
+    \endhead
+    \hline
+    \endfoot
+}{%
+  \end{longtable}
+}
+
+% Screen Mockup Counter & Placeholder Box (replace body with \includegraphics when ready)
+\newcounter{screennum}
+\newcommand{\screenmockup}[3][]{%
+  \refstepcounter{screennum}%
+  \ifx&#1&\else\label{#1}\fi
+  \begin{center}
+    \begin{tcolorbox}[
+      width=0.78\textwidth,
+      colback=LightBoxBg,
+      colframe=TableBorderGray,
+      arc=2pt,
+      boxrule=0.7pt,
+      halign=center,
+      top=14pt, bottom=14pt
+    ]
+      \small\textcolor{gray}{\tplplaceholder{#2}}\\[4pt]
+      \scriptsize\textcolor{gray}{(Replace with \texttt{\textbackslash includegraphics[width=0.95\textbackslash linewidth]\{path/to/screen.png\}})}
+    \end{tcolorbox}
+    \vspace{2pt}
+    {\small\bfseries\color{HeadingBlue}Screen \thescreennum: #3}
+  \end{center}
+}
+
+% Common TikZ Styles for UML Activity Swimlanes, Workflows, and State Diagrams
+\tikzset{
+  actbox/.style={
+    rectangle, rounded corners=8pt, draw=black!85, fill=LightBoxBg,
+    thick, align=center, font=\footnotesize, minimum height=0.95cm,
+    text width=4.0cm, inner sep=4pt
+  },
+  actboxsm/.style={
+    rectangle, rounded corners=8pt, draw=black!85, fill=LightBoxBg,
+    thick, align=center, font=\footnotesize, minimum height=0.85cm,
+    text width=2.45cm, inner sep=3.5pt
+  },
+  actstart/.style={circle, fill=black, minimum size=0.42cm, inner sep=0pt},
+  actend/.style={circle, draw=black, thick, minimum size=0.46cm, inner sep=0pt,
+    path picture={\fill[black] (path picture bounding box.center) circle (0.14cm);}},
+  actdecision/.style={diamond, draw=black!85, fill=LightBoxBg, thick,
+    aspect=1.3, minimum size=0.65cm, inner sep=1pt, font=\scriptsize},
+  actarrow/.style={-{Stealth[length=2.2mm,width=1.6mm]}, thick, draw=black!80},
+  umlactor/.pic={
+    \draw[thick, draw=black!80] (0,0.55) circle (0.14);
+    \draw[thick, draw=black!80] (0,0.41) -- (0,0.05);
+    \draw[thick, draw=black!80] (-0.22,0.28) -- (0.22,0.28);
+    \draw[thick, draw=black!80] (0,0.05) -- (-0.18,-0.25);
+    \draw[thick, draw=black!80] (0,0.05) -- (0.18,-0.25);
+  }
+}
+
+% ==============================================================================
+% BEGIN DOCUMENT
+% ==============================================================================
+\begin{document}
+
+% ------------------------------------------------------------------------------
+% COVER PAGE (PAGE 1)
+% ------------------------------------------------------------------------------
+\thispagestyle{srsstyle}
+
+\vspace*{0.8cm}
+\noindent
+\begin{minipage}[c]{0.45\textwidth}
+  % Replace with: \includegraphics[height=1.5cm]{customer-logo.png}
+  \textbf{\tplvar{Customer Logo}}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.45\textwidth}
+  \raggedleft
+  % Replace with: \includegraphics[height=1.5cm]{company-logo.png}
+  \begin{tcolorbox}[
+    width=3.8cm,
+    colback=LightBoxBg,
+    colframe=TableBorderGray,
+    arc=2pt,
+    boxrule=0.7pt,
+    halign=center,
+    top=10pt, bottom=10pt
+  ]
+    \small\textbf{\tplvar{Company Logo}}
+  \end{tcolorbox}
+\end{minipage}
+
+\vspace{4.2cm}
+
+\begin{center}
+  {\LARGE\bfseries \docSystemName \par}
+  \vspace{0.9cm}
+  {\LARGE\bfseries Requirement Specifications \par}
+  \vspace{0.9cm}
+  {\LARGE\bfseries For \docAppName \par}
+  \vspace{1.4cm}
+  {\large Version: \docVersion \par}
+\end{center}
+
+\vfill
+
+\begin{center}
+  {\normalsize\bfseries \docLocationDate \par}
+\end{center}
+
+\vspace{0.8cm}
+\clearpage
+
+% ------------------------------------------------------------------------------
+% APPROVAL PAGE (PAGE 2)
+% ------------------------------------------------------------------------------
+\section*{Approval Page}
+\addcontentsline{toc}{section}{Approval Page}
+
+The endorsement on this document by authorized \docCustomerName\ representative indicates \docCustomerName\ and \docOrganization's agreement on the ``\docProjectName\ Requirement Specifications'' document.
+
+\vspace{1.0cm}
+
+\newcommand{\approvalblock}[3]{%
+  \noindent
+  \begin{tabularx}{\textwidth}{@{}p{3.0cm} p{5.0cm} p{2.2cm} X@{}}
+    \textbf{#1} & #2 & Signature: & \rule{4.6cm}{0.5pt} \\[14pt]
+                & #3 & Date:      & \rule{1.1cm}{0.5pt}\,/\,\rule{1.1cm}{0.5pt}\,/\,\rule{1.5cm}{0.5pt}
+  \end{tabularx}
+  \vspace{1.4cm}\par
+}
+
+\approvalblock{Prepared by:}{(\docOrganization)}{Business Analyst}
+\approvalblock{Reviewed by:}{(\docOrganization)}{Project Manager}
+\approvalblock{Supported by:}{(\docCustomerName)}{}
+\approvalblock{Approved by:}{(\docCustomerName)}{}
+
+\clearpage
+
+% ------------------------------------------------------------------------------
+% REVISION HISTORY (PAGE 3)
+% ------------------------------------------------------------------------------
+\section*{Revision History}
+\addcontentsline{toc}{section}{Revision History}
+
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}p{1.8cm}|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Date} & \textbf{Version} & \textbf{Author} & \textbf{Change Description} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Date} & \textbf{Version} & \textbf{Author} & \textbf{Change Description} \\ \hline
+  \endhead
+  DD/MM/YYYY & 0.5   & Author & First Creation \\ \hline
+             & 0.7   &        & For internal review \\ \hline
+             & 0.8   &        & For the first release to customer \\ \hline
+             & 0.9.x &        & For updating version while reviewing with customer \\ \hline
+             & 1.0   &        & For official sign-off \\ \hline
+\end{xltabular}
+
+\clearpage
+
+% ------------------------------------------------------------------------------
+% TABLE OF CONTENTS
+% ------------------------------------------------------------------------------
+\tableofcontents
+\clearpage
+
+% ==============================================================================
+% SECTION 1: INTRODUCTION
+% ==============================================================================
+\section{Introduction}
+\label{sec:introduction}
+
+\subsection{Purpose}
+\label{sec:purpose}
+
+The Functional Requirements Specification will:
+\begin{itemize}
+  \item Define the scope of business objectives, business functions, and organizational units covered,
+  \item Identify the business processes that the solution must facilitate,
+  \item Facilitate a common understanding of what the functional requirements are for all parties involved,
+  \item Establish a basis for defining the acceptance tests for the solution to confirm that what is delivered meets requirements.
+\end{itemize}
+
+The purpose of the document is to collect and analyse all assorted ideas that have come up to define the system, its requirements with respect to consumers. Also, we shall predict and sort out how we hope this product will be used in order to gain a better understanding of the project, outline concepts that may be developed later, and document ideas that are being considered, but may be discarded as the product develops.
+
+\subsection{Overview}
+\label{sec:overview}
+
+\tplplaceholder{Describe the purpose \& scope of the system}
+
+\subsection{Intended Audience and Reading Suggestions}
+\label{sec:audience}
+
+\textbf{\underline{This document is intended for:}}
+\begin{itemize}
+  \item Development team: Responsible for developing detailed design, implement and perform unit test, integration test and system test for the migrated application.
+  \item Data Migration team: Responsible for creating data migration scripts, and perform data migration for the application.
+  \item Documentation Team: Responsible for writing User Guide for the application.
+  \item UAT team: Responsible for conducting user acceptance test sessions with end users.
+\end{itemize}
+
+\subsection{Abbreviations}
+\label{sec:abbreviations}
+
+\templatenote{List out all Acronyms used in this document and sort them alphabetically.}
+
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Acronym} & \textbf{Reference} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Acronym} & \textbf{Reference} \\ \hline
+  \endhead
+  SRS & System Requirement Specification \\ \hline
+  UC & Use Case \\ \hline
+  BR & Business Rules \\ \hline
+  CBR & Common Business Rules \\ \hline
+  ET & Email Template \\ \hline
+  N/A & Not Applicable or Not Available \\ \hline
+  MSG & Message \\ \hline
+  \fieldref{Field} & Convention for mentioning a field \\ \hline
+  \tplvar{Field} & Convention for value of this field, specifically used in the context of Email Template \\ \hline
+  ``Text Value'' & Convention for mentioning a value \\ \hline
+  \tplplaceholder{Value} & Convention for mentioning special value, i.e.\ \tplplaceholder{Today}, \tplplaceholder{Current User} \\ \hline
+  TBU & To be Updated \\ \hline
+  \textcolor{TemplateRed}{NRF} & \textcolor{TemplateRed}{National Research Foundation (Sample domain acronym -- replace/remove)} \\ \hline
+  \textcolor{TemplateRed}{OOE} & \textcolor{TemplateRed}{Other Operating Expenditure (Sample domain acronym -- replace/remove)} \\ \hline
+\end{xltabular}
+
+\subsection{References}
+\label{sec:references}
+
+\templatenote{List any other documents or Web addresses to which this SRS refers. These may include user interface style guides, contracts, standards, system requirements specifications, use case documents, or a vision and scope document. Provide enough information so that the reader could access a copy of each reference, including title, author, version number, date, and source or location. List any version information relating to external Tools, Plugins or Platforms that the system uses or is built upon. If no, put N/A.}
+
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{4.8cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Title} & \textbf{Reference} & \textbf{Description} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Title} & \textbf{Reference} & \textbf{Description} \\ \hline
+  \endhead
+  Title of Document / Website & Link to the Document or Website & Description of the purpose or information provided by the Document, Website. \\ \hline
+  Title of Tools, Plugins or Platforms & Link to the Tools, Plugins or Platforms Website. & Version information of the Tools, Plugins or Platforms that the system uses or is built upon. \\ \hline
+\end{xltabular}
+
+\clearpage
+
+% ==============================================================================
+% SECTION 2: HIGH LEVEL REQUIREMENTS
+% ==============================================================================
+\section{High Level Requirements}
+\label{sec:high-level-req}
+
+This section describes the general overview of the system functions or business processes which are depicted in different diagrams. It shows the types of users, their granted permissions to perform specific system functions and the sequence required to complete a business workflow (if any). As the section name implies, it is high-level which means not detailed enough. For detailed requirement specification, please see \textbf{\hyperref[sec:use-case-specs]{Use Case Specifications}} section below.
+
+\subsection{Object Relationship Diagram}
+\label{sec:object-rel}
+
+This section shows the static relationship between each object in the system. An object could be described as an instance of a particular entity in the system. For example, ``Booking Request Form'' is an object in this system which holds its own information, such as: Requestor Details, Resource, Equipment, Booking Date Time\ldots
+
+\begin{center}
+\begin{tikzpicture}[
+  node distance=0.8cm,
+  actorbox/.style={rectangle, draw=ActorBorder, fill=ActorOrange, thick,
+    text=black, font=\footnotesize\bfseries, minimum width=2.45cm, minimum height=0.85cm, align=center},
+  objbox/.style={rectangle, draw=ObjectBorder, fill=ObjectBlue, thick,
+    text=white, font=\footnotesize\bfseries, minimum width=2.55cm, minimum height=0.95cm, align=center},
+  relarrow/.style={-{Stealth[length=2.3mm,width=1.7mm]}, thick, draw=gray!80},
+  rellabel/.style={font=\scriptsize, fill=white, inner sep=1.5pt, align=center}
+]
+  % Actors (left column)
+  \node[actorbox] (eval)    at (0, 3.4)  {Evaluator};
+  \node[actorbox] (sugg)    at (0, 1.9)  {Suggester};
+  \node[actorbox] (sysadm)  at (0, 0.4)  {System Admin};
+
+  % Actors (right column)
+  \node[actorbox] (comm)    at (11.2, 3.4) {Commenter};
+  \node[actorbox] (impl)    at (11.2, 1.9) {Implementer};
+  \node[actorbox] (sssadm)  at (11.2, 0.4) {SSS Admin};
+
+  % Central Object
+  \node[objbox] (suggestion) at (5.6, 1.1) {Suggestion};
+
+  % Master Data / Supporting Objects
+  \node[objbox, minimum width=2.4cm, minimum height=0.9cm] (subj)  at (4.0, -2.1) {Subject/Function};
+  \node[objbox, minimum width=2.4cm, minimum height=0.9cm] (emp)   at (7.2, -2.1) {Employee Profile};
+  \node[objbox, minimum width=2.4cm, minimum height=0.9cm] (grp)   at (4.0, -3.5) {Group\\Management};
+  \node[objbox, minimum width=2.4cm, minimum height=0.9cm] (etpl)  at (7.2, -3.5) {Email Template};
+
+  % Dashed inner frame (Subj + Emp) and solid outer frame (All 4 supporting objects)
+  \begin{scope}[on background layer]
+    \node[draw=gray!70, dashed, thick, inner sep=10pt, fit=(subj)(emp)] (innerbox) {};
+    \node[draw=gray!85, solid, thick, inner sep=16pt, fit=(innerbox)(grp)(etpl)] (outerbox) {};
+  \end{scope}
+
+  % Arrows to Suggestion
+  \draw[relarrow] (eval.east) -| node[rellabel, pos=0.35] {Evaluate} ([xshift=-0.55cm]suggestion.north);
+  \draw[relarrow] (comm.west) -| node[rellabel, pos=0.35] {Add Comment} ([xshift=0.55cm]suggestion.north);
+  \draw[relarrow] (sugg.east) -- ++(2.0,0) |- node[rellabel, pos=0.22] {Save as Draft/\\Submit/Update/\\Delete} ([yshift=0.12cm]suggestion.west);
+  \draw[relarrow] (sysadm.east) -- ++(2.2,0) |- node[rellabel, pos=0.3] {Manage} ([yshift=-0.22cm]suggestion.west);
+  \draw[relarrow] (impl.west) -- ++(-2.0,0) |- node[rellabel, pos=0.28] {Implement} ([yshift=0.12cm]suggestion.east);
+  \draw[relarrow] (sssadm.west) -- ++(-2.0,0) |- node[rellabel, pos=0.28] {Submit on behalf/\\Edit/Close} ([yshift=-0.22cm]suggestion.east);
+
+  % Provide data arrow
+  \draw[relarrow] (outerbox.north) -- node[rellabel, pos=0.5] {Provide data} (suggestion.south);
+
+  % Management arrows to supporting objects
+  \draw[relarrow] (sysadm.south) |- node[rellabel, pos=0.25] {Manage} ([yshift=0.7cm]outerbox.west);
+  \draw[relarrow] (sugg.west) -- ++(-0.7,0) |- node[rellabel, pos=0.25] {Manage} (grp.west);
+  \draw[relarrow] (sssadm.south) |- node[rellabel, pos=0.25] {Manage} ([yshift=0.7cm]outerbox.east);
+\end{tikzpicture}
+\captionof{figure}{Object Relationship Diagram (Sample)}
+\label{fig:object-relationship}
+\end{center}
+
+\textbf{Object Description:}
+
+\begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}p{0.8cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{Object} & \textbf{Description} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{Object} & \textbf{Description} \\ \hline
+  \endhead
+  \multicolumn{3}{|l|}{\cellcolor{TableSubGray}\textbf{Object}} \\ \hline
+  1 & NRF & \tplplaceholder{Purpose of this object, what kind of information is stored in this object} \\ \hline
+  2 & OOE & \\ \hline
+    &     & \\ \hline
+  \multicolumn{3}{|l|}{\cellcolor{TableSubGray}\textbf{Actor}} \\ \hline
+  1 & NRF & \tplplaceholder{Responsibility of people in this group}\newline
+            \tplplaceholder{How to recognize user in this group? E.g.\ person in SharePoint group, selected person in a field abc} \\ \hline
+  2 & OOE & \\ \hline
+    &     & \\ \hline
+  \multicolumn{3}{|l|}{\cellcolor{TableSubGray}\textbf{External System}} \\ \hline
+  1 & SAP & \tplplaceholder{Purpose of this system, how to integrate with this system} \\ \hline
+  2 &     & \\ \hline
+\end{xltabular}
+
+\subsection{Workflow}
+\label{sec:workflow}
+
+This section shows the flow of tasks or steps taken by each user of the system in order to complete a business process. The user's actions are shown in each business process stage of the system along with the conditions under which it can move to the next stage or revert to the previous.
+
+\begin{center}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  wfbox/.style={rectangle, draw=black!85, fill=LightBoxBg, thick,
+    font=\scriptsize, align=center, minimum height=0.82cm, text width=1.85cm, inner sep=3pt},
+  wfterm/.style={rectangle, rounded corners=8pt, draw=black!85, fill=TableSubGray, thick,
+    font=\scriptsize\bfseries, align=center, minimum width=1.4cm, minimum height=0.55cm},
+  wfdec/.style={diamond, draw=black!85, fill=white, thick, aspect=1.2, minimum size=0.55cm, inner sep=0pt},
+  wfarrow/.style={-{Stealth[length=2mm,width=1.4mm]}, thick, draw=black!80}
+]
+  % Outer Swimlane Grid
+  % Columns: phase label [0..0.9], Suggester [0.9..4.3], Evaluator [4.3..12.0], Commenter [12.0..14.4], Implementer [14.4..17.4]
+  % Rows: Title [9.6..10.3], Actor headers [8.9..9.6], Submission [6.3..8.9], Evaluation [2.5..6.3], Implementation [0..2.5]
+  \draw[thick] (0,0) rectangle (17.4,10.3);
+  \fill[TableHeaderGray!60] (0,9.6) rectangle (17.4,10.3);
+  \fill[TableSubGray] (0,8.9) rectangle (17.4,9.6);
+  \draw[thick] (0,9.6) -- (17.4,9.6);
+  \draw[thick] (0,8.9) -- (17.4,8.9);
+  \draw[thick] (0,6.3) -- (17.4,6.3);
+  \draw[thick] (0,2.5) -- (17.4,2.5);
+
+  % Vertical lane dividers
+  \draw[thick] (0.9,0) -- (0.9,8.9);
+  \draw[thick] (4.3,0) -- (4.3,9.6);
+  \draw[thick] (12.0,0) -- (12.0,9.6);
+  \draw[thick] (14.4,0) -- (14.4,9.6);
+
+  % Headers
+  \node[anchor=west, font=\small\bfseries] at (0.2, 9.95) {Staff Suggestion Scheme};
+  \node[font=\footnotesize\bfseries] at (2.6, 9.25) {Suggester};
+  \node[font=\footnotesize\bfseries] at (8.15, 9.25) {Evaluator};
+  \node[font=\footnotesize\bfseries] at (13.2, 9.25) {Commenter};
+  \node[font=\footnotesize\bfseries] at (15.9, 9.25) {Implementer};
+
+  % Phase vertical labels
+  \node[rotate=90, font=\footnotesize\bfseries] at (0.45, 7.6) {Submission};
+  \node[rotate=90, font=\footnotesize\bfseries] at (0.45, 4.4) {Evaluation};
+  \node[rotate=90, font=\footnotesize\bfseries] at (0.45, 1.25) {Implementation};
+
+  % Submission Nodes
+  \node[wfterm] (start)  at (2.6, 8.3) {Start};
+  \node[wfbox, text width=1.25cm] (draft)  at (1.75, 7.15) {Save as\\Draft};
+  \node[wfbox, text width=1.35cm] (submit) at (3.45, 7.15) {Submit/\\Re-submit};
+
+  % Evaluation Nodes
+  \node[wfdec]  (dec1)   at (8.15, 5.7) {};
+  \node[wfbox, text width=1.45cm] (fwdeval) at (5.35, 4.55) {Forward to\\another\\Evaluator};
+  \node[wfbox, text width=1.35cm] (route)   at (7.05, 4.55) {Route back to\\Suggester};
+  \node[wfbox, text width=1.3cm]  (notsup)  at (8.75, 4.55) {Not Support};
+  \node[wfbox, text width=1.35cm] (sup)     at (10.55, 4.55) {Support};
+  \node[wfbox, text width=1.65cm] (assign)  at (8.15, 3.25) {Assign/Re-assign\\Implementer};
+  \node[wfbox, text width=1.45cm] (fwdcom)  at (10.75, 3.25) {Forward to\\Commenter};
+  \node[wfdec]  (dec2)   at (10.55, 1.65) {};
+
+  % Commenter Node
+  \node[wfbox, text width=1.55cm] (comment) at (13.2, 4.55) {Add Comment};
+
+  % Implementer Nodes
+  \node[wfbox, text width=1.75cm] (routeback) at (15.9, 3.25) {Route back to\\Evaluator};
+  \node[wfbox, text width=1.65cm] (implement) at (15.9, 1.65) {Implement};
+  \node[wfterm] (endnode) at (15.9, 0.55) {End};
+
+  % Flows
+  \draw[wfarrow] (start) -- (draft);
+  \draw[wfarrow] (start) -- (submit);
+  \draw[wfarrow] (draft) -- (submit);
+  \draw[wfarrow] (submit.east) -| (dec1.north);
+
+  \draw[wfarrow] (dec1) -| (fwdeval.north);
+  \draw[wfarrow] (dec1) -| (route.north);
+  \draw[wfarrow] (dec1) -| (notsup.north);
+  \draw[wfarrow] (dec1) -| (sup.north);
+
+  % Loops & Forwardings
+  \draw[wfarrow] (fwdeval.west) -- ++(-0.18,0) |- (dec1.west);
+  \draw[wfarrow] (route.south) -- ++(0,-0.25) -| (submit.south);
+  \draw[wfarrow] (notsup.south) -- ++(0,-0.32) -- ++(-1.55,0) |- (endnode.west);
+
+  \draw[wfarrow] (sup.south) -- ++(0,-0.2) -| (assign.north);
+  \draw[wfarrow] (sup.south) -- ++(0,-0.2) -| (fwdcom.north);
+  \draw[wfarrow] (fwdcom.east) -| (comment.south);
+  \draw[wfarrow] (comment.north) -- ++(0,0.65) -| (dec1.north east);
+
+  \draw[wfarrow] (assign.south) |- (dec2.west);
+  \draw[wfarrow] (dec2.north) -- ++(0,0.32) -| ++(1.75,0.75) -- node[midway, fill=white, font=\tiny, inner sep=1pt] {Wrongly assigned} (routeback.west);
+  \draw[wfarrow] (routeback.north) -- ++(0,2.15) -| (dec1.north);
+  \draw[wfarrow] (dec2.east) -- node[pos=0.55, fill=white, font=\tiny, inner sep=1pt] {Correctly assigned} (implement.west);
+  \draw[wfarrow] (implement) -- (endnode);
+\end{tikzpicture}%
+}
+\captionof{figure}{Business Process Workflow (Sample)}
+\label{fig:workflow}
+\end{center}
+
+\textbf{Workflow Explanation:}
+
+\tplplaceholder{Can remove this section for simple workflow}
+
+\subsection{State Transition}
+\label{sec:state-transition}
+
+\templatenote{This section illustrates the lifecycle states of the main business object(s) and the allowed transitions between states. Remove if not applicable to your system.}
+
+\begin{center}
+\begin{tikzpicture}[
+  state/.style={rectangle, rounded corners=6pt, draw=ObjectBorder, fill=ObjectBlue!18,
+    thick, font=\footnotesize\bfseries, minimum width=2.4cm, minimum height=0.85cm, align=center},
+  trans/.style={-{Stealth[length=2.2mm,width=1.6mm]}, thick, draw=black!80},
+  tlabel/.style={font=\scriptsize, fill=white, inner sep=1.5pt}
+]
+  \node[actstart] (s0) at (0, 0) {};
+  \node[state] (draft)   at (2.4, 0)    {Draft};
+  \node[state] (pending) at (6.4, 0)    {Pending\\Approval};
+  \node[state] (approved) at (10.6, 1.2) {Approved};
+  \node[state] (rejected) at (10.6, -1.2) {Rejected};
+  \node[state] (closed)  at (14.2, 1.2) {Closed};
+  \node[actend] (se)     at (14.2, -1.2) {};
+
+  \draw[trans] (s0) -- (draft);
+  \draw[trans] (draft) -- node[tlabel, above=2pt] {Submit} (pending);
+  \draw[trans] (pending.east) |- node[tlabel, pos=0.72, above=2pt] {Approve} (approved.west);
+  \draw[trans] (pending.east) |- node[tlabel, pos=0.72, below=2pt] {Reject} (rejected.west);
+  \draw[trans] (rejected.south) -- ++(0,-0.55) -| node[tlabel, pos=0.25] {Re-submit} (pending.south);
+  \draw[trans] (approved) -- node[tlabel, above=2pt] {Complete} (closed);
+  \draw[trans] (closed) -- (se);
+\end{tikzpicture}
+\captionof{figure}{Object State Transition Diagram (Sample)}
+\label{fig:state-transition}
+\end{center}
+
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Current State} & \textbf{Action / Event} & \textbf{Next State} & \textbf{Description / Actor} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Current State} & \textbf{Action / Event} & \textbf{Next State} & \textbf{Description / Actor} \\ \hline
+  \endhead
+  Draft & Submit & Pending Approval & Requester submits request (refer to UC 7). \\ \hline
+  Pending Approval & Approve & Approved & Approver approves request (refer to UC 8). \\ \hline
+  Pending Approval & Reject & Rejected & Approver rejects request (refer to UC 9). \\ \hline
+  Rejected & Re-submit & Pending Approval & Requester updates and re-submits request (refer to UC 7). \\ \hline
+\end{xltabular}
+
+\subsection{Use Case Diagram}
+\label{sec:use-case-diagram}
+
+The use case diagram here shows the specific goal and objective or how the user interacts with the system. The ellipse in the system boundary represents the system use case/functions while the stickman represents the actor/user of the system. The line connecting the actor and the use case shows that the actor can perform that function in the system to achieve a goal.
+
+(Use UML standard for UC diagram)
+
+\begin{center}
+\resizebox{0.94\textwidth}{!}{%
+\begin{tikzpicture}[
+  uc/.style={ellipse, draw=black!80, fill=LightBoxBg, thick,
+    font=\scriptsize, align=center, minimum width=2.45cm, minimum height=0.72cm, inner sep=2pt},
+  assoc/.style={draw=black!75, thick},
+  ext/.style={-{Stealth[length=2mm,width=1.4mm]}, dashed, thick, draw=black!70},
+  inc/.style={-{Stealth[length=2mm,width=1.4mm]}, dashed, thick, draw=ObjectBorder},
+  gen/.style={-{Triangle[open,length=2.4mm,width=2mm]}, thick, draw=black!80}
+]
+  % System Boundary
+  \draw[thick, draw=black!80] (2.8,-0.5) rectangle (12.2,9.7);
+  \node[font=\small\bfseries] at (7.5, 9.35) {Online Ordering};
+
+  % Use Cases inside boundary
+  \node[uc] (login)    at (5.2, 8.4) {Log in};
+  \node[uc] (reg)      at (10.1, 8.4) {Register};
+  \node[uc] (phone)    at (5.2, 7.1) {Log in from Phone};
+  \node[uc] (comp)     at (9.9, 7.1) {Log in from Computer};
+  \node[uc] (search)   at (5.2, 6.0) {Search Product};
+  \node[uc] (viewp)    at (5.2, 4.9) {View Product};
+  \node[uc] (addc)     at (5.2, 3.8) {Add to Cart};
+  \node[uc] (viewc)    at (5.2, 2.7) {View Cart};
+  \node[uc] (remc)     at (10.1, 2.7) {Remove from Cart};
+  \node[uc] (create)   at (5.2, 1.6) {Create Order};
+  \node[uc] (pay)      at (10.1, 1.6) {Make Online Payment};
+  \node[uc] (logout)   at (5.2, 0.5) {Log out};
+
+  % Actors (left)
+  \pic at (1.0, 8.2) {umlactor};
+  \node[font=\scriptsize, align=center] (amerch) at (1.0, 7.7) {Merchant};
+
+  \pic at (1.0, 4.7) {umlactor};
+  \node[font=\scriptsize, align=center] (ashop) at (1.0, 4.15) {Registered\\Shopper};
+
+  \pic at (0.3, 2.3) {umlactor};
+  \node[font=\scriptsize, align=center] (aadmin) at (0.3, 1.8) {System Admin};
+
+  % Actors (right)
+  \pic at (13.8, 6.0) {umlactor};
+  \node[font=\scriptsize, align=center] (avisit) at (13.8, 5.5) {Visitor};
+
+  \pic at (13.8, 1.6) {umlactor};
+  \node[font=\scriptsize, align=center] (asys) at (13.8, 1.1) {System};
+
+  % Associations
+  \draw[assoc] (1.35, 8.35) -- (login.west);
+  \draw[assoc] (1.35, 4.8) -- (login.west);
+  \draw[assoc] (1.35, 4.8) -- (search.west);
+  \draw[assoc] (1.35, 4.8) -- (viewp.west);
+  \draw[assoc] (1.35, 4.8) -- (addc.west);
+  \draw[assoc] (1.35, 4.8) -- (viewc.west);
+  \draw[assoc] (1.35, 4.8) -- (create.west);
+  \draw[assoc] (1.35, 4.8) -- (logout.west);
+  \draw[assoc] (0.65, 2.4) -- (logout.west);
+
+  \draw[assoc] (13.45, 6.1) -- (reg.east);
+  \draw[assoc] (13.45, 6.1) -- (search.east);
+  \draw[assoc] (13.45, 6.1) -- (viewp.east);
+  \draw[assoc] (13.45, 1.7) -- (pay.east);
+
+  % Generalization / Extend / Include
+  \draw[gen] (phone.north) -- (login.south);
+  \draw[gen] (comp.north) -- (login.south east);
+  \draw[ext] (reg.west) -- node[above, font=\tiny] {\tplvar{extend}} (login.east);
+  \draw[ext] (addc.north) -- node[right, font=\tiny] {\tplvar{extend}} (viewp.south);
+  \draw[ext] (remc.west) -- node[above, font=\tiny] {\tplvar{extend}} (viewc.east);
+  \draw[ext] (create.north) -- node[right, font=\tiny] {\tplvar{extend}} (viewc.south);
+  \draw[inc] (create.east) -- node[above, font=\tiny] {\tplvar{include}} (pay.west);
+\end{tikzpicture}%
+}
+\captionof{figure}{UML Use Case Diagram (Sample)}
+\label{fig:use-case}
+\end{center}
+
+\begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}p{0.8cm}|>{\raggedright\arraybackslash}p{4.0cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{UC Name} & \textbf{Description} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{UC Name} & \textbf{Description} \\ \hline
+  \endhead
+  1 & & \\ \hline
+  2 & & \\ \hline
+  3 & & \\ \hline
+  4 & & \\ \hline
+\end{xltabular}
+
+\subsection{Permission Matrix}
+\label{sec:permission-matrix}
+
+Permission Matrix mapping functions and user roles for \docAppName\ application is described as below:
+
+\textbf{\underline{Remark:}}
+
+``O'' means that user has permission on corresponding function. For more information about what the actor can do on that function, please refer to corresponding use case.
+
+``O*'' means that user has permission on corresponding function on the item they created. For more information about what the actor can do on that function, please refer to corresponding use case.
+
+``X'' means that user does not have permission on corresponding function.
+
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{4.0cm}|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray} & \textbf{Actor 1} & \textbf{Actor 2} \\ \hline
+  Function 1 & & \\ \hline
+  Function 2 & & \\ \hline
+             & & \\ \hline
+\end{xltabular}
+
+\medskip
+\noindent e.g.
+
+\newcommand{\rotcol}[1]{\rotatebox{90}{\makebox[2.25cm][c]{\footnotesize\bfseries #1}}}
+\newcommand{\rotcolspan}[1]{\smash{\raisebox{0.28cm}{\rotatebox{90}{\makebox[2.45cm][c]{\footnotesize\bfseries #1}}}}}
+
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}X|*{7}{>{\centering\arraybackslash}p{1.0cm}|}}
+  \hline
+  \rowcolor{TableHeaderGray}
+  & \multicolumn{4}{c|}{\textbf{General Users}} & & & \\ \cline{2-5}
+  \rowcolor{TableHeaderGray}
+  & \rotcol{Suggester} & \rotcol{Evaluator} & \rotcol{Commenter} & \rotcol{Implementer}
+  & \rotcolspan{SSS Admin}
+  & \rotcolspan{System Admin}
+  & \rotcolspan{System Timer} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}
+  & \multicolumn{4}{c|}{\textbf{General Users}} & & & \\ \cline{2-5}
+  \rowcolor{TableHeaderGray}
+  & \rotcol{Suggester} & \rotcol{Evaluator} & \rotcol{Commenter} & \rotcol{Implementer}
+  & \rotcolspan{SSS Admin}
+  & \rotcolspan{System Admin}
+  & \rotcolspan{System Timer} \\ \hline
+  \endhead
+  \multicolumn{8}{|l|}{\cellcolor{TableSubGray}\textbf{Suggestion}} \\ \hline
+  \quad Save Suggestion as Draft      & O  & X  & X & X & O  & O  & X \\ \hline
+  \quad Submit Suggestion             & O  & X  & X & X & O  & O  & X \\ \hline
+  \textit{Status is ``Draft''}        & X  & X  & X & X & X  & X  & X \\ \hline
+  \quad View Suggestion               & O* & X  & X & X & O* & O* & X \\ \hline
+  \quad Update Suggestion             & O* & X  & X & X & O* & O* & X \\ \hline
+  \quad Delete Suggestion             & O* & X  & X & X & O* & O* & X \\ \hline
+  \quad Submit Suggestion             & O* & X  & X & X & O* & O* & X \\ \hline
+  \textit{Status is ``For Evaluation''} & X & X & X & X & X  & X  & X \\ \hline
+  \quad View Suggestion               & O  & O  & O & O & O  & O  & X \\ \hline
+  \quad Update Suggestion             & X  & O* & X & X & O  & X  & X \\ \hline
+  \quad Route back to Suggester       & X  & O* & X & X & O  & X  & X \\ \hline
+  \quad Forward to another Evaluator  & X  & O* & X & X & O  & X  & X \\ \hline
+  \quad Forward to Commenter          & X  & O* & X & X & O  & X  & X \\ \hline
+  \quad Support Suggestion            & X  & O* & X & X & O  & X  & X \\ \hline
+  \quad Not support Suggestion        & X  & O* & X & X & O  & X  & X \\ \hline
+  \quad Close Suggestion              & X  & X  & X & X & O  & X  & X \\ \hline
+  \quad Delete Suggestion             & X  & X  & X & X & X  & O  & X \\ \hline
+  \textbf{Search Suggestions}         & O  & O  & O & O & O  & O  & X \\ \hline
+  \textbf{Generate General Reports}   & O  & O  & O & O & O  & O  & X \\ \hline
+  \textbf{Generate Administrative Reports} & X & X & X & X & O & O & X \\ \hline
+  \textbf{Send Email Reminder}        & X  & X  & X & X & X  & X  & O \\ \hline
+\end{xltabular}
+
+\subsection{Site Map}
+\label{sec:site-map}
+
+The site map describes the way for navigating through the system.
+
+\templatenote{Note: Only need to draw up to 3 levels from the Home page to reduce the complexity and make the map readable.}
+
+\begin{center}
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+  smnode/.style={rectangle, draw=black!80, fill=LightBoxBg, thick,
+    font=\scriptsize, align=center, minimum width=2.2cm, minimum height=0.72cm, inner sep=3pt},
+  smarrow/.style={-{Stealth[length=2mm,width=1.4mm]}, thick, draw=black!75}
+]
+  % Level 1
+  \node[smnode, fill=TableSubGray, font=\footnotesize\bfseries] (home) at (6.0, 6.4) {Home Page};
+
+  % Level 2
+  \node[smnode] (lsubmit) at (0.0, 4.9)  {Let's Submit};
+  \node[smnode] (lsugg)   at (3.0, 4.9)  {Suggestions};
+  \node[smnode] (lrep)    at (6.0, 4.9)  {Reports};
+  \node[smnode] (lsearch) at (9.0, 4.9)  {Search};
+  \node[smnode] (ladmin)  at (12.0, 4.9) {Administrator};
+
+  % Level 1 -> Level 2 orthogonal bus
+  \draw[thick, draw=black!75] (home.south) -- (6.0, 5.7);
+  \draw[thick, draw=black!75] (0.0, 5.7) -- (12.0, 5.7);
+  \foreach \n in {lsubmit, lsugg, lrep, lsearch, ladmin} {
+    \draw[smarrow] (\n.north |- 0,5.7) -- (\n.north);
+  }
+
+  % Level 3 under Suggestions
+  \node[smnode, minimum width=2.4cm] (s1) at (4.4, 3.6) {My\\Suggestions};
+  \node[smnode, minimum width=2.4cm] (s2) at (4.4, 2.4) {My Follow-Up\\Actions};
+  \node[smnode, minimum width=2.4cm] (s3) at (4.4, 1.2) {All\\Suggestions};
+
+  \draw[thick, draw=black!75] (lsugg.south) -- (3.0, 1.2);
+  \foreach \n in {s1, s2, s3} {
+    \draw[smarrow] (3.0, 0 |- \n.west) -- (\n.west);
+  }
+
+  % Level 3 under Administrator
+  \node[smnode, minimum width=2.55cm] (a1) at (13.6, 3.7) {Subject/\\Function};
+  \node[smnode, minimum width=2.55cm] (a2) at (13.6, 2.7) {Active Employee\\Profile};
+  \node[smnode, minimum width=2.55cm] (a3) at (13.6, 1.7) {Inactive Employee\\Profile};
+  \node[smnode, minimum width=2.55cm] (a4) at (13.6, 0.7) {Emails\\Templates};
+  \node[smnode, minimum width=2.55cm] (a5) at (13.6, -0.3) {Reports};
+  \node[smnode, minimum width=2.55cm] (a6) at (13.6, -1.3) {Master Report};
+
+  \draw[thick, draw=black!75] (ladmin.south) -- (12.0, -1.3);
+  \foreach \n in {a1, a2, a3, a4, a5, a6} {
+    \draw[smarrow] (12.0, 0 |- \n.west) -- (\n.west);
+  }
+\end{tikzpicture}%
+}
+\captionof{figure}{Application Site Map (Sample)}
+\label{fig:site-map}
+\end{center}
+
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{4.6cm}|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Page} & \textbf{Description} & \textbf{Permission} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Page} & \textbf{Description} & \textbf{Permission} \\ \hline
+  \endhead
+  Let's submit   & \textit{Link to the screen description} & \textit{Who has permission to view this page} \\ \hline
+  My Suggestions & & \\ \hline
+  \ldots         & & \\ \hline
+                 & & \\ \hline
+\end{xltabular}
+
+\clearpage
+
+% ==============================================================================
+% SECTION 3: USE CASE SPECIFICATIONS
+% ==============================================================================
+\section{Use Case Specifications}
+\label{sec:use-case-specs}
+
+This section covers the system's functional requirements which detail what the system must do in terms of input, behavior and the expected output. It elicits the interaction between the actor(s) and the system, the system's behavior and the results of their interactions.
+
+% ------------------------------------------------------------------------------
+% Reusable TikZ Activity Flow Swimlane Macros (User | System)
+% ------------------------------------------------------------------------------
+
+% Pattern A: 2-step flow (e.g., View existing item)
+\newcommand{\ucflowtwo}[2]{%
+  \begin{center}
+  \begin{tikzpicture}
+    \draw[thick] (0,0) rectangle (14.4,3.1);
+    \draw[thick] (7.2,0) -- (7.2,3.1);
+    \node[font=\footnotesize\bfseries] at (3.6, 2.75) {User};
+    \node[font=\footnotesize\bfseries] at (10.8, 2.75) {System};
+
+    \node[actstart] (start) at (3.6, 2.25) {};
+    \node[actbox, text width=4.6cm] (s1) at (3.6, 1.25) {(1)\\#1};
+    \node[actbox, text width=4.8cm] (s2) at (10.8, 1.25) {(2)\\#2};
+    \node[actend] (end) at (10.8, 0.38) {};
+
+    \draw[actarrow] (start) -- (s1);
+    \draw[actarrow] (s1) -- (s2);
+    \draw[actarrow] (s2) -- (end);
+  \end{tikzpicture}
+  \end{center}
+}
+
+% Pattern B: 4-step Manage flow (e.g., UC 1 Manage Company)
+\newcommand{\ucflowfour}[4]{%
+  \begin{center}
+  \begin{tikzpicture}
+    \draw[thick] (0,0) rectangle (14.4,5.0);
+    \draw[thick] (7.2,0) -- (7.2,5.0);
+    \node[font=\footnotesize\bfseries] at (3.6, 4.65) {User};
+    \node[font=\footnotesize\bfseries] at (10.8, 4.65) {System};
+
+    \node[actstart] (start) at (3.6, 4.15) {};
+    \node[actbox, text width=4.8cm] (s1) at (3.6, 3.15) {(1)\\#1};
+    \node[actbox, text width=4.8cm] (s2) at (10.8, 3.15) {(2)\\#2};
+    \node[actbox, text width=4.8cm] (s3) at (3.6, 1.45) {(3)\\#3};
+    \node[actbox, text width=4.8cm] (s4) at (10.8, 1.45) {(4)\\#4};
+    \node[actend] (end) at (10.8, 0.42) {};
+
+    \draw[actarrow] (start) -- (s1);
+    \draw[actarrow] (s1) -- (s2);
+    \draw[actarrow] (s2.south) -- ++(0,-0.32) -| (s3.north);
+    \draw[actarrow] (s3) -- (s4);
+    \draw[actarrow] (s4) -- (end);
+  \end{tikzpicture}
+  \end{center}
+}
+
+% Pattern C: 5-step flow with Validate Data -> Fail/Success loop (UC 2, UC 4, UC 5, UC 7)
+\newcommand{\ucflowfivevalidate}[5]{%
+  \begin{center}
+  \begin{tikzpicture}
+    \draw[thick] (0,0) rectangle (14.4,7.4);
+    \draw[thick] (7.2,0) -- (7.2,7.4);
+    \node[font=\footnotesize\bfseries] at (3.6, 7.05) {User};
+    \node[font=\footnotesize\bfseries] at (10.8, 7.05) {System};
+
+    \node[actstart] (start) at (3.6, 6.55) {};
+    \node[actbox, text width=4.8cm] (s1) at (3.6, 5.55) {(1)\\#1};
+    \node[actbox, text width=4.8cm] (s2) at (10.8, 5.55) {(2)\\#2};
+    \node[actbox, text width=4.8cm] (s3) at (3.6, 3.90) {(3)\\#3};
+    \node[actbox, text width=3.8cm] (s4) at (10.8, 3.90) {(4)\\#4};
+    \node[actdecision] (dec) at (10.8, 2.75) {};
+    \node[actbox, text width=4.4cm] (s5) at (10.8, 1.35) {(5)\\#5};
+    \node[actend] (end) at (10.8, 0.38) {};
+
+    \draw[actarrow] (start) -- (s1);
+    \draw[actarrow] (s1) -- (s2);
+    \draw[actarrow] (s2.south) -- ++(0,-0.3) -| (s3.north);
+    \draw[actarrow] (s3) -- (s4);
+    \draw[actarrow] (s4) -- (dec);
+    \draw[actarrow] (dec.west) -| node[pos=0.25, fill=white, font=\scriptsize, inner sep=1.5pt] {Fail} (s3.south);
+    \draw[actarrow] (dec.south) -- node[midway, fill=white, font=\scriptsize, inner sep=1pt] {Success} (s5.north);
+    \draw[actarrow] (s5) -- (end);
+  \end{tikzpicture}
+  \end{center}
+}
+
+% Pattern D: 6-step flow with Validate -> (4.1) Error / (4.2) Confirm -> (5.1) Cancel / (5.2) OK -> (6) Action (UC 8, UC 9)
+\newcommand{\ucflowapprove}[5]{%
+  \begin{center}
+  \begin{tikzpicture}
+    \draw[thick] (0,0) rectangle (14.4,9.6);
+    \draw[thick] (7.2,0) -- (7.2,9.6);
+    \node[font=\footnotesize\bfseries] at (3.6, 9.25) {User};
+    \node[font=\footnotesize\bfseries] at (10.8, 9.25) {System};
+
+    \node[actstart] (start) at (3.6, 8.75) {};
+    \node[actbox, text width=4.6cm] (s1) at (3.6, 7.75) {(1)\\#1};
+    \node[actbox, text width=4.6cm] (s2) at (10.8, 7.75) {(2)\\#2};
+    \node[actbox, text width=4.6cm, minimum height=1.1cm] (s3) at (3.6, 6.0) {(3)\\#3};
+    \node[actbox, text width=3.8cm] (s4) at (10.8, 6.0) {(4)\\#4};
+    \node[actdecision] (dec1) at (10.8, 4.92) {};
+    \node[actboxsm, text width=2.45cm] (s41) at (9.0, 3.65) {(4.1)\\Show error\\message};
+    \node[actboxsm, text width=2.55cm] (s42) at (12.55, 3.65) {(4.2)\\Show confirmation\\message};
+
+    \node[actdecision] (dec2) at (3.6, 2.52) {};
+    \node[actboxsm, text width=2.45cm] (s51) at (2.05, 1.35) {(5.1)\\Click on ``Cancel''\\button};
+    \node[actboxsm, text width=2.45cm] (s52) at (5.15, 1.35) {(5.2)\\Click on ``OK''\\button};
+    \node[actbox, text width=4.5cm] (s6) at (10.8, 1.35) {(6)\\#5};
+    \node[actend] (end) at (10.8, 0.38) {};
+
+    \draw[actarrow] (start) -- (s1);
+    \draw[actarrow] (s1) -- (s2);
+    \draw[actarrow] (s2.south) -- ++(0,-0.32) -| (s3.north);
+    \draw[actarrow] (s3) -- (s4);
+    \draw[actarrow] (s4) -- (dec1);
+    \draw[actarrow] (dec1.west) -| node[pos=0.32, fill=white, font=\scriptsize, inner sep=1pt] {Fail} (s41.north);
+    \draw[actarrow] (dec1.east) -| node[pos=0.32, fill=white, font=\scriptsize, inner sep=1pt] {Success} (s42.north);
+    \draw[actarrow] (s41.west) -| ([xshift=0.9cm]s3.south);
+    \draw[actarrow] (s42.south) -- ++(0,-0.25) -| (dec2.north);
+    \draw[actarrow] (dec2.west) -| (s51.north);
+    \draw[actarrow] (dec2.east) -| (s52.north);
+    \draw[actarrow] (s51.west) -- ++(-0.35,0) |- (s3.west);
+    \draw[actarrow] (s52) -- (s6);
+    \draw[actarrow] (s6) -- (end);
+  \end{tikzpicture}
+  \end{center}
+}
+
+% ------------------------------------------------------------------------------
+\subsection{Manage Use Case}
+\label{sec:manage-uc}
+
+\subsubsection{UC 1: Manage Company}
+\label{uc:1}
+
+\usecasemeta
+  {This use case allows user to manage the list of Companies including creating, viewing, updating or deleting.}
+  {System Admin}
+  {User accesses the Companies view to create, view, update or delete a Company.}
+  {User is logged in successfully as actor above.}
+  {Company is created, viewed, updated or deleted.}
+
+\ucflowblock{Activity Flows}{\ucflowfour{Select Companies}{Display Companies view}{Create new / view / update / delete}{Load corresponding screen}}
+
+\ucsubhead{Business Rules}
+\begin{brtable}
+(2) & BR 1 & \textbf{\underline{Screen Displaying Rules:}}\par
+The system will load ``Companies'' view screen \screenref{link to screen}. \\ \hline
+
+(4) & BR 2 & \textbf{\underline{Creating Rules:}}\par
+\templatenote{Used during ``Create''}
+\begin{tblitemize}
+  \item After user clicks to save, system will check the following rules:
+  \begin{tblitemize}
+    \item If any mandatory field is left blank, system shows error message \hyperref[msg:1]{MSG 1} \textit{You must specify a value for this required field.}
+    \item If the Company Name already exists, system shows error message \hyperref[msg:5]{MSG 5} \textit{You must specify a unique value for this field.}
+    \item If the inputted email is of invalid format (\tplplaceholder{mailbox name}@\tplplaceholder{domain name}), system displays \hyperref[msg:6]{MSG 6} \textit{Invalid Email Address.}
+  \end{tblitemize}
+  \item Otherwise, system creates new Company.
+\end{tblitemize} \\ \hline
+
+(4) & BR 3 & \textbf{\underline{Viewing Rules:}}\par
+\templatenote{Used during ``View''}
+From Companies view, user selects existing Company then clicks to open the selected Company in detailed page (refer to \screenref{link to screen}). \\ \hline
+
+(4) & BR 4 & \textbf{\underline{Updating Rules:}}\par
+\templatenote{Used during ``Update''}
+\begin{tblitemize}
+  \item From Companies view, user selects existing Company then clicks to update the selected Company.
+  \item After updating data, user clicks to save; system will check the following rules:
+  \begin{tblitemize}
+    \item If any mandatory field is left blank, system shows error message \hyperref[msg:1]{MSG 1} \textit{You must specify a value for this required field.}
+    \item If the Company Name already exists, system shows error message \hyperref[msg:5]{MSG 5} \textit{You must specify a unique value for this field.}
+    \item If user inputs an invalid Contact email address, system shows error message \hyperref[msg:6]{MSG 6} \textit{Invalid Email Address.}
+  \end{tblitemize}
+  \item Otherwise, system updates changes to the selected Company.
+\end{tblitemize} \\ \hline
+
+(4) & BR 5 & \textbf{\underline{Deleting Rules:}}\par
+\templatenote{Used during ``Delete''}
+\begin{tblitemize}
+  \item From Companies view, user selects existing Company then clicks to delete the selected Company.
+  \item The system shows a confirmation message \hyperref[msg:7]{MSG 7} \textit{Are you sure you want to delete this item?} with two buttons ``OK'' and ``Cancel''.
+  \begin{tblitemize}
+    \item If user clicks on the ``OK'' button from the confirmation dialog, system will move the selected Company to the Recycle Bin / flag the document as deleted / delete the Company permanently.
+    \item If user clicks on the ``Cancel'' button, system will close the confirmation dialog and do nothing.
+  \end{tblitemize}
+\end{tblitemize} \\ \hline
+\end{brtable}
+
+% ------------------------------------------------------------------------------
+\subsubsection{UC 2: Create a new Request}
+\label{uc:2}
+
+\usecasemeta
+  {This use case allows user to create a request.}
+  {All authenticated users}
+  {User selects to create a new Request, then selects to save.}
+  {User is logged in successfully as actor above.}
+  {A request is saved successfully.}
+
+\ucflowblock{Activities Flow}{\ucflowfivevalidate{Create a new request}{Display the corresponding Request screen}{Input data then save request}{Validate data}{Save the request}}
+
+\ucsubhead{Business Rules}
+\begin{brtable}
+(2) & BR 6 & \textbf{\underline{Screen Displaying Rules:}}\par
+The system will load Request screen \screenref{link to screen}. \\ \hline
+
+(4) & BR 7 & \textbf{\underline{Validating Rules:}}\par
+System will check the following rules:
+\begin{tblitemize}
+  \item If the value of any mandatory fields is blank, system will show an error message for the required fields as \hyperref[msg:1]{MSG 1} \textit{You must specify a value for this required field.}
+  \item \tplvar{Other validation rules}
+\end{tblitemize} \\ \hline
+
+(5) & BR 8 & \textbf{\underline{Saving Rules:}}\par
+After all validation rules passed, system will perform the following actions:
+\begin{tblitemize}
+  \item Save all changes.
+  \item Append a new line in the \fieldref{Audit Trail} section as the following:
+  \begin{tblitemize}
+    \item \tplvar{input audit trail rules}
+  \end{tblitemize}
+\end{tblitemize} \\ \hline
+\end{brtable}
+
+% ------------------------------------------------------------------------------
+\subsubsection{UC 3: View an existing Request}
+\label{uc:3}
+
+\usecasemeta
+  {This use case allows user to view the details of a Request.}
+  {All authenticated users}
+  {User selects to open an existing Request.}
+  {\begin{tblitemize}
+    \item User is logged in successfully as actor above.
+    \item General Users, Application Admin can view all Requests excluding draft Requests of other users. They can view draft Requests created by themselves.
+    \item System Admin can view all Requests regardless of their statuses.
+  \end{tblitemize}}
+  {The Request is opened for viewing.}
+
+\ucflowblock{Activities Flow}{\ucflowtwo{Select an existing request}{Display the corresponding Request screen}}
+
+\ucsubhead{Business Rules}
+\begin{brtable}
+(2) & BR 9 & \textbf{\underline{Screen Displaying Rules:}}\par
+The system will load the Request list view based on screen \screenref{link to screen}. \\ \hline
+\end{brtable}
+
+% ------------------------------------------------------------------------------
+\subsubsection{UC 4: Search Requests}
+\label{uc:4}
+
+\usecasemeta
+  {This use case allows user to search for existing requests.}
+  {All authenticated users}
+  {User selects to search requests.}
+  {User is logged in successfully as actor above.}
+  {Search Result is displayed.}
+
+\ucflowblock{Activities Flow}{\ucflowfivevalidate{Access the Search page}{Display the Search page}{Enter search criteria then search}{Validate data}{Return all satisfied requests}}
+
+\ucsubhead{Business Rules}
+\begin{brtable}
+(2) & BR 10 & \textbf{\underline{Screen Displaying Rules:}}\par
+The system will load Request searching screen \screenref{link to screen}. \\ \hline
+
+(4) & BR 11 & \textbf{\underline{Validating Rules:}}\par
+The system will check at the time of searching requests:
+\begin{tblitemize}
+  \item In case both From Date and To Date of Date Submitted are inputted, if \fieldref{From Date} is later than \fieldref{To Date}, system will show error message \hyperref[msg:8]{MSG 8} \textit{Invalid Date combination.}
+\end{tblitemize} \\ \hline
+
+(5) & BR 12 & \textbf{\underline{Searching Rules:}}\par
+\begin{tblitemize}
+  \item When user clicks Search button, system will retrieve all requests which satisfy all following conditions:
+  \begin{tblitemize}
+    \item If user does not enter any criteria, system will show all Requests on the result view.
+    \item If user enters any criteria, system will show all returned Requests as per the following table:
+  \end{tblitemize}
+\end{tblitemize}
+\vspace{4pt}
+\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}p{0.65cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{Searching Condition} & \textbf{Searching Result} \\ \hline
+  1 & If the \fieldref{Requester} field is blank & System will retrieve all records without filtering by Requester's Name. Otherwise, filter only records whose Requester's Name matches inputted \fieldref{Requester}. \\ \hline
+  2 & If the \fieldref{Request Title} field is blank & System will retrieve all records without filtering by Request Title. Otherwise, filter only records whose Request Title matches inputted \fieldref{Request Title}. \\ \hline
+  3 & If the \fieldref{Request Type} field is ``All'' & System will retrieve all records without filtering by Request Type. Otherwise, filter only records whose Request Type matches inputted \fieldref{Request Type}. \\ \hline
+  4 & If the \fieldref{Status} field is ``All'' & System will retrieve all records without filtering Status. Otherwise, filter only records whose Status matches inputted \fieldref{Status}. \\ \hline
+  5 & \tplvar{insert more search condition} & \\ \hline
+\end{tabularx}
+\vspace{4pt}
+\begin{tblitemize}
+  \item In case there is no item matching the search criteria, system displays a message \hyperref[msg:9]{MSG 9} \textit{No information found!} on the Search Results view. Otherwise, system shows all returned Requests on the result view.
+\end{tblitemize} \\ \hline
+\end{brtable}
+
+% ------------------------------------------------------------------------------
+\subsubsection{UC 5: Update an existing Request}
+\label{uc:5}
+
+\usecasemeta
+  {This use case allows user to update an existing Request.}
+  {All authenticated users}
+  {User selects to edit an existing Request then selects to Save.}
+  {\begin{tblitemize}
+    \item User is logged in successfully as actor above.
+    \item If the current request is a Draft, the current user = Requester or Application Admin.
+    \item If the current request is Pending Approval, the current user = Requester, Approver or Application Admin.
+  \end{tblitemize}}
+  {The Request is updated successfully.}
+
+\ucflowblock{Activities Flow}{\ucflowfivevalidate{Select to edit an existing request}{Display the corresponding screen}{Input data, then save request}{Validate data}{Update the request}}
+
+\ucsubhead{Business Rules}
+\begin{brtable}
+(2) & BR 13 & \textbf{\underline{Screen Displaying Rules:}}\par
+The system will load Request screen \screenref{link to screen}. \\ \hline
+
+(4) & BR 14 & \textbf{\underline{Validating Rules:}}\par
+Depending on the current status of the Request at the point of editing, system will validate based on the existing rules requested under each of the use-cases. The validation logic is:
+\begin{tblitemize}
+  \item The Request's status is ``Draft'' and the Requester is working on it, system will perform following validation rules:
+  \begin{tblitemize}
+    \item If the value of any mandatory fields is blank, system will show an error message for the required fields as \hyperref[msg:1]{MSG 1} \textit{You must specify a value for this required field.}
+    \item \tplvar{Other validation rules}
+  \end{tblitemize}
+  \item The Request's status is ``Pending Approval'', system will perform following validation rules:
+  \begin{tblitemize}
+    \item System will show an error message for the required fields as \hyperref[msg:1]{MSG 1} \textit{You must specify a value for this required field.} if the value of any mandatory and any of the following fields are blank:
+    \begin{tblitemize}
+      \item \fieldref{Final Approver}.
+      \item \fieldref{Implementer}.
+    \end{tblitemize}
+    \item \tplvar{Other validation rules}
+  \end{tblitemize}
+\end{tblitemize} \\ \hline
+
+(5) & BR 15 & \textbf{\underline{Updating Rules:}}\par
+\begin{tblitemize}
+  \item Save all changes.
+  \item Append a new line in the \fieldref{Routing History}:\par
+  \textit{\tplvar{Current date time} -- ``Updated by'' \tplvar{Current user's name}}
+\end{tblitemize} \\ \hline
+\end{brtable}
+
+% ------------------------------------------------------------------------------
+\subsubsection{UC 6: Delete an existing Request}
+\label{uc:6}
+
+\usecasemeta
+  {This use case allows user to delete a Request.}
+  {All authenticated users}
+  {User selects to delete a Request.}
+  {\begin{tblitemize}
+    \item If the current Request is a Draft, current user = Requester, System Admin or Application Admin.
+    \item If the current Request is in any status other than ``Draft'', current user = Application Admin.
+  \end{tblitemize}}
+  {The selected Request is deleted successfully.}
+
+\ucflowblock{Activities Flow}{%
+\begin{center}
+\begin{tikzpicture}
+  \draw[thick] (0,0) rectangle (14.4,7.4);
+  \draw[thick] (7.2,0) -- (7.2,7.4);
+  \node[font=\footnotesize\bfseries] at (3.6, 7.05) {User};
+  \node[font=\footnotesize\bfseries] at (10.8, 7.05) {System};
+
+  \node[actstart] (start) at (3.6, 6.55) {};
+  \node[actbox, text width=4.6cm] (s1) at (3.6, 5.55) {(1)\\Select a (Draft) request};
+  \node[actbox, text width=4.6cm] (s2) at (10.8, 5.55) {(2)\\Display the corresponding Request screen};
+  \node[actbox, text width=4.6cm] (s3) at (3.6, 3.95) {(3)\\Delete item};
+  \node[actbox, text width=4.0cm] (s4) at (10.8, 3.95) {(4)\\Show confirmation message};
+
+  \node[actdecision] (dec) at (3.6, 2.75) {};
+  \node[actboxsm, text width=2.45cm] (s51) at (2.05, 1.55) {(5.1)\\Click on ``Cancel''\\button};
+  \node[actboxsm, text width=2.45cm] (s52) at (5.15, 1.55) {(5.2)\\Click on ``OK''\\button};
+  \node[actbox, text width=4.5cm] (s6) at (10.8, 1.55) {(6)\\Delete the selected request};
+  \node[actend] (end) at (10.8, 0.42) {};
+
+  \draw[actarrow] (start) -- (s1);
+  \draw[actarrow] (s1) -- (s2);
+  \draw[actarrow] (s2.south) -- ++(0,-0.28) -| (s3.north);
+  \draw[actarrow] (s3) -- (s4);
+  \draw[actarrow] (s4.south) -- ++(0,-0.25) -| (dec.north);
+  \draw[actarrow] (dec.west) -| (s51.north);
+  \draw[actarrow] (dec.east) -| (s52.north);
+  \draw[actarrow] (s51.south) |- (end.west);
+  \draw[actarrow] (s52) -- (s6);
+  \draw[actarrow] (s6) -- (end);
+\end{tikzpicture}
+\end{center}}
+
+\ucsubhead{Business Rules}
+\begin{brtable}
+(4) & BR 16 & \textbf{\underline{Confirmation Message Rules:}}\par
+The system shows confirmation message \hyperref[msg:7]{MSG 7} \textit{Are you sure you want to delete this item?} \\ \hline
+
+(6) & BR 17 & \textbf{\underline{Deleting Rules:}}\par
+\begin{tblitemize}
+  \item If user clicks on the ``OK'' button from the confirmation dialog, system will move the selected Request to the Recycle Bin / flag the document as deleted / delete the request permanently.
+  \item If user clicks on the ``Cancel'' button, system will close the confirmation dialog and do nothing.
+\end{tblitemize} \\ \hline
+\end{brtable}
+
+% ------------------------------------------------------------------------------
+\subsection{Workflow Use Case}
+\label{sec:workflow-uc}
+
+\subsubsection{UC 7: Submit a Request}
+\label{uc:7}
+
+\usecasemeta
+  {This use case allows user to submit (or re-submit) a Request.}
+  {\begin{tblitemize}
+    \item Requester
+    \item Application Admin
+  \end{tblitemize}}
+  {User selects to submit a Request.}
+  {\begin{tblitemize}
+    \item User is logged in successfully as actor above.
+    \item Request's Status = ``Draft'' or ``Rejected''.
+  \end{tblitemize}}
+  {A Request is submitted successfully.}
+
+\ucflowblock{Activities Flow}{\ucflowfivevalidate{Create a new request or open a draft request}{Display the corresponding Request screen}{Input data then submit request}{Validate data}{Submit the request}}
+
+\ucsubhead{Business Rules}
+\begin{brtable}
+(2) & BR 18 & \textbf{\underline{Screen Displaying Rules:}}\par
+The system will load Request screen \screenref{link to screen}. \\ \hline
+
+(4) & BR 19 & \textbf{\underline{Validating Rules:}}\par
+The system performs the following validation:
+\begin{tblitemize}
+  \item If the value of any mandatory fields is blank, system will show an error message for the required fields: \hyperref[msg:1]{MSG 1} \textit{You must specify a value for this required field.}
+  \item \tplplaceholder{Other validation rules that are required specifically for submission function}
+\end{tblitemize} \\ \hline
+
+(5) & BR 20 & \textbf{\underline{Submitting Rules:}}\par
+\begin{tblitemize}
+  \item After all validation rules are passed, system performs the following actions:
+  \begin{tblitemize}
+    \item Save all changes.
+    \item Update \fieldref{Status} to ``Pending Approval''.
+    \item Update \fieldref{Date Submitted} to the current date.
+    \item Update \fieldref{Submitted By} to the current user.
+    \item Append a new line in the \fieldref{Audit Trail}:\par
+          \textit{\tplvar{Current date time} -- ``Submitted by '' \tplvar{Current user}}
+  \end{tblitemize}
+  \item Show a confirmation message ``Your request is submitted successfully.''
+\end{tblitemize} \\ \hline
+
+(5) & BR 21 & \textbf{\underline{Email Notification Rule:}}\par
+The system sends an email notification according to the following template:
+\begin{tblitemize}
+  \item Submit request: \hyperref[et:1]{ET 1}
+  \item Re-submit request: \hyperref[et:1]{ET 1: Sending email to Evaluator when Suggester submits a Suggestion.}
+\end{tblitemize} \\ \hline
+\end{brtable}
+
+% ------------------------------------------------------------------------------
+\subsubsection{UC 8: Approve a Request}
+\label{uc:8}
+
+\usecasemeta
+  {This use case allows user to approve a Request.}
+  {\begin{tblitemize}
+    \item Approver
+    \item Application Admin
+  \end{tblitemize}}
+  {User selects to approve a Request.}
+  {\begin{tblitemize}
+    \item User is logged in successfully as actor above.
+    \item \fieldref{Status} is ``Pending Approval''.
+  \end{tblitemize}}
+  {A Request is approved and pending for implementation.}
+
+\ucflowblock{Activities Flow}{\ucflowapprove{Select an existing request}{Display the corresponding Request screen}{Review data, input comment and approve request}{Validate Data}{Approve the selected request}}
+
+\ucsubhead{Business Rules}
+\begin{brtable}
+(2) & BR 22 & \textbf{\underline{Screen Displaying Rules:}}\par
+The system will load Request screen \screenref{link to screen}. \\ \hline
+
+(4) & BR 23 & \textbf{\underline{Validating Rules:}}\par
+\begin{tblitemize}
+  \item System will show an \textbf{\textit{error message}} as \hyperref[msg:1]{MSG 1} \textit{You must specify a value for this required field.} if any of the following fields is blank:
+  \begin{tblitemize}
+    \item \fieldref{Remark from Approver}
+    \item \fieldref{Expected Date of Implementation}
+    \item \fieldref{Implementer}
+    \item Any mandatory fields
+  \end{tblitemize}
+  \item System will show a \textbf{\textit{confirmation message}} as \tplplaceholder{TBU} if validation was successful.
+\end{tblitemize} \\ \hline
+
+(6) & BR 24 & \textbf{\underline{Approval Rules:}}\par
+After user clicks on ``OK'' button, system performs the following actions:
+\begin{tblitemize}
+  \item Save all changes.
+  \item Update \fieldref{Status} to ``Approved''.
+  \item Update \fieldref{Date Approved} to the current date.
+  \item Update \fieldref{Approved By} to the current user.
+  \item Append a new line in the \fieldref{Audit Trail}: \textit{\tplvar{Current date time} -- ``Approved by '' \tplvar{Current user}}
+\end{tblitemize} \\ \hline
+
+(6) & BR 25 & \textbf{\underline{Email Notification Rule:}}\par
+The system sends an email notification based on email template \tplplaceholder{TBU}. \\ \hline
+\end{brtable}
+
+% ------------------------------------------------------------------------------
+\subsubsection{UC 9: Reject a Request}
+\label{uc:9}
+
+\usecasemeta
+  {This use case allows user to reject the Request.}
+  {\begin{tblitemize}
+    \item Approver
+    \item Application Admin
+  \end{tblitemize}}
+  {User selects to reject the Request.}
+  {\begin{tblitemize}
+    \item User is logged in successfully as actor above.
+    \item \fieldref{Status} is ``Pending Approval''.
+  \end{tblitemize}}
+  {A Request is rejected.}
+
+\ucflowblock{Activities Flow}{\ucflowapprove{Select an existing request}{Display the corresponding Request screen}{Input comment and Reject request}{Validate data}{Reject the selected request}}
+
+\ucsubhead{Business Rules}
+\begin{brtable}
+(2) & BR 26 & \textbf{\underline{Screen Displaying Rules:}}\par
+The system will load Request screen \screenref{link to screen}. \\ \hline
+
+(4) & BR 27 & \textbf{\underline{Validating Rules:}}\par
+\begin{tblitemize}
+  \item System will show the error message \hyperref[msg:1]{MSG 1} \textit{You must specify a value for this required field.} under field \fieldref{Reason for Rejecting} if it is blank.
+  \item System will show a confirmation message as \tplplaceholder{TBU} if validated successfully.
+\end{tblitemize} \\ \hline
+
+(6) & BR 28 & \textbf{\underline{Rejecting Rules:}}\par
+Upon user selecting to reject the current request, the system performs the following processing:
+\begin{tblitemize}
+  \item Save all changes.
+  \item Update \fieldref{Status} to ``Rejected''.
+  \item Update \fieldref{Date Rejected} to the current date.
+  \item Update \fieldref{Rejected By} to the current user.
+  \item Append a new line in the \fieldref{Audit Trail}: \textit{\tplvar{Current date time} -- ``Rejected by '' \tplvar{Current user}}
+\end{tblitemize} \\ \hline
+
+(6) & BR 29 & \textbf{\underline{Email Notification Rule:}}\par
+The system sends a notification email based on the following email template \tplplaceholder{TBU}. \\ \hline
+\end{brtable}
+
+% ------------------------------------------------------------------------------
+\subsection{Other Use Case}
+\label{sec:other-uc}
+
+\subsubsection{UC 10: Scheduled Job (E.g.\ Send email Reminder)}
+\label{uc:10}
+
+\usecasemeta
+  {This use case allows System to send email reminder.}
+  {System}
+  {At 02:00 AM Daily}
+  {N/A}
+  {Email reminders for appropriate requests are sent.}
+
+\ucflowblock{Activities Flow}{%
+\begin{center}
+\begin{tikzpicture}
+  \draw[thick] (0,0) rectangle (9.6,2.4);
+  \node[font=\footnotesize\bfseries] at (4.8, 2.05) {System};
+
+  \node[actstart] (start) at (1.1, 1.0) {};
+  \node[actbox, text width=4.8cm] (s1) at (4.8, 1.0) {(1)\\Send Reminder Email};
+  \node[actend] (end) at (8.5, 1.0) {};
+
+  \draw[actarrow] (start) -- (s1);
+  \draw[actarrow] (s1) -- (end);
+\end{tikzpicture}
+\end{center}}
+
+\ucsubhead{Business Rules}
+\begin{brtabletwo}
+BR 30 & \textbf{Sending Notification Email Rule: Tasks that need to be done by \fieldref{Assigned To}:}\par
+System sends notification email for the Request under following conditions:
+\begin{tblitemize}
+  \item \fieldref{Status} of To Do Request is not equal to ``Done''
+  \item Today date is less than \fieldref{Due by}
+\end{tblitemize}
+Using the following email template: \tplplaceholder{TBU} \\ \hline
+
+BR 31 & \textbf{Sending Notification Email Rule: Overdue Approval Requests}\par
+System sends notification email for the Request under following conditions:
+\begin{tblitemize}
+  \item \fieldref{Status} of Request is equal to ``Pending for Approval''
+  \item Today date is greater than \fieldref{Expected Deadline}
+\end{tblitemize}
+Using the following email template: \tplplaceholder{TBU} \\ \hline
+\end{brtabletwo}
+
+% ------------------------------------------------------------------------------
+\subsection{Common Business Rules}
+\label{sec:common-br}
+
+\textbf{\uline{This section defines business rules that are used across use cases and can be considered as common rules. Each common business rule below is applied only for use cases that have reference to it.}}
+
+\begin{brtabletwo}
+CBR 1 & \tplplaceholder{Describe common business rule here} \\ \hline
+\end{brtabletwo}
+
+\clearpage
+
+% ==============================================================================
+% SECTION 4: MOCKUPS SCREEN
+% ==============================================================================
+% TIP: If your screen mockups or field tables are extra wide, you may wrap
+% Section 4 in \begin{landscape} ... \end{landscape} (pdflscape is loaded).
+\section{Mockups Screen}
+\label{sec:mockups-screen}
+
+This section contains the screens and their respective attributes associated with one or more use cases defined in \textbf{\hyperref[sec:use-case-specs]{Use Case Specifications}} section above.
+
+\subsection{Landing Page}
+\label{sec:landing-page}
+
+\tplplaceholder{Purpose of this screen \& How to access}
+
+\screenmockup[screen:landing]{Screenshot}{\tplplaceholder{Screen Name}}
+
+\begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}p{0.8cm}|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{Component} & \textbf{Description} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{Component} & \textbf{Description} \\ \hline
+  \endhead
+  1 & Left menu    & \tplplaceholder{Describe all links in the left menu} \\ \hline
+  2 & Main Content & \tplplaceholder{Default view?} \\ \hline
+  3 &              & \\ \hline
+\end{xltabular}
+
+\subsection{Detail Screen}
+\label{sec:detail-screen}
+
+\tplplaceholder{Purpose of this screen \& How to access}
+
+\screenmockup[screen:detail-read]{Screenshot for Read Mode}{\tplplaceholder{Screen Name}}
+\screenmockup[screen:detail-edit]{Screenshot for Edit Mode}{\tplplaceholder{Screen Name}}
+
+{\small
+\begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}p{0.55cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.3cm}|>{\centering\arraybackslash}p{1.35cm}|>{\centering\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{1.75cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{Component} & \textbf{Comp.\ Type} & \textbf{Editable} & \textbf{Mandatory} & \textbf{Default Value} & \textbf{Description} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{Component} & \textbf{Comp.\ Type} & \textbf{Editable} & \textbf{Mandatory} & \textbf{Default Value} & \textbf{Description} \\ \hline
+  \endhead
+  1 & Title & Single Line of Text & & Yes & &
+    Example:
+    \begin{tblitemize}
+      \item Purpose of this field if just the name is not enough to describe.
+      \item This is read-only field. (Doesn't need to mention if this is editable field)
+      \item Date time format e.g.\ DD/MM/YYYY HH:mm
+    \end{tblitemize} \\ \hline
+  2 & & Multiple Line of Text & & & & \\ \hline
+  3 & & Drop Down List & & & & \\ \hline
+  4 & & Radio Button & & & & \\ \hline
+  5 & Submit & Button & & N/A & & This button triggers \hyperref[uc:1]{UC 1} (Need a cross reference to the UC). \\ \hline
+\end{xltabular}
+}
+
+\subsection{Listing View}
+\label{sec:listing-view}
+
+\tplplaceholder{Purpose of this screen \& How to access}
+
+\screenmockup[screen:listing]{Screenshot for view}{\tplplaceholder{Screen Name}}
+
+\begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}p{0.8cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{Component} & \textbf{Value} & \textbf{Description} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{Component} & \textbf{Value} & \textbf{Description} \\ \hline
+  \endhead
+  1 & Title & \fieldref{Title} &
+    \begin{tblitemize}
+      \item Link to item
+      \item Grouping and sorting ascending
+    \end{tblitemize} \\ \hline
+  2 & & & \\ \hline
+  3 & & & \\ \hline
+  4 & Submit & Button & To submit selected item(s). Refer to UC \ldots \\ \hline
+\end{xltabular}
+
+\clearpage
+
+% ==============================================================================
+% SECTION 5: NON-FUNCTIONAL REQUIREMENTS
+% ==============================================================================
+\section{Non-Functional Requirements}
+\label{sec:nfr}
+
+This section describes the operation of the system with respect to the \textbf{\hyperref[sec:use-case-specs]{Use Case Specifications}} section (Functional requirements). This comprises mostly of the technical architecture of the system which could be referred to as the quality of the system.
+
+\subsection{Performance Requirements (optional)}
+\label{sec:nfr-performance}
+
+\templatenote{If there are performance requirements for the product under various circumstances, state them here and explain their rationale, to help the developers understand the intent and make suitable design choices. Specify the timing relationships for real time systems. Make such requirements as specific as possible. You may need to state performance requirements for individual functional requirements or features.}
+
+Performance requirements refer to the capability of the software to provide the required performance relative to the amount of resources used, under stated conditions.
+
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}p{5.2cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Title} & \textbf{Variables / Criteria} & \textbf{Remarks} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Title} & \textbf{Variables / Criteria} & \textbf{Remarks} \\ \hline
+  \endhead
+  Response Time &
+    \begin{tblitemize}
+      \item Measurement Point.
+      \item Statistic Type.
+      \item Measurement Period.
+      \item Platform.
+      \item Error Rate.
+    \end{tblitemize} &
+    i.e.\ Number of operations performed per second.\par\smallskip
+    i.e.\ The system shall be able to process 100 payment transactions per second in peak load.\par\smallskip
+    i.e.\ Production of a simple report shall take less than 20 seconds for 95\% of the cases.\par\smallskip
+    i.e.\ Scrolling one page up or down in a 200 page document shall take at most 1 second. \\ \hline
+  Workload &
+    \begin{tblitemize}
+      \item Workload percentage at peak time.
+      \item Workload percentage at off-peak time.
+    \end{tblitemize} &
+    i.e.\ In standard workload, the CPU usage shall be less than 50\%, leaving 50\% for background jobs. \\ \hline
+  Scalability & Ease of Scalability. & \\ \hline
+  Platform &
+    \begin{tblitemize}
+      \item Hardware.
+      \item Software.
+      \item External System Integration.
+    \end{tblitemize} &
+    \begin{tblitemize}
+      \item Operating systems:
+      \begin{tblitemize}
+        \item Windows: latest + 2 previous versions.
+        \item Mac OS: latest + 2 previous versions.
+      \end{tblitemize}
+      \item Devices:
+      \begin{tblitemize}
+        \item Mobile.
+        \item Tablet.
+        \item Desktop.
+      \end{tblitemize}
+    \end{tblitemize} \\ \hline
+\end{xltabular}
+
+\subsection{Safety Requirements (optional)}
+\label{sec:nfr-safety}
+
+\templatenote{Specify those requirements that are concerned with possible loss, damage, or harm that could result from the use of the product. Define any safeguards or actions that must be taken, as well as actions that must be prevented. Refer to any external policies or regulations that state safety issues that affect the product's design or use. Define any safety certifications that must be satisfied.}
+
+Safety Requirement refers to the aspects of a solution that protects solution contents or solution components from accidental or malicious access, use, modification, destruction, or disclosure.
+
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}p{5.2cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Title} & \textbf{Variables / Criteria} & \textbf{Remarks} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Title} & \textbf{Variables / Criteria} & \textbf{Remarks} \\ \hline
+  \endhead
+  Authenticity & Mode of authentication & \\ \hline
+  Privacy & Password and message encryption & i.e.\ The system needs to follow standard encryption algorithm (e.g.\ AES-256 / TLS 1.3; reference example: DES). \\ \hline
+\end{xltabular}
+
+\subsection{Security Requirements (optional)}
+\label{sec:nfr-security}
+
+\templatenote{Specify any requirements regarding security or privacy issues surrounding use of the product or protection of the data used or created by the product. Define any user identity authentication requirements. Refer to any external policies or regulations containing security issues that affect the product. Define any security or privacy certifications that must be satisfied.}
+
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{5.2cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Title} & \textbf{Variables / Criteria} & \textbf{Remarks} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Title} & \textbf{Variables / Criteria} & \textbf{Remarks} \\ \hline
+  \endhead
+  Authentication &
+    \begin{tblitemize}
+      \item Success rate in authentication.
+      \item Resistance to known attacks.
+      \item Probability/time/resources to detect an attack.
+      \item Percentage of useful services still available during an attack.
+      \item Percentage of successful attacks.
+      \item Lifespan of a password, of a session.
+      \item Encryption level.
+    \end{tblitemize} &
+    i.e.\ The application shall identify all of its client applications before allowing them to use its capabilities.\par\smallskip
+    i.e.\ The application shall ensure that the name of the employee in the official human resource and payroll databases exactly matches the name printed on the employee's social security card.\par\smallskip
+    i.e.\ At least 99\% of intrusions shall be detected within 10 seconds. \\ \hline
+\end{xltabular}
+
+\subsection{Software Quality Attributes (optional)}
+\label{sec:nfr-quality}
+
+\templatenote{Specify any additional quality characteristics for the product that will be important to either the customers or the developers. Some to consider are: adaptability, availability, correctness, flexibility, interoperability, maintainability, portability, reliability, reusability, robustness, testability, and usability. Write these to be specific, quantitative, and verifiable when possible. At the least, clarify the relative preferences for various attributes, such as ease of use over ease of learning.}
+
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{4.8cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Title} & \textbf{Variables / Criteria} & \textbf{Remarks} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Title} & \textbf{Variables / Criteria} & \textbf{Remarks} \\ \hline
+  \endhead
+  \multicolumn{3}{|>{\raggedright\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{\cellcolor{TableSubGray}\textbf{Usability:} Ease with which a user can learn to use the solution.} \\ \hline
+  Accessibility &
+    \begin{tblitemize}
+      \item Color-blind users
+      \item Voice-over for hearing impaired users
+    \end{tblitemize} & \\ \hline
+  Internationalisation &
+    \begin{tblitemize}
+      \item Time zone adaptation.
+      \item Support multiple currencies.
+      \item Support multiple languages.
+    \end{tblitemize} &
+    The webpage must support 03 languages: English, Chinese, Korean. \\ \hline
+  Ease of Use &
+    \begin{tblitemize}
+      \item Maximum number of clicks to complete any operation.
+      \item Learnability.
+      \item Efficiency.
+      \item Memorability.
+      \item Error Avoidance.
+      \item User Satisfaction.
+    \end{tblitemize} &
+    i.e.\ Assure maximum 04 clicks to complete a transaction.\par\smallskip
+    i.e.\ Four out of five users shall be able to book a guest within 5 minutes after a 2-hour introduction to the system.\par\smallskip
+    i.e.\ Novice users shall perform tasks X and Y in 15 minutes. Experienced users shall perform tasks X and Y in 2 minutes.\par\smallskip
+    i.e.\ At least 80\% of customers polled after a 3 months usage period shall rate their satisfaction with the system at 7 and more on a scale of 1 to 10. \\ \hline
+
+  \multicolumn{3}{|>{\raggedright\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{\cellcolor{TableSubGray}\textbf{Reliability:} Ability of a solution or component to perform its required functions under stated conditions.} \\ \hline
+  Availability & Percentage of time available &
+    i.e.\ The system must be available 98\% of time on a monthly basis.\par\smallskip
+    i.e.\ No more than 1 per 1,000,000 transactions shall result in a failure requiring a system restart.\par\smallskip
+    i.e.\ The system shall meet or exceed 99.99\% uptime.\par\smallskip
+    i.e.\ The system shall not be unavailable more than 1 hour per 1,000 hours of operation.\par\smallskip
+    i.e.\ Less than 20 seconds shall be needed to restart the system after a failure 95\% of the time. (This is a MTTR requirement) \\ \hline
+  Backup & Backup frequency & Backup must be triggered every three days at 12:00AM. \\ \hline
+
+  \multicolumn{3}{|>{\raggedright\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{\cellcolor{TableSubGray}\textbf{Functional Suitability:} Degree to which the solution functions meet user needs.} \\ \hline
+  Accuracy & Accuracy Rate &
+    i.e.\ The precision of calculations shall be at least $1/10^{6}$.\par\smallskip
+    i.e.\ The system defect rate shall be less than 1 failure per 1,000 hours of operation. \\ \hline
+  Completeness & Completeness Percentage & \\ \hline
+
+  \multicolumn{3}{|>{\raggedright\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{\cellcolor{TableSubGray}\textbf{Compliance:} Regulatory, financial, or legal constraints which can vary based on the context or jurisdiction.} \\ \hline
+  Regulatory Compliance & Data Protection &
+    The system must conform to the GDPR regulations.
+    \begin{tblitemize}
+      \item EU: GDPR
+      \item Canada: PIPEDA
+    \end{tblitemize} \\ \hline
+
+  \multicolumn{3}{|>{\raggedright\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{\cellcolor{TableSubGray}\textbf{Constraint:} Constraints of the organization being served by the solution that are formally agreed to by both the provider and the user of the solution.} \\ \hline
+  Price &
+    \begin{tblitemize}
+      \item Target price for the solution
+      \item Limit for extensions
+      \item Subscription allowance
+    \end{tblitemize} & \\ \hline
+  Timeline & Release duration & Short releases -- every 3 to 4 weeks \\ \hline
+\end{xltabular}
+
+\clearpage
+
+% ==============================================================================
+% SECTION 6: OTHER REQUIREMENTS
+% ==============================================================================
+\section{Other Requirements}
+\label{sec:other-req}
+
+\subsection{Common Field Controls}
+\label{sec:common-field-controls}
+
+\templatenote{It is recommended that this part of the requirement refers directly to the library used by the development team. But in case that is not an option, please use the following section. Reference to embedded file.}
+
+\begin{center}
+  \begin{tcolorbox}[
+    width=0.55\textwidth,
+    colback=LightBoxBg,
+    colframe=TableBorderGray,
+    arc=2pt,
+    boxrule=0.7pt,
+    halign=center,
+    top=8pt, bottom=8pt
+  ]
+    \textbf{\textcolor{OliveGreen}{[Attachment Reference]}}\\[3pt]
+    \texttt{Common field controls.xlsx}\\[2pt]
+    \scriptsize\textcolor{gray}{(Link or attach external control specification / UI design system library here)}
+  \end{tcolorbox}
+\end{center}
+
+\subsection{Common Messages Configuration}
+\label{sec:common-messages}
+
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Message Type} & \textbf{Remarks} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{Message Type} & \textbf{Remarks} \\ \hline
+  \endhead
+  In-line Error Message &
+    \begin{tblitemize}
+      \item Display in red italic text.
+      \item Display below error field.
+      \item Highlight error field in red.
+      \item Message is displayed when there is error in validation.
+    \end{tblitemize} \\ \hline
+  In-field Error Message &
+    \begin{tblitemize}
+      \item Display in red italic text.
+      \item Display inside error field, completely covering the content of the field.
+      \item Upon selecting the field, the message disappears and the content is displayed again.
+      \item Highlight error field in red.
+      \item Message is displayed when there is error in validation.
+      \item Sample:
+      \begin{tblitemize}
+        \item \raisebox{-0.35\height}{%
+          \begin{tikzpicture}
+            \node[draw=TemplateRed!80, fill=SoftRedBg, inner sep=4pt, align=left, minimum width=4.6cm] {
+              {\tiny\textcolor{TemplateRed!75}{Description text}}\\[-2pt]
+              {\scriptsize\textcolor{gray!85}{Wrong entry / Entry required}}
+            };
+          \end{tikzpicture}}
+        \item Where ``Description Text'' is the placeholder.
+        \item ``Wrong entry / Entry required'' is the message content.
+      \end{tblitemize}
+    \end{tblitemize} \\ \hline
+  Error Message &
+    \begin{tblitemize}
+      \item Pop-Up contains only message content and a button ``Close''.
+      \item Clicking outside of the pop-up does not close it; only button ``Close'' on the pop-up does.
+      \item After closing popup, return to the current screen.
+      \item Message is displayed when there is error in validation.
+    \end{tblitemize} \\ \hline
+  Confirmation Message &
+    \begin{tblitemize}
+      \item Pop-Up contains only message content and two buttons ``Yes'', ``No''.
+      \item Clicking outside of the pop-up does not close it; only button ``Yes'' or ``No'' does.
+      \item After closing popup, performs the corresponding function or action, which is described specifically in each place using the Pop-up Confirmation Message.
+      \item Message is displayed when there needs a confirmation of action.
+    \end{tblitemize} \\ \hline
+  Informing Message &
+    \begin{tblitemize}
+      \item Pop-Up contains only message content and will disappear after 10s.
+      \item Message is displayed after the system successfully performs a certain function or action.
+    \end{tblitemize} \\ \hline
+  \textbf{\textit{\uline{Standard platform Message}}} &
+    \begin{tblitemize}
+      \item Any standard platform message can be presented here.
+    \end{tblitemize} \\ \hline
+\end{xltabular}
+
+\subsection{View Columns Display}
+\label{sec:view-columns}
+
+\templatenote{It is recommended that this part of the requirement refers directly to the library used by the development team, or get suggestions from design team. But in case those are not viable options, please use the following section.}
+
+Unless otherwise stated, view columns' display specifications are:
+\begin{itemize}
+  \item Displayed color \& fonts are as specified in approved screen designs.
+  \item When the text to be displayed is longer than the width of cell, cut the text at the end of first line, and replace the missing characters with ``\ldots''. Hovering mouse over this ``\ldots'' will pop up a tooltip at mouse position that displays full content of the respective cell.
+\end{itemize}
+
+Unless otherwise stated, view columns' headers are:
+\begin{itemize}
+  \item Unsorted by default.
+  \item When unsorted, show icon as follows:
+    \raisebox{-0.25\height}{\begin{tikzpicture}
+      \node[fill=TableSubGray, draw=TableBorderGray, inner xsep=6pt, inner ysep=3pt, font=\scriptsize\sffamily] (c) {\textcolor{gray!85!black}{COLUMN NAME}\hspace{4pt}\textcolor{gray!55}{$\updownarrow$}};
+    \end{tikzpicture}}
+  \item When sorted in ascending, show icon as follows:
+    \raisebox{-0.25\height}{\begin{tikzpicture}
+      \node[fill=TableSubGray, draw=TableBorderGray, inner xsep=6pt, inner ysep=3pt, font=\scriptsize\sffamily] (c) {\textcolor{gray!85!black}{COLUMN NAME}\hspace{4pt}\textcolor{black}{$\blacktriangle$}};
+    \end{tikzpicture}}
+  \item When sorted in descending, show icon as follows:
+    \raisebox{-0.25\height}{\begin{tikzpicture}
+      \node[fill=TableSubGray, draw=TableBorderGray, inner xsep=6pt, inner ysep=3pt, font=\scriptsize\sffamily] (c) {\textcolor{gray!85!black}{COLUMN NAME}\hspace{4pt}\textcolor{black}{$\blacktriangledown$}};
+    \end{tikzpicture}}
+\end{itemize}
+
+\subsection{Pagination}
+\label{sec:pagination}
+
+\templatenote{Parts of this segment will vary depending on pagination settings used by the current system. Please check and update accordingly.}
+
+Unless stated otherwise, pagination-related behavior in all views of the system will follow the following specifications:
+\begin{itemize}
+  \item When user performs a new search (both completely new and searching within the current search results), refresh table, go back to page 1.
+  \item When user changes the pagination setting (number of items to show per page), refresh table, go back to page 1.
+  \item When user is in page 1, disable buttons of ``\textless{}\textless'' and ``\textless''.
+  \item When user is in the last page, disable buttons of ``\textgreater{}\textgreater'' and ``\textgreater''.
+  \item Otherwise, enable all buttons.
+  \item Button ``\textless'' and ``\textgreater'' move the pagination backward or forward by 1.
+  \item Button ``\textless{}\textless'' or ``\textgreater{}\textgreater'' move the pagination to page 1 or the last page.
+  \item If there is 1 page, still display the pagination with 1 page.
+  \item On the most left position, the system displays all records found that satisfied the current condition (display all or searched or filtered, etc.\ldots).
+  \item User can input the number of pagination they want to go to, next to the total number of pagination.
+  \item Sample:\quad
+    \raisebox{-0.3\height}{\begin{tikzpicture}[
+      pbtn/.style={draw=TableBorderGray, fill=TableSubGray, minimum width=0.58cm, minimum height=0.52cm, font=\scriptsize, inner sep=1pt}
+    ]
+      \node[font=\scriptsize, text=gray!80!black] (cnt) at (0,0) {182 items};
+      \node[pbtn, text=gray!60, right=4pt of cnt] (b1) {\textless{}\textless};
+      \node[pbtn, text=gray!60, right=2pt of b1]  (b2) {\textless};
+      \node[draw=TableBorderGray, fill=white, minimum width=0.95cm, minimum height=0.52cm, font=\scriptsize\bfseries, right=3pt of b2] (cur) {1};
+      \node[font=\scriptsize, text=gray!80!black, right=3pt of cur] (tot) {of 10};
+      \node[pbtn, right=3pt of tot] (b3) {\textgreater};
+      \node[pbtn, right=2pt of b3]  (b4) {\textgreater{}\textgreater};
+    \end{tikzpicture}}
+\end{itemize}
+
+\subsection{Search Component}
+\label{sec:search-component}
+
+\templatenote{Parts of this segment will vary depending on search settings used by the current system. Please check and update accordingly.}
+
+Unless stated otherwise, search-related behavior in all views of the system will follow the following specifications:
+\begin{itemize}
+  \item Search field is a Free Text (single line of text) field, thus it follows this field's common properties.
+  \item Search behavior follows ``contain'' logic, where the system searches all presenting columns for records that have value containing the keyed in value.
+  \item Searched results are presented by refreshing the table listing information and the system updates pagination information accordingly.
+  \item If keyed in value is blank, the system will reset to the default view information.
+\end{itemize}
+
+\subsection{Bulk Action}
+\label{sec:bulk-action}
+
+\templatenote{Parts of this segment will vary depending on Bulk Action settings used by the current system. Please check and update accordingly.}
+
+Unless stated otherwise, Bulk Action behavior in all views of the system will follow the following specifications:
+\begin{itemize}
+  \item In the table listing, the first column will always be a checkbox column allowing user to select records/items to apply Bulk Action.
+  \item Selecting the checkbox on Column Header will select all checkboxes only on the current pagination of the table listing.
+  \item Upon jumping between pagination, the selected state of checkboxes is kept.
+  \item Users can select Bulk Action from the Dropdown list or available bulk action buttons (depending on the system) to apply to the selected items.
+  \item For Dropdown list Bulk Action:
+  \begin{itemize}
+    \item Bulk Action is the default option, which performs nothing when applied.
+    \item Value list contains:
+    \begin{itemize}
+      \item Bulk Action.
+      \item Export.
+      \item Delete.
+    \end{itemize}
+  \end{itemize}
+  \item For available bulk action buttons:
+  \begin{itemize}
+    \item These buttons are enabled only when at least 1 checkbox is selected.
+    \item Buttons include:
+    \begin{itemize}
+      \item Delete.
+      \item Export.
+    \end{itemize}
+  \end{itemize}
+\end{itemize}
+
+\clearpage
+
+% ==============================================================================
+% SECTION 7: INTEGRATION
+% ==============================================================================
+\section{Integration}
+\label{sec:integration}
+
+\templatenote{Describe external system(s) which integrate with the system.}
+
+\begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}p{0.8cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{External System} & \textbf{Protocol / Interface} & \textbf{Description \& Data Exchanged} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{External System} & \textbf{Protocol / Interface} & \textbf{Description \& Data Exchanged} \\ \hline
+  \endhead
+  1 & \tplplaceholder{System Name} & \tplplaceholder{REST / SOAP / SMTP / etc.} & \tplplaceholder{Describe purpose, trigger, direction, and error handling.} \\ \hline
+  2 & & & \\ \hline
+\end{xltabular}
+
+% ==============================================================================
+% SECTION 8: DATA MIGRATION
+% ==============================================================================
+\section{Data Migration}
+\label{sec:data-migration}
+
+\templatenote{Describe data migration scope and requirements. In case SRS for data migration is in a separate SRS, note down this point: e.g.\ Detailed requirements for Data Migration part will be described in a separate SRS. The data migration SRS and the functional SRS will be a couple of documents to fulfil the whole requirements for system migration.}
+
+\subsection{Migration Scope}
+\label{sec:migration-scope}
+
+\templatenote{This section is to define the scope of data migration. It contains the list of data objects or the specific condition to define the set of data which will be migrated.}
+
+\subsection{Data Mapping}
+\label{sec:data-mapping}
+
+\templatenote{This section shows the mapping for migrated data. It contains the data properties on the old platform and the corresponding properties on the new platform. Data conversion and data patching rules are also described if any.}
+
+\begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}p{0.8cm}|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{Old Platform Field} & \textbf{New Platform Field} & \textbf{Conversion / Patching Rules} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{Old Platform Field} & \textbf{New Platform Field} & \textbf{Conversion / Patching Rules} \\ \hline
+  \endhead
+  1 & \tplplaceholder{Source Object.Field} & \tplplaceholder{Target Object.Field} & \tplplaceholder{Transformation / default value / data cleansing rule} \\ \hline
+  2 & & & \\ \hline
+\end{xltabular}
+
+\clearpage
+
+% ==============================================================================
+% SECTION 9: APPENDICES
+% ==============================================================================
+\section{Appendices}
+\label{sec:appendices}
+
+\subsection{Messages List}
+\label{sec:messages-list}
+
+\templatesuggestion{Suggestion of new presentation}
+
+For description of Message Type, please refer to \textbf{\hyperref[sec:common-messages]{Common Messages Configuration}}.
+
+\begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}p{0.8cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{3.5cm}|}
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{Message Code and Content} & \textbf{Type} \\ \hline
+  \endfirsthead
+  \hline
+  \rowcolor{TableHeaderGray}\textbf{\#} & \textbf{Message Code and Content} & \textbf{Type} \\ \hline
+  \endhead
+  1. & \textbf{MSG 1}\phantomsection\label{msg:1} You must specify a value for this required field. & Error Message \\ \hline
+  2. & \textbf{MSG 2}\phantomsection\label{msg:2} You must specify a valid date within the range of 1/1/1900 and 31/12/2100. & Error Message \\ \hline
+  3. & \textbf{MSG 3}\phantomsection\label{msg:3} The value of the field is not a valid number. & Error Message \\ \hline
+  4. & \textbf{MSG 4}\phantomsection\label{msg:4} Are you sure you want to send the item(s) to the site Recycle Bin? & Confirmation Message \\ \hline
+  5. & \textbf{MSG 5}\phantomsection\label{msg:5} You must specify a unique value for this field. & In-line Error Message \\ \hline
+  6. & \textbf{MSG 6}\phantomsection\label{msg:6} Invalid Email Address. & Error Message \\ \hline
+  7. & \textbf{MSG 7}\phantomsection\label{msg:7} Are you sure you want to delete this item? & Confirmation Message \\ \hline
+  8. & \textbf{MSG 8}\phantomsection\label{msg:8} Invalid Date combination. & Error Message \\ \hline
+  9. & \textbf{MSG 9}\phantomsection\label{msg:9} No information found! & Informing Message \\ \hline
+\end{xltabular}
+
+\subsection{Email Templates}
+\label{sec:email-templates}
+
+\templatenote{It is recommended that Email Template Contents are written in Past Tense instead of Present Tense to be more formal. Define any Prefix necessary for the Email.}
+
+\phantomsection\label{et:1}
+\textbf{ET 1:} Sending email to Evaluator when Suggester submits a Suggestion.
+
+\begin{xltabular}{\textwidth}{|>{\columncolor{TableSubGray}\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}X|}
+  \hline
+  Send to & Evaluator \\ \hline
+  CC      & Suggester(s) \\ \hline
+  Subject & \fieldref{Prefix} SSS: A new Suggestion \tplvar{Suggestion Code} has been submitted for your evaluation. \\ \hline
+  Body    &
+    Dear \tplvar{Evaluator's name}\par\medskip
+    The Suggestion \tplvar{Suggestion Code} -- \tplvar{Suggestion Title} has been submitted for your evaluation.\par\medskip
+    To view the Suggestion details, please click \textbf{\underline{here}}.\par\medskip
+    Sincerely,\par
+    SSS Admin\par\medskip
+    \textit{Note: This is an auto-generated email, please do not reply.} \\ \hline
+\end{xltabular}
+
+\textbf{Note:} The link \textbf{\underline{here}} leads to screen \tplplaceholder{Reference here}.
+
+\end{document}

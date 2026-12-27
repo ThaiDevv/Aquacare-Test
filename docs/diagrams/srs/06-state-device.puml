@@ -1,0 +1,25 @@
+@startuml
+!pragma layout smetana
+skinparam dpi 180
+
+[*] --> Boot : Cấp nguồn bo mạch
+state "Khởi động &\nTự kiểm tra" as Boot
+state "Quay lui phiên bản cũ\n(Rollback an toàn)" as Rollback
+state "Trực tuyến\n(Truyền dữ liệu trực tiếp)" as Online
+state "Ngoại tuyến\n(Lưu đệm Flash 72h)" as Offline
+state "Đồng bộ bù dữ liệu\n(Theo thứ tự thời gian)" as Sync
+state "Đang tải & Xác thực\nGói cập nhật OTA" as OTA
+
+Boot --> Rollback : Bản mới lỗi khởi động /\nkhông kết nối
+Rollback --> Boot : Khôi phục phân vùng\nổn định cũ
+Boot --> Online : Kết nối mạng thành công
+Boot --> Offline : Không có WiFi lúc bật
+
+Online --> Offline : Mất kết nối quá\n90 giây
+Offline --> Sync : Phục hồi WiFi
+Sync --> Online : Đồng bộ đủ 100%\nbản ghi tồn đọng
+
+Online --> OTA : Kích hoạt cập nhật OTA
+OTA --> Online : Lỗi tải / Sai toàn vẹn
+OTA --> Boot : Toàn vẹn đạt ->\nKhởi động thử bản mới
+@enduml

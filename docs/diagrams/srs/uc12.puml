@@ -1,0 +1,9 @@
+@startuml
+skinparam dpi 180
+|Hệ thống Thị giác Máy tính & Thử Mồi Vi lượng|
+start
+:(1) Đo mật độ tụ đàn cá & đếm số viên\nthức ăn có sẵn dưới đáy vùng ăn (mức nền);
+:(2) Khi cá tụ đàn đạt ngưỡng -> nhả một\nlượng mồi thử vi lượng (viên chìm);
+:(3) Quan sát trong cửa sổ xác nhận: ăn đạt\n-> vào bữa chính; thờ ơ/kẹt/lỗi cam -> hủy;
+stop
+@enduml

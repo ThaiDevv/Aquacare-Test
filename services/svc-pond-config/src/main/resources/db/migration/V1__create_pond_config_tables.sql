@@ -1,0 +1,175 @@
+-- V1__create_pond_config_tables.sql
+-- Task: OOP-28 [S2-06] | Service: svc-pond-config | Schema: pond_config_schema
+-- Refs: SRS FR-POND-001, NFR-SEC-004, SRS B.2 ERD, SRS 3.5.1, OOP-25
+
+CREATE TABLE IF NOT EXISTS pond_config_schema.provisioned_mac_projection (
+    device_mac       VARCHAR(17)  PRIMARY KEY,
+    owner_user_id    UUID         NULL,
+    lifecycle_status VARCHAR(32)  NOT NULL DEFAULT 'INSTALLED',
+    created_at       TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    updated_at       TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    CONSTRAINT chk_provisioned_mac_format CHECK (
+        device_mac ~ '^([0-9A-F]{2}:){5}[0-9A-F]{2}$'
+    ),
+    CONSTRAINT chk_provisioned_mac_lifecycle CHECK (
+        lifecycle_status IN ('IN_STOCK', 'PACKED', 'INSTALLED', 'MAINTENANCE')
+    )
+);
+
+CREATE TABLE IF NOT EXISTS pond_config_schema.ponds (
+    id                UUID         PRIMARY KEY,
+    owner_user_id     UUID         NOT NULL,
+    device_mac        VARCHAR(17)  NULL,
+    pond_name         VARCHAR(120) NOT NULL,
+    pond_type         VARCHAR(32)  NOT NULL,
+    camera_stream_url TEXT         NULL,
+    created_at        TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    updated_at        TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    CONSTRAINT uq_ponds_device_mac UNIQUE (device_mac),
+    CONSTRAINT fk_ponds_device_mac FOREIGN KEY (device_mac)
+        REFERENCES pond_config_schema.provisioned_mac_projection (device_mac),
+    CONSTRAINT chk_ponds_pond_name_not_blank CHECK (length(trim(pond_name)) > 0),
+    CONSTRAINT chk_ponds_pond_type CHECK (
+        pond_type IN ('ORNAMENTAL', 'NURSERY', 'COMMERCIAL', 'RAS')
+    ),
+    CONSTRAINT chk_ponds_device_mac_format CHECK (
+        device_mac IS NULL OR device_mac ~ '^([0-9A-F]{2}:){5}[0-9A-F]{2}$'
+    )
+);
+
+CREATE INDEX IF NOT EXISTS idx_ponds_owner_user_id_created_at
+    ON pond_config_schema.ponds (owner_user_id, created_at ASC, id ASC);
+
+CREATE TABLE IF NOT EXISTS pond_config_schema.sensor_configs (
+    id                  UUID             PRIMARY KEY,
+    pond_id             UUID             NOT NULL,
+    channel_code        VARCHAR(16)      NOT NULL,
+    is_hidden           BOOLEAN          NOT NULL DEFAULT FALSE,
+    is_sampling_enabled BOOLEAN          NOT NULL DEFAULT TRUE,
+    sync_status         VARCHAR(32)      NOT NULL DEFAULT 'APPLIED',
+    min_threshold       DOUBLE PRECISION NOT NULL,
+    max_threshold       DOUBLE PRECISION NOT NULL,
+    hold_seconds        INTEGER          NOT NULL DEFAULT 60,
+    notify_channels     JSONB            NOT NULL DEFAULT '["WEB_PUSH"]'::jsonb,
+    updated_at          TIMESTAMPTZ      NOT NULL DEFAULT NOW(),
+    CONSTRAINT fk_sensor_configs_pond FOREIGN KEY (pond_id)
+        REFERENCES pond_config_schema.ponds (id) ON DELETE CASCADE,
+    CONSTRAINT uq_sensor_configs_pond_channel UNIQUE (pond_id, channel_code),
+    CONSTRAINT chk_sensor_configs_channel_code CHECK (
+        channel_code IN ('PH', 'TDS', 'TEMP', 'LEVEL')
+    ),
+    CONSTRAINT chk_sensor_configs_sync_status CHECK (
+        sync_status IN ('APPLIED', 'PENDING_SYNC')
+    ),
+    CONSTRAINT chk_sensor_configs_threshold_range CHECK (
+        min_threshold < max_threshold
+    ),
+    CONSTRAINT chk_sensor_configs_threshold_finite CHECK (
+        min_threshold NOT IN ('NaN'::DOUBLE PRECISION, 'Infinity'::DOUBLE PRECISION, '-Infinity'::DOUBLE PRECISION)
+        AND max_threshold NOT IN ('NaN'::DOUBLE PRECISION, 'Infinity'::DOUBLE PRECISION, '-Infinity'::DOUBLE PRECISION)
+    ),
+    CONSTRAINT chk_sensor_configs_hold_seconds CHECK (hold_seconds >= 0),
+    CONSTRAINT chk_sensor_configs_notify_channels_array CHECK (
+        jsonb_typeof(notify_channels) = 'array'
+    )
+);
+
+CREATE INDEX IF NOT EXISTS idx_sensor_configs_pond_id
+    ON pond_config_schema.sensor_configs (pond_id);
+
+CREATE TABLE IF NOT EXISTS pond_config_schema.actuator_configs (
+    id              UUID        PRIMARY KEY,
+    pond_id         UUID        NOT NULL,
+    relay_code      VARCHAR(16) NOT NULL,
+    control_mode    VARCHAR(16) NOT NULL DEFAULT 'MANUAL',
+    timer_schedules JSONB       NOT NULL DEFAULT '[]'::jsonb,
+    updated_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    CONSTRAINT fk_actuator_configs_pond FOREIGN KEY (pond_id)
+        REFERENCES pond_config_schema.ponds (id) ON DELETE CASCADE,
+    CONSTRAINT uq_actuator_configs_pond_relay UNIQUE (pond_id, relay_code),
+    CONSTRAINT chk_actuator_configs_relay_code CHECK (
+        relay_code IN ('PUMP', 'AERATOR', 'FEEDER')
+    ),
+    CONSTRAINT chk_actuator_configs_control_mode CHECK (
+        control_mode IN ('MANUAL', 'TIMER', 'ADAPTIVE')
+    ),
+    CONSTRAINT chk_actuator_configs_timer_schedules_array CHECK (
+        jsonb_typeof(timer_schedules) = 'array'
+    )
+);
+
+CREATE INDEX IF NOT EXISTS idx_actuator_configs_pond_id
+    ON pond_config_schema.actuator_configs (pond_id);
+
+CREATE TABLE IF NOT EXISTS pond_config_schema.outbox_events (
+    id             UUID         PRIMARY KEY,
+    sequence_no    BIGINT       GENERATED BY DEFAULT AS IDENTITY NOT NULL,
+    aggregate_type VARCHAR(64)  NOT NULL,
+    aggregate_id   UUID         NOT NULL,
+    event_type     VARCHAR(100) NOT NULL,
+    routing_key    VARCHAR(150) NOT NULL,
+    correlation_id VARCHAR(128) NOT NULL,
+    payload        JSONB        NOT NULL,
+    status         VARCHAR(16)  NOT NULL DEFAULT 'PENDING',
+    retry_count    INTEGER      NOT NULL DEFAULT 0,
+    last_error     TEXT         NULL,
+    next_retry_at  TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    created_at     TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    published_at   TIMESTAMPTZ  NULL,
+    CONSTRAINT uq_outbox_events_sequence_no UNIQUE (sequence_no),
+    CONSTRAINT chk_outbox_events_status CHECK (
+        status IN ('PENDING', 'PUBLISHED', 'FAILED')
+    ),
+    CONSTRAINT chk_outbox_events_retry_count CHECK (retry_count >= 0),
+    CONSTRAINT chk_outbox_events_payload_object CHECK (
+        jsonb_typeof(payload) = 'object'
+    )
+);
+
+CREATE INDEX IF NOT EXISTS idx_outbox_events_pending_retry
+    ON pond_config_schema.outbox_events (next_retry_at ASC, sequence_no ASC)
+    WHERE status = 'PENDING';
+
+CREATE INDEX IF NOT EXISTS idx_outbox_events_aggregate
+    ON pond_config_schema.outbox_events (aggregate_type, aggregate_id, sequence_no DESC);
+
+-- Explicit DML & sequence grants for runtime role svc_pond_config (SRS SW-002).
+DO $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'svc_pond_config') THEN
+        GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE
+            pond_config_schema.provisioned_mac_projection,
+            pond_config_schema.ponds,
+            pond_config_schema.sensor_configs,
+            pond_config_schema.actuator_configs,
+            pond_config_schema.outbox_events
+        TO svc_pond_config;
+
+        GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA pond_config_schema
+        TO svc_pond_config;
+    END IF;
+END $$;
+
+-- Defense-in-depth: revoke any Flyway metadata table in pond_config_schema from runtime role.
+DO $$
+DECLARE
+    tbl RECORD;
+BEGIN
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'svc_pond_config') THEN
+        FOR tbl IN
+            SELECT tablename
+              FROM pg_tables
+             WHERE schemaname = 'pond_config_schema'
+               AND tablename LIKE 'flyway%'
+        LOOP
+            BEGIN
+                EXECUTE format(
+                    'REVOKE ALL ON TABLE pond_config_schema.%I FROM svc_pond_config',
+                    tbl.tablename
+                );
+            EXCEPTION WHEN insufficient_privilege THEN
+                NULL;
+            END;
+        END LOOP;
+    END IF;
+END $$;

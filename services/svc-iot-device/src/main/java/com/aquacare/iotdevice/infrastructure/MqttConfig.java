@@ -9,11 +9,13 @@ import org.springframework.integration.mqtt.core.DefaultMqttPahoClientFactory;
 import org.springframework.integration.mqtt.core.MqttPahoClientFactory;
 import org.springframework.integration.mqtt.inbound.MqttPahoMessageDrivenChannelAdapter;
 import org.springframework.integration.mqtt.support.DefaultPahoMessageConverter;
+import org.springframework.integration.mqtt.support.MqttHeaders;
 
 @Configuration
 public class MqttConfig {
 
   static final String TELEMETRY_TOPIC = "aquacare/nodes/+/telemetry";
+  static final String HEARTBEAT_TOPIC = "aquacare/nodes/+/heartbeat";
 
   @Bean
   MqttPahoClientFactory mqttClientFactory(IotProperties properties) {
@@ -34,11 +36,15 @@ public class MqttConfig {
 
   @Bean
   IntegrationFlow telemetryInboundFlow(
-      MqttPahoClientFactory factory, IotProperties properties, MqttTelemetryListener listener) {
+      MqttPahoClientFactory factory,
+      IotProperties properties,
+      MqttTelemetryListener telemetryListener,
+      MqttHeartbeatListener heartbeatListener) {
     MqttPahoMessageDrivenChannelAdapter adapter =
         new MqttPahoMessageDrivenChannelAdapter(
-            properties.mqtt().clientId(), factory, TELEMETRY_TOPIC);
-    adapter.setQos(1);
+            properties.mqtt().clientId(), factory, TELEMETRY_TOPIC, HEARTBEAT_TOPIC);
+    // Telemetry dùng QoS 1 (không mất mẫu), Heartbeat dùng QoS 0 (contracts/asyncapi.yaml).
+    adapter.setQos(1, 0);
     DefaultPahoMessageConverter converter = new DefaultPahoMessageConverter();
     converter.setPayloadAsBytes(true);
     adapter.setConverter(converter);
@@ -46,7 +52,12 @@ public class MqttConfig {
         .handle(
             byte[].class,
             (payload, headers) -> {
-              listener.onMessage(headers, payload);
+              String topic = headers.get(MqttHeaders.RECEIVED_TOPIC, String.class);
+              if (topic != null && topic.endsWith("/heartbeat")) {
+                heartbeatListener.onMessage(headers, payload);
+              } else {
+                telemetryListener.onMessage(headers, payload);
+              }
               return null;
             })
         .get();

@@ -1,0 +1,9 @@
+@startuml
+skinparam dpi 180
+|Bo mạch Tại Ao & Hệ thống Giám sát Kết nối|
+start
+:(1) Gửi tín hiệu nhịp tim định kỳ; mất quá 90s\nthì đánh dấu Ngoại tuyến & gửi cảnh báo;
+:(2) Khi mất WiFi, bo mạch lưu toàn bộ mẫu đo\nkèm mốc thời gian vào Flash (tối thiểu 72h);
+:(3) Khi có mạng lại, tự động đồng bộ bù đủ\n100% bản ghi không trùng lên biểu đồ;
+stop
+@enduml

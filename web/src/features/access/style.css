@@ -1,0 +1,118 @@
+.aq {min-height:100vh;background:#f1f7f8;color:#112f3e;overflow-wrap:anywhere}
+.aq h1,.aq h2,.aq p {margin:0}
+.aq h1,.aq .aq-slogan {font-size:clamp(28px,3.5vw,40px);letter-spacing:-.04em;line-height:1.16}
+.aq h2 {font-size:21px}
+.aq p {color:#466470;line-height:1.55;font-size:15px}
+.aq small {color:#057375;font-weight:700;letter-spacing:.13em;font-size:11px}
+.aq a {font-weight:600;color:#067273}
+.aq button,.aq input,.aq select {font:inherit;border:1px solid #cadae0;border-radius:12px;padding:12px 16px;min-height:44px;background:white;color:inherit;max-width:100%}
+.aq button {font-weight:600;font-size:14px}
+.aq button:hover,.aq button[aria-pressed=true] {border-color:#098783;background:#e2f7f4}
+.aq .aq-primary {background:#047b78;border-color:#047b78;color:white;padding:14px 23px}
+.aq .aq-primary:hover {background:#055856}
+.aq form,.aq-panel,.aq-form,.aq-list {display:grid;gap:18px;align-content:start;min-width:0}
+.aq label {display:grid;gap:8px;font-size:14px;font-weight:600;min-width:0}
+.aq input,.aq select {width:100%;font-weight:400;font-size:16px}
+.aq input:focus,.aq select:focus {outline:2px solid #23aca5}
+.aq .aq-check {display:flex;align-items:center}
+.aq-check input {width:18px;min-height:18px;accent-color:teal}
+.aq-access {display:grid;grid-template-columns:1fr 1fr;max-width:1200px;margin:auto;min-height:100vh;background:white}
+.aq-sea,.aq-banner {color:white;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at bottom right,#27aea5,transparent 65%),linear-gradient(120deg,#0d293a,#075668)}
+.aq-sea {padding:10%;display:flex;flex-direction:column;gap:15vh}
+.aq-sea small,.aq-banner small {color:#93f1df}
+.aq .aq-sea .aq-slogan {margin:12px 0;color:white;font-weight:700}
+.aq .aq-summary .aq-green {color:#00755f}
+.aq-sea .pond-art {width:83%;bottom:2%}
+.aq-brand {display:flex;align-items:center;gap:10px;letter-spacing:-1px;font-size:24px}
+.aq-brand span {display:grid;place-items:center;width:38px;height:38px;border-radius:13px;background:#2fc7ba;color:#073847;font-size:31px}
+.aq-form {align-self:center;width:min(82%,400px);margin:40px auto}
+.aq header,.aq-row,.aq-list button {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.aq header,.aq-heading,.aq-list button {justify-content:space-between}
+.aq header {background:white;border-bottom:1px solid #dae7ec;padding:18px 5%}
+.aq header a {border-left:1px solid #cadae0;padding-left:16px}
+.aq-home {width:min(90%,1060px);margin:40px auto;display:grid;gap:24px}
+.aq-grid {display:grid;grid-template-columns:minmax(260px,2fr) minmax(0,3fr);gap:22px;align-items:start}
+.aq-list,.aq-panel {padding:clamp(18px,3vw,30px);background:white;border:1px solid #dfe9eb;border-radius:22px;box-shadow:0 6px 25px #12364206}
+.aq-list button {text-align:left;padding:18px 15px}
+.aq-list span {color:#687581;font-size:13px}
+.aq-list .aq-green,.aq [role=status] {color:#00755f}
+.aq-banner {border-radius:16px;padding:34px 41% 34px 24px}
+.aq-banner h2 {font-size:26px;margin:12px 0}
+.aq-banner .pond-art {top:50%;transform:translateY(-50%);width:45%}
+.aq [role=alert] {color:#972f19;background:#fff0e9;padding:14px;border-radius:12px}
+@media(max-width:760px){
+ .aq-access,.aq-grid {grid-template-columns:minmax(0,1fr)}
+ .aq-access {align-content:start}
+ .aq-sea {padding:24px;gap:0}
+ .aq-sea>div {display:none}
+ .aq-sea .pond-art {width:145px;bottom:-15px}
+ .aq-form {width:88%;margin:30px auto}
+ .aq-home {margin:24px auto}
+ .aq header button {padding:10px}
+ .aq-list {gap:10px}
+ .aq-list button {padding:13px}
+}
+.aq .aq-ph {width:100%;min-width:0}
+.aq button:disabled {opacity:.55;cursor:wait}
+.aq header .aq-brand {padding:0;border:0;color:#112f3e}
+.aq .ph-water p {color:inherit}
+.aq .aq-list {max-height:70vh;overflow:auto}
+.aq .aq-grid {grid-template-columns:minmax(250px,1fr) minmax(0,2fr)}
+@media(max-width:760px){.aq .aq-grid {grid-template-columns:minmax(0,1fr)}.aq .aq-list {max-height:34vh}.aq .aq-panel {padding:14px}}
+
+/* Account selection and password visibility */
+.aq .aq-pass {display:flex;align-items:center;position:relative;margin-top:-10px}
+.aq .aq-pass input {padding-right:68px}
+.aq .aq-pass button {position:absolute;right:3px;min-height:38px;border:none;padding:8px 12px;color:#006e6f}
+.aq .aq-denied {max-width:540px;margin:7vh auto;text-align:center;padding:clamp(20px,5vw,48px);justify-items:center}
+.aq-denied h1 {font-size:clamp(23px,3vw,32px)}
+.aq-denied>span {display:grid;place-items:center;color:#086967;background:#dff4f0;border-radius:20px;width:64px;height:64px}
+.aq .aq-denied p {color:#526873;background:none;padding:0}
+.aq-denied a {margin-top:6px}
+
+/* Desktop pond navigation */
+.aq header {padding:14px max(4%, calc((100% - 1160px)/2))}
+.aq-home {width:min(92%,1160px);margin:24px auto;gap:18px}
+.aq-heading h1 {font-size:clamp(26px,3vw,34px);margin:0 0 5px}
+.aq .aq-grid {grid-template-columns:minmax(282px, .92fr) minmax(0,2fr);gap:20px}
+.aq .aq-list {background:#102f3e;color:white;padding:18px;gap:8px;border:0}
+.aq-list h2 {display:flex;align-items:center;gap:10px;font-size:18px;margin:4px 6px 12px}
+.aq-list svg {color:#56d3c0}
+.aq .aq-list p {color:#d2e9ef}
+.aq .aq-list button {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;color:#f2f9fb;background:#193a49;border:1px solid #2b4b58;padding:15px 12px;align-items:center}
+.aq .aq-list button:hover {background:#214955}
+.aq .aq-list button[aria-pressed=true] {background:#18535b;border-color:#46baa9;box-shadow:inset 3px 0 #46baa9}
+.aq-list b {display:block;overflow-wrap:anywhere;font-size:15px;line-height:1.35}
+.aq .aq-list small {display:block;font-size:12px;color:#c0d9df;font-weight:400;letter-spacing:0;margin-top:5px}
+.aq .aq-list span {color:#d0dee5;font-size:12px;white-space:nowrap}
+.aq .aq-list .aq-green {color:#83f1c7}
+.aq .aq-details {padding:0;background:transparent;border:0;box-shadow:none;gap:14px}
+.aq .aq-summary {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid #dfe9eb;border-radius:18px;padding:16px 22px;background:white}
+.aq-summary>div {min-width:0;flex:1 1 150px}
+.aq-summary p {margin-top:4px;font-size:14px}
+.aq .aq-device strong {display:block;margin-top:5px;font:600 15px monospace}
+.aq .aq-device small {letter-spacing:.09em}
+.aq .aq-switch {display:none}
+.aq .aq-hint {font-size:13px;line-height:1.45;color:#516977;font-weight:400}
+.aq .aq-idle {padding:clamp(24px,5vw,64px) 22px;text-align:center;border-radius:20px;background:#e3eef1;display:grid;gap:12px;justify-items:center}
+.aq .aq-idle p {max-width:420px}
+.aq .aq-ph .ph-water {height:clamp(144px,24cqi,200px)}
+@media(max-width:760px){
+  .aq .aq-grid {grid-template-columns:minmax(0,1fr);gap:14px}
+  .aq .aq-list {padding:12px;gap:8px;max-height:240px}
+  .aq .aq-list h2 {font-size:16px;margin:0 4px 4px}
+  .aq .aq-list button {padding:10px}
+  .aq .aq-list small {display:none}
+  .aq .aq-switch {display:grid;gap:6px}
+  .aq .aq-details {gap:10px}
+  .aq .aq-summary {padding:12px 14px}
+  .aq .aq-heading {gap:10px}
+  .aq .aq-heading button {padding:10px 12px}
+  .aq .aq-sea .pond-art {width:min(33%,150px);top:50%;transform:translateY(-50%)}
+  .aq .aq-form {width:min(88%,460px)}
+}
+@media(max-width:380px){
+  .aq header .aq-brand {font-size:20px}
+  .aq .aq-list button {grid-template-columns:minmax(0,1fr) auto;padding:10px 8px}
+  .aq .aq-list b {font-size:14px}
+}

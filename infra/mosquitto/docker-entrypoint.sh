@@ -14,8 +14,44 @@ mkdir -p /mosquitto/data "$CERT_DIR"
 # Generate hashed Mosquitto password file from environment variables (never committed to git)
 PASSWD_FILE="/mosquitto/data/passwd"
 mosquitto_passwd -c -b "$PASSWD_FILE" "$MQTT_USERNAME" "$MQTT_PASSWORD"
+
+# Tài khoản cho bo thật, dạng MAC:mật_khẩu, nhiều bo cách nhau bằng dấu phẩy (tạm cho tới OOP-52)
+OLD_IFS="$IFS"
+IFS=','
+set -f
+for account in ${MQTT_NODE_ACCOUNTS:-}; do
+  node_mac="${account%%:*}"
+  node_pass="${account#*:}"
+  if ! printf '%s' "$node_mac" | grep -Eq '^[0-9A-F]{12}$' || [ -z "$node_pass" ] || [ "$node_pass" = "$account" ]; then
+    echo "ERROR: MQTT_NODE_ACCOUNTS phải có dạng MAC:mật_khẩu, MAC gồm 12 ký tự hex viết hoa." >&2
+    exit 1
+  fi
+  mosquitto_passwd -b "$PASSWD_FILE" "$node_mac" "$node_pass"
+done
+set +f
+IFS="$OLD_IFS"
+
 chmod 0600 "$PASSWD_FILE"
 chown mosquitto:mosquitto "$PASSWD_FILE"
+
+ACL_FILE="/mosquitto/data/acl"
+cat > "$ACL_FILE" <<EOF
+user $MQTT_USERNAME
+topic read \$SYS/broker/version
+topic read aquacare/nodes/+/telemetry
+topic read aquacare/nodes/+/heartbeat
+topic read aquacare/nodes/+/offline-sync
+topic read aquacare/nodes/+/ack
+topic write aquacare/nodes/+/commands
+
+pattern write aquacare/nodes/%u/telemetry
+pattern write aquacare/nodes/%u/heartbeat
+pattern write aquacare/nodes/%u/offline-sync
+pattern write aquacare/nodes/%u/ack
+pattern read aquacare/nodes/%u/commands
+EOF
+chmod 0600 "$ACL_FILE"
+chown mosquitto:mosquitto "$ACL_FILE"
 
 # Clean up any leftover temporary certificate staging directories from interrupted runs
 if [ -w "$CERT_DIR" ]; then

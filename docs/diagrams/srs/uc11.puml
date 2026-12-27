@@ -1,0 +1,9 @@
+@startuml
+skinparam dpi 180
+|Hệ thống Đánh giá Cổng An toàn Bảng Chân trị|
+start
+:(1) Tổng hợp 5 điều kiện (Nhiệt độ, pH,\nBơm tĩnh, Khung giờ/Nghỉ, Hạn mức);
+:(2) Đối chiếu tổ hợp 5 điều kiện với\nHồ sơ an toàn đang áp dụng của ao;
+:(3) Trả quyết định Cho phép sang bước kế tiếp\nhoặc Chặn kèm lý do chi tiết;
+stop
+@enduml

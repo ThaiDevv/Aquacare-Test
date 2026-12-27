@@ -1,0 +1,17 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam dpi 180
+
+rectangle "5 Điều kiện An toàn Đầu vào\n1. Nhiệt độ nước đạt ngưỡng\n2. Độ pH đạt ngưỡng\n3. Máy bơm tắt đủ thời gian tĩnh\n4. Trong khung giờ & hết thời gian nghỉ\n5. Còn hạn mức thức ăn trong ngày" as Inp
+
+rectangle "Bộ Giải mã 5-sang-32\n(32 tổ hợp trạng thái đầu vào)" as Dec
+
+rectangle "Hồ sơ An toàn của Ao\n+ Cổng Logic HOẶC (OR)\n(3 điều kiện bơm tĩnh, khung giờ/nghỉ,\nhạn mức luôn bắt buộc)" as Gate
+
+rectangle "Quyết định Cho phép Xả\n- Cho phép (1): Sang bước kế tiếp\n- Chặn (0): Dừng xả & ghi rõ lý do" as Out
+
+Inp --> Dec : 5 trạng thái nhị phân
+Dec --> Gate : Tổ hợp trạng thái duy nhất
+Gate --> Out : Đạt / Không đạt hồ sơ ao
+@enduml

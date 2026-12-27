@@ -1,0 +1,13 @@
+@startuml
+skinparam dpi 180
+|Người dùng|
+start
+:(1) Mở Bảng điều khiển Ao hoặc\nmàn hình Biểu đồ lịch sử;
+|Hệ thống|
+:(2) Kết nối luồng dữ liệu trực tiếp\n& tải dữ liệu lịch sử theo mốc chọn;
+|Người dùng|
+:(3) Theo dõi chỉ số trực tiếp,\nthu phóng & xem điểm đo;
+|Hệ thống|
+:(4) Cập nhật số đo mới < 1 giây, đánh dấu\nđoạn đồng bộ bù & báo nếu lỗi đầu dò;
+stop
+@enduml

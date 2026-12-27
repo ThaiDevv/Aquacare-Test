@@ -1,0 +1,9 @@
+@startuml
+skinparam dpi 180
+|Hệ thống Điều phối Xả Xung & Ngắt Sớm|
+start
+:(1) Phát từng xung xả ngắn xen kẽ khoảng nghỉ\nđủ để viên cám chìm xuống đáy và cá ăn;
+:(2) Đo lại mật độ đàn cá, đếm viên dư dưới\nđáy (trừ nền) & kiểm tra hạn mức;
+:(3) Ngắt sớm khi cá tản, cám dư đáy, đủ bữa\nhoặc lỗi camera; bật thời gian nghỉ;
+stop
+@enduml

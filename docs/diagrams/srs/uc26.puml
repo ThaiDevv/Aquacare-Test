@@ -1,0 +1,13 @@
+@startuml
+skinparam dpi 180
+|Người dùng|
+start
+:(1) Chọn yêu cầu tư vấn / khiếu nại\nmới từ hàng đợi CSKH;
+|Hệ thống|
+:(2) Khóa quyền tiếp nhận tránh trùng lặp &\nhiển thị hồ sơ đơn/bảo hành của khách;
+|Người dùng|
+:(3) Nhập nội dung giải đáp khách hàng\nhoặc chọn Chuyển tuyến kỹ thuật;
+|Hệ thống|
+:(4) Đồng bộ phản hồi tới tài khoản khách\nhoặc tạo phiếu chuyển bộ phận Bảo trì;
+stop
+@enduml

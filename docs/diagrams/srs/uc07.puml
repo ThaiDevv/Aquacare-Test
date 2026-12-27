@@ -1,0 +1,9 @@
+@startuml
+skinparam dpi 180
+|Hệ thống Giám sát & Thông báo Đa kênh|
+start
+:(1) Phát hiện chỉ số đang bật vượt ngưỡng,\nxu hướng suy giảm hoặc mất kết nối;
+:(2) Loại bỏ cảnh báo trùng lặp trong\ncửa sổ chống bão thông báo;
+:(3) Lưu lịch sử cảnh báo & gửi đồng thời qua\nWeb, Email, Tin nhắn theo cài đặt chủ ao;
+stop
+@enduml

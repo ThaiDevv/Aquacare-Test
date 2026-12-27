@@ -1,0 +1,46 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam dpi 200
+
+actor "Nhân sự nội bộ" as Staff
+actor "Quản trị viên" as Admin
+actor "Nhân viên Kho" as WH
+actor "KTV Giao lắp" as DLV
+actor "KTV Bảo trì" as MNT
+actor "Nhân viên CSKH" as SUP
+
+Admin -|> Staff
+WH -|> Staff
+DLV -|> Staff
+MNT -|> Staff
+SUP -|> Staff
+
+rectangle "Hệ thống AquaCare -- Quản trị & 4 Cổng Nhân sự" {
+  usecase "UC 1: Đăng nhập\ntheo vai trò" as UC1
+  usecase "UC 18: Phát hành gói\ncập nhật firmware OTA" as UC18
+  usecase "UC 22a: Duyệt đơn hàng,\nphân công & thống kê" as UC22a
+  usecase "UC 22b: Quản lý kho\nđịnh danh Serial/MAC" as UC22b
+  usecase "UC 23: Quét mã vạch\nđóng gói đơn hàng" as UC23
+  usecase "Cảnh báo quét sai\nhoặc trùng mã thiết bị" as UC23e
+  usecase "UC 24: Theo dõi giao hàng\n& nghiệm thu lắp đặt" as UC24
+  usecase "Lập biên bản tạm hoãn\nkhi thiếu hạ tầng" as UC24e
+  usecase "UC 25: Chẩn đoán, sửa chữa\n& đổi bo mạch bảo hành" as UC25
+  usecase "UC 26: Tiếp nhận & phản hồi\nyêu cầu hỗ trợ khách hàng" as UC26
+  usecase "Chuyển tuyến sang\nbộ phận Bảo trì" as UC26e
+}
+
+Staff --> UC1
+Admin --> UC18
+Admin --> UC22a
+Admin --> UC22b
+WH --> UC23
+DLV --> UC24
+MNT --> UC25
+SUP --> UC26
+
+UC23 ..> UC22b : <<include>>
+UC23e .> UC23 : <<extend>>
+UC24e .> UC24 : <<extend>>
+UC26e .> UC26 : <<extend>>
+@enduml
