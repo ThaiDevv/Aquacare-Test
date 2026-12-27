@@ -519,7 +519,7 @@ Tìm thấy khi đọc code, chưa chạy để xác nhận, trừ N-08 lấy t�
 | N-05 | `infra/kong/kong.yml:22` | CORS cho mọi nguồn | SRS không nêu, rủi ro khi lên VPS | S3 | Đã sửa (OOP-27) | [TC-INFRA-04.03](test-cases/INFRA.md#tc-infra-0403) |
 | N-06 | `infra/kong/kong.yml` | Chưa kiểm JWT ở Kong | [openapi:11](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/contracts/openapi.yaml#L11), SW-ENV-002 | S1 khi mở ra Internet | Đã sửa (OOP-27) | [TC-NFR-05.01](test-cases/NFR.md#tc-nfr-0501), [TC-INFRA-04.02](test-cases/INFRA.md#tc-infra-0402) |
 | N-07 | `infra/kong/kong.yml` | Không có đường `/api/v1/packages`, khách không xem được danh mục | FR-COM-001, [openapi:733](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/contracts/openapi.yaml#L733) | S2 | Đã sửa (OOP-27) | [TC-INFRA-04.01](test-cases/INFRA.md#tc-infra-0401), [TC-COM-01.01](test-cases/COM.md#tc-com-0101) |
-| N-08 | OOSD: `services/svc-iot-device/src/main/resources/application.yml:53` | Ngưỡng offline 90 giây, bộ quét chạy mỗi 5 giây, nên báo offline sau 90–95 giây. Hồ sơ OOP-47 ghi một ca không đạt | NFR-REL-003 | S2 | Còn. Phụ thuộc [V-14](#v-14) | [TC-DEV-04.01](test-cases/DEV.md#tc-dev-0401), [TC-NFR-11.01](test-cases/NFR.md#tc-nfr-1101) |
+| N-08 | OOSD: `services/svc-iot-device/src/main/resources/application.yml:53` | Ngưỡng offline 90 giây, bộ quét chạy mỗi 5 giây, nên báo offline sau 90–95 giây. Hồ sơ OOP-47 ghi một ca không đạt | NFR-REL-003 | S2 | Để lại, chỉ lệch 3–4 giây (`LOI-02-01`, [báo cáo tuần 2](weekly/week-02.docx)) | [TC-DEV-04.01](test-cases/DEV.md#tc-dev-0401), [TC-NFR-11.01](test-cases/NFR.md#tc-nfr-1101) |
 | N-09 | `services/svc-iot-device/src/main/java/com/aquacare/iotdevice/domain/TelemetryRecord.java:97` | Khóa khử trùng là `{mac}:{seq}:{kênh}`, thiếu `recorded_at`. Bo đếm lại `seq` từ đầu sau khi khởi động thì số đo mới bị coi là trùng và bỏ, không báo lỗi | [SRS:1008](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/docs/SRS.md?plain=1#L1008) | S1 nếu bo không giữ `seq` | Còn | [TC-MON-01.12](test-cases/MON.md#tc-mon-0112), [TC-DEV-03.03](test-cases/DEV.md#tc-dev-0303) |
 
 ## 16. Vấn đề cần chốt
@@ -530,7 +530,7 @@ Kế hoạch không tự chọn bên nào. Cột đề xuất chỉ là ý kiế
 
 | Mã | Vì sao chốt trước |
 |---|---|
-| [V-14](#v-14) | Chặn 3 ca, 2 ca P1. Quyết định N-08 là lỗi hay không. Cần ngay ở Sprint 3 |
+| [V-14](#v-14) | Chặn 3 ca, 2 ca P1. Cần ngay ở Sprint 3 |
 | [V-07](#v-07) | Chặn 4 ca, 4 ca P1. Chặn chức năng `Disable` của Sprint 3 |
 | [V-15](#v-15) | Chặn 2 ca, 2 ca P1. Quyết định cách web chờ lệnh rơ-le, OOP-41 và OOP-45 đang cần |
 | [V-55](#v-55) | Chặn 6 ca, 5 ca P1. Quyết định khách nhập MAC là dùng được theo D-07 |
