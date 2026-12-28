@@ -1,0 +1,4 @@
+[TC-OOP4-10] Independent single-container recreate (TC-MICRO-03)
+Command: docker compose --profile local-db up -d --no-deps --force-recreate svc-identity
+Probed 4 remaining Java services every 1s: 36 probes, 0 errors
+svc-identity /health/ready recovered to 200 UP in 9.24s (limit <= 30s) -> PASS
