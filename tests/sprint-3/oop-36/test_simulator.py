@@ -66,6 +66,17 @@ class StateTests(unittest.TestCase):
         self.assertEqual(node.sample({"PH": 6}, "2026-01-01T00:00:15Z")["seq"], 3)
         self.assertEqual([r["seq"] for r in node.batch(2)["records"]], [2, 3])
 
+    def test_invalid_json_constants(self):
+        node = self.node
+        for constant in ("NaN", "Infinity", "-Infinity"):
+            raw = (
+                '{"cmd":"RELAY","commandId":"bad","relay":"AERATOR",'
+                '"on":true,"extra":[' + constant + "]}"
+            )
+            self.assertIsNone(node.command(raw))
+            self.assertFalse(node.data["relays"]["AERATOR"])
+            self.assertNotIn("bad", node.data["commands"])
+
     def test_commands(self):
         for raw in [b"{", b"[]", b"{}", b"\xff"]:
             self.assertIsNone(self.node.command(raw))
@@ -344,7 +355,28 @@ simulator.main()
         self.assertEqual([r["seq"] for r in records], list(range(1, 7)))
         self.assertEqual(board.wait(5), 0)
 
+    def test_invalid_json_over_mqtt(self):
+        self.board(MAC)
+        self.receive("telemetry")
+        for constant in ("NaN", "Infinity", "-Infinity"):
+            self.send(
+                '{"cmd":"RELAY","commandId":"r","relay":"AERATOR",'
+                '"on":true,"extra":' + constant + "}"
+            )
+        self.send('{"cmd":"SET_MASK","commandId":"barrier","adcMask":15}')
+        self.assertEqual(
+            self.receive("ack"), {"commandId": "barrier", "status": "APPLIED"}
+        )
+        self.send('{"cmd":"RELAY","commandId":"r","relay":"AERATOR","on":true}')
+        self.assertEqual(self.receive("ack"), {"commandId": "r", "status": "APPLIED"})
+
     def test_interrupted_sync(self):
+        self.check_interrupted_sync(".12", ".6")
+
+    def test_drop_longer_than_count_timeout(self):
+        self.check_interrupted_sync(".05", "12")
+
+    def check_interrupted_sync(self, after, duration):
         node = Node(self.dir / ".state", MAC, 1)
         for i in range(360):
             node.sample({"PH": 7}, f"2026-01-01T00:{i // 12:02}:{i % 12 * 5:02}Z")
@@ -353,19 +385,21 @@ simulator.main()
             "--count",
             "1",
             "--drop-after",
-            ".12",
+            after,
             "--drop",
-            ".6",
+            duration,
             "--batch-size",
             "1",
         )
         received = []
         times = []
         while len(received) < 360:
-            batch = self.receive("offline-sync")
+            batch = self.receive("offline-sync", timeout=float(duration) + 6)
             times.append(time.monotonic())
             received.extend(r["seq"] for r in batch["records"])
-        self.assertGreater(max(b - a for a, b in itertools.pairwise(times)), 0.45)
+        self.assertGreater(
+            max(b - a for a, b in itertools.pairwise(times)), float(duration) - 0.15
+        )
         self.assertEqual(received, list(range(1, 361)))
         self.assertEqual(self.receive("telemetry")["seq"], 361)
         self.assertEqual(board.wait(5), 0)
