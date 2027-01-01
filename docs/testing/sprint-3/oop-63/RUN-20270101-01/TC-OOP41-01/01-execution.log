@@ -1,0 +1,22 @@
+[2027-01-01T22:26:50.999+07:00] TC-OOP41-01: Đo độ trễ gửi lệnh -> ACK (WS APPLIED) 20 lần liên tiếp (<1000 ms)
+  #01 PUMP    on=True  http->wsAck=54.15 ms mqttRTT=3.53 ms ok=True
+  #02 PUMP    on=False http->wsAck=70.96 ms mqttRTT=2.79 ms ok=True
+  #03 AERATOR on=True  http->wsAck=75.29 ms mqttRTT=3.15 ms ok=True
+  #04 AERATOR on=False http->wsAck=54.57 ms mqttRTT=2.85 ms ok=True
+  #05 PUMP    on=True  http->wsAck=52.1 ms mqttRTT=3.98 ms ok=True
+  #06 PUMP    on=False http->wsAck=62.6 ms mqttRTT=2.42 ms ok=True
+  #07 AERATOR on=True  http->wsAck=64.63 ms mqttRTT=2.44 ms ok=True
+  #08 AERATOR on=False http->wsAck=80.71 ms mqttRTT=3.04 ms ok=True
+  #09 PUMP    on=True  http->wsAck=74.26 ms mqttRTT=2.42 ms ok=True
+  #10 PUMP    on=False http->wsAck=73.41 ms mqttRTT=2.97 ms ok=True
+  #11 AERATOR on=True  http->wsAck=70.53 ms mqttRTT=3.38 ms ok=True
+  #12 AERATOR on=False http->wsAck=56.47 ms mqttRTT=3.5 ms ok=True
+  #13 PUMP    on=True  http->wsAck=40.59 ms mqttRTT=4.28 ms ok=True
+  #14 PUMP    on=False http->wsAck=42.95 ms mqttRTT=6.61 ms ok=True
+  #15 AERATOR on=True  http->wsAck=78.75 ms mqttRTT=4.05 ms ok=True
+  #16 AERATOR on=False http->wsAck=69.52 ms mqttRTT=3.87 ms ok=True
+  #17 PUMP    on=True  http->wsAck=40.55 ms mqttRTT=3.58 ms ok=True
+  #18 PUMP    on=False http->wsAck=76.47 ms mqttRTT=5.98 ms ok=True
+  #19 AERATOR on=True  http->wsAck=69.41 ms mqttRTT=5.94 ms ok=True
+  #20 AERATOR on=False http->wsAck=62.96 ms mqttRTT=4.26 ms ok=True
+  STATS: {"n": 20, "min_ms": 40.55, "avg_ms": 63.54, "p95_ms": 78.75, "max_ms": 80.71, "under_1000ms": 20}

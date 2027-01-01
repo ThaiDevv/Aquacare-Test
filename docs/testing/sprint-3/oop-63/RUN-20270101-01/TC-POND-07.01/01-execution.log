@@ -1,0 +1,5 @@
+[2027-01-01T22:29:04.920+07:00] TC-POND-07.01: AO-A đang OFFLINE (sau 88.77s). Tắt TDS rồi bật lại GL-NODE.
+  PATCH /sensors/TDS offline: HTTP 200 body={"channel":"TDS","isHidden":false,"isSamplingEnabled":false,"syncStatus":"PENDING_SYNC","threshold":{"min":100.0,"max":400.0,"holdSeconds":0},"notifyChannels":["WEB_PUSH","EMAIL"]}
+  Sau 5s offline: SET_MASK count=0, DB desired=13 sync=PENDING_SYNC
+  Sau reconnect: SET_MASK count=1, DB active=13 sync=SYNCED, simMask=13
+  GET /ponds/{AO-A} TDS syncStatus=PENDING_SYNC (kỳ vọng POND.md: APPLIED)

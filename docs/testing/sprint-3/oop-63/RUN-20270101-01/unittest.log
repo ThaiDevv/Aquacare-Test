@@ -1,0 +1,42 @@
+test_01_pond_06_02_mask_combinations_unit (test_oop63_commands.TestOop63Commands.test_01_pond_06_02_mask_combinations_unit) ... FAIL
+test_02_dev_01_07_invalid_relay_and_body (test_oop63_commands.TestOop63Commands.test_02_dev_01_07_invalid_relay_and_body) ... ok
+test_03_dev_01_08_relay_rbac_authorization (test_oop63_commands.TestOop63Commands.test_03_dev_01_08_relay_rbac_authorization) ... ok
+test_04_dev_01_01_relay_pump_and_aerator_ack_ws (test_oop63_commands.TestOop63Commands.test_04_dev_01_01_relay_pump_and_aerator_ack_ws) ... ok
+test_05_dev_01_05_idempotency_key_replay (test_oop63_commands.TestOop63Commands.test_05_dev_01_05_idempotency_key_replay) ... ok
+test_06_oop41_01_twenty_command_ack_latency (test_oop63_commands.TestOop63Commands.test_06_oop41_01_twenty_command_ack_latency) ... ok
+test_07_oop41_02_stale_command_id_ack_ignored (test_oop63_commands.TestOop63Commands.test_07_oop41_02_stale_command_id_ack_ignored) ... ok
+test_08_dev_01_03_ack_timeout_3_seconds (test_oop63_commands.TestOop63Commands.test_08_dev_01_03_ack_timeout_3_seconds) ... ok
+test_09_dev_01_04_late_ack_after_timeout (test_oop63_commands.TestOop63Commands.test_09_dev_01_04_late_ack_after_timeout) ... ok
+test_10_pond_06_01_disable_tds_single_set_mask (test_oop63_commands.TestOop63Commands.test_10_pond_06_01_disable_tds_single_set_mask) ... FAIL
+test_11_pond_06_05_reenable_tds_resumes_sampling_and_thresholds (test_oop63_commands.TestOop63Commands.test_11_pond_06_05_reenable_tds_resumes_sampling_and_thresholds) ... ok
+test_12_pond_06_07_disable_channel_unbound_pond (test_oop63_commands.TestOop63Commands.test_12_pond_06_07_disable_channel_unbound_pond) ... ok
+test_13_offline_dev_01_06_and_pond_07_01 (test_oop63_commands.TestOop63Commands.test_13_offline_dev_01_06_and_pond_07_01) ... ok
+test_14_offline_pond_07_02_multiple_changes_final_state (test_oop63_commands.TestOop63Commands.test_14_offline_pond_07_02_multiple_changes_final_state) ... ok
+test_15_offline_pond_07_04_service_restart_pending_mask (test_oop63_commands.TestOop63Commands.test_15_offline_pond_07_04_service_restart_pending_mask) ... ok
+
+======================================================================
+FAIL: test_01_pond_06_02_mask_combinations_unit (test_oop63_commands.TestOop63Commands.test_01_pond_06_02_mask_combinations_unit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "d:\Object-Oriented-Software-Development\Aquacare-Test\tests\sprint-3\oop-63\test_oop63_commands.py", line 793, in test_01_pond_06_02_mask_combinations_unit
+    self.assertTrue(ok, actual + "\n" + output[-1200:])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : JUnit 5 exit=1; xác nhận 0/16 tổ hợp khớp công thức PH*1+TDS*2+TEMP*4+LEVEL*8 (cả từ 0 và từ 15).
+
+The JAVA_HOME environment variable is not defined correctly, 
+this environment variable is needed to run this program. 
+
+
+======================================================================
+FAIL: test_10_pond_06_01_disable_tds_single_set_mask (test_oop63_commands.TestOop63Commands.test_10_pond_06_01_disable_tds_single_set_mask)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "d:\Object-Oriented-Software-Development\Aquacare-Test\tests\sprint-3\oop-63\test_oop63_commands.py", line 1300, in test_10_pond_06_01_disable_tds_single_set_mask
+    self.assertTrue(ok, actual)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: False is not true : PATCH=200; SensorMaskChanged=1; SET_MASK(adcMask=13)=1 (cid=780ec2d4-9e9f-4f5a-9ddc-bfeffe4391be); ACK=APPLIED; DB active=13 mask_sync_status=SYNCED; SensorMaskApplied phát ra=1; nhưng GET /ponds/{AO-A} TDS.syncStatus='PENDING_SYNC' (chưa chuyển APPLIED).
+
+----------------------------------------------------------------------
+Ran 15 tests in 432.150s
+
+FAILED (failures=2)

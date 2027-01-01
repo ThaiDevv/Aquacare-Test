@@ -1,0 +1,5 @@
+[2027-01-01T22:32:15.363+07:00] TC-POND-07.04: AO-A OFFLINE (87.64s), tắt TDS rồi restart svc-iot-device & svc-pond-config
+  Trước restart: HTTP=200, DB desired=13 sync=PENDING_SYNC
+  Đã restart svc-iot-device và svc-pond-config -> healthy
+  Sau restart & reconnect: cmd={'cmd': 'SET_MASK', 'commandId': 'c8facfeb-e902-4524-b2a6-71b82f23fcea', 'adcMask': 13}, DB active=13 sync=SYNCED, simMask=13
+  GET /ponds TDS syncStatus=PENDING_SYNC (kỳ vọng POND.md: APPLIED)

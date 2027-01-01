@@ -1,0 +1,4 @@
+[2027-01-01T22:29:04.348+07:00] TC-DEV-01.06: AO-A đã OFFLINE (sau 88.77s không heartbeat). Gửi lệnh bật bơm.
+  HTTP 409 (71.6 ms) body={"code":"DEVICE_OFFLINE","message":"Thiết bị đang ngoại tuyến, không thể điều khiển rơ-le.","correlationId":"01fe8442-be46-432a-acc4-f2dbef2a80c5"}
+  MQTT RELAY cmds while offline: 0
+  Sau reconnect GL-NODE: stale MQTT RELAY=0, simRelays={'PUMP': False, 'AERATOR': False}

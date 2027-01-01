@@ -1,0 +1,22 @@
+[2027-01-01T22:35:49.613+07:00] TC-POND-06.02: Chạy JUnit 5 SensorMaskCombinationTest cho 16 tổ hợp kênh
+JAVA_HOME=C:\Users\Lenovo\.jdks\ms-21.0.12
+CMD: C:\Users\Lenovo\.m2\wrapper\dists\apache-maven-3.9.16\0daed3be3ebd1c706f0e69e8b07c6b73f5cc4ea3dfce72a8d0ec2e849ca2ddb0\bin\mvn.cmd -f C:\Users\Lenovo\AppData\Local\Temp\oop63-mvn-of34hqb0\services\pom.xml -pl svc-iot-device -am -Dtest=SensorMaskCombinationTest -Dsurefire.failIfNoSpecifiedTests=false -DfailIfNoTests=false -Dcheckstyle.skip=true test
+TC-POND-06.02 PH=false TDS=false TEMP=false LEVEL=false => fromZero=0 fromFull=0 expected=0
+TC-POND-06.02 PH=false TDS=false TEMP=false LEVEL=true => fromZero=8 fromFull=8 expected=8
+TC-POND-06.02 PH=false TDS=false TEMP=true LEVEL=false => fromZero=4 fromFull=4 expected=4
+TC-POND-06.02 PH=false TDS=false TEMP=true LEVEL=true => fromZero=12 fromFull=12 expected=12
+TC-POND-06.02 PH=false TDS=true TEMP=false LEVEL=false => fromZero=2 fromFull=2 expected=2
+TC-POND-06.02 PH=false TDS=true TEMP=false LEVEL=true => fromZero=10 fromFull=10 expected=10
+TC-POND-06.02 PH=false TDS=true TEMP=true LEVEL=false => fromZero=6 fromFull=6 expected=6
+TC-POND-06.02 PH=false TDS=true TEMP=true LEVEL=true => fromZero=14 fromFull=14 expected=14
+TC-POND-06.02 PH=true TDS=false TEMP=false LEVEL=false => fromZero=1 fromFull=1 expected=1
+TC-POND-06.02 PH=true TDS=false TEMP=false LEVEL=true => fromZero=9 fromFull=9 expected=9
+TC-POND-06.02 PH=true TDS=false TEMP=true LEVEL=false => fromZero=5 fromFull=5 expected=5
+TC-POND-06.02 PH=true TDS=false TEMP=true LEVEL=true => fromZero=13 fromFull=13 expected=13
+TC-POND-06.02 PH=true TDS=true TEMP=false LEVEL=false => fromZero=3 fromFull=3 expected=3
+TC-POND-06.02 PH=true TDS=true TEMP=false LEVEL=true => fromZero=11 fromFull=11 expected=11
+TC-POND-06.02 PH=true TDS=true TEMP=true LEVEL=false => fromZero=7 fromFull=7 expected=7
+TC-POND-06.02 PH=true TDS=true TEMP=true LEVEL=true => fromZero=15 fromFull=15 expected=15
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.380 s -- in com.aquacare.iotdevice.domain.SensorMaskCombinationTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

@@ -1,0 +1,256 @@
+[
+  {
+    "id": "TC-POND-06.01",
+    "title": "Tắt kênh TDS sinh đúng một lệnh SET_MASK",
+    "requirements": "FR-POND-003",
+    "level": "INTEGRATION",
+    "type": "FUNCTIONAL;CONTRACT",
+    "priority": "P1",
+    "preconditions": "AO-A online, đủ 4 kênh bật (adcMask=15). Mở theo dõi MQTT và hàng đợi thử RabbitMQ.",
+    "data": "{\"isSamplingEnabled\": false} cho kênh TDS kèm Idempotency-Key UUID mới",
+    "steps": [
+      "Gửi PATCH /api/v1/ponds/{AO-A}/sensors/TDS với {\"isSamplingEnabled\": false}.",
+      "Chờ bộ giả lập (GL-NODE) nhận SET_MASK và trả ACK APPLIED.",
+      "Đọc lại kênh bằng GET /api/v1/ponds/{AO-A} và đối chiếu RabbitMQ + PostgreSQL."
+    ],
+    "expected": "Bước 1 trả 200, isSamplingEnabled=false; đúng 1 sự kiện SensorMaskChanged (TDS, false); đúng 1 lệnh SET_MASK adcMask=13 có commandId không rỗng; GET /ponds/{AO-A} trả syncStatus=APPLIED và device_runtime_states có active_adc_mask=13, mask_sync_status=SYNCED."
+  },
+  {
+    "id": "TC-POND-06.02",
+    "title": "Mặt nạ đúng cho mọi tổ hợp kênh",
+    "requirements": "FR-POND-003",
+    "level": "UNIT",
+    "type": "FUNCTIONAL",
+    "priority": "P1",
+    "preconditions": "Biên dịch và gọi trực tiếp hàm DeviceRuntimeState.applyChannelBit / channelBit của svc-iot-device.",
+    "data": "16 tổ hợp bật/tắt của PH, TDS, TEMP, LEVEL; công thức mong đợi PH*1 + TDS*2 + TEMP*4 + LEVEL*8.",
+    "steps": [
+      "Chạy JUnit 5 SensorMaskCombinationTest cho 16 tổ hợp từ cả trạng thái ban đầu 0 và 15.",
+      "Kiểm tra bổ sung việc loại bỏ bit cao hơn bit 3."
+    ],
+    "expected": "16/16 tổ hợp khớp công thức (tắt hết = 0, chỉ bật TEMP = 4, bật hết = 15, tắt TDS = 13, tắt LEVEL = 7)."
+  },
+  {
+    "id": "TC-POND-06.05",
+    "title": "Bật lại kênh thì đo và so ngưỡng trở lại",
+    "requirements": "FR-POND-003",
+    "level": "INTEGRATION",
+    "type": "FUNCTIONAL",
+    "priority": "P2",
+    "preconditions": "Kênh TDS của AO-A đang tắt, active_adc_mask=13, ngưỡng TDS đặt 100..400 (holdSeconds=0).",
+    "data": "{\"isSamplingEnabled\": true} cho TDS; GL-NODE gửi TDS=500 sau khi bật lại.",
+    "steps": [
+      "Gửi PATCH /api/v1/ponds/{AO-A}/sensors/TDS với {\"isSamplingEnabled\": true}.",
+      "Chờ ACK APPLIED từ GL-NODE.",
+      "Chờ thêm >= 2 chu kỳ lấy mẫu và kiểm tra telemetry_logs cùng sự kiện ThresholdBreached."
+    ],
+    "expected": "Đúng 1 lệnh SET_MASK adcMask=15; có dòng TDS mới trong telemetry_logs sau ACK; threshold_projection.is_sampling_enabled=true và phát sự kiện ThresholdBreached khi TDS vượt ngưỡng."
+  },
+  {
+    "id": "TC-POND-06.07",
+    "title": "Tắt kênh khi ao chưa gắn bo",
+    "requirements": "FR-POND-003",
+    "level": "INTEGRATION",
+    "type": "FUNCTIONAL",
+    "priority": "P3",
+    "preconditions": "AO-C không gắn bo mạch.",
+    "data": "{\"isSamplingEnabled\": false} cho kênh TDS; sau đó gắn MAC-3 vào AO-C.",
+    "steps": [
+      "Gửi PATCH /api/v1/ponds/{AO-C}/sensors/TDS.",
+      "Quan sát mã HTTP, sự kiện RabbitMQ và lệnh MQTT.",
+      "Đối chiếu với đặc tả POND.md và contracts/openapi.yaml."
+    ],
+    "expected": "Theo POND.md (v1.0): bước 1 trả 200 (isSamplingEnabled=false, syncStatus=PENDING_SYNC), 0 lệnh MQTT; bước 2 gắn MAC-3 sinh SET_MASK adcMask=13. (Lưu ý: openapi.yaml bản PR #58 ghi 409 khi chưa gắn bo — ghi nhận sai lệch trung thực nếu thực tế trả 409.)"
+  },
+  {
+    "id": "TC-POND-07.01",
+    "title": "Tắt kênh lúc offline rồi bo nối lại",
+    "requirements": "FR-POND-003",
+    "level": "INTEGRATION",
+    "type": "RELIABILITY",
+    "priority": "P1",
+    "preconditions": "GL-NODE của AO-A đã dừng quá 90 giây, trạng thái thiết bị OFFLINE.",
+    "data": "{\"isSamplingEnabled\": false} cho kênh TDS.",
+    "steps": [
+      "Xác nhận AO-A OFFLINE trong device_runtime_states / WebSocket.",
+      "Gửi PATCH /api/v1/ponds/{AO-A}/sensors/TDS với {\"isSamplingEnabled\": false}.",
+      "Chờ 5 giây kiểm tra không có lệnh SET_MASK khi offline, trạng thái PENDING_SYNC.",
+      "Bật lại GL-NODE và chờ tối đa 60 giây để kiểm tra tự đồng bộ."
+    ],
+    "expected": "Bước 2 trả 200, syncStatus=PENDING_SYNC; sau khi GL-NODE nối lại, đúng 1 lệnh SET_MASK adcMask=13 được tự động gửi mà không cần bấm lại; active_adc_mask=13, mask_sync_status=SYNCED và GET /ponds/{AO-A} syncStatus=APPLIED."
+  },
+  {
+    "id": "TC-POND-07.02",
+    "title": "Đổi ý nhiều lần lúc offline chỉ áp dụng trạng thái cuối",
+    "requirements": "FR-POND-003",
+    "level": "INTEGRATION",
+    "type": "RELIABILITY",
+    "priority": "P2",
+    "preconditions": "AO-A OFFLINE, 4 kênh đang bật (adcMask=15).",
+    "data": "Chuỗi PATCH: tắt TDS -> bật TDS -> tắt LEVEL.",
+    "steps": [
+      "Gửi tuần tự 3 PATCH khi GL-NODE đang dừng.",
+      "Bật lại GL-NODE và chờ đồng bộ hoàn tất.",
+      "Kiểm tra mặt nạ cuối cùng trong GL-NODE, MQTT, device_runtime_states và GET /ponds/{AO-A}."
+    ],
+    "expected": "Mặt nạ cuối trên GL-NODE và device_runtime_states đều là 7 (chỉ tắt LEVEL); GET /ponds/{AO-A} cho TDS bật, LEVEL tắt, cả hai syncStatus=APPLIED."
+  },
+  {
+    "id": "TC-POND-07.04",
+    "title": "Service khởi động lại khi còn lệnh chờ",
+    "requirements": "FR-POND-003;NFR-REL-004",
+    "level": "INTEGRATION",
+    "type": "RELIABILITY",
+    "priority": "P2",
+    "preconditions": "AO-A OFFLINE, kênh TDS đang PENDING_SYNC (desired_adc_mask=13).",
+    "data": "docker compose restart svc-iot-device svc-pond-config",
+    "steps": [
+      "Tắt kênh TDS khi AO-A offline và xác nhận PENDING_SYNC.",
+      "Khởi động lại hai container svc-iot-device và svc-pond-config, chờ healthy.",
+      "Bật lại GL-NODE và chờ tối đa 60 giây."
+    ],
+    "expected": "Sau khi restart và bo nối lại, lệnh SET_MASK adcMask=13 vẫn được tự động gửi; device_runtime_states đạt active_adc_mask=13, mask_sync_status=SYNCED và GET /ponds/{AO-A} syncStatus=APPLIED trong 60 giây."
+  },
+  {
+    "id": "TC-DEV-01.01",
+    "title": "Bật bơm: đúng một lệnh, có ACK, trạng thái về web",
+    "requirements": "FR-DEV-001",
+    "level": "INTEGRATION",
+    "type": "FUNCTIONAL;CONTRACT",
+    "priority": "P1",
+    "preconditions": "AO-A ONLINE với GL-NODE, cả PUMP và AERATOR đang tắt. Đang theo dõi MQTT và WebSocket.",
+    "data": "A: PUMP bật rồi tắt; B: AERATOR bật rồi tắt (mỗi lệnh một Idempotency-Key mới).",
+    "steps": [
+      "Gửi POST /api/v1/ponds/{AO-A}/relays/{relay} với {\"on\": true}.",
+      "Chờ ACK từ GL-NODE và bản tin WebSocket.",
+      "Gửi lại với {\"on\": false} và Idempotency-Key mới."
+    ],
+    "expected": "Mỗi lần trả 202 ngay; đúng 1 lệnh MQTT RELAY với commandId riêng, đúng relay và on; GL-NODE đổi đúng rơ-le, rơ-le còn lại không đổi; WebSocket nhận command_result (PENDING -> APPLIED) và device_status mới."
+  },
+  {
+    "id": "TC-DEV-01.03",
+    "title": "Bo không trả lời trong 3 giây",
+    "requirements": "FR-DEV-001;UI-007",
+    "level": "SYSTEM",
+    "type": "RELIABILITY",
+    "priority": "P1",
+    "preconditions": "GL-NODE chạy chế độ --no-ack (nhận lệnh nhưng không gửi ACK). Bơm đang tắt.",
+    "data": "POST /api/v1/ponds/{AO-A}/relays/PUMP {\"on\": true}",
+    "steps": [
+      "Gửi lệnh bật bơm, ghi nhận thời gian phản hồi HTTP và mở WebSocket monitor trên Brave.",
+      "Đo thời gian từ lúc nhận 202 tới khi nhận bản tin hết giờ trên WebSocket."
+    ],
+    "expected": "API trả 202 ngay (không có 504). Trong khoảng 3–4 giây WebSocket báo command_result status=TIMEOUT, detail='Thiết bị không phản hồi lệnh', confirmedOn=false và relayBitmap giữ 0."
+  },
+  {
+    "id": "TC-DEV-01.04",
+    "title": "ACK đến muộn sau khi đã báo không phản hồi",
+    "requirements": "FR-DEV-001",
+    "level": "INTEGRATION",
+    "type": "RELIABILITY",
+    "priority": "P1",
+    "preconditions": "GL-NODE chạy chế độ --ack-delay 5 (trả ACK sau 5 giây). Bơm đang tắt.",
+    "data": "POST /api/v1/ponds/{AO-A}/relays/PUMP {\"on\": true}",
+    "steps": [
+      "Gửi lệnh bật bơm.",
+      "Theo dõi WebSocket qua mốc 3 giây (TIMEOUT) và mốc 5 giây (ACK muộn), chờ tổng 10 giây.",
+      "Đọc relay_bitmap trong iot_device_schema.device_runtime_states và đếm lệnh RELAY trên MQTT."
+    ],
+    "expected": "Sau khi ACK muộn tới, CSDL và WebSocket device_status đều ghi PUMP đang chạy (relay_bitmap=1) khớp GL-NODE; không phát lệnh RELAY thứ hai."
+  },
+  {
+    "id": "TC-DEV-01.05",
+    "title": "Gửi lại cùng Idempotency-Key",
+    "requirements": "FR-DEV-001;NFR-REL-004",
+    "level": "INTEGRATION",
+    "type": "RELIABILITY",
+    "priority": "P1",
+    "preconditions": "AO-A ONLINE, bơm đang tắt.",
+    "data": "Hai yêu cầu {\"on\": true} cùng Idempotency-Key cách nhau < 100 ms; biến thể C gửi lại cùng key với {\"on\": false}.",
+    "steps": [
+      "Gửi hai yêu cầu giống hệt nhau với cùng Idempotency-Key.",
+      "Đếm số lệnh MQTT RELAY và so sánh mã HTTP + commandId.",
+      "Gửi biến thể C cùng Idempotency-Key nhưng đổi on=false."
+    ],
+    "expected": "Hai yêu cầu giống nhau cùng trả 202, cùng commandId và chỉ phát đúng 1 lệnh MQTT RELAY; biến thể C trả 409 IDEMPOTENCY_KEY_REUSED và 0 lệnh MQTT thêm."
+  },
+  {
+    "id": "TC-DEV-01.06",
+    "title": "Bật bơm khi thiết bị offline",
+    "requirements": "FR-DEV-001",
+    "level": "INTEGRATION",
+    "type": "FUNCTIONAL",
+    "priority": "P1",
+    "preconditions": "GL-NODE đã dừng quá 90 giây, AO-A OFFLINE, bơm đang tắt.",
+    "data": "POST /api/v1/ponds/{AO-A}/relays/PUMP {\"on\": true}",
+    "steps": [
+      "Gửi lệnh bật bơm khi thiết bị OFFLINE.",
+      "Kiểm tra mã HTTP và lưu lượng MQTT.",
+      "Khởi động lại GL-NODE và theo dõi xem có lệnh RELAY cũ tồn trên broker hay không."
+    ],
+    "expected": "Bước 1 bị từ chối ngay bằng 409 DEVICE_OFFLINE (không phải 202, không phải 504), 0 lệnh MQTT RELAY; khi GL-NODE kết nối lại không nhận lệnh RELAY cũ, bơm vẫn tắt."
+  },
+  {
+    "id": "TC-DEV-01.07",
+    "title": "Từ chối rơ-le và thân yêu cầu sai",
+    "requirements": "FR-DEV-001;FR-FEED-002",
+    "level": "INTEGRATION",
+    "type": "CONTRACT",
+    "priority": "P1",
+    "preconditions": "AO-A ONLINE. Đang theo dõi MQTT.",
+    "data": "A: relays/FEEDER {\"on\": true}; B: relays/LAMP {\"on\": true}; C: relays/PUMP {\"on\": \"co\"}; D: relays/PUMP {}; E: thiếu Idempotency-Key; F: trường lạ {\"on\": true, \"extra\": 1}.",
+    "steps": [
+      "Gửi từng biến thể A–F tới POST /api/v1/ponds/{AO-A}/relays/{relay}.",
+      "Đếm lệnh RELAY và FEEDER trên MQTT."
+    ],
+    "expected": "Tất cả biến thể trả 422 VALIDATION_ERROR; 0 lệnh RELAY và 0 lệnh FEEDER được phát."
+  },
+  {
+    "id": "TC-DEV-01.08",
+    "title": "Quyền điều khiển rơ-le",
+    "requirements": "FR-DEV-001;FR-AUTH-001;NFR-SEC-002",
+    "level": "INTEGRATION",
+    "type": "SECURITY",
+    "priority": "P1",
+    "preconditions": "AO-A ONLINE thuộc TK-A, bơm đang tắt.",
+    "data": "A: không có JWT; B: TK-B (CUSTOMER khác); C: TK-ADMIN; D: TK-MNT (MAINTENANCE).",
+    "steps": [
+      "Gửi POST /api/v1/ponds/{AO-A}/relays/PUMP {\"on\": true} với từng biến thể A–D.",
+      "Đếm lệnh MQTT."
+    ],
+    "expected": "A trả 401 UNAUTHORIZED; B, C, D trả 403 FORBIDDEN; 0 lệnh MQTT."
+  },
+  {
+    "id": "TC-OOP41-01",
+    "title": "Đo thời gian từ lúc gửi lệnh tới lúc có ACK, 20 lần dưới 1 giây",
+    "requirements": "NFR-PERF-001;FR-DEV-001",
+    "level": "INTEGRATION",
+    "type": "PERFORMANCE",
+    "priority": "P1",
+    "preconditions": "AO-A ONLINE, GL-NODE chạy chế độ bình thường (--ack-delay 0). Kết nối WebSocket đã xác thực.",
+    "data": "20 lệnh RELAY liên tiếp (luân phiên PUMP/AERATOR bật/tắt, mỗi lệnh một Idempotency-Key UUID mới).",
+    "steps": [
+      "Gửi tuần tự 20 lệnh qua Kong HTTPS/HTTP.",
+      "Ghi nhận thời gian từ ngay trước khi gửi HTTP tới lúc nhận WS command_result status=APPLIED (và độ trễ MQTT command -> ACK).",
+      "Tính min, avg, p95, max và vẽ biểu đồ trên giao diện WebSocket monitor."
+    ],
+    "expected": "20/20 lần có status=APPLIED và thời gian phản hồi từ lúc gửi lệnh tới lúc có ACK đều < 1000 ms (1 giây)."
+  },
+  {
+    "id": "TC-OOP41-02",
+    "title": "ACK mang commandId của lệnh cũ không đổi trạng thái của lệnh mới",
+    "requirements": "FR-DEV-001;FR-POND-003",
+    "level": "INTEGRATION",
+    "type": "RELIABILITY",
+    "priority": "P1",
+    "preconditions": "AO-A ONLINE. Chặn tự động ACK của lệnh đầu để mô phỏng hai lệnh nối tiếp.",
+    "data": "Lệnh 1 (PUMP on=true) bị thay thế bởi Lệnh 2 (PUMP on=false); sau đó bơm lại ACK cũ {commandId: cmd1, status: APPLIED, relayBitmap: 1}. Kèm kiểm tra tương tự cho SET_MASK.",
+    "steps": [
+      "Gửi lệnh 1 (PUMP on=true) rồi gửi ngay lệnh 2 (PUMP on=false) để lệnh 1 chuyển SUPERSEDED.",
+      "Cho lệnh 2 được ACK APPLIED (relayBitmap=0).",
+      "Publish bản tin ACK mang commandId của lệnh 1 với status=APPLIED và relayBitmap=1.",
+      "Kiểm tra bảng device_commands, device_runtime_states và WebSocket."
+    ],
+    "expected": "Lệnh 1 giữ nguyên SUPERSEDED; lệnh 2 giữ nguyên APPLIED; device_runtime_states.relay_bitmap giữ 0 (PUMP=false); ACK cũ bị bỏ qua hoàn toàn."
+  }
+]

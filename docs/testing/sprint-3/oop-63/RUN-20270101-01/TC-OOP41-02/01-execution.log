@@ -1,0 +1,4 @@
+[2027-01-01T22:26:52.764+07:00] TC-OOP41-02: ACK mang commandId của lệnh cũ không được đổi trạng thái lệnh mới
+  RELAY cid1=ad7f06d0-cad1-4044-a164-d50968658a4b: SUPERSEDED -> SUPERSEDED (WS APPLIED cũ=0)
+  RELAY cid2=c8684983-d800-4e7f-aba6-1e0b5a0a9f68: PENDING -> APPLIED, relay_bitmap=0
+  SET_MASK old=SUPERSEDED new=APPLIED activeMask=15 desiredMask=15
