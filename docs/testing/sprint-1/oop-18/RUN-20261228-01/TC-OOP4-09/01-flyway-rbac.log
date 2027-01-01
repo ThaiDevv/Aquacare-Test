@@ -1,0 +1,9 @@
+[TC-OOP4-09] Schema/Role Isolation 5x5 (TCP SCRAM) & Flyway
+telemetry_logs: OK | flyway_history tables (5/5): flyway_history_svc_commerce_ops, flyway_history_svc_identity, flyway_history_svc_iot_device, flyway_history_svc_notification, flyway_history_svc_pond_config
+svc_identity       -> OWN(OK) | 42501 | 42501 | 42501 | 42501
+svc_pond_config    -> 42501 | OWN(OK) | 42501 | 42501 | 42501
+svc_iot_device     -> 42501 | 42501 | OWN(OK) | 42501 | 42501
+svc_commerce_ops   -> 42501 | 42501 | 42501 | OWN(OK) | 42501
+svc_notification   -> 42501 | 42501 | 42501 | 42501 | OWN(OK)
+
+FLYWAY_ENABLED=false (blank FLYWAY_USER/PASSWORD): 5/5 recreated, 5/5 /health/ready=200 UP, Flyway migration logs=0
