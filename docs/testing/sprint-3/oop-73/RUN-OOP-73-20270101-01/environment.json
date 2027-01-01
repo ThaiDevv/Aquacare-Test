@@ -1,0 +1,22 @@
+{
+  "os": "Windows 11 (AMD64)",
+  "python": "3.15.3",
+  "docker": "Docker version 29.10.2, build 57d3ebd",
+  "compose": "Docker Compose version v5.8.1",
+  "openssl": "OpenSSL 4.1.0 23 Oct 2026 (Library: OpenSSL 4.1.0 23 Oct 2026)",
+  "jdk": "JDK 21 / Maven 3.9.9 (maven:3.9.9-eclipse-temurin-21-alpine)",
+  "stack_services": [
+    "pgvector/pgvector:pg15 (aquacare-postgres)",
+    "rabbitmq:3.13-management-alpine (aquacare-event-bus)",
+    "aquacare-mosquitto:2.0 (aquacare-mqtt-broker, TLS 8883)",
+    "kong:3.8 (aquacare-api-gateway, HTTP 8000 / HTTPS 8443)",
+    "aquacare-svc-identity:0.1.0 (8081)",
+    "aquacare-svc-pond-config:0.1.0 (8082)",
+    "aquacare-svc-iot-device:0.1.0 (8083)"
+  ],
+  "build_commit": "13895a7d5c4d7352033a5c64fbcc48175e3d9c9d19f554c54f9a7e10b2af7112",
+  "oop43_merge_commit": "0c4ad99367657030c912ad9f33c0b76def78597259073d66d15b224c8561846c",
+  "tester": "Nguyễn Sun Sin (ngnsusinn)",
+  "feature_author": "Trần Hồng Sơn (trnhongson, PR #57)",
+  "generated_at": "2027-01-01T16:34:55+07:00"
+}
