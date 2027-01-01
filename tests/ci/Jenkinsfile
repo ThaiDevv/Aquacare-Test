@@ -5,7 +5,13 @@ pipeline {
         pollSCM('H/5 * * * *')
     }
 
+    parameters {
+        choice(name: 'DIEN_TAP', choices: ['khong', 'hong-unit-test', 'hong-smoke-test'],
+            description: 'Cố ý làm hỏng một bước để nghiệm thu pipeline. Bình thường để "khong".')
+    }
+
     options {
+        skipDefaultCheckout()
         timestamps()
         disableConcurrentBuilds()
         timeout(time: 60, unit: 'MINUTES')
@@ -25,9 +31,11 @@ pipeline {
             steps {
                 script {
                     def ma = git url: 'https://github.com/ThaiDevv/Aquacare-Test.git', branch: env.NHANH
-                    env.MA_COMMIT = ma.GIT_COMMIT.take(7)
+                    env.MA_COMMIT = ma.GIT_COMMIT.take(7) + (params.DIEN_TAP == 'khong' ? '' : "-dt${env.BUILD_NUMBER}")
                     currentBuild.displayName = "#${env.BUILD_NUMBER} ${env.MA_COMMIT}"
-                    sh 'git clean -fdq services/.mvn'
+                    sh 'git clean -fdq services'
+                    // TẠM: lấy tests/ci từ nhánh OOP-74. Xóa dòng dưới trước khi merge PR.
+                    sh 'git fetch -q origin test/OOP-74-jenkins && rm -rf tests/ci && git restore --source=FETCH_HEAD --worktree tests/ci'
                 }
             }
         }
@@ -71,7 +79,7 @@ pipeline {
             steps {
                 dir('web') {
                     sh 'npm ci --cache $CACHE/npm'
-                    sh 'npm run build'
+                    sh 'VITE_KONG_BASE_URL=http://localhost:18000 npm run build'
                 }
             }
         }
@@ -111,6 +119,19 @@ pipeline {
                 }
             }
             steps {
+                script {
+                    if (params.DIEN_TAP == 'hong-unit-test') {
+                        writeFile file: 'services/svc-common/src/test/java/com/aquacare/common/DienTapTest.java', text: '''package com.aquacare.common;
+
+class DienTapTest {
+  @org.junit.jupiter.api.Test
+  void coYHong() {
+    org.junit.jupiter.api.Assertions.fail("Dien tap: co y lam hong unit test");
+  }
+}
+'''
+                    }
+                }
                 dir('services') {
                     sh 'mvn -B -ntp -Dcheckstyle.skip -Dmaven.test.failure.ignore=true -Dmaven.repo.local=$CACHE/m2 $JACOCO:prepare-agent test $JACOCO:report'
                 }
@@ -121,6 +142,7 @@ pipeline {
                 }
             }
         }
+
         stage('5a. SonarQube Java') {
             agent {
                 docker {
@@ -195,8 +217,111 @@ pipeline {
                         docker build -t aquacare-ci/svc-$s:$MA_COMMIT services/svc-$s
                     done
                     docker build -t aquacare-ci/mosquitto:$MA_COMMIT infra/mosquitto
+                    docker build -t aquacare-ci/web:$MA_COMMIT -f tests/ci/web.Dockerfile web/dist
                 '''
             }
+        }
+
+        stage('7. Test tích hợp') {
+            environment {
+                THE = "${env.MA_COMMIT}"
+                TAM = 'docker compose -p aquacare-tam --env-file .env.tam -f docker-compose.yml -f tests/ci/compose.ci.yml'
+            }
+            stages {
+                stage('7a. Dựng hệ thống tạm') {
+                    steps {
+                        sh 'sh tests/ci/tao-env.sh .env.tam'
+                        sh '$TAM down -v --remove-orphans'
+                        sh '$TAM up -d --wait --wait-timeout 240'
+                    }
+                }
+                stage('7b. Smoke test') {
+                    agent {
+                        docker {
+                            image 'python:3.11-slim'
+                            args '--network aquacare-tam_aquacare-net --security-opt label=disable'
+                            reuseNode true
+                        }
+                    }
+                    steps {
+                        sh 'python tests/ci/smoke.py .env.tam smoke-tam.xml --ghi'
+                    }
+                    post {
+                        always {
+                            junit 'smoke-tam.xml'
+                        }
+                    }
+                }
+            }
+            post {
+                failure {
+                    sh '$TAM logs --no-color > nhat-ky-tam.log'
+                    archiveArtifacts 'nhat-ky-tam.log'
+                }
+                cleanup {
+                    sh '$TAM down -v --remove-orphans'
+                    sh 'rm -f .env.tam'
+                }
+            }
+        }
+
+        stage('Bản dùng thử') {
+            environment {
+                KHO = "${env.JENKINS_HOME}/dung-thu"
+                TEP_ENV = credentials('aquacare-dung-thu-env')
+            }
+            stages {
+                stage('8. Deploy') {
+                    steps {
+                        sh 'bash tests/ci/dung-thu.sh deploy $MA_COMMIT'
+                        script {
+                            if (params.DIEN_TAP == 'hong-smoke-test') {
+                                sh 'docker stop aquacare-dung-thu-svc-notification-1'
+                            }
+                        }
+                    }
+                }
+                stage('9. Smoke test sau deploy') {
+                    agent {
+                        docker {
+                            image 'python:3.11-slim'
+                            args '--network aquacare-dung-thu_aquacare-net --security-opt label=disable'
+                            reuseNode true
+                        }
+                    }
+                    steps {
+                        sh 'python tests/ci/smoke.py $TEP_ENV smoke-dung-thu.xml'
+                    }
+                    post {
+                        always {
+                            junit 'smoke-dung-thu.xml'
+                        }
+                    }
+                }
+            }
+            post {
+                success {
+                    sh 'bash tests/ci/dung-thu.sh chot $MA_COMMIT'
+                }
+                unsuccessful {
+                    sh 'bash tests/ci/dung-thu.sh quay-lui $MA_COMMIT'
+                }
+            }
+        }
+    }
+
+    // 10. Lưu kết quả, kể cả khi hỏng giữa chừng
+    post {
+        always {
+            writeFile file: 'ket-qua.txt', encoding: 'UTF-8', text: """Lượt build: ${env.BUILD_URL ?: env.BUILD_NUMBER}
+Kết quả: ${currentBuild.currentResult}
+Nhánh, mã commit: ${env.NHANH} ${env.MA_COMMIT}
+Diễn tập: ${params.DIEN_TAP}
+SonarQube: http://localhost:9000/dashboard?id=aquacare-java
+SonarQube: http://localhost:9000/dashboard?id=aquacare-web-python
+Bản dùng thử: http://localhost:18080 (API: http://localhost:18000)
+"""
+            archiveArtifacts artifacts: 'ket-qua.txt, services/*/target/site/jacoco/**', allowEmptyArchive: true
         }
     }
 }
