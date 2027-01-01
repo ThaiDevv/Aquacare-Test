@@ -1,0 +1,1 @@
+1798815787: New client connected from 172.24.0.1:50328 as oop66-concurrent-4016241003-batch (p2, c1, k60, u'A1B2C3D4E5F6').
