@@ -1,0 +1,13 @@
+{
+  "run": "RUN-20270101-02",
+  "total": 15,
+  "PASSED": 11,
+  "FAILED": 1,
+  "BLOCKED": 3,
+  "SKIPPED": 0,
+  "NOT_RUN": 0,
+  "IN_PROGRESS": 0,
+  "pass_rate": "91.67%",
+  "concluded_rate": "80.00%",
+  "executions": 15
+}

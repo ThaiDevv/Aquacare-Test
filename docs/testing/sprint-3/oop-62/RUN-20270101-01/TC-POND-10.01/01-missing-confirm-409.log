@@ -1,0 +1,6 @@
+=== TC-POND-10.01 Disable PH/TEMP Missing Confirmation (2027-01-01T16:08:17.942+07:00) ===
+Disable PH (omitted confirm, K1) -> HTTP 409 {"code":"SAFETY_CONFIRMATION_REQUIRED","message":"Cần xác nhận thay đổi hồ sơ an toàn cho ăn.","correlationId":"c3b57611-5f01-4ab0-a828-8c4a3da96da6"}
+Disable PH (confirm=false) -> HTTP 409 {"code":"SAFETY_CONFIRMATION_REQUIRED","message":"Cần xác nhận thay đổi hồ sơ an toàn cho ăn.","correlationId":"821d57c2-b78d-44f7-94df-b8be6ff5c0fb"}
+Hide+Disable TEMP (no confirm) -> HTTP 409 {"code":"SAFETY_CONFIRMATION_REQUIRED","message":"Cần xác nhận thay đổi hồ sơ an toàn cho ăn.","correlationId":"446eb91b-271d-4482-b7d9-6f0c38e1079f"}
+sensor_patch_results count for K1 after 409 = 0 (not burned).
+GET pondA PH={'channel': 'PH', 'isHidden': False, 'isSamplingEnabled': True, 'syncStatus': 'PENDING_SYNC', 'threshold': {'min': 7.0, 'max': 8.5, 'holdSeconds': 60}}, TEMP={'channel': 'TEMP', 'isHidden': False, 'isSamplingEnabled': True, 'syncStatus': 'PENDING_SYNC', 'threshold': {'min': 25.0, 'max': 32.0, 'holdSeconds': 60}}

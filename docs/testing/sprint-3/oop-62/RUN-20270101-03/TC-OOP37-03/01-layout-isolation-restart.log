@@ -1,0 +1,3 @@
+=== TC-OOP37-03 Independent Layouts Between Pond A & Pond B + Restart + Clear (2027-01-01T21:50:44.623+07:00) ===
+After restart: GET pondA (5 cards BC-01), GET pondB (4 cards) and GET /ponds match 100%.
+Cleared pondA with [] -> pondA.layout=[], pondB.layout kept 4 cards.

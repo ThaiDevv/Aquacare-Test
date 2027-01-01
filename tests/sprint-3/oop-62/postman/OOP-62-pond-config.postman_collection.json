@@ -1,0 +1,175 @@
+{
+  "info": {
+    "_postman_id": "62000037-0003-4000-8000-000000000062",
+    "name": "OOP-62 — svc-pond-config Hide/Disable & Layout (OOP-37)",
+    "description": "Bộ request kiểm chứng độc lập OOP-62 (OOP-37, Sprint 3) qua Kong API Gateway, đồng bộ mã ca theo Jira và docs/testing/test-cases/POND.md. Không chứa token hoặc mật khẩu thật.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:18000/api/v1" },
+    { "key": "tokenA", "value": "<CUSTOMER_A_JWT>" },
+    { "key": "tokenB", "value": "<CUSTOMER_B_JWT>" },
+    { "key": "pondA", "value": "<POND_A_UUID>" },
+    { "key": "pondB", "value": "<POND_B_UUID>" },
+    { "key": "idempotencyKeyA", "value": "11111111-1111-4111-8111-111111111101" },
+    { "key": "idempotencyKeyB", "value": "22222222-2222-4222-8222-222222222202" }
+  ],
+  "item": [
+    {
+      "name": "01 - Hide TDS 200 (TC-POND-05.01)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{tokenA}}" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "{{$guid}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"isHidden\": true\n}" },
+        "url": "{{baseUrl}}/ponds/{{pondA}}/sensors/TDS"
+      }
+    },
+    {
+      "name": "02 - Show TDS 200 (TC-POND-05.01)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{tokenA}}" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "{{$guid}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"isHidden\": false\n}" },
+        "url": "{{baseUrl}}/ponds/{{pondA}}/sensors/TDS"
+      }
+    },
+    {
+      "name": "03 - Disable TEMP Missing Confirm 409 (TC-POND-10.03)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{tokenA}}" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "{{idempotencyKeyA}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"isSamplingEnabled\": false\n}" },
+        "url": "{{baseUrl}}/ponds/{{pondA}}/sensors/TEMP"
+      }
+    },
+    {
+      "name": "04 - Disable PH Confirmed 200 (TC-POND-10.04)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{tokenA}}" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "{{idempotencyKeyA}}" },
+          { "key": "X-Correlation-ID", "value": "qa-oop62-1004-postman" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"isSamplingEnabled\": false,\n  \"confirmSafetyProfileChange\": true\n}" },
+        "url": "{{baseUrl}}/ponds/{{pondA}}/sensors/PH"
+      }
+    },
+    {
+      "name": "05 - Enable PH 200 (TC-OOP37-01)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{tokenA}}" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "{{idempotencyKeyB}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"isSamplingEnabled\": true\n}" },
+        "url": "{{baseUrl}}/ponds/{{pondA}}/sensors/PH"
+      }
+    },
+    {
+      "name": "06 - Reuse Key A Conflict 409 (TC-OOP37-01)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{tokenA}}" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "{{idempotencyKeyA}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"isSamplingEnabled\": true\n}" },
+        "url": "{{baseUrl}}/ponds/{{pondA}}/sensors/PH"
+      }
+    },
+    {
+      "name": "07 - Missing Idempotency-Key 422 (TC-OOP37-06)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{tokenA}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"isHidden\": true\n}" },
+        "url": "{{baseUrl}}/ponds/{{pondA}}/sensors/PH"
+      }
+    },
+    {
+      "name": "08 - PUT Layout BC-01 5 Cards 204 (TC-POND-03.04)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{tokenA}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "[\n  {\"id\":\"10000000-0000-4000-8000-000000000001\",\"widgetType\":\"SENSOR\",\"targetCode\":\"PH\",\"x\":0,\"y\":0,\"w\":3,\"h\":2},\n  {\"id\":\"10000000-0000-4000-8000-000000000002\",\"widgetType\":\"SENSOR\",\"targetCode\":\"TDS\",\"x\":3,\"y\":0,\"w\":3,\"h\":2},\n  {\"id\":\"10000000-0000-4000-8000-000000000003\",\"widgetType\":\"SENSOR\",\"targetCode\":\"TEMP\",\"x\":6,\"y\":0,\"w\":3,\"h\":2},\n  {\"id\":\"10000000-0000-4000-8000-000000000004\",\"widgetType\":\"SENSOR\",\"targetCode\":\"LEVEL\",\"x\":9,\"y\":0,\"w\":3,\"h\":2},\n  {\"id\":\"10000000-0000-4000-8000-000000000005\",\"widgetType\":\"ACTUATOR\",\"targetCode\":\"PUMP\",\"x\":0,\"y\":2,\"w\":6,\"h\":2}\n]"
+        },
+        "url": "{{baseUrl}}/ponds/{{pondA}}/layout"
+      }
+    },
+    {
+      "name": "09 - GET Pond A Detail BC-01 (TC-POND-03.04)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{tokenA}}" }
+        ],
+        "url": "{{baseUrl}}/ponds/{{pondA}}"
+      }
+    },
+    {
+      "name": "10 - PUT Invalid Type Layout w=1.5 422 (TC-POND-03.05)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{tokenA}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "[\n  {\"widgetType\":\"SENSOR\",\"targetCode\":\"PH\",\"x\":0,\"y\":0,\"w\":1.5,\"h\":2}\n]"
+        },
+        "url": "{{baseUrl}}/ponds/{{pondA}}/layout"
+      }
+    },
+    {
+      "name": "11 - Cross-User PATCH 403 (TC-OOP37-02)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{tokenB}}" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "{{idempotencyKeyA}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"isSamplingEnabled\": false,\n  \"confirmSafetyProfileChange\": true\n}" },
+        "url": "{{baseUrl}}/ponds/{{pondA}}/sensors/PH"
+      }
+    },
+    {
+      "name": "12 - Cross-User PUT Layout 403 (TC-OOP37-02)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{tokenB}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "[]" },
+        "url": "{{baseUrl}}/ponds/{{pondA}}/layout"
+      }
+    }
+  ]
+}

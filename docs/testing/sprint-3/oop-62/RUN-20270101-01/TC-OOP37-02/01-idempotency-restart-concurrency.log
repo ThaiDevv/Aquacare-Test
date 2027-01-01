@@ -1,0 +1,13 @@
+=== TC-OOP37-02 Idempotency-Key Replay, Restart, Conflict & Concurrency (2027-01-01T16:08:21.204+07:00) ===
+A (Disable PH) -> HTTP 200 {"channel":"PH","isHidden":false,"isSamplingEnabled":false,"syncStatus":"PENDING_SYNC","threshold":{"min":7.0,"max":8.5,"holdSeconds":60}}
+B (Enable PH)  -> HTTP 200 {"channel":"PH","isHidden":false,"isSamplingEnabled":true,"syncStatus":"PENDING_SYNC","threshold":{"min":7.0,"max":8.5,"holdSeconds":60}}
+A (Replay)     -> HTTP 200 {"channel":"PH","isHidden":false,"isSamplingEnabled":false,"syncStatus":"PENDING_SYNC","threshold":{"min":7.0,"max":8.5,"holdSeconds":60}}
+GET pondA PH after A->B->A: {'channel': 'PH', 'isHidden': False, 'isSamplingEnabled': True, 'syncStatus': 'PENDING_SYNC', 'threshold': {'min': 7.0, 'max': 8.5, 'holdSeconds': 60}}
+Restarting oop62-svc-pond-config...
+A (Replay after restart) -> HTTP 200, GET PH isSamplingEnabled=True
+Outbox before={'MacBound:': 1, 'SensitiveActionPerformed:MAC_BOUND': 1, 'SensitiveActionPerformed:SAFETY_PROFILE_CHANGED': 24, 'SensitiveActionPerformed:SENSOR_DISABLED': 18, 'SensorMaskChanged:false': 18, 'SensorMaskChanged:true': 18} after={'MacBound:': 1, 'SensitiveActionPerformed:MAC_BOUND': 1, 'SensitiveActionPerformed:SAFETY_PROFILE_CHANGED': 26, 'SensitiveActionPerformed:SENSOR_DISABLED': 19, 'SensorMaskChanged:false': 19, 'SensorMaskChanged:true': 19}
+Audit  before={'MAC_BOUND': 1, 'SAFETY_PROFILE_CHANGED': 24, 'SENSOR_DISABLED': 18} after={'MAC_BOUND': 1, 'SAFETY_PROFILE_CHANGED': 26, 'SENSOR_DISABLED': 19}
+Reuse A diff body 1 -> HTTP 409 {"code":"IDEMPOTENCY_KEY_REUSED","message":"Khóa đã dùng cho yêu cầu khác.","correlationId":"bf195fc4-660e-4a46-a508-8cca5b928caa"}
+Reuse A diff body 2 -> HTTP 409 {"code":"IDEMPOTENCY_KEY_REUSED","message":"Khóa đã dùng cho yêu cầu khác.","correlationId":"a9efa551-a8d8-4817-b51a-2d238221e2ae"}
+Same Key A on TEMP channel -> HTTP 200 {"channel":"TEMP","isHidden":false,"isSamplingEnabled":true,"syncStatus":"PENDING_SYNC","threshold":{"min":25.0,"max":32.0,"holdSeconds":60}}
+5 concurrent Disable PH codes=[200, 200, 200, 200, 200], delta SensorMaskChanged:false=1

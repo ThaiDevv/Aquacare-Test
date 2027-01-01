@@ -1,0 +1,6 @@
+=== TC-POND-03.05 Reject Invalid Layout Field Types (2027-01-01T21:01:43.558+07:00) ===
+A: missing w                           -> HTTP 422 {"code":"VALIDATION_ERROR","message":"Vị trí hoặc kích thước thẻ không hợp lệ: w","correlationId":"567fbc7a-6d90-4470-85d8-8b1054908bad"}
+B: x is string "ba"                    -> HTTP 422 {"code":"VALIDATION_ERROR","message":"Vị trí hoặc kích thước thẻ không hợp lệ: x","correlationId":"0a9393f7-87e5-4bc7-afbd-963a592e5d4a"}
+C: w is float 1.5                      -> HTTP 422 {"code":"VALIDATION_ERROR","message":"Vị trí hoặc kích thước thẻ không hợp lệ: w","correlationId":"0ffb7044-c665-470e-9e80-469654b66a7c"}
+D: body is object instead of array     -> HTTP 422 {"code":"VALIDATION_ERROR","message":"Bố cục phải là danh sách thẻ.","correlationId":"97d14504-ad3f-4212-8521-10051ceffd26"}
+GET pondA confirmed BC-01 stayed untouched.
