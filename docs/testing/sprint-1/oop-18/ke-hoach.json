@@ -1,0 +1,192 @@
+[
+  {
+    "id": "TC-OOP4-01",
+    "title": "Build Maven multi-module, Checkstyle Google Java Style và thử âm tính",
+    "requirements": "CON-TECH-001;NFR-MAINT-002;TC-NFR-15",
+    "level": "COMPONENT",
+    "type": "MAINTAINABILITY",
+    "priority": "P1",
+    "preconditions": "Bản sao cô lập mã nguồn OOP-4 (commit 9a9bc347982384e206ab3200fc2aa97513c567d02a24add2079ca4ea2bbe714b) từ ngnsusinn/aquacare-oosd; Docker image maven:3.9.9-eclipse-temurin-21-alpine.",
+    "data": "Thư mục services/ (pom.xml + 6 module) và bản sao tạm chèn 1 lỗi Checkstyle.",
+    "steps": [
+      "Chạy mvn -q package trong container maven:3.9.9-eclipse-temurin-21-alpine từ services/.",
+      "Chạy mvn -q checkstyle:check từ từng module con services/svc-*.",
+      "Chèn 1 lỗi vi phạm Google Java Style trên bản sao tạm và xác nhận build thất bại ở pha validate.",
+      "Kiểm tra cây mã nguồn aquacare-oosd không chứa thư mục test (src/test/, tests/)."
+    ],
+    "expected": "Build và Checkstyle đạt exit=0 (0 lỗi, 0 cảnh báo); thử âm tính thất bại ở pha validate; aquacare-oosd không chứa file test."
+  },
+  {
+    "id": "TC-OOP4-02",
+    "title": "Cấu trúc 5 dịch vụ Java và phân tầng package theo SRS Phụ lục B.5.2",
+    "requirements": "CON-TECH-001;SRS-B.5.2",
+    "level": "COMPONENT",
+    "type": "MAINTAINABILITY",
+    "priority": "P1",
+    "preconditions": "Bản sao cô lập mã nguồn OOP-4 tại commit 9a9bc347982384e206ab3200fc2aa97513c567d02a24add2079ca4ea2bbe714b.",
+    "data": "5 module: svc-identity:8081, svc-pond-config:8082, svc-iot-device:8083, svc-commerce-ops:8086, svc-notification:8087.",
+    "steps": [
+      "Kiểm tra pom.xml và application.yml của từng dịch vụ khớp cổng, schema và role DB.",
+      "Kiểm tra mỗi dịch vụ có root package com.aquacare.* với đủ 4 tầng domain, application, infrastructure, api.",
+      "Kiểm tra chưa chứa endpoint REST nghiệp vụ hoặc Spring Security."
+    ],
+    "expected": "Đủ 5 module đúng cổng/schema/role, đủ 4 package phân tầng SRS B.5.2, chưa có endpoint nghiệp vụ hay Spring Security."
+  },
+  {
+    "id": "TC-OOP4-03A",
+    "title": "Unit test JUnit 5: CorrelationIdFilter & CorrelationIdContext",
+    "requirements": "NFR-MAINT-002;NFR-MAINT-003",
+    "level": "UNIT",
+    "type": "FUNCTIONAL",
+    "priority": "P1",
+    "preconditions": "Test JUnit 5 đặt tại Aquacare-Test/services/svc-common/src/test/java/; chạy trong bản sao tạm gắn spring-boot-starter-test scope test.",
+    "data": "Header X-Correlation-ID hợp lệ (1..128 ASCII in được), thiếu, trống, >128 ký tự, ký tự không hợp lệ, CRLF và exception không bắt.",
+    "steps": [
+      "Chạy mvn test -pl svc-common -Dtest=CorrelationIdFilterTest.",
+      "Đối chiếu báo cáo surefire XML và log Maven."
+    ],
+    "expected": "Toàn bộ test case CorrelationIdFilterTest PASSED (0 failure, 0 error, 0 skipped)."
+  },
+  {
+    "id": "TC-OOP4-03B",
+    "title": "Unit test JUnit 5: DatabaseReadinessHealthIndicator",
+    "requirements": "NFR-MAINT-002;NFR-MAINT-003",
+    "level": "UNIT",
+    "type": "RELIABILITY",
+    "priority": "P1",
+    "preconditions": "Test JUnit 5 đặt tại Aquacare-Test/services/svc-common/src/test/java/.",
+    "data": "Kết quả SELECT 1 hợp lệ, rỗng, exception kết nối chứa mật khẩu JDBC/URI.",
+    "steps": [
+      "Chạy mvn test -pl svc-common -Dtest=DatabaseReadinessHealthIndicatorTest.",
+      "Đối chiếu báo cáo surefire XML và xác nhận che mật khẩu (password=***, ://***:***@)."
+    ],
+    "expected": "Toàn bộ test case DatabaseReadinessHealthIndicatorTest PASSED (0 failure, 0 error, 0 skipped)."
+  },
+  {
+    "id": "TC-OOP4-03C",
+    "title": "Unit test JUnit 5: FlywayEnvEnvironmentPostProcessor",
+    "requirements": "NFR-MAINT-002;NFR-MAINT-003;SW-002",
+    "level": "UNIT",
+    "type": "FUNCTIONAL",
+    "priority": "P1",
+    "preconditions": "Test JUnit 5 đặt tại Aquacare-Test/services/svc-common/src/test/java/.",
+    "data": "Biến môi trường FLYWAY_URL, FLYWAY_USER, FLYWAY_PASSWORD và property spring.flyway.* độ ưu tiên cao hơn.",
+    "steps": [
+      "Chạy mvn test -pl svc-common -Dtest=FlywayEnvEnvironmentPostProcessorTest.",
+      "Đối chiếu báo cáo surefire XML."
+    ],
+    "expected": "Toàn bộ test case FlywayEnvEnvironmentPostProcessorTest PASSED (0 failure, 0 error, 0 skipped)."
+  },
+  {
+    "id": "TC-OOP4-04",
+    "title": "Docker build multi-stage và hardening 5 container Java",
+    "requirements": "NFR-MAINT-003",
+    "level": "INTEGRATION",
+    "type": "SECURITY",
+    "priority": "P1",
+    "preconditions": "5 container Java đã build từ context ./services và Dockerfile từng dịch vụ.",
+    "data": "5 image aquacare-svc-*:0.1.0 và docker inspect/exec trên cả 5 container.",
+    "steps": [
+      "Kiểm tra cấu trúc Dockerfile multi-stage (builder + runtime).",
+      "Chạy id, ls -la /app/app.jar, ps/cmdline PID 1 và thử ghi đè /app/app.jar bằng user runtime trong cả 5 container.",
+      "Kiểm tra docker inspect về SecurityOpt (no-new-privileges:true) và HostConfig.PortBindings (chỉ 127.0.0.1)."
+    ],
+    "expected": "Cả 5 chạy uid=10001(aquacare), no-new-privileges:true, /app/app.jar root:root 0444 (không ghi đè được), PID 1 có -Xmx256m và -XX:+ExitOnOutOfMemoryError, cổng host chỉ mở 127.0.0.1."
+  },
+  {
+    "id": "TC-OOP4-05",
+    "title": "Fail-fast biến môi trường bắt buộc và khởi chạy Compose sạch 9/9 container",
+    "requirements": "SW-002;NFR-MAINT-003",
+    "level": "SYSTEM",
+    "type": "RELIABILITY",
+    "priority": "P1",
+    "preconditions": "Các cổng 8000, 8443, 8883, 8081, 8082, 8083, 8086, 8087 trống; mật khẩu QA giả lập trong .env tạm.",
+    "data": "Tập .env tạm sinh ngẫu nhiên cho QA (không dùng secret thật).",
+    "steps": [
+      "Chạy docker compose --profile local-db config khi thiếu .env và khi bỏ trống/unset từng biến bắt buộc (DB_HOST, DB_PASSWORD_*, ...).",
+      "Khởi chạy sạch docker compose --profile local-db up -d --build và chờ đủ 9/9 container đạt (healthy).",
+      "Quét docker logs không lộ mật khẩu QA và kiểm tra Git không theo dõi file bí mật (.env)."
+    ],
+    "expected": "Compose fail-fast (exit != 0) và nêu rõ biến thiếu; 9/9 container healthy; 0 mật khẩu lộ trong logs; 0 file bí mật trong Git."
+  },
+  {
+    "id": "TC-OOP4-06",
+    "title": "Actuator Health Probes (/health/live, /health/ready) và khóa endpoint nội bộ",
+    "requirements": "NFR-MAINT-003",
+    "level": "SYSTEM",
+    "type": "SECURITY",
+    "priority": "P1",
+    "preconditions": "Stack 9/9 container healthy trên loopback.",
+    "data": "5 cổng 8081, 8082, 8083, 8086, 8087 và các đường dẫn /health/live, /health/ready, /health, /env, /beans, /actuator, /health/metrics.",
+    "steps": [
+      "Trong Postman gửi GET /health/live, GET /health/ready, GET /env trên svc-identity và chụp ảnh phản hồi.",
+      "Trên terminal kiểm tra đủ cả 5 dịch vụ với /health/live, /health/ready, /health và các endpoint bị khóa (/env, /beans, /actuator, /actuator/health, /health/metrics, /metrics, /info)."
+    ],
+    "expected": "Cả 5 dịch vụ trả 200 {\"status\":\"UP\"} cho /health/live và /health/ready (show-details: never, không lộ details/components); mọi endpoint không mở trả 404."
+  },
+  {
+    "id": "TC-OOP4-07",
+    "title": "Mất kết nối CSDL (503 DOWN) và tự phục hồi không cần restart",
+    "requirements": "NFR-MAINT-003",
+    "level": "SYSTEM",
+    "type": "RELIABILITY",
+    "priority": "P1",
+    "preconditions": "Stack 9/9 container healthy trên loopback.",
+    "data": "Header X-Correlation-ID tự đặt (ví dụ oop18-outage-check) và container aquacare-postgres.",
+    "steps": [
+      "Dừng aquacare-postgres.",
+      "Trong Postman gửi GET http://127.0.0.1:8081/health/ready kèm X-Correlation-ID, xác nhận 503 DOWN và header correlation được giữ nguyên; chụp ảnh.",
+      "Kiểm tra cả 5 dịch vụ qua terminal: /health/ready=503 DOWN, /health/live=200 UP, log JSON level=ERROR rõ nguyên nhân và không lộ mật khẩu.",
+      "Khởi động lại aquacare-postgres và xác nhận cả 5 dịch vụ tự phục hồi /health/ready=200 UP mà không cần restart container; kiểm tra lại trong Postman."
+    ],
+    "expected": "Khi dừng Postgres: 5/5 ready=503, live=200, giữ X-Correlation-ID, log JSON ERROR đã che mật khẩu. Khi bật lại: 5/5 tự phục hồi 200 UP, 0 restart."
+  },
+  {
+    "id": "TC-OOP4-08",
+    "title": "Truy vết X-Correlation-ID, JSON logs (logstash) và định tuyến qua Kong",
+    "requirements": "NFR-MAINT-003;TC-MICRO-04;CON-MICRO-002",
+    "level": "SYSTEM",
+    "type": "FUNCTIONAL",
+    "priority": "P1",
+    "preconditions": "Stack 9/9 container healthy; Kong chạy tại http://127.0.0.1:8000.",
+    "data": "X-Correlation-ID: abc123, thiếu, trống, >128 ký tự/khoảng trắng; 20 giao dịch GET /api/v1/alerts qua Kong + 4 service khác.",
+    "steps": [
+      "Trong Postman gửi GET http://127.0.0.1:8081/health/ready kèm X-Correlation-ID: abc123 và chụp ảnh.",
+      "Trong Postman gửi GET http://127.0.0.1:8000/api/v1/alerts kèm X-Correlation-ID: oop18-kong-postman-01 và chụp ảnh 404 từ Spring Boot.",
+      "Trên terminal chạy đủ các biến thể header trên 5 dịch vụ và 24 giao dịch qua Kong, đối chiếu từng correlationId khớp với log JSON logstash (service + correlationId)."
+    ],
+    "expected": "abc123 được giữ nguyên; giá trị thiếu/rỗng/sai tự sinh UUID v4; 24/24 request qua Kong trả 404 từ Spring Boot (không phải 502/503) và khớp log JSON logstash."
+  },
+  {
+    "id": "TC-OOP4-09",
+    "title": "Cô lập Schema/Role, Flyway tích hợp OOP-3 và chế độ FLYWAY_ENABLED=false",
+    "requirements": "SW-002;CON-MICRO-001",
+    "level": "SYSTEM",
+    "type": "SECURITY",
+    "priority": "P1",
+    "preconditions": "Stack 9/9 container healthy với Postgres OOP-3 và 5 role DML-only.",
+    "data": "Bảng iot_device_schema.telemetry_logs, 5 bảng flyway_admin.flyway_history_svc_*, ma trận truy cập 5x5 và cấu hình FLYWAY_ENABLED=false.",
+    "steps": [
+      "Xác nhận svc-iot-device chạy V1__create_telemetry_logs.sql và đủ 5 bảng flyway_admin.flyway_history_svc_*.",
+      "Chạy ma trận kiểm tra quyền 5x5 bằng TCP SCRAM cho 5 role svc_* (đọc chéo schema hoặc flyway_admin phải bị lỗi 42501 permission denied).",
+      "Recreate 5 dịch vụ Java với FLYWAY_ENABLED=false và để trống FLYWAY_USER/FLYWAY_PASSWORD; xác nhận 0 log Flyway migration và 5/5 vẫn trả 200 UP (chụp terminal + Postman)."
+    ],
+    "expected": "telemetry_logs tồn tại, 5 bảng flyway_history đầy đủ, cross-schema trả 42501 permission denied, FLYWAY_ENABLED=false vẫn 5/5 healthy 200 UP."
+  },
+  {
+    "id": "TC-OOP4-10",
+    "title": "Triển khai / khởi động lại độc lập container svc-identity",
+    "requirements": "NFR-MAINT-003;TC-MICRO-03",
+    "level": "SYSTEM",
+    "type": "RELIABILITY",
+    "priority": "P1",
+    "preconditions": "Stack 9/9 container healthy trên loopback.",
+    "data": "Lệnh docker compose --profile local-db up -d --no-deps --force-recreate svc-identity.",
+    "steps": [
+      "Bắt đầu vòng probe /health/ready của 4 dịch vụ còn lại (8082, 8083, 8086, 8087) mỗi 1 giây.",
+      "Recreate độc lập container svc-identity và đo thời gian phục hồi về 200 UP.",
+      "Ghi log và chụp ảnh kết quả."
+    ],
+    "expected": "0 lỗi ở 4 dịch vụ còn lại trong suốt quá trình recreate; svc-identity phục hồi 200 UP trong <= 30 giây."
+  }
+]

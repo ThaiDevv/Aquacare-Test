@@ -1,0 +1,6 @@
+[TC-OOP4-06] Actuator Health Probes & Restricted Endpoints (5/5 services)
+svc-identity       :8081 | /live=200 UP | /ready=200 UP | /health=200(no details) | locked=[404, 404, 404, 404, 404, 404, 404]
+svc-pond-config    :8082 | /live=200 UP | /ready=200 UP | /health=200(no details) | locked=[404, 404, 404, 404, 404, 404, 404]
+svc-iot-device     :8083 | /live=200 UP | /ready=200 UP | /health=200(no details) | locked=[404, 404, 404, 404, 404, 404, 404]
+svc-commerce-ops   :8086 | /live=200 UP | /ready=200 UP | /health=200(no details) | locked=[404, 404, 404, 404, 404, 404, 404]
+svc-notification   :8087 | /live=200 UP | /ready=200 UP | /health=200(no details) | locked=[404, 404, 404, 404, 404, 404, 404]
