@@ -1,6 +1,0 @@
-[TC-OOP4-04] Container Hardening & Multi-stage Docker check (9a9bc3479823)
-aquacare-svc-identity      | uid=10001(aquacare) gid=10001(aquacare) groups=10001(aquacare) | jar=0444(ro,wr_exit=1) | nnp=true | bind=127.0.0.1:8081 | -Xmx256m + ExitOnOOM OK
-aquacare-svc-pond-config   | uid=10001(aquacare) gid=10001(aquacare) groups=10001(aquacare) | jar=0444(ro,wr_exit=1) | nnp=true | bind=127.0.0.1:8082 | -Xmx256m + ExitOnOOM OK
-aquacare-svc-iot-device    | uid=10001(aquacare) gid=10001(aquacare) groups=10001(aquacare) | jar=0444(ro,wr_exit=1) | nnp=true | bind=127.0.0.1:8083 | -Xmx256m + ExitOnOOM OK
-aquacare-svc-commerce-ops  | uid=10001(aquacare) gid=10001(aquacare) groups=10001(aquacare) | jar=0444(ro,wr_exit=1) | nnp=true | bind=127.0.0.1:8086 | -Xmx256m + ExitOnOOM OK
-aquacare-svc-notification  | uid=10001(aquacare) gid=10001(aquacare) groups=10001(aquacare) | jar=0444(ro,wr_exit=1) | nnp=true | bind=127.0.0.1:8087 | -Xmx256m + ExitOnOOM OK
