@@ -1,0 +1,16 @@
+[2027-01-01T23:44:58.046+07:00] TC-DEV-01.06 RETEST (EXE cũ: EXE-OOP-63-20270101-01-0012): Khởi động cụm Docker Compose cô lập từ PR #58
+[2027-01-01T23:46:14.269+07:00] Đã dừng GL-NODE (A1B2C3D4E5F6), chờ phát hiện OFFLINE (mặc định 90s)...
+[2027-01-01T23:47:44.438+07:00] Bước 1: AO-A OFFLINE sau 90.26s (PUMP ban đầu=False). Gửi POST /relays/PUMP {'on': true} -> HTTP 409 (210.0 ms) body={"code":"DEVICE_OFFLINE","message":"Thiết bị đang ngoại tuyến, không thể điều khiển rơ-le.","correlationId":"39ed1ca6-de02-4930-956e-b87c0deb61af"}
+[2027-01-01T23:47:44.648+07:00] Bước 2: Chờ đúng 300 giây (5 phút) trong khi GL-NODE vẫn tắt...
+[2027-01-01T23:48:14.648+07:00]   ...đã chờ 30.0s / 300.0s | MQTT RELAY=0
+[2027-01-01T23:48:44.649+07:00]   ...đã chờ 60.0s / 300.0s | MQTT RELAY=0
+[2027-01-01T23:49:14.652+07:00]   ...đã chờ 90.0s / 300.0s | MQTT RELAY=0
+[2027-01-01T23:49:44.653+07:00]   ...đã chờ 120.0s / 300.0s | MQTT RELAY=0
+[2027-01-01T23:50:14.654+07:00]   ...đã chờ 150.0s / 300.0s | MQTT RELAY=0
+[2027-01-01T23:50:44.655+07:00]   ...đã chờ 180.0s / 300.0s | MQTT RELAY=0
+[2027-01-01T23:51:14.655+07:00]   ...đã chờ 210.0s / 300.0s | MQTT RELAY=0
+[2027-01-01T23:51:44.656+07:00]   ...đã chờ 240.0s / 300.0s | MQTT RELAY=0
+[2027-01-01T23:52:14.657+07:00]   ...đã chờ 270.0s / 300.0s | MQTT RELAY=0
+[2027-01-01T23:52:44.648+07:00]   ...đã chờ 300.0s / 300.0s | MQTT RELAY=0
+[2027-01-01T23:52:44.648+07:00] Bật lại GL-NODE sau 300.0s: online_again=True
+[2027-01-01T23:53:00.249+07:00] Kết quả sau reconnect +15s: MQTT RELAY lúc offline=0, lúc nối lại=0, DB relay_bitmap=0 (PUMP=False), simRelays={'PUMP': False, 'AERATOR': False} | STATUS=PASSED

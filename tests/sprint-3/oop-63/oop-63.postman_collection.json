@@ -1,0 +1,250 @@
+{
+  "info": {
+    "_postman_id": "oop-63-aquacare-iot-commands",
+    "name": "AquaCare OOP-63 - Relay, SET_MASK & ACK Verification",
+    "description": "Bộ request kiểm chứng OOP-63 (OOP-41, Sprint 3) đi qua Kong Gateway. Không lưu JWT hoặc mật khẩu thật trong repo; điền biến môi trường trước khi chạy.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:18000" },
+    { "key": "pondAId", "value": "" },
+    { "key": "pondCId", "value": "" },
+    { "key": "jwtA", "value": "" },
+    { "key": "jwtB", "value": "" },
+    { "key": "jwtAdmin", "value": "" },
+    { "key": "jwtMnt", "value": "" },
+    { "key": "idemKey", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "TC-DEV-01.01 - Bật bơm (PUMP on=true -> 202)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{jwtA}}" },
+          { "key": "Idempotency-Key", "value": "{{$guid}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"on\": true}" },
+        "url": "{{baseUrl}}/api/v1/ponds/{{pondAId}}/relays/PUMP"
+      }
+    },
+    {
+      "name": "TC-DEV-01.01 - Tắt bơm (PUMP on=false -> 202)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{jwtA}}" },
+          { "key": "Idempotency-Key", "value": "{{$guid}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"on\": false}" },
+        "url": "{{baseUrl}}/api/v1/ponds/{{pondAId}}/relays/PUMP"
+      }
+    },
+    {
+      "name": "TC-DEV-01.01 - Bật sục khí (AERATOR on=true -> 202)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{jwtA}}" },
+          { "key": "Idempotency-Key", "value": "{{$guid}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"on\": true}" },
+        "url": "{{baseUrl}}/api/v1/ponds/{{pondAId}}/relays/AERATOR"
+      }
+    },
+    {
+      "name": "TC-DEV-01.05 - Gửi lại cùng Idempotency-Key (lũy đẳng -> 202)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{jwtA}}" },
+          { "key": "Idempotency-Key", "value": "{{idemKey}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"on\": true}" },
+        "url": "{{baseUrl}}/api/v1/ponds/{{pondAId}}/relays/PUMP"
+      }
+    },
+    {
+      "name": "TC-DEV-01.05 - Cùng Idempotency-Key nhưng đổi payload (-> 409)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{jwtA}}" },
+          { "key": "Idempotency-Key", "value": "{{idemKey}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"on\": false}" },
+        "url": "{{baseUrl}}/api/v1/ponds/{{pondAId}}/relays/PUMP"
+      }
+    },
+    {
+      "name": "TC-DEV-01.06 - Bật bơm khi offline (-> 409 DEVICE_OFFLINE)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{jwtA}}" },
+          { "key": "Idempotency-Key", "value": "{{$guid}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"on\": true}" },
+        "url": "{{baseUrl}}/api/v1/ponds/{{pondAId}}/relays/PUMP"
+      }
+    },
+    {
+      "name": "TC-DEV-01.07-A - Từ chối relays/FEEDER (-> 422)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{jwtA}}" },
+          { "key": "Idempotency-Key", "value": "{{$guid}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"on\": true}" },
+        "url": "{{baseUrl}}/api/v1/ponds/{{pondAId}}/relays/FEEDER"
+      }
+    },
+    {
+      "name": "TC-DEV-01.07-B - Từ chối relays/LAMP (-> 422)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{jwtA}}" },
+          { "key": "Idempotency-Key", "value": "{{$guid}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"on\": true}" },
+        "url": "{{baseUrl}}/api/v1/ponds/{{pondAId}}/relays/LAMP"
+      }
+    },
+    {
+      "name": "TC-DEV-01.07-C - Từ chối body sai kiểu {\"on\":\"co\"} (-> 422)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{jwtA}}" },
+          { "key": "Idempotency-Key", "value": "{{$guid}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"on\": \"co\"}" },
+        "url": "{{baseUrl}}/api/v1/ponds/{{pondAId}}/relays/PUMP"
+      }
+    },
+    {
+      "name": "TC-DEV-01.07-D - Từ chối body rỗng {} (-> 422)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{jwtA}}" },
+          { "key": "Idempotency-Key", "value": "{{$guid}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{}" },
+        "url": "{{baseUrl}}/api/v1/ponds/{{pondAId}}/relays/PUMP"
+      }
+    },
+    {
+      "name": "TC-DEV-01.08-A - Không có JWT (-> 401)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Idempotency-Key", "value": "{{$guid}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"on\": true}" },
+        "url": "{{baseUrl}}/api/v1/ponds/{{pondAId}}/relays/PUMP"
+      }
+    },
+    {
+      "name": "TC-DEV-01.08-B - TK-B không sở hữu ao (-> 403)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{jwtB}}" },
+          { "key": "Idempotency-Key", "value": "{{$guid}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"on\": true}" },
+        "url": "{{baseUrl}}/api/v1/ponds/{{pondAId}}/relays/PUMP"
+      }
+    },
+    {
+      "name": "TC-DEV-01.08-C - TK-ADMIN (-> 403)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{jwtAdmin}}" },
+          { "key": "Idempotency-Key", "value": "{{$guid}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"on\": true}" },
+        "url": "{{baseUrl}}/api/v1/ponds/{{pondAId}}/relays/PUMP"
+      }
+    },
+    {
+      "name": "TC-DEV-01.08-D - TK-MNT (-> 403)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{jwtMnt}}" },
+          { "key": "Idempotency-Key", "value": "{{$guid}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"on\": true}" },
+        "url": "{{baseUrl}}/api/v1/ponds/{{pondAId}}/relays/PUMP"
+      }
+    },
+    {
+      "name": "TC-POND-06.01 - Tắt lấy mẫu kênh TDS (SET_MASK 13)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{jwtA}}" },
+          { "key": "Idempotency-Key", "value": "{{$guid}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"isSamplingEnabled\": false}" },
+        "url": "{{baseUrl}}/api/v1/ponds/{{pondAId}}/sensors/TDS"
+      }
+    },
+    {
+      "name": "TC-POND-06.01 - Đọc lại cấu hình ao (kiểm tra syncStatus)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{jwtA}}" }
+        ],
+        "url": "{{baseUrl}}/api/v1/ponds/{{pondAId}}"
+      }
+    },
+    {
+      "name": "TC-POND-06.05 - Bật lại lấy mẫu kênh TDS (SET_MASK 15)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{jwtA}}" },
+          { "key": "Idempotency-Key", "value": "{{$guid}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"isSamplingEnabled\": true}" },
+        "url": "{{baseUrl}}/api/v1/ponds/{{pondAId}}/sensors/TDS"
+      }
+    },
+    {
+      "name": "TC-POND-06.07 - Tắt kênh TDS khi ao chưa gắn bo",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{jwtA}}" },
+          { "key": "Idempotency-Key", "value": "{{$guid}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"isSamplingEnabled\": false}" },
+        "url": "{{baseUrl}}/api/v1/ponds/{{pondCId}}/sensors/TDS"
+      }
+    }
+  ]
+}

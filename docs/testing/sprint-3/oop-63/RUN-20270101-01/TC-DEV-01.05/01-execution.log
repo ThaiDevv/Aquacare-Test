@@ -1,0 +1,5 @@
+[2027-01-01T22:26:49.253+07:00] TC-DEV-01.05: Gửi lặp cùng Idempotency-Key (<100ms) và biến thể đổi payload
+  r1: HTTP 202 cid=8522354c-6bad-411f-9385-a35797041553
+  r2: HTTP 202 cid=8522354c-6bad-411f-9385-a35797041553
+  r3 (đổi on=false): HTTP 409 body={"code":"IDEMPOTENCY_KEY_REUSED","message":"Idempotency-Key đã được dùng cho trạng thái rơ-le khác.","correlationId":"8f15d201-fc89-4c67-9b4a-b4032750e3e6"}
+  Tổng lệnh MQTT RELAY: 1

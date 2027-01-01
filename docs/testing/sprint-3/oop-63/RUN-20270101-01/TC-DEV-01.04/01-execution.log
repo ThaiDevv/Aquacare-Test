@@ -1,0 +1,4 @@
+[2027-01-01T22:27:07.695+07:00] TC-DEV-01.04: GL-NODE --ack-delay 5, chờ 10s kiểm tra đối soát trạng thái thực
+  HTTP=202 cid=88e10fde-04e5-4d9d-a8b5-5b0393d0e014, wsTimeout=True
+  MQTT RELAY count=1, ACK count=1
+  Sau 10s: DB relay_bitmap=1, wsReconciled=1, simRelays={'PUMP': True, 'AERATOR': False}

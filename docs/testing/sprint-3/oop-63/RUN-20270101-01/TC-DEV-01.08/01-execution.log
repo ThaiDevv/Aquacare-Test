@@ -1,0 +1,6 @@
+[2027-01-01T22:26:47.393+07:00] TC-DEV-01.08: Kiểm tra phân quyền POST /relays/PUMP
+  A-NO-JWT: HTTP 401 (kỳ vọng 401) body={"code":"UNAUTHORIZED","message":"Missing, expired, or invalid JWT","correlationId":"b9e08b4f-3c72-42b8-8565-8a8d63c766b0"}
+  B-TK-B: HTTP 403 (kỳ vọng 403) body={"code":"FORBIDDEN","message":"Tài khoản không có quyền thực hiện thao tác này.","correlationId":"36f25c9a-af28-44fb-a384-2ef7c27fc0b8"}
+  C-TK-ADMIN: HTTP 403 (kỳ vọng 403) body={"code":"FORBIDDEN","message":"Tài khoản không có quyền thực hiện thao tác này.","correlationId":"33f17337-4505-4f1c-9595-05c160271f98"}
+  D-TK-MNT: HTTP 403 (kỳ vọng 403) body={"code":"FORBIDDEN","message":"Tài khoản không có quyền thực hiện thao tác này.","correlationId":"87e2f800-34ab-48e7-a738-cd4c10acda3b"}
+  MQTT commands phát ra: 0
