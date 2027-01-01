@@ -1,0 +1,29 @@
+{
+  "task_qa": "OOP-72",
+  "task_feature": "OOP-36",
+  "pr_source": "ngnsusinn/aquacare-oosd#55 (OOP-36, đã merge vào sprint-3; HEAD sprint-3 commit 13895a7d5c4d)",
+  "run": "RUN-20270101-01",
+  "sha": "13895a7d5c4d7352033a5c64fbcc48175e3d9c9d19f554c54f9a7e10b2af7112",
+  "environment": "LOCAL",
+  "execution_mode": "MANUAL",
+  "tester": "Trần Duy Tân",
+  "started_at": "2027-01-01T11:17:16+07:00",
+  "finished_at": "2027-01-01T12:12:45+07:00",
+  "total_cases": 8,
+  "total_rows": 10,
+  "status": {
+    "PASSED": 10,
+    "FAILED": 0,
+    "BLOCKED": 0,
+    "SKIPPED": 0,
+    "NOT_RUN": 0
+  },
+  "pass_rate": 100.0,
+  "conclusion_rate": 100.0,
+  "data_notice": "Dữ liệu giả lập AquaCare (fwVersion: sim-0.2.0)",
+  "out_of_scope": [
+    "Lệnh cho ăn FEEDER (Sprint 5)",
+    "Mô phỏng tải 500 node (Sprint 7)"
+  ],
+  "review": ""
+}
