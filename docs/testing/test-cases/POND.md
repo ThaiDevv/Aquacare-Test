@@ -24,7 +24,7 @@ Mã phần hồ sơ ao và gắn MAC (OOP-28) đã merge ở nhánh `sprint-2` r
 
 Tên `widgetType` và số cột của lưới không có trong SRS hay hợp đồng ([V-34](../TEST-PLAN.md#v-34)). Lấy từ web khi chạy.
 
-**Dải vật lý của từng kênh:** pH 0–14 ([SRS:397](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/docs/SRS.md?plain=1#L397)), TDS 0–1000 ppm ([SRS:398](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/docs/SRS.md?plain=1#L398)), nhiệt độ 0–60 °C ([SRS:399](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/docs/SRS.md?plain=1#L399)). Mực nước chưa có dải ([V-35](../TEST-PLAN.md#v-35)).
+**Dải vật lý của từng kênh:** pH 0–14 ([SRS:397](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/docs/SRS.md?plain=1#L397)), TDS 0–1000 ppm ([SRS:398](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/docs/SRS.md?plain=1#L398)), nhiệt độ 0–60 °C ([SRS:399](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/docs/SRS.md?plain=1#L399)), mực nước 0–100 % ([V-35](../TEST-PLAN.md#v-35)).
 
 **Ngoài nhóm này:** tính lại mặt nạ khi tắt `TEMP` hoặc `PH` ở `TC-FEED-14`; gửi cảnh báo Email và Messaging ở nhóm MON; truy cập chéo ao ở `TC-AUTH-02`.
 
@@ -93,10 +93,10 @@ Tên `widgetType` và số cột của lưới không có trong SRS hay hợp đ
 | [TC-POND-08.02](#tc-pond-0802) | Cùng một số đo, chỉ ao có ngưỡng hẹp báo động | INTEGRATION | AUTOMATED | P1 | 3 | Chờ tính năng |
 | [TC-POND-08.03](#tc-pond-0803) | Đổi ngưỡng có hiệu lực mà không khởi động lại | INTEGRATION | AUTOMATED | P1 | 3 | Chờ tính năng |
 | [TC-POND-08.04](#tc-pond-0804) | Kênh thông báo riêng cho từng chỉ số | INTEGRATION | AUTOMATED | P1 | 6 | Chờ tính năng;Chờ chốt yêu cầu |
-| [TC-POND-08.05](#tc-pond-0805) | Đọc lại được kênh nhận thông báo đã lưu | INTEGRATION | AUTOMATED | P2 | 3 | Chờ tính năng;Chờ chốt yêu cầu |
+| [TC-POND-08.05](#tc-pond-0805) | Đọc lại được kênh nhận thông báo đã lưu | INTEGRATION | AUTOMATED | P2 | 3 | Chờ tính năng |
 | [TC-POND-09.01](#tc-pond-0901) | Ngưỡng dưới lớn hơn hoặc bằng ngưỡng trên | INTEGRATION | AUTOMATED | P1 | 3 | Chờ tính năng |
 | [TC-POND-09.02](#tc-pond-0902) | Ngưỡng ngoài dải vật lý của cảm biến | INTEGRATION | AUTOMATED | P1 | 3 | Chờ tính năng |
-| [TC-POND-09.03](#tc-pond-0903) | Biên ngưỡng mực nước | INTEGRATION | AUTOMATED | P2 | 3 | Chờ tính năng;Chờ chốt yêu cầu |
+| [TC-POND-09.03](#tc-pond-0903) | Biên ngưỡng mực nước | INTEGRATION | AUTOMATED | P2 | 3 | Chờ tính năng |
 | [TC-POND-09.04](#tc-pond-0904) | Giá trị ngưỡng không phải số | INTEGRATION | AUTOMATED | P2 | 3 | Chờ tính năng |
 | [TC-POND-09.05](#tc-pond-0905) | Form ngưỡng báo lỗi ngay tại ô nhập | SYSTEM | MANUAL | P2 | 3 | Chờ tính năng |
 | [TC-POND-10.01](#tc-pond-1001) | Hộp thoại nêu đúng rủi ro | SYSTEM | MANUAL | P1 | 3 | Chờ tính năng |
@@ -1883,16 +1883,16 @@ Yêu cầu: `FR-POND-004`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | TC-POND-08 |
+| Test_Case_Version | 1.1 | Ca gốc SRS | TC-POND-08 |
 | Requirement_IDs | FR-POND-004 | Acceptance Criteria | FR-POND-004: AC2 |
 | Test_Level | INTEGRATION | Test_Type | CONTRACT |
 | Execution_Mode | AUTOMATED | Priority | P2 |
 | Sprint | Sprint 3 | Environment | LOCAL (MT-2) |
-| Mức sẵn sàng | Chờ tính năng;Chờ chốt yêu cầu | Kỹ thuật thiết kế | Phân vùng tương đương |
+| Mức sẵn sàng | Chờ tính năng | Kỹ thuật thiết kế | Phân vùng tương đương |
 
 **Preconditions**
 
-- [V-36](../TEST-PLAN.md#v-36) đã chốt.
+- `AO-A` đã tồn tại, 4 kênh có cấu hình.
 
 **Test_Data**
 
@@ -1906,13 +1906,13 @@ Yêu cầu: `FR-POND-004`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 **Expected_Result**
 
 - Bước 1 trả `200`.
-- Bước 2: CHƯA XÁC ĐỊNH. Schema `SensorChannelConfig` không có `notifyChannels`, nên web không có cách hiện lại lựa chọn đã lưu. Đề xuất thêm trường này.
+- Bước 2 trả `200`, kênh `PH` có `notifyChannels` = `["WEB_PUSH","EMAIL"]`, bằng dữ liệu gửi.
 
 **Bằng chứng:** Phản hồi HTTP.
 
 **Dọn dẹp:** Đặt lại kênh nhận.
 
-**Ghi chú:** [V-36](../TEST-PLAN.md#v-36). Nguồn: [openapi:1009](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/contracts/openapi.yaml#L1009).
+**Ghi chú:** [V-36](../TEST-PLAN.md#v-36) đã chốt phần này ngày 01/01/2027: API đọc ao phải trả lại `notifyChannels`. Hợp đồng cũ chưa có trường này: [openapi:1009](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/contracts/openapi.yaml#L1009).
 
 <a id="tc-pond-09"></a>
 
@@ -1997,20 +1997,20 @@ Yêu cầu: `FR-POND-004`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | TC-POND-09 |
+| Test_Case_Version | 1.1 | Ca gốc SRS | TC-POND-09 |
 | Requirement_IDs | FR-POND-004 | Acceptance Criteria | FR-POND-004: Quy tắc |
 | Test_Level | INTEGRATION | Test_Type | FUNCTIONAL |
 | Execution_Mode | AUTOMATED | Priority | P2 |
 | Sprint | Sprint 3 | Environment | LOCAL (MT-2) |
-| Mức sẵn sàng | Chờ tính năng;Chờ chốt yêu cầu | Kỹ thuật thiết kế | Giá trị biên |
+| Mức sẵn sàng | Chờ tính năng | Kỹ thuật thiết kế | Giá trị biên |
 
 **Preconditions**
 
-- [V-35](../TEST-PLAN.md#v-35) đã chốt đơn vị và dải của `LEVEL`.
+- `AO-A` đang dùng ngưỡng thử.
 
 **Test_Data**
 
-- Giả sử đơn vị là phần trăm: 0–100, −1–100, 0–101.
+- Đơn vị phần trăm: 0–100 (hợp lệ), −1–100, 0–101.
 
 **Test_Steps**
 
@@ -2018,13 +2018,14 @@ Yêu cầu: `FR-POND-004`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 **Expected_Result**
 
-- CHƯA XÁC ĐỊNH. Nếu chốt phần trăm: cặp đầu trả `200`, hai cặp sau trả `422`.
+- Cặp đầu trả `200`.
+- Hai cặp sau trả `422`, ngưỡng 0–100 vừa lưu giữ nguyên.
 
 **Bằng chứng:** Phản hồi HTTP.
 
 **Dọn dẹp:** Đặt lại ngưỡng thử.
 
-**Ghi chú:** [V-35](../TEST-PLAN.md#v-35). SRS nói mực nước là "chiều cao hoặc phần trăm" ([SRS:400](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/docs/SRS.md?plain=1#L400)).
+**Ghi chú:** [V-35](../TEST-PLAN.md#v-35) đã chốt phần này ngày 01/01/2027: mực nước tính bằng phần trăm, dải 0–100. SRS còn nói mực nước là "chiều cao hoặc phần trăm" ([SRS:400](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/docs/SRS.md?plain=1#L400)).
 
 <a id="tc-pond-0904"></a>
 

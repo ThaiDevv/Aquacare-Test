@@ -258,7 +258,7 @@ Sprint 2 không phải chạy lại từ đầu. Trong 59 ca thiết kế, nhóm
 | 3 | Cài Jenkins, SonarQube trên [máy CI](#máy-ci) (OOP-74) | Trần Văn Thái | T2 28/12 |
 | 4 | PR ở OOSD thêm `spring-boot-starter-test` | Người viết tính năng | T2 28/12 |
 
-[V-07](TEST-PLAN.md#v-07), [V-14](TEST-PLAN.md#v-14), [V-15](TEST-PLAN.md#v-15), [V-57](TEST-PLAN.md#v-57) đã chốt ngày 27/12/2026.
+[V-07](TEST-PLAN.md#v-07), [V-14](TEST-PLAN.md#v-14), [V-15](TEST-PLAN.md#v-15), [V-57](TEST-PLAN.md#v-57) đã chốt ngày 27/12/2026. [V-35](TEST-PLAN.md#v-35) và [V-36](TEST-PLAN.md#v-36) chốt một phần ngày 01/01/2027.
 
 **Theo ngày**
 
