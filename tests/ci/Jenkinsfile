@@ -15,6 +15,9 @@ pipeline {
     environment {
         NHANH = 'sprint-3'
         CACHE = "${JENKINS_HOME}/cache"
+        SONAR_USER_HOME = "${JENKINS_HOME}/cache/sonar"
+        JACOCO = 'org.jacoco:jacoco-maven-plugin:0.8.15'
+        SONAR_MAVEN = 'org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382'
     }
 
     stages {
@@ -51,7 +54,7 @@ pipeline {
             }
             steps {
                 dir('services') {
-                    sh 'mvn -B -ntp -Dmaven.repo.local=$CACHE/m2 compile'
+                    sh 'mvn -B -ntp -Dmaven.repo.local=$CACHE/m2 clean compile'
                 }
             }
         }
@@ -86,7 +89,9 @@ pipeline {
             steps {
                 dir('tests/sprint-2/oop-49') {
                     sh 'npm ci --cache $CACHE/npm'
-                    sh 'npx vitest run --reporter=default --reporter=junit --outputFile.junit=ket-qua/junit.xml'
+                    catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
+                        sh 'npx vitest run --reporter=default --reporter=junit --outputFile.junit=ket-qua/junit.xml'
+                    }
                 }
             }
             post {
@@ -106,12 +111,74 @@ pipeline {
             }
             steps {
                 dir('services') {
-                    sh 'mvn -B -ntp -Dcheckstyle.skip -Dmaven.repo.local=$CACHE/m2 test'
+                    sh 'mvn -B -ntp -Dcheckstyle.skip -Dmaven.test.failure.ignore=true -Dmaven.repo.local=$CACHE/m2 $JACOCO:prepare-agent test $JACOCO:report'
                 }
             }
             post {
                 always {
                     junit 'services/*/target/surefire-reports/TEST-*.xml'
+                }
+            }
+        }
+        stage('5a. SonarQube Java') {
+            agent {
+                docker {
+                    image 'maven:3.9.9-eclipse-temurin-21'
+                    args '--network aquacare-ci_default --security-opt label=disable'
+                    reuseNode true
+                }
+            }
+            steps {
+                sh 'rm -rf .scannerwork services/target/sonar'
+                withSonarQubeEnv('SonarQube') {
+                    dir('services') {
+                        sh '''mvn -B -ntp -Dcheckstyle.skip -Dmaven.repo.local=$CACHE/m2 \
+                            test-compile $SONAR_MAVEN:sonar \
+                            -Dsonar.projectKey=aquacare-java \
+                            -Dsonar.projectName=aquacare-java \
+                            -Dsonar.projectVersion=$NHANH \
+                            -Dsonar.exclusions='**/package-info.java' \
+                            -Dsonar.coverage.exclusions='**/*Application.java'
+                        '''
+                    }
+                }
+                timeout(time: 10, unit: 'MINUTES') {
+                    waitForQualityGate abortPipeline: false
+                }
+            }
+        }
+
+        stage('5b. SonarQube web và Python') {
+            agent {
+                docker {
+                    image 'sonarsource/sonar-scanner-cli:12.5'
+                    args '--network aquacare-ci_default --security-opt label=disable'
+                    reuseNode true
+                }
+            }
+            steps {
+                sh 'rm -rf .scannerwork services/target/sonar'
+                withSonarQubeEnv('SonarQube') {
+                    sh '''sonar-scanner \
+                        -Dsonar.projectKey=aquacare-web-python \
+                        -Dsonar.projectVersion=$NHANH \
+                        -Dsonar.sources=web/src,services/svc-ai-rag/app,services/svc-feeding-vision/app \
+                        -Dsonar.exclusions='web/src/api/generated/**' \
+                        -Dsonar.python.version=3.11
+                    '''
+                }
+                timeout(time: 10, unit: 'MINUTES') {
+                    waitForQualityGate abortPipeline: false
+                }
+            }
+        }
+
+        stage('5c. Chốt unit test') {
+            steps {
+                script {
+                    if (currentBuild.currentResult != 'SUCCESS') {
+                        error 'Có unit test hỏng. Đã quét SonarQube xong, dừng ở đây.'
+                    }
                 }
             }
         }
