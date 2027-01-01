@@ -1,0 +1,33 @@
+=== TC-OOP51-03 ===
+
+[2027-01-01 14:54:25 exit=0 /tmp/oop69-local]
+$ curl -i -N --max-time 5 -H "Connection: Upgrade" -H "Upgrade: websocket" -H "Sec-WebSocket-Version: 13" -H "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==" -H "Origin: https://evil.example" "https://api.shyne.page/ws/v1/ponds/00000000-0000-0000-0000-000000000000/live"
+HTTP/1.1 403 
+Content-Length: 0
+Connection: keep-alive
+X-RateLimit-Remaining-Minute: 239
+X-RateLimit-Limit-Minute: 240
+RateLimit-Remaining: 239
+RateLimit-Limit: 240
+RateLimit-Reset: 33
+X-Correlation-ID: 0a7c37a9-224b-4a96-8269-b035e1a51154
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+Date: Fri, 01 Jan 2027 07:54:27 GMT
+Server: kong/3.8.0
+vary: Origin
+Access-Control-Allow-Origin: https://app.shyne.page
+Access-Control-Expose-Headers: X-Correlation-ID,X-RateLimit-Limit-Minute,X-RateLimit-Remaining-Minute
+X-Kong-Upstream-Latency: 8
+X-Kong-Proxy-Latency: 2
+Via: 1.1 kong/3.8.0
+X-Kong-Request-Id: 28d71b39437bb920a0804f4b992c7748
+
+
+[2027-01-01 14:54:27 exit=0 /tmp/oop69-local]
+$ exit
+exit

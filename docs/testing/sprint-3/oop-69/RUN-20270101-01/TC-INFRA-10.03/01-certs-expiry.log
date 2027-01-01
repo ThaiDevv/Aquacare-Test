@@ -1,0 +1,34 @@
+=== TC-INFRA-10.03 ===
+
+[2027-01-01 14:58:13 exit=0 /tmp/oop69-local]
+$ echo "=== KONG 443 (app/api.shyne.page) ===" && echo | openssl s_client -servername app.shyne.page -connect app.shyne.page:443 2>/dev/null | openssl x509 -noout -subject -issuer -serial -dates -ext subjectAltName
+=== KONG 443 (app/api.shyne.page) ===
+subject=CN=app.shyne.page
+issuer=C=US, O=Let's Encrypt, CN=YE2
+serial=06755E5E8DC3C14181DDB42F69E8D1183FA0
+notBefore=Dec 28 02:19:46 2026 GMT
+notAfter=Mar 28 02:19:45 2027 GMT
+X509v3 Subject Alternative Name: 
+    DNS:api.shyne.page, DNS:app.shyne.page
+
+[2027-01-01 14:58:16 exit=0 /tmp/oop69-local]
+$ echo "=== MOSQUITTO 8883 (mqtt.shyne.page) ===" && echo | openssl s_client -servername mqtt.shyne.page -connect mqtt.shyne.page:8883 2>/dev/null | openssl x509 -noout -subject -issuer -serial -dates -ext subjectAltName
+=== MOSQUITTO 8883 (mqtt.shyne.page) ===
+subject=CN=mqtt.shyne.page
+issuer=C=US, O=Let's Encrypt, CN=YE1
+serial=06947A9E604F8ECB0FDEC70E7438FAA81260
+notBefore=Dec 28 02:19:19 2026 GMT
+notAfter=Mar 28 02:19:18 2027 GMT
+X509v3 Subject Alternative Name: 
+    DNS:mqtt.shyne.page
+
+[2027-01-01 14:58:18 exit=0 /tmp/oop69-local]
+$ echo | openssl s_client -servername mqtt.shyne.page -connect mqtt.shyne.page:8883 2>&1 | sed -E "s/[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/<VPS_IP>/g" | grep -E "Connecting|Verify return code|Protocol|Cipher"
+Connecting to <VPS_IP>
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Protocol: TLSv1.3
+Verify return code: 0 (ok)
+
+[2027-01-01 14:58:21 exit=0 /tmp/oop69-local]
+$ exit
+exit
