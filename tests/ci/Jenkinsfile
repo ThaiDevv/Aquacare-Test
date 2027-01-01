@@ -1,0 +1,75 @@
+pipeline {
+    agent any
+
+    triggers {
+        pollSCM('H/5 * * * *')
+    }
+
+    options {
+        timestamps()
+        disableConcurrentBuilds()
+        timeout(time: 60, unit: 'MINUTES')
+        buildDiscarder(logRotator(numToKeepStr: '20'))
+    }
+
+    environment {
+        NHANH = 'sprint-3'
+        CACHE = "${JENKINS_HOME}/cache"
+    }
+
+    stages {
+        stage('1. Lấy mã') {
+            steps {
+                script {
+                    def ma = git url: 'https://github.com/ThaiDevv/Aquacare-Test.git', branch: env.NHANH
+                    env.MA_COMMIT = ma.GIT_COMMIT.take(7)
+                    currentBuild.displayName = "#${env.BUILD_NUMBER} ${env.MA_COMMIT}"
+                }
+            }
+        }
+
+        stage('2. Kiểm hồ sơ') {
+            agent {
+                docker {
+                    image 'python:3.11-slim'
+                    args '--security-opt label=disable'
+                    reuseNode true
+                }
+            }
+            steps {
+                sh 'python3 tests/tools/check_test_cases.py'
+            }
+        }
+
+        stage('3a. Build Java') {
+            agent {
+                docker {
+                    image 'maven:3.9.9-eclipse-temurin-21'
+                    args '--security-opt label=disable'
+                    reuseNode true
+                }
+            }
+            steps {
+                dir('services') {
+                    sh 'mvn -B -ntp -Dmaven.repo.local=$CACHE/m2 compile'
+                }
+            }
+        }
+
+        stage('3b. Build web') {
+            agent {
+                docker {
+                    image 'node:24-slim'
+                    args '--security-opt label=disable'
+                    reuseNode true
+                }
+            }
+            steps {
+                dir('web') {
+                    sh 'npm ci --cache $CACHE/npm'
+                    sh 'npm run build'
+                }
+            }
+        }
+    }
+}
