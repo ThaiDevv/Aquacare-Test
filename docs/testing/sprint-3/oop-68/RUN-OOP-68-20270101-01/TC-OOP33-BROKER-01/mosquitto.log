@@ -1,0 +1,135 @@
+=== Mosquitto Broker Log (Sanitized) ===
+Generating self-signed development CA for Mosquitto...
+Generating Mosquitto development server TLS certificate (SAN: DNS:localhost,DNS:mqtt-broker,IP:127.0.0.1,DNS:mqtt-qa.aquacare.local)...
+1798788739: New connection from 127.0.0.1:47954 on port 8883.
+1798788739: Client <unknown> closed its connection.
+1798788739: New connection from 127.0.0.1:47958 on port 8883.
+1798788739: New client connected from 127.0.0.1:47958 as auto-4427831A-0A3E-6864-B1D5-F5AE19ED2F78 (p2, c1, k60, u'aquacare_svc_qa').
+1798788739: Client auto-4427831A-0A3E-6864-B1D5-F5AE19ED2F78 disconnected.
+1798788741: New connection from 127.0.0.1:47962 on port 8883.
+1798788741: Client <unknown> closed its connection.
+1798788741: New connection from 127.0.0.1:47972 on port 8883.
+1798788741: New client connected from 127.0.0.1:47972 as auto-19C83D7C-87DF-38F9-FABE-71D1AB16F907 (p2, c1, k60, u'aquacare_svc_qa').
+1798788741: Client auto-19C83D7C-87DF-38F9-FABE-71D1AB16F907 disconnected.
+1798788742: New connection from 172.18.0.1:55772 on port 8883.
+1798788742: New client connected from 172.18.0.1:55772 as sub-infra-b9b6dc5d (p2, c1, k30, u'aquacare_svc_qa').
+1798788742: New connection from ::1:37962 on port 8883.
+1798788742: New client connected from ::1:37962 as auto-2B36FD03-5F89-B28D-75D8-120F6BD83514 (p2, c1, k60, u'441BF6FDCA24').
+1798788742: Client auto-2B36FD03-5F89-B28D-75D8-120F6BD83514 disconnected.
+1798788743: Client sub-infra-b9b6dc5d disconnected.
+1798788743: New connection from 172.18.0.3:36790 on port 8883.
+1798788743: OpenSSL Error[0]: error:0A000438:SSL routines::tlsv1 alert internal error
+1798788743: Client <unknown> disconnected: Protocol error.
+1798788743: New connection from ::1:37966 on port 8883.
+1798788743: OpenSSL Error[0]: error:0A000418:SSL routines::tlsv1 alert unknown ca
+1798788743: Client <unknown> disconnected: Protocol error.
+1798788743: New connection from 127.0.0.1:47980 on port 8883.
+1798788743: Client <unknown> closed its connection.
+1798788743: New connection from 127.0.0.1:47984 on port 8883.
+1798788743: New client connected from 127.0.0.1:47984 as auto-3034A2A6-134D-D898-01AD-BC3CD4C00EDA (p2, c1, k60, u'aquacare_svc_qa').
+1798788743: Client auto-3034A2A6-134D-D898-01AD-BC3CD4C00EDA disconnected.
+1798788745: New connection from 172.18.0.1:55776 on port 8883.
+1798788745: OpenSSL Error[0]: error:0A000418:SSL routines::tlsv1 alert unknown ca
+1798788745: Client <unknown> disconnected: Protocol error.
+1798788745: New connection from ::1:37974 on port 8883.
+1798788746: OpenSSL Error[0]: error:0A000418:SSL routines::tlsv1 alert unknown ca
+1798788746: Client <unknown> disconnected: Protocol error.
+1798788746: New connection from 127.0.0.1:47988 on port 8883.
+1798788746: Client <unknown> closed its connection.
+1798788746: New connection from 127.0.0.1:48004 on port 8883.
+1798788746: New client connected from 127.0.0.1:48004 as auto-E0F25F0A-07AA-003A-50F9-EF2616811303 (p2, c1, k60, u'aquacare_svc_qa').
+1798788746: Client auto-E0F25F0A-07AA-003A-50F9-EF2616811303 disconnected.
+1798788748: New connection from 172.18.0.1:59650 on port 8883.
+1798788748: OpenSSL Error[0]: error:0A00010B:SSL routines::wrong version number
+1798788748: Client <unknown> disconnected: Protocol error.
+1798788748: New connection from 127.0.0.1:44160 on port 8883.
+1798788748: Client <unknown> closed its connection.
+1798788748: New connection from 127.0.0.1:44170 on port 8883.
+1798788748: New client connected from 127.0.0.1:44170 as auto-B73BE116-6901-4EC5-4766-80B96CC46089 (p2, c1, k60, u'aquacare_svc_qa').
+1798788748: Client auto-B73BE116-6901-4EC5-4766-80B96CC46089 disconnected.
+1798788750: New connection from 127.0.0.1:44180 on port 8883.
+1798788750: Client <unknown> closed its connection.
+1798788750: New connection from 127.0.0.1:44186 on port 8883.
+1798788750: New client connected from 127.0.0.1:44186 as auto-F61C01FC-165A-7E1A-C4D9-CC0ED92DE973 (p2, c1, k60, u'aquacare_svc_qa').
+1798788750: Client auto-F61C01FC-165A-7E1A-C4D9-CC0ED92DE973 disconnected.
+1798788751: New connection from 172.18.0.1:59660 on port 8883.
+1798788751: OpenSSL Error[0]: error:0A00010B:SSL routines::wrong version number
+1798788751: Client <unknown> disconnected: Protocol error.
+1798788752: New connection from 127.0.0.1:44196 on port 8883.
+1798788752: Client <unknown> closed its connection.
+1798788752: New connection from 127.0.0.1:44208 on port 8883.
+1798788752: New client connected from 127.0.0.1:44208 as auto-17BD879A-9978-F2A5-F114-C9BE55C9FFDB (p2, c1, k60, u'aquacare_svc_qa').
+1798788752: Client auto-17BD879A-9978-F2A5-F114-C9BE55C9FFDB disconnected.
+1798788753: New connection from 172.18.0.1:59670 on port 8883.
+1798788753: OpenSSL Error[0]: error:0A00010B:SSL routines::wrong version number
+1798788753: Client <unknown> disconnected: Protocol error.
+1798788754: New connection from 127.0.0.1:44222 on port 8883.
+1798788754: Client <unknown> closed its connection.
+1798788754: New connection from 127.0.0.1:44232 on port 8883.
+1798788754: New client connected from 127.0.0.1:44232 as auto-E5A2EB1D-20E3-795F-D54B-CD553AC8F677 (p2, c1, k60, u'aquacare_svc_qa').
+1798788754: Client auto-E5A2EB1D-20E3-795F-D54B-CD553AC8F677 disconnected.
+1798788755: New connection from 172.18.0.1:59676 on port 8883.
+1798788755: Client anon-b9b6dc5d disconnected, not authorised.
+1798788756: New connection from 127.0.0.1:44244 on port 8883.
+1798788756: Client <unknown> closed its connection.
+1798788756: New connection from 127.0.0.1:44252 on port 8883.
+1798788756: New client connected from 127.0.0.1:44252 as auto-783EA5DA-B9E3-FF4C-0901-22CF299CE04E (p2, c1, k60, u'aquacare_svc_qa').
+1798788757: Client auto-783EA5DA-B9E3-FF4C-0901-22CF299CE04E disconnected.
+1798788757: New connection from 172.18.0.1:59682 on port 8883.
+1798788757: Client badpass-b9b6dc5d disconnected, not authorised.
+1798788759: New connection from 127.0.0.1:41494 on port 8883.
+1798788759: Client <unknown> closed its connection.
+1798788759: New connection from 127.0.0.1:41496 on port 8883.
+1798788759: New client connected from 127.0.0.1:41496 as auto-A255A629-A8FB-5A88-CC89-291C1081F224 (p2, c1, k60, u'aquacare_svc_qa').
+1798788759: Client auto-A255A629-A8FB-5A88-CC89-291C1081F224 disconnected.
+1798788759: New connection from 172.18.0.1:58776 on port 8883.
+1798788759: OpenSSL Error[0]: error:0A000418:SSL routines::tlsv1 alert unknown ca
+1798788759: Client <unknown> disconnected: Protocol error.
+1798788759: New connection from 172.18.0.3:55870 on port 8883.
+1798788759: New client connected from 172.18.0.3:55870 as auto-75B25C62-D8F8-A00A-694C-85461E990542 (p2, c1, k60, u'441BF6FDCA24').
+1798788759: Client auto-75B25C62-D8F8-A00A-694C-85461E990542 disconnected.
+1798788760: New connection from 172.18.0.3:55872 on port 8883.
+1798788760: OpenSSL Error[0]: error:0A000438:SSL routines::tlsv1 alert internal error
+1798788760: Client <unknown> disconnected: Protocol error.
+1798788761: New connection from 127.0.0.1:41504 on port 8883.
+1798788761: Client <unknown> closed its connection.
+1798788761: New connection from 127.0.0.1:41520 on port 8883.
+1798788761: New client connected from 127.0.0.1:41520 as auto-E789D2E2-A742-37CA-5474-536C67BDBD2A (p2, c1, k60, u'aquacare_svc_qa').
+1798788761: Client auto-E789D2E2-A742-37CA-5474-536C67BDBD2A disconnected.
+1798788762: New connection from 172.18.0.1:58792 on port 8883.
+1798788762: New client connected from 172.18.0.1:58792 as svc-b9b6dc5d (p2, c1, k30, u'aquacare_svc_qa').
+1798788763: New connection from 127.0.0.1:41522 on port 8883.
+1798788763: Client <unknown> closed its connection.
+1798788763: New connection from 127.0.0.1:41528 on port 8883.
+1798788763: New client connected from 127.0.0.1:41528 as auto-E8CA6FAB-26D8-5D19-41CD-1E2843A33C03 (p2, c1, k60, u'aquacare_svc_qa').
+1798788763: Client auto-E8CA6FAB-26D8-5D19-41CD-1E2843A33C03 disconnected.
+1798788764: New connection from 172.18.0.1:58796 on port 8883.
+1798788764: New client connected from 172.18.0.1:58796 as esp32-441BF6FDCA24-b9b6dc5d (p2, c1, k30, u'441BF6FDCA24').
+1798788765: New connection from 127.0.0.1:41532 on port 8883.
+1798788765: Client <unknown> closed its connection.
+1798788765: New connection from 127.0.0.1:41546 on port 8883.
+1798788765: New client connected from 127.0.0.1:41546 as auto-6BE01463-96B0-3F2B-E813-F70D917CD2F6 (p2, c1, k60, u'aquacare_svc_qa').
+1798788765: Client auto-6BE01463-96B0-3F2B-E813-F70D917CD2F6 disconnected.
+1798788766: New connection from 172.18.0.1:58808 on port 8883.
+1798788766: New client connected from 172.18.0.1:58808 as esp32-552CA7EDDB35-b9b6dc5d (p2, c1, k30, u'552CA7EDDB35').
+1798788767: New connection from 127.0.0.1:42086 on port 8883.
+1798788767: Client <unknown> closed its connection.
+1798788767: New connection from 127.0.0.1:42088 on port 8883.
+1798788767: New client connected from 127.0.0.1:42088 as auto-B323932A-C755-7080-3786-D566D5B4CA0A (p2, c1, k60, u'aquacare_svc_qa').
+1798788767: Client auto-B323932A-C755-7080-3786-D566D5B4CA0A disconnected.
+1798788768: Client svc-b9b6dc5d disconnected.
+1798788768: Client esp32-441BF6FDCA24-b9b6dc5d disconnected.
+1798788768: Client esp32-552CA7EDDB35-b9b6dc5d disconnected.
+1798788770: New connection from 127.0.0.1:42092 on port 8883.
+1798788770: Client <unknown> closed its connection.
+1798788770: New connection from 127.0.0.1:42104 on port 8883.
+1798788770: New client connected from 127.0.0.1:42104 as auto-AC9A4D9F-D131-7E1F-4B7D-09D03F587682 (p2, c1, k60, u'aquacare_svc_qa').
+1798788770: Client auto-AC9A4D9F-D131-7E1F-4B7D-09D03F587682 disconnected.
+..+.+...+..+.......+.....+......+.+...+++++++++++++++++++++++++++++++++++++++*.+..+................+..+.+..+...+....+..+.+........+.......+.....+...+++++++++++++++++++++++++++++++++++++++*.............+..+...+......++++++
+.+..+....+...........+++++++++++++++++++++++++++++++++++++++*....+.........+...+..+.+..+++++++++++++++++++++++++++++++++++++++*....+...............+....+...+...+...+..............+......+..........+.........+...+..+...+....+...........+...+......+.+...+..+....+...........+....+......+..+..........+...+...+....................+.+.....+.+..+.......+.........+.....++++++
+-----
+..+.+..+.+...............+..+++++++++++++++++++++++++++++++++++++++*...............+...+...+......+.+...+...............+..+.......+..+.+.........+...+++++++++++++++++++++++++++++++++++++++*..+.........+....+........+.......+....................+......+......+.+...+.....+............+...+......+...+......+..........+.........+.....+.......+.....+...+...+.......+...+............+..+....+..............+............+...+...+.......+......+...........+...+............+.........+.......+..+......+....+.....+.+.....+.+.....+...+.............+............+...+.....+...+......+....+.........+..+....+..+.......+........+...+.+......+..................+.....+................+.....+.........+....+.....+................+..+...+.+.........+...............+.....+.+.....+...+...+....+.....+.+.........+...+...+........+.......+...+.........+..+...+...+...+.+......+...+.........+..+.+..+............+...............+.+..............+......+.......+..+....+..+............+.+..+.............+..+...+.+......+..+...............+...+...+....+............+.........+.........+........+.......+...........+....+.....+...+...+.......+..............+...+.+.....+.+...........+...+.+...+..+.........+....+.....+.......+..................+......+...........+....+.....+.+......+...............+........+.+.........+.....+.......+...+........................+........+..........+........+.+......+..+.......+......+..+.......+...........+..........+...+......+........+..........+...+..+......+.+.....+...+......+.......+...+..+.........++++++
+..+.........+..+.+..+.+...........+....+..+...+.+++++++++++++++++++++++++++++++++++++++*.........+++++++++++++++++++++++++++++++++++++++*..+....+...+.....+.+.........+.....+.......+...+...+........+.+......+..+...+...+......+......+.......+..+.............+..++++++
+-----
+Certificate request self-signature ok
+subject=CN=mqtt-broker

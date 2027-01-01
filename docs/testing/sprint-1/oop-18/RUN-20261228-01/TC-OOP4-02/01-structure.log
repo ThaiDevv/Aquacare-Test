@@ -1,0 +1,7 @@
+[TC-OOP4-02] SRS B.5.2 & CON-TECH-001 check (9a9bc3479823)
+svc-identity       port=8081 schema=identity_schema      role=svc_identity       pkg=com.aquacare.identity     layers=api,application,domain,infrastructure biz=0 sec=0
+svc-pond-config    port=8082 schema=pond_config_schema   role=svc_pond_config    pkg=com.aquacare.pondconfig   layers=api,application,domain,infrastructure biz=0 sec=0
+svc-iot-device     port=8083 schema=iot_device_schema    role=svc_iot_device     pkg=com.aquacare.iotdevice    layers=api,application,domain,infrastructure biz=0 sec=0
+svc-commerce-ops   port=8086 schema=commerce_ops_schema  role=svc_commerce_ops   pkg=com.aquacare.commerceops  layers=api,application,domain,infrastructure biz=0 sec=0
+svc-notification   port=8087 schema=notification_schema  role=svc_notification   pkg=com.aquacare.notification layers=api,application,domain,infrastructure biz=0 sec=0
+RESULT: 5/5 services OK (4 layers, 0 business REST, 0 Spring Security)

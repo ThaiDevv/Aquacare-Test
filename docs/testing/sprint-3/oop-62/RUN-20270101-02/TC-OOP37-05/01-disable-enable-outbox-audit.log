@@ -1,0 +1,14 @@
+=== TC-OOP37-05 Disable/Enable 4 Channels -> Outbox, RabbitMQ, Audit & Unbound Pond (2027-01-01T20:57:03.234+07:00) ===
+Disable PH -> HTTP 200 {"channel":"PH","isHidden":false,"isSamplingEnabled":false,"syncStatus":"PENDING_SYNC","threshold":{"min":7.0,"max":8.5,"holdSeconds":60}}
+Enable  PH -> HTTP 200 {"channel":"PH","isHidden":false,"isSamplingEnabled":true,"syncStatus":"PENDING_SYNC","threshold":{"min":7.0,"max":8.5,"holdSeconds":60}}
+Disable TEMP -> HTTP 200 {"channel":"TEMP","isHidden":false,"isSamplingEnabled":false,"syncStatus":"PENDING_SYNC","threshold":{"min":25.0,"max":32.0,"holdSeconds":60}}
+Enable  TEMP -> HTTP 200 {"channel":"TEMP","isHidden":false,"isSamplingEnabled":true,"syncStatus":"PENDING_SYNC","threshold":{"min":25.0,"max":32.0,"holdSeconds":60}}
+Disable TDS -> HTTP 200 {"channel":"TDS","isHidden":false,"isSamplingEnabled":false,"syncStatus":"PENDING_SYNC","threshold":{"min":200.0,"max":800.0,"holdSeconds":60}}
+Enable  TDS -> HTTP 200 {"channel":"TDS","isHidden":false,"isSamplingEnabled":true,"syncStatus":"PENDING_SYNC","threshold":{"min":200.0,"max":800.0,"holdSeconds":60}}
+Disable LEVEL -> HTTP 200 {"channel":"LEVEL","isHidden":false,"isSamplingEnabled":false,"syncStatus":"PENDING_SYNC","threshold":{"min":60.0,"max":95.0,"holdSeconds":60}}
+Enable  LEVEL -> HTTP 200 {"channel":"LEVEL","isHidden":false,"isSamplingEnabled":true,"syncStatus":"PENDING_SYNC","threshold":{"min":60.0,"max":95.0,"holdSeconds":60}}
+Outbox delta: before={'MacBound:': 1, 'SensitiveActionPerformed:MAC_BOUND': 1, 'SensitiveActionPerformed:SAFETY_PROFILE_CHANGED': 24, 'SensitiveActionPerformed:SENSOR_DISABLED': 16, 'SensorMaskChanged:false': 16, 'SensorMaskChanged:true': 16} after={'MacBound:': 1, 'SensitiveActionPerformed:MAC_BOUND': 1, 'SensitiveActionPerformed:SAFETY_PROFILE_CHANGED': 28, 'SensitiveActionPerformed:SENSOR_DISABLED': 20, 'SensorMaskChanged:false': 20, 'SensorMaskChanged:true': 20}
+Audit  delta: before={'MAC_BOUND': 1, 'SAFETY_PROFILE_CHANGED': 24, 'SENSOR_DISABLED': 16} after={'MAC_BOUND': 1, 'SAFETY_PROFILE_CHANGED': 28, 'SENSOR_DISABLED': 20}
+Unbound PH no confirm -> 409 {"code":"SAFETY_CONFIRMATION_REQUIRED","message":"Cần xác nhận thay đổi hồ sơ an toàn cho ăn.","correlationId":"4ef890df-29ab-496d-9fe2-d0bdf037c3ea"}
+Unbound PH confirmed  -> 409 {"code":"NO_BOUND_DEVICE","message":"Hãy gắn bo trước khi đổi lấy mẫu.","correlationId":"a9607129-532e-46b4-ab6a-c6b9a742c0e1"}
+Unbound TDS           -> 409 {"code":"NO_BOUND_DEVICE","message":"Hãy gắn bo trước khi đổi lấy mẫu.","correlationId":"ec310e93-e1e3-48fa-abeb-9194c670b07e"}

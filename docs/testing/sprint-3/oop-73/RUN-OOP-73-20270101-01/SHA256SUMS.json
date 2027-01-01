@@ -1,0 +1,12 @@
+{
+  "environment.json": "db3aafbd00511348004833b042aaa7d5b0ed49fe5926ba21c7809f60c3e3cf01",
+  "INTEGRATION/containers.log": "1f67bc473f668b1ab6fa5ad74d89afac164eb67af4ef9a785abd739c72cdc120",
+  "INTEGRATION/events.jsonl": "e9e66e43a981541a9037ed20db25558282eba7a48c67222a12491a4902bd1eef",
+  "INTEGRATION/execution.log": "1f55f88020ba8ea4d8f8b63656a1a629355e37322bb16756dc9baac4f462cb71",
+  "INTEGRATION/integration-results.json": "e644d5f02e4f34064e72f2f4904abc7137ff99e03487c9ccd1cd3ee67a1ceb54",
+  "summary.json": "e3ccd3ad2898a4a5ec336c7b2d26c27f5d2a70ac5edbd912443e416f50917c87",
+  "test-results.csv": "fb3dc030d7b61c34a57909dd938de35b6dc79a99aa79306e37e55fa6859b70d3",
+  "UNIT/evidence.json": "86285f9b6b43d889206fe02490953e4df8401fa491091db3d1d093a118be27ac",
+  "UNIT/execution.log": "e7d3f2050bc82546cc2327717d5c9e0d03d57f8a96b778aeff5eb6bda0934054",
+  "UNIT/unit-results.json": "75e2cae4a9a09de8470304d78aac5ec2a491209dbf94640a3759af58caf56afb"
+}

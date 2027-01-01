@@ -1,0 +1,46 @@
+=== ESP32-S3 Host C++ Unit Tests (2027-01-01T15:14:41.276+07:00 -> 2027-01-01T15:14:52.665+07:00, 11.389s) ===
+Compiler: Docker (aquacare-cpp-host-test:alpine; g++ (Alpine 13.2.1_git20240309) 13.2.1 20240309)
+Compile exit code: 0
+
+Run exit code: 1
+Run stdout:
+=== AquaCare ESP32-S3 Host Unit Tests (OOP-68 / OOP-33) ===
+[PASS] UT-FW-01 (UT-FW-CORE) - Hop dong protocol_contract.h: topic, TLS/Data mode, CRC-16 va hang so
+[PASS] UT-FW-02 (UT-FW-CORE) - ConfigStore NVS: mac dinh TLS=ca, gioi han bien heartbeat 15..30s va portal_pass ben vung
+[PASS] UT-FW-03 (UT-FW-CORE) - SerialCli: doi WiFi/MQTT khong nap lai firmware, chan bien interval va che mat khau
+[PASS] UT-FW-04 (UT-FW-CORE) - PortalWeb: Digest Auth LAN, /api/status no-store khong lo mat khau, /save doi WiFi & XSS escape
+[PASS] UT-FW-05 (UT-FW-CORE) - Bao mat TLS=ca: thieu CA khong ket noi & khong ha insecure; MAC user mac dinh; backoff khi loi auth/TLS
+[PASS] UT-FW-06 (UT-FW-CORE) - Heartbeat 10 phut (600s) voi hb_sec=20s: dung schema contracts/asyncapi.yaml, QoS 0 va delta 15..30s
+[FAIL] UT-FW-07 (UT-FW-HB-EDGE) - Bien chu ky heartbeat hb_sec=15s khi TLS handshake mat 3s (doi chieu nguon asyncapi.yaml 15..30s) | HB#1@13200ms, HB#2@25000ms -> delta=11.8s
+       -> Khoang cach giua HB#1 va HB#2 phai trong [15, 30]s theo contracts/asyncapi.yaml, thuc te=11.800000s (do esp32-iot.ino:581 gan gLastHeartbeatMs=now truoc TLS handshake)
+[PASS] UT-FW-08 (UT-FW-CORE) - UartBridge: kiem khung CRC-16 dung/sai va chong tran bo dem dong
+[PASS] UT-FW-09 (UT-FW-CORE) - WiFi reconnect 15s, SoftAP fallback sau 30s mat WiFi va tu dong dong SoftAP sau 180s
+[PASS] UT-FW-10 (UT-FW-CORE) - NTP guard: chua co gio NTP khong gui telemetry nhung van gui heartbeat; co NTP gui du 4 kenh UTC
+Summary: 9 PASSED, 1 FAILED, total 10
+---TEST_EXIT=1---
+Run stderr:
+In file included from /src/tests/test_esp32_oop33.cpp:15:
+/src/tests/../esp32-iot.ino: In function 'String {anonymous}::formatIsoUtcNow()':
+/src/tests/../esp32-iot.ino:131:55: warning: ':' directive output may be truncated writing 1 byte into a region of size between 0 and 16 [-Wformat-truncation=]
+  131 |   snprintf(buf, sizeof(buf), "%04d-%02d-%02dT%02d:%02d:%02d.%03luZ",
+      |                                                       ^
+/src/tests/../esp32-iot.ino:131:30: note: directive argument in the range [0, 4294967295]
+  131 |   snprintf(buf, sizeof(buf), "%04d-%02d-%02dT%02d:%02d:%02d.%03luZ",
+      |                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/src/tests/../esp32-iot.ino:131:11: note: 'snprintf' output between 25 and 84 bytes into a destination of size 32
+  131 |   snprintf(buf, sizeof(buf), "%04d-%02d-%02dT%02d:%02d:%02d.%03luZ",
+      |   ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  132 |            tmUtc.tm_year + 1900,
+      |            ~~~~~~~~~~~~~~~~~~~~~
+  133 |            tmUtc.tm_mon + 1,
+      |            ~~~~~~~~~~~~~~~~~
+  134 |            tmUtc.tm_mday,
+      |            ~~~~~~~~~~~~~~
+  135 |            tmUtc.tm_hour,
+      |            ~~~~~~~~~~~~~~
+  136 |            tmUtc.tm_min,
+      |            ~~~~~~~~~~~~~
+  137 |            tmUtc.tm_sec,
+      |            ~~~~~~~~~~~~~
+  138 |            static_cast<unsigned long>(ms));
+      |            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

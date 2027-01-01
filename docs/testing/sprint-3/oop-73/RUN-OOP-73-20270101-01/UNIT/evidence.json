@@ -1,0 +1,83 @@
+{
+  "runner": "Docker (maven:3.9.9-eclipse-temurin-21-alpine)",
+  "started_at": "2027-01-01T16:30:18.620+07:00",
+  "finished_at": "2027-01-01T16:33:34.934+07:00",
+  "duration_seconds": 196.314,
+  "compile_returncode": 0,
+  "run_returncode": 0,
+  "summary": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0
+  },
+  "cases": [
+    {
+      "test_case_id": "TC-MON-03.02",
+      "title": "Giá trị đúng bằng ngưỡng không phải là vượt",
+      "status": "PASSED",
+      "steps": [
+        {
+          "label": "value=6.49",
+          "expected": "BREACHED (vượt ngưỡng)",
+          "actual": "BREACHED/BREACHED",
+          "passed": true
+        },
+        {
+          "label": "value=6.50",
+          "expected": "NONE/NORMAL (trong ngưỡng)",
+          "actual": "NONE/NORMAL",
+          "passed": true
+        },
+        {
+          "label": "value=6.51",
+          "expected": "NONE/NORMAL (trong ngưỡng)",
+          "actual": "NONE/NORMAL",
+          "passed": true
+        },
+        {
+          "label": "value=8.49",
+          "expected": "NONE/NORMAL (trong ngưỡng)",
+          "actual": "NONE/NORMAL",
+          "passed": true
+        },
+        {
+          "label": "value=8.50",
+          "expected": "NONE/NORMAL (trong ngưỡng)",
+          "actual": "NONE/NORMAL",
+          "passed": true
+        },
+        {
+          "label": "value=8.51",
+          "expected": "BREACHED (vượt ngưỡng)",
+          "actual": "BREACHED/BREACHED",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "test_case_id": "TC-MON-03.03",
+      "title": "Vượt ngắn hơn thời gian duy trì thì không báo",
+      "status": "PASSED",
+      "steps": [
+        {
+          "label": "Chuỗi A (vượt 59s rồi về 7.2)",
+          "expected": "0 ThresholdBreached",
+          "actual": "0 ThresholdBreached",
+          "passed": true
+        },
+        {
+          "label": "Chuỗi B (vượt 61s liên tục)",
+          "expected": "1 ThresholdBreached",
+          "actual": "1 ThresholdBreached",
+          "passed": true
+        },
+        {
+          "label": "Chuỗi C (vượt 50s -> về 7.2 5s -> vượt tiếp 50s)",
+          "expected": "0 ThresholdBreached (reset bộ đếm)",
+          "actual": "0 ThresholdBreached",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

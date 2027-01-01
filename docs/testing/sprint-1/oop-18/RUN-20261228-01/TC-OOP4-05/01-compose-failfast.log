@@ -1,0 +1,24 @@
+[TC-OOP4-05] Fail-fast .env + 9/9 healthy + secret audit
+missing .env -> exit=1
+blank RABBITMQ_DEFAULT_PASS      -> exit=1 (mentions RABBITMQ_DEFAULT_PASS)
+blank MQTT_PASSWORD              -> exit=1 (mentions MQTT_PASSWORD)
+blank DB_HOST                    -> exit=1 (mentions DB_HOST)
+blank DB_PASSWORD_IDENTITY       -> exit=1 (mentions DB_PASSWORD_IDENTITY)
+blank DB_PASSWORD_POND_CONFIG    -> exit=1 (mentions DB_PASSWORD_POND_CONFIG)
+blank DB_PASSWORD_IOT_DEVICE     -> exit=1 (mentions DB_PASSWORD_IOT_DEVICE)
+blank DB_PASSWORD_COMMERCE_OPS   -> exit=1 (mentions DB_PASSWORD_COMMERCE_OPS)
+blank DB_PASSWORD_NOTIFICATION   -> exit=1 (mentions DB_PASSWORD_NOTIFICATION)
+
+--- docker compose --profile local-db ps ---
+NAME                        STATUS                    PORTS
+aquacare-api-gateway        Up 11 minutes (healthy)   127.0.0.1:8000->8000/tcp, 0.0.0.0:8443->8443/tcp, [::]:8443->8443/tcp
+aquacare-event-bus          Up 11 minutes (healthy)   4369/tcp, 5671-5672/tcp, 15671-15672/tcp, 15691-15692/tcp, 25672/tcp
+aquacare-mqtt-broker        Up 11 minutes (healthy)   0.0.0.0:8883->8883/tcp, [::]:8883->8883/tcp
+aquacare-postgres           Up 27 seconds (healthy)   5432/tcp
+aquacare-svc-commerce-ops   Up 11 minutes (healthy)   127.0.0.1:8086->8086/tcp
+aquacare-svc-identity       Up 11 minutes (healthy)   127.0.0.1:8081->8081/tcp
+aquacare-svc-iot-device     Up 11 minutes (healthy)   127.0.0.1:8083->8083/tcp
+aquacare-svc-notification   Up 11 minutes (healthy)   127.0.0.1:8087->8087/tcp
+aquacare-svc-pond-config    Up 11 minutes (healthy)   127.0.0.1:8082->8082/tcp
+
+LOG_SECRET_LEAKS=0 | GIT_SECRET_FILES=0 (commit 9a9bc3479823) -> PASS

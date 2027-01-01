@@ -1,0 +1,2 @@
+ASSERTION FAILED at 2027-01-01T21:43:51.628+07:00
+Container oop62-svc-pond-config not healthy: oop62-svc-pond-config | Up 13 seconds (health: starting)
