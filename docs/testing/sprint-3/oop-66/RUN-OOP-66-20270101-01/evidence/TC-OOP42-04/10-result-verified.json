@@ -1,0 +1,25 @@
+{
+  "case": "TC-OOP42-04",
+  "batchId": "oop66-old-threshold-4233966715",
+  "PH upper threshold": 7.5,
+  "Hold during verification sec": 0,
+  "Old PH samples stored at 9.0": 3,
+  "Offline ACK": {
+    "cmd": "OFFLINE_SYNC_ACK",
+    "batchId": "oop66-old-threshold-4233966715",
+    "status": "CONFIRMED",
+    "acceptedRecords": 3,
+    "duplicateRecords": 0,
+    "confirmedAt": "2027-01-01T15:04:36.978788458Z"
+  },
+  "Breach events before": 0,
+  "Breach events after offline": 0,
+  "PH state after offline": "NORMAL",
+  "Breach events after live positive control": 1,
+  "Positive control PH state": "BREACHED",
+  "Restored hold / PH state": [
+    "60",
+    "NORMAL"
+  ],
+  "PASS": true
+}

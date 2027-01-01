@@ -1,0 +1,16 @@
+{
+  "case": "TC-DEV-03.05",
+  "Offline MQTT batches confirmed": 18,
+  "Offline points in PostgreSQL": 1440,
+  "Live samples sent": 4,
+  "Live samples received": 4,
+  "Live latency ms by seq": {
+    "4016241363": 12.0,
+    "4016241364": 13.0,
+    "4016241365": 10.0,
+    "4016241366": 12.0
+  },
+  "Offline frames on WebSocket": 0,
+  "Errors": [],
+  "PASS": true
+}

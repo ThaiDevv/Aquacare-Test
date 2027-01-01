@@ -1,0 +1,132 @@
+{
+  "case": "TC-DEV-03.03",
+  "Started_At": "2027-01-01T15:41:53.228746+00:00",
+  "mac": "A1B2C3D4E5F6",
+  "seq": 3768430717,
+  "steps": [
+    {
+      "sent": {
+        "batchId": "v43-3768430717-0",
+        "overflowed": false,
+        "records": [
+          {
+            "seq": 3768430717,
+            "recordedAt": "2027-01-01T14:51:53Z",
+            "readings": {
+              "PH": 7.2,
+              "TDS": 345,
+              "TEMP": 27,
+              "LEVEL": 80
+            }
+          }
+        ]
+      },
+      "ack": {
+        "cmd": "OFFLINE_SYNC_ACK",
+        "batchId": "v43-3768430717-0",
+        "status": "CONFIRMED",
+        "acceptedRecords": 1,
+        "duplicateRecords": 0,
+        "confirmedAt": "2027-01-01T15:41:53.979892030Z"
+      },
+      "expectedAcceptedDuplicate": [
+        1,
+        0
+      ],
+      "expectedRows": 4,
+      "rows": [
+        "2027-01-01 14:51:53+00|LEVEL|80|t",
+        "2027-01-01 14:51:53+00|PH|7.2|t",
+        "2027-01-01 14:51:53+00|TDS|345|t",
+        "2027-01-01 14:51:53+00|TEMP|27|t"
+      ],
+      "PASS": true
+    },
+    {
+      "sent": {
+        "batchId": "v43-3768430717-1",
+        "overflowed": false,
+        "records": [
+          {
+            "seq": 3768430717,
+            "recordedAt": "2027-01-01T14:51:58Z",
+            "readings": {
+              "PH": 7.2,
+              "TDS": 345,
+              "TEMP": 27,
+              "LEVEL": 80
+            }
+          }
+        ]
+      },
+      "ack": {
+        "cmd": "OFFLINE_SYNC_ACK",
+        "batchId": "v43-3768430717-1",
+        "status": "CONFIRMED",
+        "acceptedRecords": 1,
+        "duplicateRecords": 0,
+        "confirmedAt": "2027-01-01T15:41:54.571100752Z"
+      },
+      "expectedAcceptedDuplicate": [
+        1,
+        0
+      ],
+      "expectedRows": 8,
+      "rows": [
+        "2027-01-01 14:51:53+00|LEVEL|80|t",
+        "2027-01-01 14:51:53+00|PH|7.2|t",
+        "2027-01-01 14:51:53+00|TDS|345|t",
+        "2027-01-01 14:51:53+00|TEMP|27|t",
+        "2027-01-01 14:51:58+00|LEVEL|80|t",
+        "2027-01-01 14:51:58+00|PH|7.2|t",
+        "2027-01-01 14:51:58+00|TDS|345|t",
+        "2027-01-01 14:51:58+00|TEMP|27|t"
+      ],
+      "PASS": true
+    },
+    {
+      "sent": {
+        "batchId": "v43-3768430717-2",
+        "overflowed": false,
+        "records": [
+          {
+            "seq": 3768430717,
+            "recordedAt": "2027-01-01T14:51:58Z",
+            "readings": {
+              "PH": 7.2,
+              "TDS": 345,
+              "TEMP": 27,
+              "LEVEL": 80
+            }
+          }
+        ]
+      },
+      "ack": {
+        "cmd": "OFFLINE_SYNC_ACK",
+        "batchId": "v43-3768430717-2",
+        "status": "CONFIRMED",
+        "acceptedRecords": 0,
+        "duplicateRecords": 1,
+        "confirmedAt": "2027-01-01T15:41:54.745432107Z"
+      },
+      "expectedAcceptedDuplicate": [
+        0,
+        1
+      ],
+      "expectedRows": 8,
+      "rows": [
+        "2027-01-01 14:51:53+00|LEVEL|80|t",
+        "2027-01-01 14:51:53+00|PH|7.2|t",
+        "2027-01-01 14:51:53+00|TDS|345|t",
+        "2027-01-01 14:51:53+00|TEMP|27|t",
+        "2027-01-01 14:51:58+00|LEVEL|80|t",
+        "2027-01-01 14:51:58+00|PH|7.2|t",
+        "2027-01-01 14:51:58+00|TDS|345|t",
+        "2027-01-01 14:51:58+00|TEMP|27|t"
+      ],
+      "PASS": true
+    }
+  ],
+  "Finished_At": "2027-01-01T15:41:54.842212+00:00",
+  "PASS": true
+}

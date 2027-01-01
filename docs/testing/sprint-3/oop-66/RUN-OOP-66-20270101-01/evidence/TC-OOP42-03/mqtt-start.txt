@@ -1,0 +1,1 @@
+1798815626: New client connected from 172.24.0.1:33584 as oop66-recover-a353b064 (p2, c1, k60, u'A1B2C3D4E5F6').
