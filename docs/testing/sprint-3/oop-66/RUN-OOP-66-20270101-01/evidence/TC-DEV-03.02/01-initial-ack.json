@@ -1,0 +1,8 @@
+{
+  "cmd": "OFFLINE_SYNC_ACK",
+  "batchId": "lo-01-3e0587b2",
+  "status": "CONFIRMED",
+  "acceptedRecords": 100,
+  "duplicateRecords": 0,
+  "confirmedAt": "2027-01-01T14:33:42.038863180Z"
+}

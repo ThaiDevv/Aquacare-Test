@@ -1,0 +1,1006 @@
+{
+  "batchId": "lo-01-3e0587b2",
+  "overflowed": false,
+  "records": [
+    {
+      "seq": 2750792508,
+      "recordedAt": "2027-01-01T14:17:41Z",
+      "readings": {
+        "PH": 7.0,
+        "TDS": 340,
+        "TEMP": 27,
+        "LEVEL": 78
+      }
+    },
+    {
+      "seq": 2750792509,
+      "recordedAt": "2027-01-01T14:17:46Z",
+      "readings": {
+        "PH": 7.1,
+        "TDS": 341,
+        "TEMP": 28,
+        "LEVEL": 79
+      }
+    },
+    {
+      "seq": 2750792510,
+      "recordedAt": "2027-01-01T14:17:51Z",
+      "readings": {
+        "PH": 7.2,
+        "TDS": 342,
+        "TEMP": 29,
+        "LEVEL": 80
+      }
+    },
+    {
+      "seq": 2750792511,
+      "recordedAt": "2027-01-01T14:17:56Z",
+      "readings": {
+        "PH": 7.3,
+        "TDS": 343,
+        "TEMP": 27,
+        "LEVEL": 81
+      }
+    },
+    {
+      "seq": 2750792512,
+      "recordedAt": "2027-01-01T14:18:01Z",
+      "readings": {
+        "PH": 7.4,
+        "TDS": 344,
+        "TEMP": 28,
+        "LEVEL": 78
+      }
+    },
+    {
+      "seq": 2750792513,
+      "recordedAt": "2027-01-01T14:18:06Z",
+      "readings": {
+        "PH": 7.0,
+        "TDS": 345,
+        "TEMP": 29,
+        "LEVEL": 79
+      }
+    },
+    {
+      "seq": 2750792514,
+      "recordedAt": "2027-01-01T14:18:11Z",
+      "readings": {
+        "PH": 7.1,
+        "TDS": 346,
+        "TEMP": 27,
+        "LEVEL": 80
+      }
+    },
+    {
+      "seq": 2750792515,
+      "recordedAt": "2027-01-01T14:18:16Z",
+      "readings": {
+        "PH": 7.2,
+        "TDS": 347,
+        "TEMP": 28,
+        "LEVEL": 81
+      }
+    },
+    {
+      "seq": 2750792516,
+      "recordedAt": "2027-01-01T14:18:21Z",
+      "readings": {
+        "PH": 7.3,
+        "TDS": 348,
+        "TEMP": 29,
+        "LEVEL": 78
+      }
+    },
+    {
+      "seq": 2750792517,
+      "recordedAt": "2027-01-01T14:18:26Z",
+      "readings": {
+        "PH": 7.4,
+        "TDS": 349,
+        "TEMP": 27,
+        "LEVEL": 79
+      }
+    },
+    {
+      "seq": 2750792518,
+      "recordedAt": "2027-01-01T14:18:31Z",
+      "readings": {
+        "PH": 7.0,
+        "TDS": 340,
+        "TEMP": 28,
+        "LEVEL": 80
+      }
+    },
+    {
+      "seq": 2750792519,
+      "recordedAt": "2027-01-01T14:18:36Z",
+      "readings": {
+        "PH": 7.1,
+        "TDS": 341,
+        "TEMP": 29,
+        "LEVEL": 81
+      }
+    },
+    {
+      "seq": 2750792520,
+      "recordedAt": "2027-01-01T14:18:41Z",
+      "readings": {
+        "PH": 7.2,
+        "TDS": 342,
+        "TEMP": 27,
+        "LEVEL": 78
+      }
+    },
+    {
+      "seq": 2750792521,
+      "recordedAt": "2027-01-01T14:18:46Z",
+      "readings": {
+        "PH": 7.3,
+        "TDS": 343,
+        "TEMP": 28,
+        "LEVEL": 79
+      }
+    },
+    {
+      "seq": 2750792522,
+      "recordedAt": "2027-01-01T14:18:51Z",
+      "readings": {
+        "PH": 7.4,
+        "TDS": 344,
+        "TEMP": 29,
+        "LEVEL": 80
+      }
+    },
+    {
+      "seq": 2750792523,
+      "recordedAt": "2027-01-01T14:18:56Z",
+      "readings": {
+        "PH": 7.0,
+        "TDS": 345,
+        "TEMP": 27,
+        "LEVEL": 81
+      }
+    },
+    {
+      "seq": 2750792524,
+      "recordedAt": "2027-01-01T14:19:01Z",
+      "readings": {
+        "PH": 7.1,
+        "TDS": 346,
+        "TEMP": 28,
+        "LEVEL": 78
+      }
+    },
+    {
+      "seq": 2750792525,
+      "recordedAt": "2027-01-01T14:19:06Z",
+      "readings": {
+        "PH": 7.2,
+        "TDS": 347,
+        "TEMP": 29,
+        "LEVEL": 79
+      }
+    },
+    {
+      "seq": 2750792526,
+      "recordedAt": "2027-01-01T14:19:11Z",
+      "readings": {
+        "PH": 7.3,
+        "TDS": 348,
+        "TEMP": 27,
+        "LEVEL": 80
+      }
+    },
+    {
+      "seq": 2750792527,
+      "recordedAt": "2027-01-01T14:19:16Z",
+      "readings": {
+        "PH": 7.4,
+        "TDS": 349,
+        "TEMP": 28,
+        "LEVEL": 81
+      }
+    },
+    {
+      "seq": 2750792528,
+      "recordedAt": "2027-01-01T14:19:21Z",
+      "readings": {
+        "PH": 7.0,
+        "TDS": 340,
+        "TEMP": 29,
+        "LEVEL": 78
+      }
+    },
+    {
+      "seq": 2750792529,
+      "recordedAt": "2027-01-01T14:19:26Z",
+      "readings": {
+        "PH": 7.1,
+        "TDS": 341,
+        "TEMP": 27,
+        "LEVEL": 79
+      }
+    },
+    {
+      "seq": 2750792530,
+      "recordedAt": "2027-01-01T14:19:31Z",
+      "readings": {
+        "PH": 7.2,
+        "TDS": 342,
+        "TEMP": 28,
+        "LEVEL": 80
+      }
+    },
+    {
+      "seq": 2750792531,
+      "recordedAt": "2027-01-01T14:19:36Z",
+      "readings": {
+        "PH": 7.3,
+        "TDS": 343,
+        "TEMP": 29,
+        "LEVEL": 81
+      }
+    },
+    {
+      "seq": 2750792532,
+      "recordedAt": "2027-01-01T14:19:41Z",
+      "readings": {
+        "PH": 7.4,
+        "TDS": 344,
+        "TEMP": 27,
+        "LEVEL": 78
+      }
+    },
+    {
+      "seq": 2750792533,
+      "recordedAt": "2027-01-01T14:19:46Z",
+      "readings": {
+        "PH": 7.0,
+        "TDS": 345,
+        "TEMP": 28,
+        "LEVEL": 79
+      }
+    },
+    {
+      "seq": 2750792534,
+      "recordedAt": "2027-01-01T14:19:51Z",
+      "readings": {
+        "PH": 7.1,
+        "TDS": 346,
+        "TEMP": 29,
+        "LEVEL": 80
+      }
+    },
+    {
+      "seq": 2750792535,
+      "recordedAt": "2027-01-01T14:19:56Z",
+      "readings": {
+        "PH": 7.2,
+        "TDS": 347,
+        "TEMP": 27,
+        "LEVEL": 81
+      }
+    },
+    {
+      "seq": 2750792536,
+      "recordedAt": "2027-01-01T14:20:01Z",
+      "readings": {
+        "PH": 7.3,
+        "TDS": 348,
+        "TEMP": 28,
+        "LEVEL": 78
+      }
+    },
+    {
+      "seq": 2750792537,
+      "recordedAt": "2027-01-01T14:20:06Z",
+      "readings": {
+        "PH": 7.4,
+        "TDS": 349,
+        "TEMP": 29,
+        "LEVEL": 79
+      }
+    },
+    {
+      "seq": 2750792538,
+      "recordedAt": "2027-01-01T14:20:11Z",
+      "readings": {
+        "PH": 7.0,
+        "TDS": 340,
+        "TEMP": 27,
+        "LEVEL": 80
+      }
+    },
+    {
+      "seq": 2750792539,
+      "recordedAt": "2027-01-01T14:20:16Z",
+      "readings": {
+        "PH": 7.1,
+        "TDS": 341,
+        "TEMP": 28,
+        "LEVEL": 81
+      }
+    },
+    {
+      "seq": 2750792540,
+      "recordedAt": "2027-01-01T14:20:21Z",
+      "readings": {
+        "PH": 7.2,
+        "TDS": 342,
+        "TEMP": 29,
+        "LEVEL": 78
+      }
+    },
+    {
+      "seq": 2750792541,
+      "recordedAt": "2027-01-01T14:20:26Z",
+      "readings": {
+        "PH": 7.3,
+        "TDS": 343,
+        "TEMP": 27,
+        "LEVEL": 79
+      }
+    },
+    {
+      "seq": 2750792542,
+      "recordedAt": "2027-01-01T14:20:31Z",
+      "readings": {
+        "PH": 7.4,
+        "TDS": 344,
+        "TEMP": 28,
+        "LEVEL": 80
+      }
+    },
+    {
+      "seq": 2750792543,
+      "recordedAt": "2027-01-01T14:20:36Z",
+      "readings": {
+        "PH": 7.0,
+        "TDS": 345,
+        "TEMP": 29,
+        "LEVEL": 81
+      }
+    },
+    {
+      "seq": 2750792544,
+      "recordedAt": "2027-01-01T14:20:41Z",
+      "readings": {
+        "PH": 7.1,
+        "TDS": 346,
+        "TEMP": 27,
+        "LEVEL": 78
+      }
+    },
+    {
+      "seq": 2750792545,
+      "recordedAt": "2027-01-01T14:20:46Z",
+      "readings": {
+        "PH": 7.2,
+        "TDS": 347,
+        "TEMP": 28,
+        "LEVEL": 79
+      }
+    },
+    {
+      "seq": 2750792546,
+      "recordedAt": "2027-01-01T14:20:51Z",
+      "readings": {
+        "PH": 7.3,
+        "TDS": 348,
+        "TEMP": 29,
+        "LEVEL": 80
+      }
+    },
+    {
+      "seq": 2750792547,
+      "recordedAt": "2027-01-01T14:20:56Z",
+      "readings": {
+        "PH": 7.4,
+        "TDS": 349,
+        "TEMP": 27,
+        "LEVEL": 81
+      }
+    },
+    {
+      "seq": 2750792548,
+      "recordedAt": "2027-01-01T14:21:01Z",
+      "readings": {
+        "PH": 7.0,
+        "TDS": 340,
+        "TEMP": 28,
+        "LEVEL": 78
+      }
+    },
+    {
+      "seq": 2750792549,
+      "recordedAt": "2027-01-01T14:21:06Z",
+      "readings": {
+        "PH": 7.1,
+        "TDS": 341,
+        "TEMP": 29,
+        "LEVEL": 79
+      }
+    },
+    {
+      "seq": 2750792550,
+      "recordedAt": "2027-01-01T14:21:11Z",
+      "readings": {
+        "PH": 7.2,
+        "TDS": 342,
+        "TEMP": 27,
+        "LEVEL": 80
+      }
+    },
+    {
+      "seq": 2750792551,
+      "recordedAt": "2027-01-01T14:21:16Z",
+      "readings": {
+        "PH": 7.3,
+        "TDS": 343,
+        "TEMP": 28,
+        "LEVEL": 81
+      }
+    },
+    {
+      "seq": 2750792552,
+      "recordedAt": "2027-01-01T14:21:21Z",
+      "readings": {
+        "PH": 7.4,
+        "TDS": 344,
+        "TEMP": 29,
+        "LEVEL": 78
+      }
+    },
+    {
+      "seq": 2750792553,
+      "recordedAt": "2027-01-01T14:21:26Z",
+      "readings": {
+        "PH": 7.0,
+        "TDS": 345,
+        "TEMP": 27,
+        "LEVEL": 79
+      }
+    },
+    {
+      "seq": 2750792554,
+      "recordedAt": "2027-01-01T14:21:31Z",
+      "readings": {
+        "PH": 7.1,
+        "TDS": 346,
+        "TEMP": 28,
+        "LEVEL": 80
+      }
+    },
+    {
+      "seq": 2750792555,
+      "recordedAt": "2027-01-01T14:21:36Z",
+      "readings": {
+        "PH": 7.2,
+        "TDS": 347,
+        "TEMP": 29,
+        "LEVEL": 81
+      }
+    },
+    {
+      "seq": 2750792556,
+      "recordedAt": "2027-01-01T14:21:41Z",
+      "readings": {
+        "PH": 7.3,
+        "TDS": 348,
+        "TEMP": 27,
+        "LEVEL": 78
+      }
+    },
+    {
+      "seq": 2750792557,
+      "recordedAt": "2027-01-01T14:21:46Z",
+      "readings": {
+        "PH": 7.4,
+        "TDS": 349,
+        "TEMP": 28,
+        "LEVEL": 79
+      }
+    },
+    {
+      "seq": 2750792558,
+      "recordedAt": "2027-01-01T14:21:51Z",
+      "readings": {
+        "PH": 7.0,
+        "TDS": 340,
+        "TEMP": 29,
+        "LEVEL": 80
+      }
+    },
+    {
+      "seq": 2750792559,
+      "recordedAt": "2027-01-01T14:21:56Z",
+      "readings": {
+        "PH": 7.1,
+        "TDS": 341,
+        "TEMP": 27,
+        "LEVEL": 81
+      }
+    },
+    {
+      "seq": 2750792560,
+      "recordedAt": "2027-01-01T14:22:01Z",
+      "readings": {
+        "PH": 7.2,
+        "TDS": 342,
+        "TEMP": 28,
+        "LEVEL": 78
+      }
+    },
+    {
+      "seq": 2750792561,
+      "recordedAt": "2027-01-01T14:22:06Z",
+      "readings": {
+        "PH": 7.3,
+        "TDS": 343,
+        "TEMP": 29,
+        "LEVEL": 79
+      }
+    },
+    {
+      "seq": 2750792562,
+      "recordedAt": "2027-01-01T14:22:11Z",
+      "readings": {
+        "PH": 7.4,
+        "TDS": 344,
+        "TEMP": 27,
+        "LEVEL": 80
+      }
+    },
+    {
+      "seq": 2750792563,
+      "recordedAt": "2027-01-01T14:22:16Z",
+      "readings": {
+        "PH": 7.0,
+        "TDS": 345,
+        "TEMP": 28,
+        "LEVEL": 81
+      }
+    },
+    {
+      "seq": 2750792564,
+      "recordedAt": "2027-01-01T14:22:21Z",
+      "readings": {
+        "PH": 7.1,
+        "TDS": 346,
+        "TEMP": 29,
+        "LEVEL": 78
+      }
+    },
+    {
+      "seq": 2750792565,
+      "recordedAt": "2027-01-01T14:22:26Z",
+      "readings": {
+        "PH": 7.2,
+        "TDS": 347,
+        "TEMP": 27,
+        "LEVEL": 79
+      }
+    },
+    {
+      "seq": 2750792566,
+      "recordedAt": "2027-01-01T14:22:31Z",
+      "readings": {
+        "PH": 7.3,
+        "TDS": 348,
+        "TEMP": 28,
+        "LEVEL": 80
+      }
+    },
+    {
+      "seq": 2750792567,
+      "recordedAt": "2027-01-01T14:22:36Z",
+      "readings": {
+        "PH": 7.4,
+        "TDS": 349,
+        "TEMP": 29,
+        "LEVEL": 81
+      }
+    },
+    {
+      "seq": 2750792568,
+      "recordedAt": "2027-01-01T14:22:41Z",
+      "readings": {
+        "PH": 7.0,
+        "TDS": 340,
+        "TEMP": 27,
+        "LEVEL": 78
+      }
+    },
+    {
+      "seq": 2750792569,
+      "recordedAt": "2027-01-01T14:22:46Z",
+      "readings": {
+        "PH": 7.1,
+        "TDS": 341,
+        "TEMP": 28,
+        "LEVEL": 79
+      }
+    },
+    {
+      "seq": 2750792570,
+      "recordedAt": "2027-01-01T14:22:51Z",
+      "readings": {
+        "PH": 7.2,
+        "TDS": 342,
+        "TEMP": 29,
+        "LEVEL": 80
+      }
+    },
+    {
+      "seq": 2750792571,
+      "recordedAt": "2027-01-01T14:22:56Z",
+      "readings": {
+        "PH": 7.3,
+        "TDS": 343,
+        "TEMP": 27,
+        "LEVEL": 81
+      }
+    },
+    {
+      "seq": 2750792572,
+      "recordedAt": "2027-01-01T14:23:01Z",
+      "readings": {
+        "PH": 7.4,
+        "TDS": 344,
+        "TEMP": 28,
+        "LEVEL": 78
+      }
+    },
+    {
+      "seq": 2750792573,
+      "recordedAt": "2027-01-01T14:23:06Z",
+      "readings": {
+        "PH": 7.0,
+        "TDS": 345,
+        "TEMP": 29,
+        "LEVEL": 79
+      }
+    },
+    {
+      "seq": 2750792574,
+      "recordedAt": "2027-01-01T14:23:11Z",
+      "readings": {
+        "PH": 7.1,
+        "TDS": 346,
+        "TEMP": 27,
+        "LEVEL": 80
+      }
+    },
+    {
+      "seq": 2750792575,
+      "recordedAt": "2027-01-01T14:23:16Z",
+      "readings": {
+        "PH": 7.2,
+        "TDS": 347,
+        "TEMP": 28,
+        "LEVEL": 81
+      }
+    },
+    {
+      "seq": 2750792576,
+      "recordedAt": "2027-01-01T14:23:21Z",
+      "readings": {
+        "PH": 7.3,
+        "TDS": 348,
+        "TEMP": 29,
+        "LEVEL": 78
+      }
+    },
+    {
+      "seq": 2750792577,
+      "recordedAt": "2027-01-01T14:23:26Z",
+      "readings": {
+        "PH": 7.4,
+        "TDS": 349,
+        "TEMP": 27,
+        "LEVEL": 79
+      }
+    },
+    {
+      "seq": 2750792578,
+      "recordedAt": "2027-01-01T14:23:31Z",
+      "readings": {
+        "PH": 7.0,
+        "TDS": 340,
+        "TEMP": 28,
+        "LEVEL": 80
+      }
+    },
+    {
+      "seq": 2750792579,
+      "recordedAt": "2027-01-01T14:23:36Z",
+      "readings": {
+        "PH": 7.1,
+        "TDS": 341,
+        "TEMP": 29,
+        "LEVEL": 81
+      }
+    },
+    {
+      "seq": 2750792580,
+      "recordedAt": "2027-01-01T14:23:41Z",
+      "readings": {
+        "PH": 7.2,
+        "TDS": 342,
+        "TEMP": 27,
+        "LEVEL": 78
+      }
+    },
+    {
+      "seq": 2750792581,
+      "recordedAt": "2027-01-01T14:23:46Z",
+      "readings": {
+        "PH": 7.3,
+        "TDS": 343,
+        "TEMP": 28,
+        "LEVEL": 79
+      }
+    },
+    {
+      "seq": 2750792582,
+      "recordedAt": "2027-01-01T14:23:51Z",
+      "readings": {
+        "PH": 7.4,
+        "TDS": 344,
+        "TEMP": 29,
+        "LEVEL": 80
+      }
+    },
+    {
+      "seq": 2750792583,
+      "recordedAt": "2027-01-01T14:23:56Z",
+      "readings": {
+        "PH": 7.0,
+        "TDS": 345,
+        "TEMP": 27,
+        "LEVEL": 81
+      }
+    },
+    {
+      "seq": 2750792584,
+      "recordedAt": "2027-01-01T14:24:01Z",
+      "readings": {
+        "PH": 7.1,
+        "TDS": 346,
+        "TEMP": 28,
+        "LEVEL": 78
+      }
+    },
+    {
+      "seq": 2750792585,
+      "recordedAt": "2027-01-01T14:24:06Z",
+      "readings": {
+        "PH": 7.2,
+        "TDS": 347,
+        "TEMP": 29,
+        "LEVEL": 79
+      }
+    },
+    {
+      "seq": 2750792586,
+      "recordedAt": "2027-01-01T14:24:11Z",
+      "readings": {
+        "PH": 7.3,
+        "TDS": 348,
+        "TEMP": 27,
+        "LEVEL": 80
+      }
+    },
+    {
+      "seq": 2750792587,
+      "recordedAt": "2027-01-01T14:24:16Z",
+      "readings": {
+        "PH": 7.4,
+        "TDS": 349,
+        "TEMP": 28,
+        "LEVEL": 81
+      }
+    },
+    {
+      "seq": 2750792588,
+      "recordedAt": "2027-01-01T14:24:21Z",
+      "readings": {
+        "PH": 7.0,
+        "TDS": 340,
+        "TEMP": 29,
+        "LEVEL": 78
+      }
+    },
+    {
+      "seq": 2750792589,
+      "recordedAt": "2027-01-01T14:24:26Z",
+      "readings": {
+        "PH": 7.1,
+        "TDS": 341,
+        "TEMP": 27,
+        "LEVEL": 79
+      }
+    },
+    {
+      "seq": 2750792590,
+      "recordedAt": "2027-01-01T14:24:31Z",
+      "readings": {
+        "PH": 7.2,
+        "TDS": 342,
+        "TEMP": 28,
+        "LEVEL": 80
+      }
+    },
+    {
+      "seq": 2750792591,
+      "recordedAt": "2027-01-01T14:24:36Z",
+      "readings": {
+        "PH": 7.3,
+        "TDS": 343,
+        "TEMP": 29,
+        "LEVEL": 81
+      }
+    },
+    {
+      "seq": 2750792592,
+      "recordedAt": "2027-01-01T14:24:41Z",
+      "readings": {
+        "PH": 7.4,
+        "TDS": 344,
+        "TEMP": 27,
+        "LEVEL": 78
+      }
+    },
+    {
+      "seq": 2750792593,
+      "recordedAt": "2027-01-01T14:24:46Z",
+      "readings": {
+        "PH": 7.0,
+        "TDS": 345,
+        "TEMP": 28,
+        "LEVEL": 79
+      }
+    },
+    {
+      "seq": 2750792594,
+      "recordedAt": "2027-01-01T14:24:51Z",
+      "readings": {
+        "PH": 7.1,
+        "TDS": 346,
+        "TEMP": 29,
+        "LEVEL": 80
+      }
+    },
+    {
+      "seq": 2750792595,
+      "recordedAt": "2027-01-01T14:24:56Z",
+      "readings": {
+        "PH": 7.2,
+        "TDS": 347,
+        "TEMP": 27,
+        "LEVEL": 81
+      }
+    },
+    {
+      "seq": 2750792596,
+      "recordedAt": "2027-01-01T14:25:01Z",
+      "readings": {
+        "PH": 7.3,
+        "TDS": 348,
+        "TEMP": 28,
+        "LEVEL": 78
+      }
+    },
+    {
+      "seq": 2750792597,
+      "recordedAt": "2027-01-01T14:25:06Z",
+      "readings": {
+        "PH": 7.4,
+        "TDS": 349,
+        "TEMP": 29,
+        "LEVEL": 79
+      }
+    },
+    {
+      "seq": 2750792598,
+      "recordedAt": "2027-01-01T14:25:11Z",
+      "readings": {
+        "PH": 7.0,
+        "TDS": 340,
+        "TEMP": 27,
+        "LEVEL": 80
+      }
+    },
+    {
+      "seq": 2750792599,
+      "recordedAt": "2027-01-01T14:25:16Z",
+      "readings": {
+        "PH": 7.1,
+        "TDS": 341,
+        "TEMP": 28,
+        "LEVEL": 81
+      }
+    },
+    {
+      "seq": 2750792600,
+      "recordedAt": "2027-01-01T14:25:21Z",
+      "readings": {
+        "PH": 7.2,
+        "TDS": 342,
+        "TEMP": 29,
+        "LEVEL": 78
+      }
+    },
+    {
+      "seq": 2750792601,
+      "recordedAt": "2027-01-01T14:25:26Z",
+      "readings": {
+        "PH": 7.3,
+        "TDS": 343,
+        "TEMP": 27,
+        "LEVEL": 79
+      }
+    },
+    {
+      "seq": 2750792602,
+      "recordedAt": "2027-01-01T14:25:31Z",
+      "readings": {
+        "PH": 7.4,
+        "TDS": 344,
+        "TEMP": 28,
+        "LEVEL": 80
+      }
+    },
+    {
+      "seq": 2750792603,
+      "recordedAt": "2027-01-01T14:25:36Z",
+      "readings": {
+        "PH": 7.0,
+        "TDS": 345,
+        "TEMP": 29,
+        "LEVEL": 81
+      }
+    },
+    {
+      "seq": 2750792604,
+      "recordedAt": "2027-01-01T14:25:41Z",
+      "readings": {
+        "PH": 7.1,
+        "TDS": 346,
+        "TEMP": 27,
+        "LEVEL": 78
+      }
+    },
+    {
+      "seq": 2750792605,
+      "recordedAt": "2027-01-01T14:25:46Z",
+      "readings": {
+        "PH": 7.2,
+        "TDS": 347,
+        "TEMP": 28,
+        "LEVEL": 79
+      }
+    },
+    {
+      "seq": 2750792606,
+      "recordedAt": "2027-01-01T14:25:51Z",
+      "readings": {
+        "PH": 7.3,
+        "TDS": 348,
+        "TEMP": 29,
+        "LEVEL": 80
+      }
+    },
+    {
+      "seq": 2750792607,
+      "recordedAt": "2027-01-01T14:25:56Z",
+      "readings": {
+        "PH": 7.4,
+        "TDS": 349,
+        "TEMP": 27,
+        "LEVEL": 81
+      }
+    }
+  ]
+}

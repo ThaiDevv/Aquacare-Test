@@ -1,0 +1,6 @@
+{
+  "dockerState": "exited unhealthy",
+  "brokerPubAck": true,
+  "applicationAck": null,
+  "observationSeconds": 15
+}

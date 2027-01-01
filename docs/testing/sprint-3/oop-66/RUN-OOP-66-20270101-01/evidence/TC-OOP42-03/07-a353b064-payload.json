@@ -1,0 +1,35 @@
+{
+  "batchId": "oop66-db-recovery-a353b064",
+  "records": [
+    {
+      "seq": 3210908871,
+      "recordedAt": "2027-01-01T14:57:25Z",
+      "readings": {
+        "PH": 7.1,
+        "TDS": 345,
+        "TEMP": 28,
+        "LEVEL": 80
+      }
+    },
+    {
+      "seq": 3210908872,
+      "recordedAt": "2027-01-01T14:57:30Z",
+      "readings": {
+        "PH": 7.199999999999999,
+        "TDS": 346,
+        "TEMP": 28,
+        "LEVEL": 80
+      }
+    },
+    {
+      "seq": 3210908873,
+      "recordedAt": "2027-01-01T14:57:35Z",
+      "readings": {
+        "PH": 7.3,
+        "TDS": 347,
+        "TEMP": 28,
+        "LEVEL": 80
+      }
+    }
+  ]
+}
