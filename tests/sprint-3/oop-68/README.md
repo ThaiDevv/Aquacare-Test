@@ -48,10 +48,13 @@ python firmware/esp32-iot/tests/run_host_tests.py `
 3. Chạy các lệnh kiểm chứng tự động (truyền mật khẩu qua biến môi trường, không gõ trực tiếp vào log):
    ```powershell
    # TC-OOP33-02: Theo dõi heartbeat 10 phút (600 giây) và kiểm hợp đồng contracts/asyncapi.yaml
+   # Mặc định yêu cầu tối thiểu 19 bản tin trong 600s (floor(duration / max-interval) - 1), QoS=0, retain=false,
+   # delta nằm trong [15, 30]s và không có khoảng im lặng đầu/cuối vượt 32s (có thể tùy chỉnh bằng --min-messages)
    $env:OOP68_MQTT_PASS = "<mật-khẩu-service-monitor>"
    python tests/sprint-3/oop-68/hardware_verifier.py heartbeat-watch `
      --host <BROKER_HOST> --port 8883 --cafile <PATH_TO_CA_CRT> `
      --user <SERVICE_USER> --mac <12_HEX_MAC> --duration 600 `
+     --expected-fw-version esp32-0.1.0 `
      --out docs/testing/sprint-3/oop-68/<RUN_ID>/TC-OOP33-02
 
    # TC-OOP33-04: Theo dõi 5 lần tắt/bật điểm phát WiFi riêng
@@ -60,10 +63,18 @@ python firmware/esp32-iot/tests/run_host_tests.py `
      --user <SERVICE_USER> --mac <12_HEX_MAC> --cycles 5 `
      --out docs/testing/sprint-3/oop-68/<RUN_ID>/TC-OOP33-04
 
+   # TC-DEV-04.02: Rút nguồn USB/adapter 1 đủ 3 lần, đo thời gian chuyển Offline <= 95s (V-14) qua WebSocket live
+   $env:OOP68_JWT_TOKEN = "<JWT-chủ-ao>"
+   python tests/sprint-3/oop-68/hardware_verifier.py offline-watch `
+     --ws-url wss://<KONG_HOST>/ws/v1/ponds/<POND_ID>/live `
+     --host <BROKER_HOST> --port 8883 --cafile <PATH_TO_CA_CRT> `
+     --user <SERVICE_USER> --mac <12_HEX_MAC> --cycles 3 --max-offline-sec 95 `
+     --out docs/testing/sprint-3/oop-68/<RUN_ID>/TC-DEV-04.02
+
    # TC-OOP33-05: Kiểm tra /api/status xác nhận đổi WiFi không nạp lại firmware và không lộ mật khẩu
    $env:OOP68_PORTAL_PASS = "<mật-khẩu-portal-của-bo>"
    python tests/sprint-3/oop-68/hardware_verifier.py check-portal `
      --url http://<ESP32_IP>/api/status --expected-ssid "<WIFI_B_SSID>" `
      --out docs/testing/sprint-3/oop-68/<RUN_ID>/TC-OOP33-05
    ```
-4. Với `TC-DEV-04.02`: rút nguồn USB/adapter 1 đủ 3 lần, bấm giờ đồng hồ tới khi giao diện Web báo `Offline`, xác nhận cả 3 lần ≤ 95 giây (V-14) và lưu video + bảng 3 lần đo.
+4. Với `TC-DEV-04.02`: nếu chạy không dùng `--ws-url`, lệnh `offline-watch` tự chuyển sang chế độ bấm giờ thủ công kết hợp theo dõi Web (và đối chiếu MQTT nếu có `--host`), xác nhận cả 3/3 lần báo `Offline` ≤ 95 giây (V-14) và lưu kèm video + `offline_watch.json`.

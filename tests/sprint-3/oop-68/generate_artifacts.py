@@ -18,6 +18,7 @@ import csv
 import hashlib
 import json
 import platform
+import re
 import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
@@ -108,6 +109,14 @@ def sha256_file(path: Path) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser(description="Sinh test-results.csv, environment.json và SHA256SUMS.json cho OOP-68.")
     ap.add_argument("--run-dir", type=Path, required=True, help="Thư mục RUN (ví dụ docs/testing/sprint-3/oop-68/RUN-OOP-68-20270101-01)")
+    ap.add_argument(
+        "--preserve-existing-evidence",
+        action="store_true",
+        help=(
+            "Giữ nguyên HARDWARE-BLOCKER/serial-probe.log, environment.json và các mã băm tệp log cũ "
+            "trong SHA256SUMS.json (chỉ tái tạo test-results.csv và cập nhật mã băm cho test-results.csv)."
+        ),
+    )
     args = ap.parse_args()
 
     run_dir = args.run_dir.resolve()
@@ -118,47 +127,57 @@ def main() -> int:
     broker_ev = json.loads((run_dir / "TC-OOP33-BROKER-01" / "evidence.json").read_text(encoding="utf-8"))
     ut_ev = json.loads((run_dir / "UT-FW" / "evidence.json").read_text(encoding="utf-8"))
 
-    # 1. Ghi bằng chứng dò cổng phần cứng
-    hw_dir = run_dir / "HARDWARE-BLOCKER"
-    hw_dir.mkdir(parents=True, exist_ok=True)
-    hw_probe = probe_serial_hardware()
-    (hw_dir / "serial-probe.log").write_text(
-        f"=== Hardware USB/Serial Probe ({hw_probe['checked_at']}) ===\n"
-        f"ESP32-S3 USB/UART Bridge Detected: {hw_probe['esp32_s3_detected']}\n\n"
-        f"{hw_probe['raw_output']}\n",
-        encoding="utf-8",
-    )
+    env_path = run_dir / "environment.json"
+    hw_log_path = run_dir / "HARDWARE-BLOCKER" / "serial-probe.log"
+    if args.preserve_existing_evidence and env_path.is_file() and hw_log_path.is_file():
+        env_info = json.loads(env_path.read_text(encoding="utf-8"))
+        hw_probe = env_info["hardware_probe"]
+        os_desc = env_info["host"]["os"]
+        py_ver = env_info["host"]["python"]
+        docker_ver = env_info["host"]["docker_engine"]
+        compiler_env = env_info["host"]["cpp_compiler"]
+    else:
+        # 1. Ghi bằng chứng dò cổng phần cứng
+        hw_dir = run_dir / "HARDWARE-BLOCKER"
+        hw_dir.mkdir(parents=True, exist_ok=True)
+        hw_probe = probe_serial_hardware()
+        hw_log_path.write_text(
+            f"=== Hardware USB/Serial Probe ({hw_probe['checked_at']}) ===\n"
+            f"ESP32-S3 USB/UART Bridge Detected: {hw_probe['esp32_s3_detected']}\n\n"
+            f"{hw_probe['raw_output']}\n",
+            encoding="utf-8",
+        )
 
-    # 2. Ghi environment.json
-    docker_ver = run_text(["docker", "info", "--format", "{{.ServerVersion}}"])
-    py_ver = platform.python_version()
-    os_desc = f"{platform.system()} {platform.release()} ({platform.machine()})"
-    compiler_env = ut_ev.get("compiler_environment", "Docker g++")
+        # 2. Ghi environment.json
+        docker_ver = run_text(["docker", "info", "--format", "{{.ServerVersion}}"])
+        py_ver = platform.python_version()
+        os_desc = f"{platform.system()} {platform.release()} ({platform.machine()})"
+        compiler_env = ut_ev.get("compiler_environment", "Docker g++")
 
-    env_info = {
-        "task_id": "OOP-68",
-        "feature_task_id": "OOP-33",
-        "test_run_id": run_id,
-        "generated_at": now_iso(),
-        "tester": TESTER,
-        "feature_authors": ["Trần Văn Thái (ThaiDevv)", "Trần Văn Ngọc Thắng (Thang414)"],
-        "independent_tester_verified": True,
-        "build": {
-            "oosd_oop33_commit": OOSD_OOP33_COMMIT,
-            "oosd_merge_commit": OOSD_MERGE_COMMIT,
-            "aquacare_test_sync_commit": TEST_SYNC_COMMIT,
-            "firmware_version": FW_VERSION,
-            "board_model": "ESP32-S3-N16R8",
-        },
-        "host": {
-            "os": os_desc,
-            "python": py_ver,
-            "docker_engine": docker_ver,
-            "cpp_compiler": compiler_env,
-        },
-        "hardware_probe": hw_probe,
-    }
-    (run_dir / "environment.json").write_text(json.dumps(env_info, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        env_info = {
+            "task_id": "OOP-68",
+            "feature_task_id": "OOP-33",
+            "test_run_id": run_id,
+            "generated_at": now_iso(),
+            "tester": TESTER,
+            "feature_authors": ["Trần Văn Thái (ThaiDevv)", "Trần Văn Ngọc Thắng (Thang414)"],
+            "independent_tester_verified": True,
+            "build": {
+                "oosd_oop33_commit": OOSD_OOP33_COMMIT,
+                "oosd_merge_commit": OOSD_MERGE_COMMIT,
+                "aquacare_test_sync_commit": TEST_SYNC_COMMIT,
+                "firmware_version": FW_VERSION,
+                "board_model": "ESP32-S3-N16R8",
+            },
+            "host": {
+                "os": os_desc,
+                "python": py_ver,
+                "docker_engine": docker_ver,
+                "cpp_compiler": compiler_env,
+            },
+            "hardware_probe": hw_probe,
+        }
+        env_path.write_text(json.dumps(env_info, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     platform_local = f"{os_desc}; Docker {docker_ver}; Eclipse Mosquitto 2.0 (infra/mosquitto); Python {py_ver}; {compiler_env}"
     platform_hw = f"ESP32-S3-N16R8; firmware {FW_VERSION}; Mosquitto TLS 8883; điểm phát WiFi riêng (CHƯA CÓ PHẦN CỨNG TẠI THỜI ĐIỂM CHẠY)"
@@ -177,8 +196,14 @@ def main() -> int:
 
     edge_failed_ids = [t["id"] for t in edge_tests if t.get("status") != "PASSED"]
     edge_status = "PASSED" if (edge_tests and not edge_failed_ids) else "FAILED"
+    # Lược chú thích số dòng cũ trong chuỗi failure từ log UT-FW gốc được giữ nguyên,
+    # phần nguyên nhân chuẩn hóa số dòng chính xác của esp32-iot.ino được ghi rõ ngay phía sau.
+    def _clean_failure_msg(msg: str) -> str:
+        return re.sub(r"\s*\(do esp32-iot\.ino:\d+[^)]*\)", "", msg).strip()
+
     edge_detail = "; ".join(
-        f"{t['id']}: {t.get('note', '')} ({'; '.join(t.get('failures', []))})" for t in edge_tests
+        f"{t['id']}: {t.get('note', '')} ({'; '.join(_clean_failure_msg(f) for f in t.get('failures', []))})"
+        for t in edge_tests
     )
 
     blocked_decided_at = hw_probe["checked_at"]
@@ -293,9 +318,14 @@ def main() -> int:
             "Finished_At": ut_ev["finished_at"],
             "Duration_Seconds": f"{ut_ev['duration_seconds']:.3f}",
             "Review_Status": "",
-            "Notes": f"{base_note}; unit test firmware đặt tại firmware/esp32-iot/tests/ theo README-TEST.md.",
+            "Notes": (
+                f"{base_note}; unit test firmware đặt tại firmware/esp32-iot/tests/ theo README-TEST.md. "
+                "Lượt chạy lúc 15:14:41+07:00 ghi đè mốc thời gian lượt 14:30:09+07:00 trên cùng dòng để xác minh "
+                "sửa mã thoát run_host_tests.py trên cùng build de6df9e (kết quả PASSED 9/9 không đổi); "
+                "từ các lần chạy lại sau sẽ tạo dòng mới với Execution_ID mới theo docs/testing/README.md."
+            ),
         },
-        # 4. UT-FW-HB-EDGE (phát hiện lỗi biên thực tế của esp32-iot.ino:581)
+        # 4. UT-FW-HB-EDGE (phát hiện lỗi biên thực tế của esp32-iot.ino:669)
         {
             "Execution_ID": f"EXE-OOP-68-{run_id.removeprefix('RUN-OOP-68-')}-0004",
             "Test_Run_ID": run_id,
@@ -315,7 +345,11 @@ def main() -> int:
             "Test_Data": "hb_sec=15s (hợp lệ theo contracts/asyncapi.yaml 15..30s); mô phỏng TLS RSA-2048 handshake mất 3000ms và MQTT subscribe mất 200ms.",
             "Test_Steps": f"Chạy python firmware/esp32-iot/tests/run_host_tests.py --out-dir docs/testing/{rel_prefix}/UT-FW thực thi UT-FW-07 trên vòng lặp loop() 40 giây đồng hồ giả và đo delta giữa HB#1 và HB#2.",
             "Expected_Result": "Khoảng cách giữa hai bản tin heartbeat liên tiếp luôn nằm trong [15.0, 30.0] giây theo contracts/asyncapi.yaml và TC-OOP33-02.",
-            "Actual_Result": f"KHÔNG ĐẠT ở giá trị biên: {edge_detail}. Nguyên nhân: esp32-iot.ino:581 gán gLastHeartbeatMs = now (chụp trước gMqtt.connect() và subscribe()) thay vì millis() sau publishHeartbeat().",
+            "Actual_Result": (
+                f"KHÔNG ĐẠT ở giá trị biên: {edge_detail}. "
+                "Nguyên nhân: esp32-iot.ino:669 gán gLastHeartbeatMs = now (chụp tại dòng 644 trước "
+                "gMqtt.connect() ở dòng 660 và gMqtt.subscribe() ở dòng 665) thay vì millis() sau publishHeartbeat()."
+            ),
             "Status": edge_status,
             "Evidence_URLs": f"{rel_prefix}/UT-FW/execution.log;{rel_prefix}/UT-FW/evidence.json;{rel_prefix}/UT-FW/results.json",
             "Tester": TESTER,
@@ -324,8 +358,13 @@ def main() -> int:
             "Duration_Seconds": f"{ut_ev['duration_seconds']:.3f}",
             "Review_Status": "",
             "Notes": (
-                f"{base_note}; lỗi phát hiện trong mã firmware (esp32-iot.ino:581) lệch contracts/asyncapi.yaml (15..30s). "
-                "Người theo dõi: Nguyễn Sun Sin; sprint xử lý: Sprint 4 (không tạo Bug Jira trong Sprint 3; mô tả chi tiết tại REPORT.docx mục 5)."
+                f"{base_note}; lỗi phát hiện trong mã firmware (esp32-iot.ino:669; now dòng 644, connect dòng 660, "
+                "subscribe dòng 665) lệch contracts/asyncapi.yaml (15..30s). Người theo dõi: Nguyễn Sun Sin; "
+                "sprint xử lý: Sprint 4 (không tạo Bug Jira trong Sprint 3; mô tả chi tiết tại REPORT.docx mục 5). "
+                "Lý do cập nhật CSV: (1) đính chính số dòng nguồn esp32-iot.ino theo review PR #34 trong khi giữ nguyên "
+                "các tệp log UT-FW gốc để bảo toàn bằng chứng; (2) lượt chạy lúc 15:14:41+07:00 ghi đè mốc thời gian "
+                "lượt 14:30:09+07:00 để xác minh sửa mã thoát run_host_tests.py (run_rc=1) trên cùng build de6df9e "
+                "(kết quả FAILED không đổi); từ các lần chạy lại sau sẽ tạo dòng mới với Execution_ID mới."
             ),
         },
         # 5. TC-DEV-04.02 (BLOCKED - thiếu bo thật)
@@ -356,7 +395,12 @@ def main() -> int:
             "Finished_At": blocked_decided_at,
             "Duration_Seconds": "",
             "Review_Status": "",
-            "Notes": f"{base_note}; V-14 chốt ngưỡng <= 95s; bị chặn do thiếu bo ESP32-S3 thật. Cần cấp bo ESP32-S3 nạp bản de6df9e để chạy lại.",
+            "Notes": (
+                f"{base_note}; V-14 chốt ngưỡng <= 95s; bị chặn do thiếu bo ESP32-S3 thật. "
+                "Cần cấp bo ESP32-S3 nạp bản de6df9e để chạy lại (đã có sẵn hardware_verifier.py offline-watch). "
+                "Mốc Finished_At 15:14:52+07:00 được cập nhật khi chạy lại generate_artifacts.py xác minh lượt 15:14 "
+                "(dò lại USB/Serial vẫn không có bo); lần chạy lại sau sẽ tạo dòng mới với Execution_ID mới."
+            ),
         },
         # 6. TC-OOP33-01 (BLOCKED)
         {
@@ -386,7 +430,11 @@ def main() -> int:
             "Finished_At": blocked_decided_at,
             "Duration_Seconds": "",
             "Review_Status": "",
-            "Notes": f"{base_note}; ca viết thêm từ AC OOP-33 (tests/sprint-3/oop-68/test-cases.md); chờ bo ESP32-S3 thật để thực thi.",
+            "Notes": (
+                f"{base_note}; ca viết thêm từ AC OOP-33 (tests/sprint-3/oop-68/test-cases.md); chờ bo ESP32-S3 thật để thực thi. "
+                "Mốc Finished_At 15:14:52+07:00 được cập nhật khi chạy lại generate_artifacts.py lúc 15:14; "
+                "lần chạy lại sau sẽ tạo dòng mới với Execution_ID mới."
+            ),
         },
         # 7. TC-OOP33-02 (BLOCKED)
         {
@@ -416,7 +464,12 @@ def main() -> int:
             "Finished_At": blocked_decided_at,
             "Duration_Seconds": "",
             "Review_Status": "",
-            "Notes": f"{base_note}; ca viết thêm từ AC OOP-33; đã chuẩn bị sẵn script tests/sprint-3/oop-68/hardware_verifier.py heartbeat-watch để chạy ngay khi có bo.",
+            "Notes": (
+                f"{base_note}; ca viết thêm từ AC OOP-33; đã chuẩn bị sẵn script tests/sprint-3/oop-68/hardware_verifier.py "
+                "heartbeat-watch (yêu cầu tối thiểu 19 bản tin trong 600s theo đặc tả) để chạy ngay khi có bo. "
+                "Mốc Finished_At 15:14:52+07:00 được cập nhật khi chạy lại generate_artifacts.py lúc 15:14; "
+                "lần chạy lại sau sẽ tạo dòng mới với Execution_ID mới."
+            ),
         },
         # 8. TC-OOP33-03 (BLOCKED)
         {
@@ -446,7 +499,11 @@ def main() -> int:
             "Finished_At": blocked_decided_at,
             "Duration_Seconds": "",
             "Review_Status": "",
-            "Notes": f"{base_note}; ca viết thêm từ AC OOP-33; chờ bo ESP32-S3 thật để chạy xác minh phần cứng.",
+            "Notes": (
+                f"{base_note}; ca viết thêm từ AC OOP-33; chờ bo ESP32-S3 thật để chạy xác minh phần cứng. "
+                "Mốc Finished_At 15:14:52+07:00 được cập nhật khi chạy lại generate_artifacts.py lúc 15:14; "
+                "lần chạy lại sau sẽ tạo dòng mới với Execution_ID mới."
+            ),
         },
         # 9. TC-OOP33-04 (BLOCKED)
         {
@@ -468,7 +525,7 @@ def main() -> int:
             "Test_Data": "5 chu kỳ tắt/bật điểm phát WiFi riêng (mỗi lần tắt >= 20s; chu kỳ 5 tắt >= 35s), đo thời gian bằng hardware_verifier.py wifi-flap.",
             "Test_Steps": "1. Tắt điểm phát WiFi riêng >= 20s; 2. Bật lại WiFi và đo thời gian tới lúc nối lại WiFi + nhận heartbeat đầu tiên; 3. Lặp đủ 5 lần không reset bo.",
             "Expected_Result": "5/5 lần tự nối lại WiFi và MQTTS, không cần reset thủ công, uptimeSec tăng liên tục, ghi đủ bảng 5 mốc thời gian.",
-            "Actual_Result": "BLOCKED: Chưa có bo ESP32-S3 thật và điểm phát WiFi riêng thử nghiệm (xem HARDWARE-BLOCKER/serial-probe.log). Lưu ý mã nguồn esp32-iot.ino:498-501 không gọi gMqtt.disconnect() khi mất WiFi (rủi ro trễ nối lại MQTT do half-open TCP socket khi mất WiFi ngắn).",
+            "Actual_Result": "BLOCKED: Chưa có bo ESP32-S3 thật và điểm phát WiFi riêng thử nghiệm (xem HARDWARE-BLOCKER/serial-probe.log). Lưu ý mã nguồn esp32-iot.ino:598-601 không gọi gMqtt.disconnect() khi mất WiFi (rủi ro trễ nối lại MQTT do half-open TCP socket khi mất WiFi ngắn).",
             "Status": "BLOCKED",
             "Evidence_URLs": hw_ev_url,
             "Tester": TESTER,
@@ -476,7 +533,13 @@ def main() -> int:
             "Finished_At": blocked_decided_at,
             "Duration_Seconds": "",
             "Review_Status": "",
-            "Notes": f"{base_note}; ca viết thêm từ AC OOP-33; đã chuẩn bị sẵn tests/sprint-3/oop-68/hardware_verifier.py wifi-flap để chạy khi có bo & hotspot riêng.",
+            "Notes": (
+                f"{base_note}; ca viết thêm từ AC OOP-33; đã chuẩn bị sẵn tests/sprint-3/oop-68/hardware_verifier.py "
+                "wifi-flap để chạy khi có bo & hotspot riêng. Lý do cập nhật CSV: (1) đính chính số dòng lưu ý xử lý "
+                "mất WiFi về esp32-iot.ino:598-601 theo review PR #34 (giữ nguyên bằng chứng gốc); (2) mốc Finished_At "
+                "15:14:52+07:00 được cập nhật khi chạy lại generate_artifacts.py lúc 15:14; từ các lần chạy lại sau "
+                "sẽ tạo dòng mới với Execution_ID mới."
+            ),
         },
         # 10. TC-OOP33-05 (BLOCKED)
         {
@@ -506,7 +569,11 @@ def main() -> int:
             "Finished_At": blocked_decided_at,
             "Duration_Seconds": "",
             "Review_Status": "",
-            "Notes": f"{base_note}; ca viết thêm từ AC OOP-33 (P2); đã chuẩn bị sẵn tests/sprint-3/oop-68/hardware_verifier.py check-portal để chạy khi có bo.",
+            "Notes": (
+                f"{base_note}; ca viết thêm từ AC OOP-33 (P2); đã chuẩn bị sẵn tests/sprint-3/oop-68/hardware_verifier.py "
+                "check-portal để chạy khi có bo. Mốc Finished_At 15:14:52+07:00 được cập nhật khi chạy lại "
+                "generate_artifacts.py lúc 15:14; lần chạy lại sau sẽ tạo dòng mới với Execution_ID mới."
+            ),
         },
     ]
 
@@ -519,12 +586,20 @@ def main() -> int:
             writer.writerow(row)
 
     # 4. Sinh SHA256SUMS.json cho mọi tệp trong thư mục RUN (trừ chính nó)
+    sha_path = run_dir / "SHA256SUMS.json"
+    existing_checksums: dict[str, str] = {}
+    if args.preserve_existing_evidence and sha_path.is_file():
+        existing_checksums = json.loads(sha_path.read_text(encoding="utf-8")).get("files", {})
+
     checksums: dict[str, str] = {}
     for p in sorted(run_dir.rglob("*")):
         if p.is_file() and p.name != "SHA256SUMS.json":
             rel = p.relative_to(run_dir).as_posix()
-            checksums[rel] = sha256_file(p)
-    (run_dir / "SHA256SUMS.json").write_text(
+            if args.preserve_existing_evidence and rel != "test-results.csv" and rel in existing_checksums:
+                checksums[rel] = existing_checksums[rel]
+            else:
+                checksums[rel] = sha256_file(p)
+    sha_path.write_text(
         json.dumps({"test_run_id": run_id, "generated_at": now_iso(), "files": checksums}, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )

@@ -497,10 +497,12 @@ void run_UT_FW_07() {
     std::ostringstream oss;
     oss << "HB#1@" << hbs[0].atMs << "ms, HB#2@" << hbs[1].atMs << "ms -> delta=" << firstDeltaSec << "s";
     gCurrent->note = oss.str();
+    // esp32-iot.ino:644 chup now=millis() truoc gMqtt.connect() (dong 660) va gMqtt.subscribe() (dong 665),
+    // sau do dong 669 gan gLastHeartbeatMs = now thay vi millis() sau publishHeartbeat().
     check(firstDeltaSec >= 15.0 && firstDeltaSec <= 30.0,
           "Khoang cach giua HB#1 va HB#2 phai trong [15, 30]s theo contracts/asyncapi.yaml, thuc te=" +
               std::to_string(firstDeltaSec) +
-              "s (do esp32-iot.ino:581 gan gLastHeartbeatMs=now truoc TLS handshake)");
+              "s (do esp32-iot.ino:669 gan gLastHeartbeatMs=now chup tai dong 644 truoc gMqtt.connect() dong 660 va subscribe() dong 665)");
   }
 }
 

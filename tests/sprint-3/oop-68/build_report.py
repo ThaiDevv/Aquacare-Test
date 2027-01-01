@@ -229,7 +229,7 @@ def build_report(template_path: Path, run_dir: Path, out_path: Path) -> None:
         tables[0],
         [
             ["Mã tài liệu / task", "RPT-OOP-68 / Task tính năng: OOP-33 / Task kiểm thử: OOP-68"],
-            ["Phiên bản / ngày lập", "v1.1 / 01/01/2027 (+07:00)"],
+            ["Phiên bản / ngày lập", "v1.2 / 01/01/2027 (+07:00)"],
             ["Đợt kiểm thử / sprint", f"{run_id} / Sprint 3"],
             [
                 "Người lập / người thực hiện",
@@ -266,7 +266,8 @@ def build_report(template_path: Path, run_dir: Path, out_path: Path) -> None:
         f"unit test C++17 biên dịch trực tiếp mã firmware trên máy tính (UT-FW-CORE: PASSED 9/9 mục). Tuy nhiên, unit "
         f"test giá trị biên UT-FW-HB-EDGE (UT-FW-07, {ut_failed_exec_id}) KHÔNG ĐẠT (FAILED): tại hb_sec=15s với TLS "
         f"handshake 3,0s + subscribe 0,2s, khoảng cách hai heartbeat đầu tiên chỉ còn 11,8s (< 15,0s theo contracts/asyncapi.yaml) "
-        f"do esp32-iot.ino:581 gán gLastHeartbeatMs = now trước khi kết nối MQTT. Sáu ca bắt buộc bo ESP32-S3 thật "
+        f"do esp32-iot.ino:669 gán gLastHeartbeatMs = now (chụp tại dòng 644 trước gMqtt.connect() dòng 660 và "
+        f"gMqtt.subscribe() dòng 665). Sáu ca bắt buộc bo ESP32-S3 thật "
         f"(TC-DEV-04.02, TC-OOP33-01..05) bị BLOCKED do máy kiểm thử không có bo ESP32-S3 cắm USB và chưa có điểm phát "
         f"WiFi riêng. Quyết định đề xuất: chưa đủ điều kiện nghiệm thu hoàn chỉnh trên phần cứng thật; chốt có điều kiện "
         f"hồ sơ đợt 1 cho phạm vi hạ tầng/broker và unit test trong Sprint 3, chuyển lỗi UT-FW-HB-EDGE sang tạo task sửa "
@@ -307,9 +308,13 @@ def build_report(template_path: Path, run_dir: Path, out_path: Path) -> None:
     replace_p(
         "[Lịch sử sửa đổi",
         f"Lịch sử sửa đổi: v1.0 (01/01/2027) — {tester} — Phát hành đợt chạy {run_id} (báo cáo Markdown ban đầu trên PR #34); "
-        f"v1.1 (01/01/2027) — {tester} — Khắc phục 2 điểm review PR #34 của Trần Văn Thái: bổ sung REPORT.docx theo mẫu "
+        f"v1.1 (01/01/2027) — {tester} — Khắc phục 2 điểm review vòng 1 PR #34 của Trần Văn Thái: bổ sung REPORT.docx theo mẫu "
         "TEST-REPORT-TEMPLATE.docx (giữ UT-FW-HB-EDGE FAILED, bổ sung người theo dõi, Sprint 4, dẫn chiếu EXE-OOP-68-20270101-01-0004 "
-        "và tham số --out-dir trong lệnh tái hiện); sửa run_host_tests.py trả mã thoát khác 0 khi test C++ thất bại và chạy xác minh lại.",
+        "và tham số --out-dir trong lệnh tái hiện); sửa run_host_tests.py trả mã thoát khác 0 khi test C++ thất bại và chạy xác minh lại; "
+        f"v1.2 (01/01/2027) — {tester} — Khắc phục review vòng 2 PR #34 của Trần Văn Thái: đính chính chính xác số dòng mã nguồn "
+        "firmware/esp32-iot/esp32-iot.ino (dòng 644/660/665/669 và 598–601) giữ nguyên tệp log UT-FW gốc, bổ sung lý do sửa và "
+        "lý do lượt chạy lại 15:14 ghi đè CSV vào Notes, siết chặt kiểm tra số bản tin tối thiểu của hardware_verifier.py heartbeat-watch "
+        "khớp TC-OOP33-02 và bổ sung lệnh con offline-watch phục vụ TC-DEV-04.02.",
     )
 
     # Table 2: Build, môi trường và phương pháp
@@ -400,13 +405,15 @@ def build_report(template_path: Path, run_dir: Path, out_path: Path) -> None:
                 "Ảnh hưởng: khi cấu hình giá trị biên hợp lệ hb_sec=15s (contracts/asyncapi.yaml: 15–30s) và TLS RSA-2048 handshake "
                 "mất 3,0s + subscribe 0,2s, HB#1 phát tại 13200 ms và HB#2 phát tại 25000 ms -> khoảng cách chỉ còn 11,8 giây (< 15,0s). "
                 "Với mặc định hb_sec=20s, nếu handshake (timeout 8s) + subscribe > 5s thì cặp đầu tiên cũng vi phạm < 15s.\n"
-                "Nguyên nhân đã xác minh: firmware/esp32-iot/esp32-iot.ino:546 chụp now=millis() trước hai lệnh mạng blocking "
-                "gMqtt.connect() và gMqtt.subscribe(), rồi dòng 581 gán gLastHeartbeatMs = now thay vì millis() sau publishHeartbeat().\n"
-                f"Dẫn chiếu CSV & log: docs/testing/{rel_ev}/test-results.csv (dòng {ut_failed_exec_id}); "
+                "Nguyên nhân đã xác minh: firmware/esp32-iot/esp32-iot.ino:644 chụp now=millis() trước hai lệnh mạng blocking "
+                "gMqtt.connect(...) (dòng 660) và gMqtt.subscribe(...) (dòng 665), rồi dòng 669 gán gLastHeartbeatMs = now "
+                "thay vì millis() sau publishHeartbeat().\n"
+                f"Dẫn chiếu CSV & log: docs/testing/{rel_ev}/test-results.csv (dòng {ut_failed_exec_id}; đã ghi rõ lý do đính chính "
+                "số dòng trong Notes và giữ nguyên các tệp log UT-FW gốc); "
                 f"docs/testing/{rel_ev}/UT-FW/execution.log; docs/testing/{rel_ev}/UT-FW/evidence.json; docs/testing/{rel_ev}/UT-FW/results.json.",
                 "Trạng thái: giữ FAILED (không tạo Bug Jira trong Sprint 3 theo docs/testing/README.md).\n"
                 f"Người theo dõi: {tester} (QA phụ trách OOP-68; chuyển Test Lead Trần Văn Thái gom vào báo cáo tuần 3 để tạo task sửa lỗi trên repo aquacare-oosd).\n"
-                "Sprint xử lý: Sprint 4 (sửa esp32-iot.ino:581 thành gLastHeartbeatMs = millis();).\n"
+                "Sprint xử lý: Sprint 4 (sửa esp32-iot.ino:669 thành gLastHeartbeatMs = millis();).\n"
                 "Điều kiện chạy lại: sau khi đồng bộ bản sửa từ OOSD, giữ nguyên hồ sơ đợt cũ và chạy lại lệnh "
                 "python firmware/esp32-iot/tests/run_host_tests.py --out-dir docs/testing/sprint-3/oop-68/<RUN_MỚI>/UT-FW "
                 f"(kỳ vọng mã thoát 0 và delta >= 15,0s), ghi dòng Execution_ID mới dẫn chiếu về {ut_failed_exec_id}.",
@@ -423,7 +430,7 @@ def build_report(template_path: Path, run_dir: Path, out_path: Path) -> None:
             ],
             [
                 "Lưu ý kỹ thuật qua rà soát tĩnh (theo dõi thêm khi chạy bo thật / Sprint 4)",
-                "(1) firmware/esp32-iot/esp32-iot.ino:498-501: khi mất WiFi không chủ động gọi gMqtt.disconnect(), tiềm ẩn trễ nối lại MQTTS "
+                "(1) firmware/esp32-iot/esp32-iot.ino:598–601: khi mất WiFi không chủ động gọi gMqtt.disconnect(), tiềm ẩn trễ nối lại MQTTS "
                 "do half-open TCP socket khi tắt/bật WiFi ngắn (cần quan sát kỹ ở TC-OOP33-04).\n"
                 "(2) infra/mosquitto/docker-entrypoint.sh:23: vòng lặp MQTT_NODE_ACCOUNTS không trim khoảng trắng sau dấu phẩy.\n"
                 "(3) esp32-iot.ino:131: cảnh báo biên dịch GCC -Wformat-truncation trong formatIsoUtcNow().\n"
@@ -528,18 +535,19 @@ def build_report(template_path: Path, run_dir: Path, out_path: Path) -> None:
                 "Đề xuất của người lập",
                 f"Chốt có điều kiện hồ sơ đợt 1 ({run_id}: {passed} PASSED, {failed} FAILED, {blocked} BLOCKED) để duyệt PR #34 vào "
                 "nhánh sprint-3; giữ mở 6 ca phần cứng cho lượt chạy khi cấp đủ bo ESP32-S3 thật và chuyển lỗi UT-FW-HB-EDGE "
-                "(esp32-iot.ino:581) sang tạo task sửa lỗi đầu Sprint 4.",
+                "(esp32-iot.ino:669) sang tạo task sửa lỗi đầu Sprint 4.",
             ],
             ["Kết quả rà soát", "PENDING"],
             [
                 "Người rà soát / thời điểm",
-                "Trần Văn Thái (đã yêu cầu bổ sung ngày 01/01/2027; đã cập nhật v1.1 và gửi lại, chưa phê duyệt)",
+                "Trần Văn Thái (đã gửi yêu cầu review vòng 2 ngày 01/01/2027; đã cập nhật v1.2 và gửi lại, chưa phê duyệt)",
             ],
             [
                 "Ý kiến / điều kiện còn mở",
-                "Đã khắc phục 2 mục review PR #34: (1) bổ sung REPORT.docx từ mẫu kèm thông tin lỗi còn mở và tham số --out-dir; "
-                "(2) sửa run_host_tests.py trả mã thoát khác 0 khi test C++ thất bại. Chờ rà soát lại 5 ca viết thêm (TC-OOP33-01..05), "
-                "hồ sơ v1.1 và kế hoạch bàn giao bo ESP32-S3 thật.",
+                "Đã khắc phục toàn bộ điểm review PR #34: đính chính số dòng esp32-iot.ino (644/660/665/669 và 598–601) giữ nguyên "
+                "log UT-FW gốc, bổ sung lý do sửa và lý do ghi đè lượt 15:14 vào Notes của CSV, cập nhật hardware_verifier.py "
+                "(ngưỡng tối thiểu bản tin cho heartbeat-watch và lệnh offline-watch). Chờ rà soát lại hồ sơ v1.2 và kế hoạch "
+                "bàn giao bo ESP32-S3 thật.",
             ],
         ],
         font_sz=19,
@@ -568,7 +576,7 @@ def build_report(template_path: Path, run_dir: Path, out_path: Path) -> None:
     ftr_root = ET.fromstring(ftr_xml_orig)
     for t_el in ftr_root.findall(".//w:t", NS):
         if t_el.text and ("[Mã task]" in t_el.text or "[Phiên bản]" in t_el.text):
-            t_el.text = t_el.text.replace("[Mã task]", "OOP-68 (OOP-33)").replace("[Phiên bản]", "v1.1")
+            t_el.text = t_el.text.replace("[Mã task]", "OOP-68 (OOP-33)").replace("[Phiên bản]", "v1.2")
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(out_path, "w", compression=zipfile.ZIP_DEFLATED) as zout:
