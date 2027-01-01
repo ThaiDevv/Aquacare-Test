@@ -27,6 +27,7 @@ pipeline {
                     def ma = git url: 'https://github.com/ThaiDevv/Aquacare-Test.git', branch: env.NHANH
                     env.MA_COMMIT = ma.GIT_COMMIT.take(7)
                     currentBuild.displayName = "#${env.BUILD_NUMBER} ${env.MA_COMMIT}"
+                    sh 'git clean -fdq services/.mvn'
                 }
             }
         }
@@ -180,6 +181,21 @@ pipeline {
                         error 'Có unit test hỏng. Đã quét SonarQube xong, dừng ở đây.'
                     }
                 }
+            }
+        }
+
+        stage('6. Đóng gói') {
+            steps {
+                sh 'echo "-DskipTests" >> services/.mvn/maven.config'
+                sh '''
+                    for s in identity pond-config iot-device commerce-ops notification; do
+                        docker build -f services/svc-$s/Dockerfile -t aquacare-ci/svc-$s:$MA_COMMIT services
+                    done
+                    for s in feeding-vision ai-rag; do
+                        docker build -t aquacare-ci/svc-$s:$MA_COMMIT services/svc-$s
+                    done
+                    docker build -t aquacare-ci/mosquitto:$MA_COMMIT infra/mosquitto
+                '''
             }
         }
     }
