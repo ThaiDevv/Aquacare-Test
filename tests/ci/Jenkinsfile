@@ -34,8 +34,6 @@ pipeline {
                     env.MA_COMMIT = ma.GIT_COMMIT.take(7) + (params.DIEN_TAP == 'khong' ? '' : "-dt${env.BUILD_NUMBER}")
                     currentBuild.displayName = "#${env.BUILD_NUMBER} ${env.MA_COMMIT}"
                     sh 'git clean -fdq services'
-                    // TẠM: lấy tests/ci từ nhánh OOP-74. Xóa dòng dưới trước khi merge PR.
-                    sh 'git fetch -q origin test/OOP-74-jenkins && rm -rf tests/ci && git restore --source=FETCH_HEAD --worktree tests/ci'
                 }
             }
         }
