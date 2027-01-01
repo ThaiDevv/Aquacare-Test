@@ -1,0 +1,42 @@
+[2027-01-01T16:27:29+07:00] OOP-73 Integration Suite start | Run=RUN-OOP-73-20270101-01 | Commit=13895a7d5c4d
+[2027-01-01T16:27:29+07:00] RabbitMQ test queue 'qa.oop73.events' bound to aquacare.events (pond.threshold.updated, device.threshold.breached, device.threshold.recovered, pond.sensor-mask.changed, device.sensor-mask.applied)
+[2027-01-01T16:27:30+07:00] Logged in via Kong as customer@aquacare.local (HTTP 200, RS256 token acquired)
+[2027-01-01T16:27:31+07:00] --- START TC-POND-08.01 ---
+[2027-01-01T16:27:32+07:00] [PASSED] TC-POND-08.01 (0.95s): 4/4 PATCH tra HTTP 200; GET AO-A: PH=6.5-8.5, TEMP=26.0-32.0; GET AO-X: PH=7.0-8.0, TEMP=24.0-28.0; threshold_projection dong bo dung cho ca 2 ao.
+[2027-01-01T16:27:32+07:00] --- START TC-POND-08.05 ---
+[2027-01-01T16:27:33+07:00] [PASSED] TC-POND-08.05 (1.63s): PATCH tra HTTP 200 (notifyChannels=['WEB_PUSH', 'EMAIL']); GET /api/v1/ponds/{AO-A} tra notifyChannels=['WEB_PUSH', 'EMAIL'] dung theo OpenAPI 0.2.4; khong phat thua ThresholdUpdated (0 su kien).
+[2027-01-01T16:27:33+07:00] --- START TC-POND-09.01 ---
+[2027-01-01T16:27:36+07:00] [PASSED] TC-POND-09.01 (2.95s): A(7.0-7.0)=HTTP 422, B(7.1-7.0)=HTTP 422, nguong giu nguyen 6.5-8.5, 0 ThresholdUpdated; C(7.0-7.1)=HTTP 200, luu 7.0-7.1, phat 1 ThresholdUpdated.
+[2027-01-01T16:27:36+07:00] --- START TC-POND-09.02 ---
+[2027-01-01T16:27:37+07:00] [PASSED] TC-POND-09.02 (0.92s): 9/9 cap dung mong doi (3 cap hop le 200, 6 cap ngoai dai 422 giu nguong cu): PH(0.0..14.0)=200; PH(-0.1..14.0)=422; PH(0.0..14.1)=422; TDS(0.0..1000.0)=200; TDS(-1.0..500.0)=422; TDS(0.0..1001.0)=422; TEMP(0.0..60.0)=200; TEMP(-0.1..30.0)=422; TEMP(20.0..60.1)=422.
+[2027-01-01T16:27:37+07:00] --- START TC-POND-09.03 ---
+[2027-01-01T16:27:38+07:00] [PASSED] TC-POND-09.03 (0.24s): LEVEL 0-100=HTTP 200, -1-100=HTTP 422, 0-101=HTTP 422 (giu nguyen 0-100 sau 2 lan 422).
+[2027-01-01T16:27:38+07:00] --- START TC-POND-09.04 ---
+[2027-01-01T16:27:38+07:00] [PASSED] TC-POND-09.04 (0.3s): 6/6 bien the dung mong doi (A=422, B=422, C=422, D=200, E=422, F=422); D luu holdSeconds=0.
+[2027-01-01T16:27:38+07:00] --- START TC-OOP43-01 ---
+[2027-01-01T16:27:45+07:00] [PASSED] TC-OOP43-01 (7.26s): Phat lai 2 ban sao cung eventId=eea80ef0-7fca-46b7-8141-3fd60dcd87e0 (1 nguyen van + 1 gia mao min=1/max=2/hold=999): processed_events=1 dong, threshold_projection giu nguyen (6.8-8.2, hold=10s), DLQ=0; gui pH=8.5 vuot 11s phat dung 1 ThresholdBreached voi min=6.8, max=8.2.
+[2027-01-01T16:27:45+07:00] --- START TC-MON-04.02 ---
+[2027-01-01T16:27:52+07:00] [PASSED] TC-MON-04.02 (6.42s): Gui 120 mau MQTT luan phien pH=8.49/8.51 cach nhau 5s tren truc recordedAt 600s (10 phut): luu du 120/120 dong telemetry_logs, phat 0 ThresholdBreached, breach_state=NORMAL.
+[2027-01-01T16:27:52+07:00] --- START TC-POND-07.03 ---
+[2027-01-01T16:27:58+07:00] [PASSED] TC-POND-07.03 (6.04s): Tat TDS khi bo offline (HTTP 200, syncStatus=PENDING_SYNC); gui lo offline-sync 20 ban ghi TDS=0 trai dai 100s recordedAt -> nhan OFFLINE_SYNC_ACK (acceptedRecords=20, luu 20 dong TDS offline), phat 0 ThresholdBreached cho TDS; SET_MASK(adcMask=13) da gui khi bo online=co.
+[2027-01-01T16:27:58+07:00] === PHASE B: Launching 7 isolated real-time worker threads ===
+[2027-01-01T16:27:59+07:00] --- START TC-MON-03.01 ---
+[2027-01-01T16:27:59+07:00] --- START TC-POND-05.03 ---
+[2027-01-01T16:27:59+07:00] --- START TC-POND-08.02 ---
+[2027-01-01T16:27:59+07:00] --- START TC-POND-06.04 ---
+[2027-01-01T16:27:59+07:00] --- START TC-MON-03.10 ---
+[2027-01-01T16:28:00+07:00] --- START TC-MON-03.04 ---
+[2027-01-01T16:28:00+07:00] --- START TC-POND-06.03 ---
+[2027-01-01T16:29:32+07:00] [PASSED] TC-POND-05.03 (93.04s): Kenh PH dang an (isHidden=true, isSamplingEnabled=true), gui pH=9.0 trong 90s (hold=60s): phat dung 1 ThresholdBreached cho kenh PH (value=9.0, min=6.5, max=8.5).
+[2027-01-01T16:29:32+07:00] [PASSED] TC-POND-08.02 (93.01s): Gui pH=8.2 dong thoi 90s (19 mau/5s) vao AO-A (6.5-8.5) va AO-X (7.0-8.0), hold=60s: AO-X phat dung 1 ThresholdBreached (value=8.2, min=7.0, max=8.0); AO-A phat 0 su kien.
+[2027-01-01T16:29:32+07:00] --- START TC-POND-08.03 ---
+[2027-01-01T16:29:57+07:00] [PASSED] TC-POND-08.03 (24.76s): PATCH AO-A PH->6.5-8.0 (hold=10s) tra HTTP 200; phat 1 ThresholdUpdated; ThresholdBreached xuat hien sau 12.1s (nam trong 10-20s); threshold_projection.max_threshold=8.0; khong khoi dong lai service (PID svc-pond-config=8128, svc-iot-device=8050, RestartCount=0).
+[2027-01-01T16:30:02+07:00] [PASSED] TC-MON-03.01 (123.05s): Gui pH=9.0 trong 120s (25 mau/5s, hold=60s): phat dung 1 ThresholdBreached (pondId=b5ac2690-c313-41bc-8244-633093d288c8, channel=PH, value=9.0, min=6.5, max=8.5) sau 60.17s ke tu mau dau (trong 60-70s), khong trung lap trong 60s con lai.
+[2027-01-01T16:30:02+07:00] --- START TC-MON-03.05 ---
+[2027-01-01T16:30:03+07:00] [PASSED] TC-POND-06.04 (123.56s): Tat TDS (HTTP 200), bo khong tra ACK va van gui TDS=0 trong 120s (25 mau/5s, hold=60s): phat 0 ThresholdBreached cho TDS; GET /ponds syncStatus=PENDING_SYNC; device_runtime_states.mask_sync_status=PENDING_SYNC.
+[2027-01-01T16:30:08+07:00] [PASSED] TC-MON-03.04 (128.01s): 4/4 kenh duoi nguong toi thieu (hold=10s, gui 30s/kenh) deu phat dung 1 ThresholdBreached: PH(6.0<6.5)=1; TDS(50.0<100.0)=1; TEMP(20.0<26.0)=1; LEVEL(10.0<60.0)=1.
+[2027-01-01T16:31:35+07:00] [PASSED] TC-MON-03.05 (93.0s): Gui pH=7.2 trong 90s sau trang thai BREACHED: phat dung 1 ThresholdRecovered (channel=PH, value=7.2, sau 60.3s) va 0 ThresholdBreached moi.
+[2027-01-01T16:32:58+07:00] [PASSED] TC-MON-03.10 (298.95s): Tat LEVEL (SET_MASK adcMask=7, ACK APPLIED). Bo bo qua mat na van gui LEVEL=0 trong 5 phut (60 mau/5s) va gui PH=9.0 trong 50s cuoi (hold=10s): 0 ThresholdBreached cho LEVEL, dung 1 ThresholdBreached cho PH (value=9.0, min=6.5, max=8.5).
+[2027-01-01T16:33:01+07:00] [PASSED] TC-POND-06.03 (300.65s): Tat TDS (HTTP 200), bo nhan SET_MASK(adcMask=13) va tra ACK APPLIED (device.sensor-mask.applied=1, device_runtime_states.mask_sync_status=SYNCED). Theo doi 5 phut (60 mau/5s khong co TDS): 0 dong TDS moi, 3 kenh con lai tang +60/+60/+60 dong, 0 ThresholdBreached cho TDS.
+[2027-01-01T16:33:03+07:00] Deleted RabbitMQ test queue 'qa.oop73.events'
+[2027-01-01T16:33:03+07:00] OOP-73 Integration Suite finished: 18/18 PASSED, 0 FAILED (duration 333.86s)
