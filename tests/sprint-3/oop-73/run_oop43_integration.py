@@ -1062,8 +1062,9 @@ class Oop43IntegrationRunner:
             f"khong phat thua ThresholdUpdated ({len(extra_events)} su kien)."
         )
         notes = (
-            "V-36 (TEST-PLAN.md): OOP-43 da bo sung truong notifyChannels vao SensorChannelConfig (OpenAPI 0.2.4 / PondMapper) "
-            "nen web doc lai duoc kenh nhan da luu; phan svc-notification doc/gui canh bao van thuoc pham vi Sprint 4/6."
+            "V-36 (TEST-PLAN.md) da chot phan lien quan ngay 01/01/2027 (nguoi chot: Tran Van Thai): API doc ao phai "
+            "tra lai notifyChannels da luu. OOP-43 da bo sung truong notifyChannels vao SensorChannelConfig "
+            "(OpenAPI 0.2.4 / PondMapper); phan con mo (dua kenh nhan va ten ao vao su kien, svc-notification) thuoc Sprint 4."
         )
         return ok, actual, {
             "patch_http": st,
@@ -1163,7 +1164,11 @@ class Oop43IntegrationRunner:
 
         summary_str = "; ".join(f"{r['channel']}({r['min']}..{r['max']})={r['actual_http']}" for r in rows)
         actual = f"9/9 cap dung mong doi (3 cap hop le 200, 6 cap ngoai dai 422 giu nguong cu): {summary_str}."
-        notes = "Luu y V-35: svc-pond-config ap dung dai vat ly SRS HW-001..003 (PH 0-14, TDS 0-1000 ppm, TEMP 0-60 C); bo gia lap dang dung TDS 0-2000 va TEMP 0-50."
+        notes = (
+            "V-35 (TEST-PLAN.md) da chot phan dai do ngay 01/01/2027 (nguoi chot: Tran Van Thai): TDS 0-1000 ppm va "
+            "nhiet do 0-60 C theo SRS HW-001..003 (PH 0-14); svc-pond-config ap dung dung dai nay (bo gia lap dang "
+            "dung TDS 0-2000 va TEMP 0-50 can dong bo theo dai da chot). Phan con mo: ma loi dau do va value khi loi."
+        )
         return all_ok, actual, {"matrix": rows}, notes
 
     def case_pond_09_03(self) -> tuple[bool, str, dict[str, Any], str]:
@@ -1194,8 +1199,9 @@ class Oop43IntegrationRunner:
             f"0-101=HTTP {rows[2]['actual_http']} (giu nguyen 0-100 sau 2 lan 422)."
         )
         notes = (
-            "V-35 (TEST-PLAN.md) chua chot chinh thuc giua SRS va bo gia lap; svc-pond-config (SensorChannel.LEVEL) "
-            "hien ap dung don vi phan tram [0, 100], khop tieu chi tam trong TC-POND-09.03."
+            "V-35 (TEST-PLAN.md) da chot phan lien quan ngay 01/01/2027 (nguoi chot: Tran Van Thai): muc nuoc tinh "
+            "bang phan tram, dai 0-100. svc-pond-config (SensorChannel.LEVEL) ap dung dung [0, 100]; phan con mo "
+            "(ma loi dau do va value khi loi) khong anh huong ca nay."
         )
         return all_ok, actual, {"pairs": rows}, notes
 

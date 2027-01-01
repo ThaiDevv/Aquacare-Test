@@ -8,7 +8,7 @@
 | Yêu cầu liên quan | `FR-POND-004`, `FR-MON-002`, `FR-POND-003` |
 | Hợp đồng đối chiếu | `contracts/openapi.yaml` (`0.2.4` / `0.2.5`), `contracts/asyncapi.yaml` (`ThresholdUpdated`, `ThresholdBreached`, `ThresholdRecovered`, `SensorMaskChanged`) |
 | Ngoài phạm vi (Sprint 4) | Gửi thông báo (`svc-notification`), `GET /api/v1/alerts`, màn hình cài ngưỡng trên web → không chạy `TC-MON-03.06`, `TC-MON-03.12`, `TC-POND-09.05`. Các ca có bước gọi `GET /api/v1/alerts` chỉ kiểm sự kiện trên RabbitMQ `aquacare.events` và ghi rõ bước bỏ qua trong `Notes`. |
-| Vấn đề mở liên quan | `V-35` (dải đo TDS/TEMP/đơn vị LEVEL giữa SRS và giả lập), `V-36` (đọc lại `notifyChannels`) trong `docs/testing/TEST-PLAN.md` |
+| Quyết định V-35 & V-36 | `V-35` và `V-36` đã **chốt một phần ngày 01/01/2027** (người chốt: Trần Văn Thái) trong `docs/testing/TEST-PLAN.md`: `V-35` chốt dải TDS `0–1000 ppm`, nhiệt độ `0–60 °C` theo SRS và mực nước tính bằng phần trăm `0–100` (còn mở: danh sách mã lỗi đầu dò và `value` khi lỗi); `V-36` chốt API đọc ao phải trả lại `notifyChannels` đã lưu (còn mở cho Sprint 4: đưa kênh nhận và tên ao vào sự kiện). |
 | Người soạn | Nguyễn Sun Sin (khác người viết OOP-43: Trần Hồng Sơn) |
 
 ---
@@ -20,10 +20,10 @@
 | Lưu & kiểm tra ngưỡng | `TC-POND-08.01` | Hai ao giữ hai bộ ngưỡng khác nhau | INTEGRATION | P1 | `docs/testing/test-cases/POND.md#tc-pond-0801` |
 | Lưu & kiểm tra ngưỡng | `TC-POND-08.02` | Cùng một số đo, chỉ ao có ngưỡng hẹp báo động | INTEGRATION | P1 | `docs/testing/test-cases/POND.md#tc-pond-0802` |
 | Lưu & kiểm tra ngưỡng | `TC-POND-08.03` | Đổi ngưỡng có hiệu lực mà không khởi động lại | INTEGRATION | P1 | `docs/testing/test-cases/POND.md#tc-pond-0803` |
-| Lưu & kiểm tra ngưỡng | `TC-POND-08.05` | Đọc lại được kênh nhận thông báo đã lưu (lưu ý `V-36`) | INTEGRATION | P2 | `docs/testing/test-cases/POND.md#tc-pond-0805` |
+| Lưu & kiểm tra ngưỡng | `TC-POND-08.05` | Đọc lại được kênh nhận thông báo đã lưu (`v1.1`; `V-36` đã chốt phần liên quan ngày 01/01/2027) | INTEGRATION | P2 | `docs/testing/test-cases/POND.md#tc-pond-0805` |
 | Lưu & kiểm tra ngưỡng | `TC-POND-09.01` | Ngưỡng dưới lớn hơn hoặc bằng ngưỡng trên | INTEGRATION | P1 | `docs/testing/test-cases/POND.md#tc-pond-0901` |
 | Lưu & kiểm tra ngưỡng | `TC-POND-09.02` | Ngưỡng ngoài dải vật lý của cảm biến | INTEGRATION | P1 | `docs/testing/test-cases/POND.md#tc-pond-0902` |
-| Lưu & kiểm tra ngưỡng | `TC-POND-09.03` | Biên ngưỡng mực nước (lưu ý `V-35`) | INTEGRATION | P2 | `docs/testing/test-cases/POND.md#tc-pond-0903` |
+| Lưu & kiểm tra ngưỡng | `TC-POND-09.03` | Biên ngưỡng mực nước (`v1.1`; `V-35` đã chốt phần liên quan ngày 01/01/2027) | INTEGRATION | P2 | `docs/testing/test-cases/POND.md#tc-pond-0903` |
 | Lưu & kiểm tra ngưỡng | `TC-POND-09.04` | Giá trị ngưỡng không phải số | INTEGRATION | P2 | `docs/testing/test-cases/POND.md#tc-pond-0904` |
 | Vượt ngưỡng & phục hồi | `TC-MON-03.01` | Vượt ngưỡng đủ lâu thì phát đúng một sự kiện | INTEGRATION | P1 | `docs/testing/test-cases/MON.md#tc-mon-0301` |
 | Vượt ngưỡng & phục hồi | `TC-MON-03.02` | Giá trị đúng bằng ngưỡng không phải là vượt | UNIT | P1 | `docs/testing/test-cases/MON.md#tc-mon-0302` |
@@ -37,6 +37,8 @@
 | Kênh ẩn & kênh tắt | `TC-POND-07.03` | Không báo động giả trong lúc chờ đồng bộ | INTEGRATION | P1 | `docs/testing/test-cases/POND.md#tc-pond-0703` |
 | Kênh ẩn & kênh tắt | `TC-MON-03.10` | Kênh đã tắt không kích hoạt thông báo | INTEGRATION | P1 | `docs/testing/test-cases/MON.md#tc-mon-0310` |
 | Ca viết thêm (AC OOP-43) | `TC-OOP43-01` | Nhận trùng một sự kiện `ThresholdUpdated` không đổi kết quả | INTEGRATION | P1 | Tiêu chí nghiệm thu OOP-43, `NFR-REL-004` |
+
+> **Lưu ý về `TC-MON-03.03`:** Đặc tả `docs/testing/test-cases/MON.md` ghi mức `INTEGRATION` (`LOCAL MT-1`, đồng hồ giả), nhưng OOP-73 thực thi ở mức `UNIT` bằng đồng hồ giả trực tiếp trên `ThresholdEvaluator.evaluateTransition(...)` để kiểm tra chính xác biên giây `holdSeconds=60` (59s/61s và chuỗi 50s–5s–50s reset bộ đếm) không bị nhiễu thời gian thực, do cụm Docker không có cổng tiêm đồng hồ giả và repo test chưa đồng bộ mã Sprint 3/Testcontainers. Luồng tích hợp MQTT → PostgreSQL → RabbitMQ của `holdSeconds=60` đã được kiểm chứng ở `TC-MON-03.01`, `TC-MON-03.05` và `TC-MON-04.02`.
 
 ---
 

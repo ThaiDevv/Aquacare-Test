@@ -14,12 +14,14 @@ Thư mục này chứa đặc tả ca viết thêm, unit test Java và bộ ki�
 | `tests/sprint-3/oop-73/unit/com/aquacare/iotdevice/application/ThresholdEvaluatorUnitTest.java` | Unit test thuần đồng hồ giả gọi trực tiếp `ThresholdEvaluator.evaluateTransition(...)` cho `TC-MON-03.02` (6 giá trị biên) và `TC-MON-03.03` (3 chuỗi thời gian duy trì A/B/C). *(Sẽ chuyển sang `services/svc-iot-device/src/test/java/com/aquacare/iotdevice/application/` khi repo test đồng bộ mã Sprint 3 có `ThresholdEvaluator` và `spring-boot-starter-test`.)* |
 | `tests/sprint-3/oop-73/run_unit_tests.py` | Biên dịch và chạy `ThresholdEvaluatorUnitTest.java` trực tiếp trên lớp `ThresholdEvaluator` của `svc-iot-device` bằng container Maven/JDK 21, xuất log + JSON kết quả và trả mã thoát khác `0` nếu có ca thất bại. |
 | `tests/sprint-3/oop-73/run_oop43_integration.py` | Chạy đủ 18 ca tích hợp (`TC-POND-05.03`, `06.03`, `06.04`, `07.03`, `08.01..03`, `08.05`, `09.01..04`, `TC-MON-03.01`, `03.04`, `03.05`, `03.10`, `04.02`, `TC-OOP43-01`) qua Kong + `svc-identity` + `svc-pond-config` + `svc-iot-device` + RabbitMQ + Mosquitto TLS 8883 + PostgreSQL 15. |
-| `tests/sprint-3/oop-73/generate_artifacts.py` | Tổng hợp kết quả unit + integration thành `test-results.csv` (UTF-8 BOM, CRLF, 27 cột) và `SHA256SUMS.json`. |
+| `tests/sprint-3/oop-73/generate_artifacts.py` | Tổng hợp kết quả unit + integration thành `test-results.csv` (UTF-8 BOM, CRLF, 27 cột) và `SHA256SUMS.json` (tính trên byte chuẩn hóa LF cho tệp văn bản để khớp Git blob). |
 | `tests/sprint-3/oop-73/build_report.py` | Sinh báo cáo Word đơn sắc `docs/testing/sprint-3/oop-73/REPORT.docx` từ `docs/testing/templates/TEST-REPORT-TEMPLATE.docx`. |
 
 ## Cách chạy
 
 ### 1. Chạy Unit Test (`TC-MON-03.02`, `TC-MON-03.03`)
+
+> **Ghi chú mức kiểm thử của `TC-MON-03.03`:** `docs/testing/test-cases/MON.md` ghi `TC-MON-03.03` ở mức `INTEGRATION` (`LOCAL MT-1`, đồng hồ giả), nhưng OOP-73 chạy ở mức `UNIT` bằng đồng hồ giả gọi trực tiếp `ThresholdEvaluator.evaluateTransition(...)`. Lý do: ca cần kiểm tra chính xác biên giây của `holdSeconds=60` (59s/61s và chuỗi 50s → về 7.2 trong 5s → vượt tiếp 50s reset bộ đếm) mà không bị nhiễu trễ thời gian thực; hàm `evaluateTransition(...)` là hàm thuần nhận mốc `Instant` trực tiếp, cụm Docker không có cổng tiêm đồng hồ giả và repo test chưa đồng bộ mã Sprint 3/Testcontainers. Luồng tích hợp đầy đủ `MQTT → PostgreSQL → RabbitMQ` của `holdSeconds=60` đã được kiểm chứng ở `TC-MON-03.01`, `TC-MON-03.05` và `TC-MON-04.02`.
 
 ```powershell
 python tests/sprint-3/oop-73/run_unit_tests.py `
@@ -28,6 +30,8 @@ python tests/sprint-3/oop-73/run_unit_tests.py `
 ```
 
 ### 2. Chạy bộ tích hợp Docker Compose (18 ca `INTEGRATION`)
+
+> **Cảnh báo phá hủy dữ liệu (`cleanup_all_ponds`):** Script `tests/sprint-3/oop-73/run_oop43_integration.py` đăng nhập bằng tài khoản khách mẫu (`customer@aquacare.local`) và gọi `cleanup_all_ponds()` để **xóa toàn bộ các ao hiện có của tài khoản khách mẫu trước khi chạy test (và xóa lại trong bước dọn dẹp sau khi chạy xong)**. Tuyệt đối **không** chạy script này trên môi trường dùng chung hoặc cơ sở dữ liệu có dữ liệu ao cần giữ; chỉ chạy trên stack Docker Compose cục bộ cô lập dành riêng cho kiểm thử.
 
 Yêu cầu stack Docker Compose (`postgres`, `event-bus`, `mqtt-broker`, `api-gateway`, `svc-identity`, `svc-pond-config`, `svc-iot-device`) đang chạy khỏe (có cổng RabbitMQ Management `127.0.0.1:15672` cho test).
 

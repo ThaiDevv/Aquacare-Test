@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Tổng hợp kết quả UNIT và INTEGRATION của OOP-73 thành test-results.csv (27 cột, UTF-8 BOM, CRLF),
-environment.json, summary.json và SHA256SUMS.json.
+environment.json, summary.json và SHA256SUMS.json (chuẩn hóa LF cho tệp văn bản để khớp Git blob).
 """
 
 from __future__ import annotations
@@ -105,17 +105,17 @@ CASE_SPECS: list[dict[str, str]] = [
     },
     {
         "id": "TC-POND-08.05",
-        "version": "1.0",
+        "version": "1.1",
         "title": "Đọc lại được kênh nhận thông báo đã lưu",
         "req": "FR-POND-004",
         "level": "INTEGRATION",
         "type": "CONTRACT",
         "mode": "AUTOMATED",
         "priority": "P2",
-        "pre": "AO-A đã tồn tại; đối chiếu OpenAPI 0.2.4 và vấn đề V-36 (TEST-PLAN.md).",
+        "pre": "AO-A đã tồn tại, 4 kênh có cấu hình.",
         "data": "{\"notifyChannels\":[\"WEB_PUSH\",\"EMAIL\"]} cho kênh PH của AO-A.",
         "steps": "1. Gửi PATCH /api/v1/ponds/{AO-A}/sensors/PH; 2. Gọi GET /api/v1/ponds/{AO-A} kiểm tra trường notifyChannels và kiểm tra không phát thừa ThresholdUpdated (tests/sprint-3/oop-73/run_oop43_integration.py).",
-        "expected": "PATCH trả 200; GET trả lại notifyChannels=[\"WEB_PUSH\",\"EMAIL\"] (theo OpenAPI 0.2.4); không phát ThresholdUpdated.",
+        "expected": "Bước 1 (PATCH) trả 200; Bước 2 (GET) trả 200, kênh PH có notifyChannels=[\"WEB_PUSH\",\"EMAIL\"], bằng dữ liệu gửi; không phát ThresholdUpdated.",
         "source": "integration",
         "srs_ref": "TC-POND-08",
     },
@@ -144,7 +144,7 @@ CASE_SPECS: list[dict[str, str]] = [
         "type": "FUNCTIONAL",
         "mode": "AUTOMATED",
         "priority": "P1",
-        "pre": "AO-A đang dùng ngưỡng thử; đối chiếu dải vật lý SRS HW-001..003 và ghi chú V-35.",
+        "pre": "AO-A đang dùng ngưỡng thử.",
         "data": "9 cặp: PH (0-14, -0.1-14, 0-14.1); TDS (0-1000, -1-500, 0-1001); TEMP (0-60, -0.1-30, 20-60.1).",
         "steps": "1. Gửi PATCH .../sensors/{channel} lần lượt 9 cặp; 2. Đọc lại ngưỡng sau mỗi lệnh 422 (tests/sprint-3/oop-73/run_oop43_integration.py).",
         "expected": "3 cặp hợp lệ trả 200; 6 cặp ngoài dải trả 422 và giữ nguyên ngưỡng cũ.",
@@ -153,17 +153,17 @@ CASE_SPECS: list[dict[str, str]] = [
     },
     {
         "id": "TC-POND-09.03",
-        "version": "1.0",
+        "version": "1.1",
         "title": "Biên ngưỡng mực nước",
         "req": "FR-POND-004",
         "level": "INTEGRATION",
         "type": "FUNCTIONAL",
         "mode": "AUTOMATED",
         "priority": "P2",
-        "pre": "AO-A đang dùng ngưỡng thử; ghi nhận trạng thái mở V-35 (TEST-PLAN.md).",
-        "data": "3 cặp cho LEVEL (đơn vị phần trăm): 0-100, -1-100, 0-101.",
+        "pre": "AO-A đang dùng ngưỡng thử.",
+        "data": "Đơn vị phần trăm (kênh LEVEL): 0–100 (hợp lệ), -1–100, 0–101.",
         "steps": "1. Gửi PATCH .../sensors/LEVEL cho từng cặp; 2. Đọc lại ngưỡng sau mỗi lệnh (tests/sprint-3/oop-73/run_oop43_integration.py).",
-        "expected": "Theo tiêu chí đơn vị phần trăm [0,100]: cặp 0-100 trả 200; -1-100 và 0-101 trả 422, giữ nguyên ngưỡng cũ.",
+        "expected": "Cặp đầu (0–100) trả 200; hai cặp sau (-1–100, 0–101) trả 422, ngưỡng 0–100 vừa lưu giữ nguyên.",
         "source": "integration",
         "srs_ref": "TC-POND-09",
     },
@@ -528,18 +528,24 @@ def format_integration_notes_vi(tc_id: str, rec: dict[str, Any]) -> str:
     d = rec.get("details") or {}
     if tc_id == "TC-POND-08.05":
         return (
-            "V-36 (TEST-PLAN.md): OOP-43 đã bổ sung trường notifyChannels vào SensorChannelConfig (OpenAPI 0.2.4 / PondMapper) "
-            "nên web đọc lại được kênh nhận đã lưu; phần svc-notification đọc/gửi cảnh báo vẫn thuộc phạm vi Sprint 4/6."
+            "V-36 (TEST-PLAN.md) đã chốt phần liên quan ngày 01/01/2027 (người chốt: Trần Văn Thái): API đọc ao phải "
+            "trả lại notifyChannels đã lưu. OOP-43 đã bổ sung trường notifyChannels vào SensorChannelConfig "
+            "(OpenAPI 0.2.4 / PondMapper), số liệu đo khớp quyết định này nên giữ PASSED. Phần còn mở của V-36 "
+            "(đưa kênh nhận và tên ao vào sự kiện, svc-notification đọc/gửi cảnh báo) thuộc phạm vi Sprint 4."
         )
     if tc_id == "TC-POND-09.02":
         return (
-            "Lưu ý V-35: svc-pond-config áp dụng dải vật lý SRS HW-001..003 (PH 0–14, TDS 0–1000 ppm, TEMP 0–60 °C); "
-            "bộ giả lập hiện dùng TDS 0–2000 và TEMP 0–50."
+            "V-35 (TEST-PLAN.md) đã chốt phần dải đo ngày 01/01/2027 (người chốt: Trần Văn Thái): dải TDS 0–1000 ppm "
+            "và nhiệt độ 0–60 °C theo SRS HW-001..003 (PH 0–14). svc-pond-config áp dụng đúng dải này; bộ giả lập "
+            "hiện dùng TDS 0–2000 và TEMP 0–50 cần đồng bộ theo dải đã chốt. Phần còn mở của V-35 (danh sách mã lỗi "
+            "đầu dò và value khi lỗi) không ảnh hưởng ca này."
         )
     if tc_id == "TC-POND-09.03":
         return (
-            "V-35 (TEST-PLAN.md) chưa chốt chính thức giữa SRS và bộ giả lập; svc-pond-config (SensorChannel.LEVEL) "
-            "hiện áp dụng đơn vị phần trăm [0, 100], khớp tiêu chí tạm trong TC-POND-09.03."
+            "V-35 (TEST-PLAN.md) đã chốt phần liên quan ngày 01/01/2027 (người chốt: Trần Văn Thái): mực nước tính "
+            "bằng phần trăm, dải 0–100. svc-pond-config (SensorChannel.LEVEL) áp dụng đúng [0, 100], số liệu đo khớp "
+            "quyết định này nên giữ PASSED. Phần còn mở của V-35 (danh sách mã lỗi đầu dò và value khi lỗi) không "
+            "ảnh hưởng ca này."
         )
     if tc_id == "TC-MON-04.02":
         return (
@@ -571,7 +577,14 @@ def format_integration_notes_vi(tc_id: str, rec: dict[str, Any]) -> str:
     return rec.get("notes", "").strip()
 
 
+TEXT_EXTENSIONS = {".csv", ".json", ".jsonl", ".log", ".txt", ".md"}
+
+
 def sha256_file(path: Path) -> str:
+    """Tính SHA-256 khớp byte Git blob (chuẩn hóa CRLF -> LF cho tệp văn bản)."""
+    if path.suffix.lower() in TEXT_EXTENSIONS:
+        data = path.read_bytes().replace(b"\r\n", b"\n")
+        return hashlib.sha256(data).hexdigest()
     h = hashlib.sha256()
     with path.open("rb") as f:
         for chunk in iter(lambda: f.read(65536), b""):
@@ -631,8 +644,8 @@ def main() -> None:
         "feature_author": "Trần Hồng Sơn (trnhongson, PR #57)",
         "generated_at": datetime.now(VN_TZ).replace(microsecond=0).isoformat(),
     }
-    (run_dir / "environment.json").write_text(
-        json.dumps(env_info, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    (run_dir / "environment.json").write_bytes(
+        (json.dumps(env_info, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     )
 
     rel_base = f"sprint-3/oop-73/{args.test_run_id}"
@@ -648,7 +661,7 @@ def main() -> None:
         f"{rel_base}/INTEGRATION/containers.log",
     ])
 
-    platform_unit = f"{os_str}; Docker {docker_ver}; maven:3.9.9-eclipse-temurin-21-alpine (JDK 21)"
+    platform_unit = f"{os_str}; {docker_ver}; maven:3.9.9-eclipse-temurin-21-alpine (JDK 21)"
     platform_integ = (
         f"{os_str}; {docker_ver}; {compose_ver}; Python {py_ver}; "
         f"PostgreSQL 15; RabbitMQ 3.13; Mosquitto 2.0 TLS 8883; Kong 3.8; "
@@ -685,6 +698,15 @@ def main() -> None:
                 "Duration_Seconds là tổng thời lượng biên dịch Maven và chạy bộ unit test trong container JDK 21; "
                 "đặt dưới tests/sprint-3/oop-73/unit/ vì repo test chưa đồng bộ mã Sprint 3."
             )
+            if tc_id == "TC-MON-03.03":
+                extra_note += (
+                    " Lý do chạy ở mức UNIT thay vì INTEGRATION như MON.md: ca yêu cầu đồng hồ giả để kiểm tra "
+                    "chính xác biên giây của holdSeconds=60 (59s/61s và chuỗi 50s–5s–50s reset bộ đếm) mà không bị "
+                    "nhiễu trễ thời gian thực; trong OOP-43 hàm ThresholdEvaluator.evaluateTransition(...) là hàm thuần "
+                    "nhận mốc Instant trực tiếp, cụm Docker không có cổng tiêm đồng hồ giả và repo test chưa đồng bộ mã "
+                    "Sprint 3/Testcontainers, trong khi luồng tích hợp MQTT→PostgreSQL→RabbitMQ của holdSeconds=60 đã "
+                    "được kiểm chứng ở TC-MON-03.01, TC-MON-03.05 và TC-MON-04.02."
+                )
             notes = f"{base_note} {extra_note} Ca gốc SRS: {spec['srs_ref']}."
         else:
             rec = integ_by_id.get(tc_id)
@@ -760,8 +782,8 @@ def main() -> None:
         "pass_rate": pass_rate,
         "conclusion_rate": conclusion_rate,
     }
-    (run_dir / "summary.json").write_text(
-        json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    (run_dir / "summary.json").write_bytes(
+        (json.dumps(summary, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     )
 
     sha_map: dict[str, str] = {}
@@ -769,8 +791,8 @@ def main() -> None:
         if p.is_file() and p.name != "SHA256SUMS.json":
             rel = p.relative_to(run_dir).as_posix()
             sha_map[rel] = sha256_file(p)
-    (run_dir / "SHA256SUMS.json").write_text(
-        json.dumps(sha_map, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    (run_dir / "SHA256SUMS.json").write_bytes(
+        (json.dumps(sha_map, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     )
 
     print(

@@ -208,7 +208,7 @@ def build_report(template_path: Path, run_dir: Path, out_path: Path) -> None:
         tables[0],
         [
             ["Mã tài liệu / task", "RPT-OOP-73 / OOP-43 (Ngưỡng cảnh báo & phát hiện vượt ngưỡng) / OOP-73"],
-            ["Phiên bản / ngày lập", "v1.0 / 01/01/2027 (+07:00)"],
+            ["Phiên bản / ngày lập", "v1.1 / 01/01/2027 (+07:00)"],
             ["Đợt kiểm thử / sprint", f"{run_id} / Sprint 3"],
             [
                 "Người lập / người thực hiện",
@@ -265,7 +265,10 @@ def build_report(template_path: Path, run_dir: Path, out_path: Path) -> None:
 
     replace_p(
         "[Lịch sử sửa đổi",
-        f"Lịch sử sửa đổi: v1.0 (01/01/2027) — {tester} — Phát hành báo cáo kiểm chứng độc lập OOP-73 đợt {run_id} trên build {sha_short}.",
+        f"Lịch sử sửa đổi: v1.0 (01/01/2027) — {tester} — Phát hành báo cáo kiểm chứng độc lập OOP-73 đợt {run_id} trên build {sha_short}. "
+        f"v1.1 (01/01/2027) — {tester} — Cập nhật theo rà soát PR #40 của Trần Văn Thái (ThaiDevv): ghi nhận quyết định chốt một phần "
+        "V-35 và V-36 ngày 01/01/2027 (người chốt: Trần Văn Thái), nâng Test_Case_Version của TC-POND-08.05 và TC-POND-09.03 lên 1.1, "
+        "bổ sung lý do TC-MON-03.03 chạy mức UNIT và chuẩn hóa mã băm SHA256SUMS.json theo LF khớp Git blob.",
     )
 
     _populate_table(
@@ -291,7 +294,9 @@ def build_report(template_path: Path, run_dir: Path, out_path: Path) -> None:
                 "Phụ thuộc / cấu hình",
                 "Hợp đồng contracts/openapi.yaml (0.2.4/0.2.5) và contracts/asyncapi.yaml (0.2.3); "
                 "hàng đợi test qa.oop73.events bind 5 routing keys (pond.threshold.updated, device.threshold.breached, "
-                "device.threshold.recovered, pond.sensor-mask.changed, device.sensor-mask.applied); lưu ý V-35 & V-36 trong TEST-PLAN.md.",
+                "device.threshold.recovered, pond.sensor-mask.changed, device.sensor-mask.applied); "
+                "V-35 (dải TDS 0–1000 ppm, nhiệt độ 0–60 °C, mực nước 0–100 %) và V-36 (API đọc ao trả lại notifyChannels) "
+                "đã chốt phần liên quan ngày 01/01/2027 (người chốt: Trần Văn Thái); phần còn mở của V-35/V-36 thuộc phạm vi sau OOP-43.",
             ],
             [
                 "Thời gian / thực hiện",
@@ -307,7 +312,11 @@ def build_report(template_path: Path, run_dir: Path, out_path: Path) -> None:
         f"Phương pháp thực thi: (1) Xuất sạch mã nguồn ngnsusinn/aquacare-oosd@{sha_short} ra thư mục tạm ngoài Git, dựng cụm "
         "Docker Compose 7 dịch vụ kèm cổng RabbitMQ Management nội bộ 127.0.0.1:15672; "
         "(2) Chạy bộ unit test Java thuần đồng hồ giả (tests/sprint-3/oop-73/run_unit_tests.py) biên dịch trực tiếp cùng "
-        "ThresholdEvaluator.java trong container Maven/JDK 21 cho TC-MON-03.02 và TC-MON-03.03; "
+        "ThresholdEvaluator.java trong container Maven/JDK 21 cho TC-MON-03.02 và TC-MON-03.03 (riêng TC-MON-03.03 được MON.md "
+        "ghi mức INTEGRATION nhưng thực thi ở mức UNIT vì ca yêu cầu đồng hồ giả để kiểm tra chính xác biên giây holdSeconds=60 "
+        "như 59s/61s và chuỗi 50s–5s–50s reset bộ đếm mà không bị nhiễu trễ thời gian thực, trong khi cụm Docker không có cổng tiêm "
+        "đồng hồ giả và repo test chưa đồng bộ mã Sprint 3/Testcontainers; luồng tích hợp MQTT→PostgreSQL→RabbitMQ của holdSeconds=60 "
+        "đã được kiểm chứng ở TC-MON-03.01, TC-MON-03.05 và TC-MON-04.02); "
         "(3) Chạy bộ tích hợp 18 ca (tests/sprint-3/oop-73/run_oop43_integration.py) đi qua Kong + Mosquitto TLS 8883 + "
         "PostgreSQL 15 + RabbitMQ aquacare.events (Phase A 9 ca tuần tự, Phase B 9 ca giữ ngưỡng thời gian thực chạy song song "
         "trên 7 luồng cô lập bằng các MAC riêng, gồm đủ cửa sổ 5 phút cho TC-POND-06.03 và TC-MON-03.10); "
@@ -317,7 +326,7 @@ def build_report(template_path: Path, run_dir: Path, out_path: Path) -> None:
     table4_rows: list[list[str]] = []
     for row in csv_rows:
         tc_cell = (
-            f"{row['Test_Case_ID']} ({row['Execution_ID']})\n"
+            f"{row['Test_Case_ID']} v{row['Test_Case_Version']} ({row['Execution_ID']})\n"
             f"[{row['Test_Level']} · {row['Priority']}] {row['Requirement_IDs']}"
         )
         exp_cell = f"Dữ liệu: {row['Test_Data']}\nKỳ vọng: {row['Expected_Result']}"
@@ -353,18 +362,29 @@ def build_report(template_path: Path, run_dir: Path, out_path: Path) -> None:
 
     defect_table_rows.extend([
         [
-            "Vấn đề mở V-35 (TEST-PLAN.md): Dải cảm biến TDS/TEMP và đơn vị LEVEL",
-            "svc-pond-config (SensorChannel.java) kiểm tra theo SRS HW-001..003 (PH 0-14, TDS 0-1000 ppm, TEMP 0-60°C) và LEVEL [0, 100] (%), "
-            "trong khi bộ giả lập hiện dùng TDS 0-2000 và TEMP 0-50. TC-POND-09.02 và TC-POND-09.03 đã chạy đạt theo tiêu chí tạm.",
-            "Chờ nhóm chốt chính thức V-35 để đồng bộ SRS và bộ giả lập ở Sprint 4.",
+            "V-35 (chốt một phần ngày 01/01/2027 — Trần Văn Thái): Đã chốt dải cảm biến; mã lỗi đầu dò còn mở",
+            "Phần đã chốt (01/01/2027, người chốt: Trần Văn Thái): dải TDS 0–1000 ppm và nhiệt độ 0–60 °C theo SRS HW-001..003; "
+            "mực nước tính bằng phần trăm, dải 0–100. svc-pond-config (SensorChannel.java) áp dụng đúng các dải này nên "
+            "TC-POND-09.02 (v1.0) và TC-POND-09.03 (v1.1) giữ PASSED. Bộ giả lập hiện vẫn dùng TDS 0–2000 và TEMP 0–50. "
+            "Phần còn mở của V-35: danh sách mã lỗi đầu dò và giá trị value khi lỗi.",
+            "Đồng bộ bộ giả lập theo dải đã chốt (TDS 0–1000 ppm, TEMP 0–60 °C) và tiếp tục chốt phần mã lỗi đầu dò / value khi lỗi cho các ca liên quan (không ảnh hưởng OOP-43).",
         ],
         [
-            "Vấn đề mở V-36 & phạm vi Sprint 4 (svc-notification / Web UI)",
-            "OOP-43 đã bổ sung notifyChannels vào SensorChannelConfig (OpenAPI 0.2.4, TC-POND-08.05 PASSED). "
-            "Tuy nhiên việc tiêu thụ notifyChannels, lưu/đọc GET /api/v1/alerts, gửi cảnh báo đa kênh và màn hình cài ngưỡng web thuộc Sprint 4 "
-            "(chưa chạy TC-MON-03.06, TC-MON-03.12, TC-POND-09.05). Ngoài ra svc-pond-config chưa có consumer device.sensor-mask.applied nên "
+            "V-36 (chốt một phần ngày 01/01/2027 — Trần Văn Thái) & phạm vi Sprint 4 (svc-notification / Web UI)",
+            "Phần đã chốt (01/01/2027, người chốt: Trần Văn Thái): API đọc ao phải trả lại notifyChannels đã lưu; "
+            "OOP-43 đã bổ sung notifyChannels vào SensorChannelConfig (OpenAPI 0.2.4) nên TC-POND-08.05 (v1.1) giữ PASSED. "
+            "Phần còn mở của V-36 để Sprint 4: đưa kênh nhận và tên ao vào sự kiện ngưỡng cho svc-notification. "
+            "Ngoài ra, lưu/đọc GET /api/v1/alerts, gửi cảnh báo đa kênh và màn hình cài ngưỡng web thuộc Sprint 4 "
+            "(chưa chạy TC-MON-03.06, TC-MON-03.12, TC-POND-09.05); svc-pond-config chưa có consumer device.sensor-mask.applied nên "
             "sensor_configs.syncStatus vẫn giữ PENDING_SYNC trong khi svc-iot-device đã cập nhật mask_sync_status=SYNCED (ghi nhận ở TC-POND-06.03).",
-            "Theo dõi ở các task Sprint 4 (svc-notification, đồng bộ trạng thái syncStatus và giao diện web); không đánh FAILED cho OOP-43.",
+            "Theo dõi phần còn mở của V-36 (đưa kênh nhận & tên ao vào sự kiện), svc-notification, đồng bộ trạng thái syncStatus và giao diện web ở các task Sprint 4; không đánh FAILED cho OOP-43.",
+        ],
+        [
+            "Ghi nhận mức thực thi TC-MON-03.03 (UNIT so với INTEGRATION trong MON.md)",
+            "MON.md ghi TC-MON-03.03 ở mức INTEGRATION (LOCAL MT-1, đồng hồ giả). Trong OOP-73 ca được chạy ở mức UNIT bằng đồng hồ giả trực tiếp trên "
+            "ThresholdEvaluator.evaluateTransition(...) để kiểm tra chính xác biên 59s/61s và chuỗi 50s–5s–50s reset bộ đếm không bị nhiễu thời gian thực, "
+            "vì cụm Docker không có cổng tiêm đồng hồ giả và repo test chưa đồng bộ mã Sprint 3/Testcontainers.",
+            "Luồng tích hợp MQTT→PostgreSQL→RabbitMQ cho holdSeconds=60 đã được phủ ở TC-MON-03.01, TC-MON-03.05 và TC-MON-04.02; sẽ chuyển lớp unit test vào services/svc-iot-device/src/test/java khi repo test đồng bộ mã Sprint 3.",
         ],
     ])
     _populate_table(tables[4], defect_table_rows, font_sz=19, spacing_val=35)
@@ -379,19 +399,20 @@ def build_report(template_path: Path, run_dir: Path, out_path: Path) -> None:
         replace_p(
             "[Nếu không phát hiện lỗi",
             f"Không phát hiện lỗi sản phẩm (0 FAILED, 0 BLOCKED, 0 Bug) trong toàn bộ {passed}/{total} ca đã thực thi trên commit {sha_short}. "
-            "Các lưu ý phụ thuộc ngoài phạm vi (V-35, V-36, Sprint 4 svc-notification và syncStatus phía svc-pond-config) đã được ghi nhận rõ ở bảng trên.",
+            "Quyết định chốt một phần V-35, V-36 ngày 01/01/2027 (Trần Văn Thái), các phần còn mở/ngoài phạm vi Sprint 3 (mã lỗi đầu dò của V-35, "
+            "đưa kênh nhận & tên ao vào sự kiện của V-36, svc-notification, syncStatus phía svc-pond-config) và lý do TC-MON-03.03 chạy mức UNIT đã được ghi nhận rõ ở bảng trên.",
         )
 
     ev_rows = [
         [
             "EV-01",
             f"docs/testing/{rel_ev}/test-results.csv\nNguồn: generate_artifacts.py ({summary['finished_at']})\nSHA-256: {sha_sums.get('test-results.csv', '')[:16]}...",
-            f"Nhật ký thực thi chuẩn 27 cột (UTF-8 BOM, CRLF) cho đủ {total} ca kiểm thử OOP-73.",
+            f"Nhật ký thực thi chuẩn 27 cột (UTF-8 BOM, CRLF) cho đủ {total} ca kiểm thử OOP-73 (TC-POND-08.05 & TC-POND-09.03 phiên bản 1.1).",
         ],
         [
             "EV-02",
             f"docs/testing/{rel_ev}/UNIT/{{unit-results.json,evidence.json,execution.log}}\nNguồn: run_unit_tests.py (JDK 21 / Maven 3.9.9)\nSHA-256 unit-results.json: {sha_sums.get('UNIT/unit-results.json', '')[:16]}...",
-            "Bằng chứng unit test đồng hồ giả cho TC-MON-03.02 (6 điểm biên) và TC-MON-03.03 (3 chuỗi holdSeconds A/B/C).",
+            "Bằng chứng unit test đồng hồ giả cho TC-MON-03.02 (6 điểm biên) và TC-MON-03.03 (3 chuỗi holdSeconds A/B/C; chạy mức UNIT thay vì INTEGRATION như MON.md để kiểm chính xác biên 59s/61s và 50s–5s–50s).",
         ],
         [
             "EV-03",
@@ -411,7 +432,7 @@ def build_report(template_path: Path, run_dir: Path, out_path: Path) -> None:
         [
             "EV-06",
             f"docs/testing/{rel_ev}/{{environment.json,summary.json,SHA256SUMS.json}}\nNguồn: generate_artifacts.py ({summary['finished_at']})",
-            f"Thông số môi trường chạy (OS, Docker, Compose, Python, JDK 21) và mã băm SHA-256 cho toàn bộ {len(sha_sums)} tệp bằng chứng.",
+            f"Thông số môi trường chạy (OS, Docker, Compose, Python, JDK 21) và mã băm SHA-256 chuẩn hóa LF khớp 100% Git blob cho toàn bộ {len(sha_sums)} tệp bằng chứng.",
         ],
     ]
     _populate_table(tables[5], ev_rows, font_sz=19, spacing_val=38)
@@ -449,10 +470,10 @@ def build_report(template_path: Path, run_dir: Path, out_path: Path) -> None:
                 "sau khi hoàn tất rà soát chéo PR trên nhánh sprint-3.",
             ],
             ["Kết quả rà soát", "PENDING"],
-            ["Người rà soát / thời điểm", "Chưa rà soát"],
+            ["Người rà soát / thời điểm", "Chưa rà soát lại (đã cập nhật hồ sơ v1.1 theo góp ý PR #40 của Trần Văn Thái ngày 01/01/2027)"],
             [
                 "Ý kiến / điều kiện còn mở",
-                "Chờ thành viên khác rà soát chéo đặc tả TC-OOP43-01, mã kiểm thử, CSV, bằng chứng và báo cáo trên PR trước khi merge vào sprint-3; không tự điền phê duyệt.",
+                "Chờ Trần Văn Thái (ThaiDevv) rà soát lại hồ sơ v1.1 (CSV, SHA256SUMS.json khớp LF, báo cáo Word, README và đặc tả TC-OOP43-01) trên PR #40 trước khi merge vào sprint-3; không tự điền phê duyệt.",
             ],
         ],
     )
@@ -461,8 +482,8 @@ def build_report(template_path: Path, run_dir: Path, out_path: Path) -> None:
         "[Kế hoạch kiểm thử, yêu cầu",
         f"Tài liệu tham chiếu: (1) Đặc tả task OOP-73 ([Kiểm chứng][S3] Kiểm thử ngưỡng cảnh báo và phát hiện vượt ngưỡng (OOP-43)) và Jira OOP-43; "
         f"(2) Bản mã ngnsusinn/aquacare-oosd nhánh sprint-3 commit {sha} (gồm PR #57 merge {oop43_sha_short}); "
-        "(3) Bộ đặc tả ca docs/testing/test-cases/POND.md, docs/testing/test-cases/MON.md và đặc tả bổ sung tests/sprint-3/oop-73/test-cases.md; "
-        "(4) Vấn đề mở V-35, V-36 trong docs/testing/TEST-PLAN.md; hợp đồng contracts/openapi.yaml (0.2.4/0.2.5) và contracts/asyncapi.yaml (0.2.3); "
+        "(3) Bộ đặc tả ca docs/testing/test-cases/POND.md (v1.1 cho TC-POND-08.05, TC-POND-09.03), docs/testing/test-cases/MON.md và đặc tả bổ sung tests/sprint-3/oop-73/test-cases.md; "
+        "(4) Quyết định chốt một phần V-35, V-36 ngày 01/01/2027 (Trần Văn Thái) trong docs/testing/TEST-PLAN.md; hợp đồng contracts/openapi.yaml (0.2.4/0.2.5) và contracts/asyncapi.yaml (0.2.3); "
         "(5) Quy ước ghi nhận và mẫu báo cáo tại docs/testing/README.md và docs/testing/templates/TEST-REPORT-TEMPLATE.docx.",
     )
 
@@ -475,7 +496,7 @@ def build_report(template_path: Path, run_dir: Path, out_path: Path) -> None:
     ftr_root = ET.fromstring(ftr_xml_orig)
     for t_el in ftr_root.findall(".//w:t", NS):
         if t_el.text and "[Mã task]" in t_el.text:
-            t_el.text = t_el.text.replace("[Mã task]", "OOP-73 (OOP-43)").replace("[Phiên bản]", "v1.0")
+            t_el.text = t_el.text.replace("[Mã task]", "OOP-73 (OOP-43)").replace("[Phiên bản]", "v1.1")
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(out_path, "w", compression=zipfile.ZIP_DEFLATED) as zout:
