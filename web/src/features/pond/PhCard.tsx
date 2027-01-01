@@ -1,6 +1,7 @@
 import './pond.css';
 import { usePondPh } from './usePondPh';
-import PondArt from './PondArt';
+import Swimmers from '../../components/water/Swimmers';
+import Wave from '../../components/water/Wave';
 
 const labels = {
   connecting: 'Đang kết nối',
@@ -36,18 +37,17 @@ export default function PhCard({ pondId, token, mac }: { pondId: string; token?:
   return (
     <article className="ph-card" aria-labelledby="ph-heading" data-state={fault ? 'fault' : connection}>
       <div className="ph-head">
-        <h2 id="ph-heading">
-          <svg width="23" height="25" viewBox="0 0 24 26" fill="none" aria-hidden="true">
-            <path d="M12 2C10 6 3 12 3 16a9 9 0 0 0 18 0C21 12 14 6 12 2Z" fill="#cdf6ee" stroke="#087f83" strokeWidth="1.8"/>
-            <path d="M7 16q0 4 5 5" stroke="#087f83" strokeWidth="2" strokeLinecap="round"/>
-          </svg>
-          Độ pH
-        </h2>
+        <h2 id="ph-heading">Độ pH</h2>
         <span role="status" className={'ph-badge ' + connection}>{labels[connection]}</span>
       </div>
 
       <div className="ph-water">
-        <PondArt />
+        <Wave under="var(--water)" back="#5b93d3"/>
+        <Swimmers bubbles={5} fish={[
+          { x: 42, y: 14, size: 128, kind: 'koi', pace: 24, delay: -14 },
+          { x: 14, y: 52, size: 74, kind: 'silver', pace: 31, delay: -22, back: true },
+          { x: 74, y: 66, size: 56, kind: 'blue', pace: 38, delay: -6 },
+        ]}/>
         {value != null ? (
           <div className="ph-number"><strong key={display}>{display}</strong> pH</div>
         ) : (
@@ -72,10 +72,6 @@ export default function PhCard({ pondId, token, mac }: { pondId: string; token?:
       </div>
       <div className="ph-time">
         <span>
-          <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor"
-            strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
-            <circle cx="10" cy="10" r="8"/><path d="M10 5v5l3 2"/>
-          </svg>
           {value == null ? 'Mẫu hợp lệ gần nhất' : 'Thời điểm đo'} (GMT+7)
         </span>
         {lastMeasuredAt ? (

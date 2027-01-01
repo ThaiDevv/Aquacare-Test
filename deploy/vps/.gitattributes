@@ -1,0 +1,6 @@
+# Giữ LF trên Linux VPS để tránh lỗi CRLF khi checkout từ Windows
+*.sh text eol=lf
+*.yml text eol=lf
+*.conf text eol=lf
+*.template text eol=lf
+*.example text eol=lf

@@ -24,20 +24,33 @@ Chạy tại **thư mục gốc của repo**:
 git clone https://github.com/ngnsusinn/aquacare-oosd.git
 cd aquacare-oosd
 cp .env.example .env
-# Bắt buộc: cấu hình khóa công khai RSA-2048 cho Kong (JWT_PUBLIC_KEY hoặc JWT_PUBLIC_KEY_LOCATION) trong .env trước khi khởi chạy (xem Mục 2)
-docker compose up -d
-docker compose ps
+# Bắt buộc: cấu hình cặp khóa RSA-2048 cho Kong (JWT_PUBLIC_KEY*) và svc-identity (JWT_PRIVATE_KEY*) trong .env trước khi khởi chạy (xem Mục 2)
+
+# Với DB PostgreSQL mẫu trong .env.example (DB_HOST=postgres, DB_SSLMODE=disable):
+# bật profile local-db để tạo container postgres và cho cả 5 Java + 2 Python service chờ postgres healthy
+docker compose --profile local-db up -d
+docker compose --profile local-db ps
 ```
 
-> Lưu ý: `api-gateway` sẽ fail-fast nếu thiếu `JWT_PUBLIC_KEY`/`JWT_PUBLIC_KEY_LOCATION` trong `.env`. Đồng thời nên đổi `RABBITMQ_DEFAULT_PASS` và `MQTT_PASSWORD` trước khi chạy trên môi trường dùng chung. File `.env` đã được đưa vào `.gitignore`.
+> Lưu ý:
+> - `api-gateway` sẽ fail-fast nếu thiếu `JWT_PUBLIC_KEY`/`JWT_PUBLIC_KEY_LOCATION` trong `.env`.
+> - Với `.env.example`, `JWT_ALLOW_EPHEMERAL_KEY=false`, vì vậy `svc-identity` sẽ fail-fast (`Missing JWT signing key`) nếu chưa cấu hình `JWT_PRIVATE_KEY` hoặc `JWT_PRIVATE_KEY_LOCATION` (xem Mục 2).
+> - Nên đổi `RABBITMQ_DEFAULT_PASS` và `MQTT_PASSWORD` trước khi chạy trên môi trường dùng chung. File `.env` đã được đưa vào `.gitignore`.
 
-Khi thành công, `docker compose ps` hiển thị cả 3 container ở trạng thái **`(healthy)`** trong vòng ≤ 2 phút.
+- **Khi dùng DB mẫu (`--profile local-db`):** `docker compose --profile local-db ps` hiển thị toàn bộ container (hạ tầng, `postgres`, 5 Java service và 2 Python service) ở trạng thái **`(healthy)`** trong vòng ≤ 2 phút.
+- **Khi dùng DB ngoài / Supabase (không bật container `postgres`):** cập nhật trong `.env` các biến `DB_HOST=<pooler-host>`, `DB_SSLMODE=require`, `DB_USER_*=svc_<name>.<project-ref>`, đặt `FLYWAY_ENABLED=false` và để trống `FLYWAY_USER`/`FLYWAY_PASSWORD`, sau đó chạy không kèm `--profile local-db`:
+  ```bash
+  docker compose up -d
+  docker compose ps
+  ```
+- **Nếu chỉ chạy riêng 3 container hạ tầng trong `infra/`** (Kong, RabbitMQ, Mosquitto — không chạy 7 microservice):
+  ```bash
+  # Nếu khai báo JWT_PUBLIC_KEY trực tiếp trong .env (Cách 1 ở Mục 2):
+  docker compose --env-file .env -f infra/docker-compose.yml up -d
 
-Nếu chạy trực tiếp file trong `infra/` từ thư mục gốc:
-
-```bash
-docker compose --env-file .env -f infra/docker-compose.yml up -d
-```
+  # Nếu mount file khóa công khai qua JWT_PUBLIC_KEY_LOCATION (Cách 2 ở Mục 2 — truyền thêm -f vì cờ -f không tự đọc docker-compose.override.yml):
+  docker compose --env-file .env -f infra/docker-compose.yml -f infra/compose.jwt.yml up -d
+  ```
 
 ---
 
@@ -58,26 +71,72 @@ docker compose --env-file .env -f infra/docker-compose.yml up -d
 | `/api/v1/ai/*` | **Bắt buộc RS256 JWT** | `http://svc-ai-rag:8085` | `svc-ai-rag` |
 | `/api/v1/alerts/*` | **Bắt buộc RS256 JWT** | `http://svc-notification:8087` | `svc-notification` |
 
-**Thiết lập khóa công khai RSA-2048 cho JWT (OOP-26 + OOP-27):**
-- Tạo cặp khóa ngoài thư mục Git (tuyệt đối không commit `*.pem` / `*.key`):
+**Thiết lập cặp khóa RSA-2048 (PKCS#8) cho JWT (OOP-26 + OOP-27):**
+- Tạo cặp khóa ngoài Git (hoặc trong thư mục `./secrets/` với `*.pem` đã nằm trong `.gitignore`; tuyệt đối không commit `*.pem` / `*.key`) và phân quyền đọc đúng UID container (`svc-identity` và các microservice chạy bằng **UID `10001:10001`** `aquacare`; Kong chạy bằng UID `1000` chỉ đọc khóa công khai):
   ```bash
-  openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out jwt-private.pem
-  openssl rsa -pubout -in jwt-private.pem -out jwt-public.pem
+  mkdir -p ./secrets
+  openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out ./secrets/jwt-private.pem
+  openssl rsa -pubout -in ./secrets/jwt-private.pem -out ./secrets/jwt-public.pem
+  # Bảo đảm UID 10001 của svc-identity đọc được khóa ký mà không mở rộng quyền cho user khác:
+  sudo chown root:10001 ./secrets/jwt-private.pem && sudo chmod 0640 ./secrets/jwt-private.pem
+  # (Nếu chạy local Linux không dùng sudo: setfacl -m u:10001:r ./secrets/jwt-private.pem)
+  chmod 0644 ./secrets/jwt-public.pem
   ```
+  > Lưu ý trên Linux: `openssl genpkey` mặc định tạo `jwt-private.pem` với quyền `0600` thuộc user host, nên cần cấp quyền đọc cho UID `10001` (`chown root:10001` + `0640` hoặc `setfacl -m u:10001:r`) để `svc-identity` đọc được `/run/secrets/jwt-private.pem`.
 - Khai báo theo một trong hai cách trong `.env`:
-  - **Cách 1 (PEM trên 1 dòng):** đặt `JWT_PUBLIC_KEY="-----BEGIN PUBLIC KEY-----\n...\n-----END PUBLIC KEY-----"`.
-  - **Cách 2 (Mount file chỉ đọc & dùng đường dẫn *trong container*):** không điền đường dẫn trên máy host vào `.env` (Kong sẽ báo không đọc được file). Hãy mount file PEM chỉ đọc qua `docker-compose.override.yml` rồi trỏ `JWT_PUBLIC_KEY_LOCATION` tới đường dẫn bên trong container:
+  - **Cách 1 (PEM trên 1 dòng):** đặt `JWT_PUBLIC_KEY="-----BEGIN PUBLIC KEY-----\n...\n-----END PUBLIC KEY-----"` (cho Kong và 7 microservice) và `JWT_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----"` (cho `svc-identity` vì `.env.example` đặt `JWT_ALLOW_EPHEMERAL_KEY=false`).
+  - **Cách 2 (Mount file chỉ đọc & dùng đường dẫn *trong container*):** không điền đường dẫn trên máy host vào `.env` (Kong và các microservice sẽ báo `FileNotFoundError` / không đọc được file). Khi chạy đầy đủ từ thư mục gốc với DB mẫu (`docker compose --profile local-db up -d`; hoặc `docker compose up -d` khi nối DB ngoài đã đổi `DB_HOST`), cả `api-gateway`, 5 Java service và 2 Python service (`svc-feeding-vision`, `svc-ai-rag`) đều nhận `JWT_PUBLIC_KEY_LOCATION`, đồng thời riêng `svc-identity` cần thêm `JWT_PRIVATE_KEY_LOCATION` (vì `.env.example` tắt khóa tạm `JWT_ALLOW_EPHEMERAL_KEY=false`, nếu bỏ trống thì `RsaKeyLoader.load` báo `Missing JWT signing key`). Hãy mount `jwt-public.pem:ro` cho toàn bộ các service và mount `jwt-private.pem:ro` **cho riêng `svc-identity`** qua `docker-compose.override.yml`, rồi trỏ cả hai biến location tới đường dẫn bên trong container (dùng tiền tố `file:` để tương thích đồng thời Kong, Java Spring và Python):
     ```yaml
-    # docker-compose.override.yml (ví dụ local, không commit file khóa)
+    # docker-compose.override.yml (ví dụ local chạy tại thư mục gốc, không commit file khóa)
+    x-jwt-public-volume: &jwt-public-volume
+      volumes:
+        - ./secrets/jwt-public.pem:/run/secrets/jwt-public.pem:ro
+
     services:
       api-gateway:
+        <<: *jwt-public-volume
+      svc-identity:
         volumes:
           - ./secrets/jwt-public.pem:/run/secrets/jwt-public.pem:ro
+          - ./secrets/jwt-private.pem:/run/secrets/jwt-private.pem:ro
+      svc-pond-config:
+        <<: *jwt-public-volume
+      svc-iot-device:
+        <<: *jwt-public-volume
+      svc-commerce-ops:
+        <<: *jwt-public-volume
+      svc-notification:
+        <<: *jwt-public-volume
+      svc-feeding-vision:
+        <<: *jwt-public-volume
+      svc-ai-rag:
+        <<: *jwt-public-volume
     ```
     ```env
     # .env
     JWT_PUBLIC_KEY=
-    JWT_PUBLIC_KEY_LOCATION=/run/secrets/jwt-public.pem
+    JWT_PUBLIC_KEY_LOCATION=file:/run/secrets/jwt-public.pem
+    JWT_PRIVATE_KEY=
+    JWT_PRIVATE_KEY_LOCATION=file:/run/secrets/jwt-private.pem
+    ```
+    ```bash
+    # Khởi chạy toàn bộ hệ thống với PostgreSQL mẫu trong .env.example (DB_HOST=postgres):
+    docker compose --profile local-db up -d
+
+    # Hoặc nếu đã cấu hình DB ngoài / Supabase (DB_HOST != postgres, DB_SSLMODE=require, FLYWAY_ENABLED=false):
+    docker compose up -d
+    ```
+  - **Khi chỉ chạy riêng 3 container hạ tầng (`-f infra/docker-compose.yml`) với Cách 2:** khi truyền cờ `-f`, Docker Compose **không** tự đọc `docker-compose.override.yml` ở thư mục gốc (nên `api-gateway` sẽ nhận `JWT_PUBLIC_KEY_LOCATION` mà thiếu mount `/run/secrets/jwt-public.pem` và dừng ngay). Hãy đặt riêng khối `api-gateway` trong file `infra/compose.jwt.yml` (không commit; đường dẫn tương đối tính từ `infra/` là `../secrets/jwt-public.pem`) và truyền rõ cả hai cờ `-f`:
+    ```yaml
+    # infra/compose.jwt.yml (ví dụ local khi chạy riêng infra/, không commit)
+    services:
+      api-gateway:
+        volumes:
+          - ../secrets/jwt-public.pem:/run/secrets/jwt-public.pem:ro
+    ```
+    ```bash
+    # Chạy tại thư mục gốc của repo (chỉ cần JWT_PUBLIC_KEY_LOCATION trong .env):
+    docker compose --env-file .env -f infra/docker-compose.yml -f infra/compose.jwt.yml up -d
     ```
 - **Phòng thủ nhiều lớp (`SRS NFR-SEC-001`, `NFR-SEC-002`):** Kong kiểm chữ ký RS256, hạn `exp`, `iss`, giới hạn tần suất (`rate-limiting`) và CORS chặt theo `KONG_CORS_ORIGINS`; đồng thời **mọi microservice Java & Python đều tự xác minh lại JWT, vai trò (6 roles) và quyền chủ ao (`owner_user_id == sub`)**.
 
@@ -144,9 +203,15 @@ docker compose exec mqtt-broker sh -c 'mosquitto_sub -h 127.0.0.1 -p 8883 --cafi
 ## 5. Dừng và dọn dẹp
 
 ```bash
-# Dừng container (giữ dữ liệu volume, bao gồm queue/message bền vững của RabbitMQ)
+# Dừng container khi chạy cùng PostgreSQL mẫu (--profile local-db), giữ dữ liệu volume
+docker compose --profile local-db down
+
+# Dừng container khi chạy với DB ngoài (không có profile local-db)
 docker compose down
 
+# Dừng khi chỉ chạy riêng 3 container hạ tầng trong infra/
+docker compose --env-file .env -f infra/docker-compose.yml down
+
 # Dừng và xóa toàn bộ volume (reset sạch như máy mới)
-docker compose down -v
+docker compose --profile local-db down -v
 ```

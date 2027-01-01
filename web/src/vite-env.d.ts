@@ -7,3 +7,9 @@ interface ImportMetaEnv {
 interface ImportMeta {
   readonly env: ImportMetaEnv;
 }
+
+interface Window {
+  readonly __AQUACARE_CONFIG__?: {
+    readonly VITE_KONG_BASE_URL?: string;
+  };
+}

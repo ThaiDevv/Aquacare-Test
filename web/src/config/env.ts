@@ -1,5 +1,9 @@
 function getKongBaseUrl(): string {
-  const value = import.meta.env.VITE_KONG_BASE_URL?.trim();
+  const runtimeValue =
+    typeof window !== 'undefined'
+      ? window.__AQUACARE_CONFIG__?.VITE_KONG_BASE_URL?.trim()
+      : undefined;
+  const value = runtimeValue || import.meta.env.VITE_KONG_BASE_URL?.trim();
 
   if (!value) {
     throw new Error(

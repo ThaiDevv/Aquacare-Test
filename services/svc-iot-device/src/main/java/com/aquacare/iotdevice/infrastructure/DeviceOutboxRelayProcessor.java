@@ -1,6 +1,7 @@
 package com.aquacare.iotdevice.infrastructure;
 
 import com.aquacare.common.web.CorrelationIdContext;
+import com.rabbitmq.client.ShutdownSignalException;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.time.Clock;
@@ -9,12 +10,14 @@ import java.util.List;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicInteger;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.amqp.AmqpConnectException;
 import org.springframework.amqp.AmqpException;
 import org.springframework.amqp.AmqpIOException;
+import org.springframework.amqp.AmqpResourceNotAvailableException;
 import org.springframework.amqp.AmqpTimeoutException;
 import org.springframework.amqp.core.Message;
 import org.springframework.amqp.core.MessageDeliveryMode;
@@ -40,6 +43,7 @@ public class DeviceOutboxRelayProcessor {
   private final RabbitTemplate rabbitTemplate;
   private final DeviceOutboxProperties properties;
   private final Clock clock;
+  private final AtomicInteger consecutiveBrokerFailures = new AtomicInteger(0);
 
   public DeviceOutboxRelayProcessor(
       DeviceOutboxRepository outboxRepository,
@@ -106,6 +110,7 @@ public class DeviceOutboxRelayProcessor {
       awaitBrokerConfirm(correlationData);
 
       outboxRepository.markPublished(event.id(), clock.instant());
+      consecutiveBrokerFailures.set(0);
       LOGGER.info(
           "Published outbox event id={} type={} routingKey={}",
           event.id(),
@@ -114,25 +119,41 @@ public class DeviceOutboxRelayProcessor {
       return new PublishOutcome(true, false);
     } catch (RuntimeException ex) {
       Instant failedAt = clock.instant();
-      int nextRetryCount = event.retryCount() + 1;
-      long delaySeconds = computeBackoffSeconds(event.retryCount());
+      boolean brokerUnavailable = isBrokerConnectionFailure(ex);
+      int nextRetryCount;
+      long delaySeconds;
+      OutboxStatus nextStatus;
+      if (brokerUnavailable) {
+        // Broker outages must not consume maxRetries, otherwise alerts stall permanently in FAILED.
+        int attempt =
+            consecutiveBrokerFailures.updateAndGet(v -> Math.min(v + 1, MAX_BACKOFF_SHIFT + 1)) - 1;
+        nextRetryCount = event.retryCount();
+        delaySeconds = computeBackoffSeconds(attempt);
+        nextStatus = OutboxStatus.PENDING;
+      } else {
+        consecutiveBrokerFailures.set(0);
+        nextRetryCount = event.retryCount() + 1;
+        delaySeconds = computeBackoffSeconds(event.retryCount());
+        nextStatus =
+            properties.maxRetries() > 0 && nextRetryCount >= properties.maxRetries()
+                ? OutboxStatus.FAILED
+                : OutboxStatus.PENDING;
+      }
       Instant nextRetryAt = failedAt.plusSeconds(delaySeconds);
-      OutboxStatus nextStatus =
-          properties.maxRetries() > 0 && nextRetryCount >= properties.maxRetries()
-              ? OutboxStatus.FAILED
-              : OutboxStatus.PENDING;
       String errorMessage = extractErrorMessage(ex);
       outboxRepository.recordFailure(
           event.id(), nextRetryCount, nextStatus, truncate(errorMessage), nextRetryAt);
       LOGGER.warn(
-          "Failed to publish outbox event id={} type={} routingKey={} retryCount={} status={}: {}",
+          "Failed to publish outbox event id={} type={} routingKey={} retryCount={} status={}"
+              + " brokerUnavailable={}: {}",
           event.id(),
           event.eventType(),
           event.routingKey(),
           nextRetryCount,
           nextStatus,
+          brokerUnavailable,
           errorMessage);
-      return new PublishOutcome(nextStatus != OutboxStatus.PENDING, isBrokerConnectionFailure(ex));
+      return new PublishOutcome(nextStatus != OutboxStatus.PENDING, brokerUnavailable);
     } finally {
       if (previousCorrelationId == null) {
         MDC.remove(CorrelationIdContext.MDC_KEY);
@@ -188,7 +209,9 @@ public class DeviceOutboxRelayProcessor {
     while (current != null) {
       if (current instanceof AmqpConnectException
           || current instanceof AmqpIOException
+          || current instanceof AmqpResourceNotAvailableException
           || current instanceof AmqpTimeoutException
+          || (current instanceof ShutdownSignalException sse && sse.isHardError())
           || current instanceof IOException
           || current instanceof TimeoutException
           || current instanceof InterruptedException) {

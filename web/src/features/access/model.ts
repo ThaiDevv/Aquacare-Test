@@ -10,6 +10,8 @@ export const types = {
 export type Pond = {
   id: string; pondName: string; pondType: keyof typeof types;
   deviceMac?: string;
+  layout?: import('../../api/generated').WidgetCard[];
+  sensors?: import('../../api/generated').SensorChannelConfig[];
 };
 export function permitted(role: Role, path: string) {
   return path === homes[role] || (role === 'CUSTOMER' && /^\/farmer\/ponds(\/[^/]+)?$/.test(path));

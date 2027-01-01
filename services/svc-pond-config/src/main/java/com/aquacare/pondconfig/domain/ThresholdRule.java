@@ -4,7 +4,8 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 
 /**
- * Value object holding min/max safe bounds and hysteresis hold duration (SRS B.5.2).
+ * Value object holding min/max safe bounds and hysteresis hold duration (SRS
+ * B.5.2).
  */
 @Embeddable
 public class ThresholdRule {
@@ -22,8 +23,8 @@ public class ThresholdRule {
   }
 
   public ThresholdRule(double min, double max, int holdSeconds) {
-    this.min = min;
-    this.max = max;
+    this.min = normalizeZero(min);
+    this.max = normalizeZero(max);
     this.holdSeconds = holdSeconds;
     validate();
   }
@@ -38,6 +39,18 @@ public class ThresholdRule {
     if (holdSeconds < 0) {
       throw new IllegalArgumentException("Thời gian duy trì ngưỡng không được âm.");
     }
+  }
+
+  /** Compares bounds and hold duration using {@link Double#compare} to avoid {@code -0.0} drift. */
+  public boolean sameRule(ThresholdRule other) {
+    return other != null
+        && Double.compare(this.min, other.min) == 0
+        && Double.compare(this.max, other.max) == 0
+        && this.holdSeconds == other.holdSeconds;
+  }
+
+  private static double normalizeZero(double value) {
+    return value == 0.0 ? 0.0 : value;
   }
 
   public double getMin() {

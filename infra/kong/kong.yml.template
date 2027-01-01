@@ -113,6 +113,7 @@ services:
       # PUBLIC auth endpoints only (POST register/login/refresh) with stricter brute-force rate limit
       - name: identity-auth-public
         protocols: [http, https]
+__KONG_API_HOSTS_YAML__
         methods: [POST]
         paths:
           - ~/api/v1/auth/(register|login|refresh)$
@@ -130,6 +131,7 @@ services:
       # PROTECTED auth endpoints (/auth/me, /auth/logout, /auth/step-up, and any non-POST auth call)
       - name: identity-auth-protected
         protocols: [http, https]
+__KONG_API_HOSTS_YAML__
         paths:
           - ~/api/v1/auth(/.*)?$
         regex_priority: 100
@@ -156,6 +158,7 @@ services:
     routes:
       - name: pond-config-ponds
         protocols: [http, https]
+__KONG_API_HOSTS_YAML__
         paths:
           - ~/api/v1/ponds(/.*)?$
         regex_priority: 100
@@ -182,6 +185,7 @@ services:
     routes:
       - name: iot-device-pond-telemetry
         protocols: [http, https]
+__KONG_API_HOSTS_YAML__
         paths:
           - ~/api/v1/ponds/[^/]+/telemetry(/.*)?$
         regex_priority: 200
@@ -199,6 +203,7 @@ services:
               run_on_preflight: false
       - name: iot-device-pond-relays
         protocols: [http, https]
+__KONG_API_HOSTS_YAML__
         paths:
           - ~/api/v1/ponds/[^/]+/relays(/.*)?$
         regex_priority: 200
@@ -216,6 +221,7 @@ services:
               run_on_preflight: false
       - name: iot-device-devices
         protocols: [http, https]
+__KONG_API_HOSTS_YAML__
         paths:
           - ~/api/v1/devices(/.*)?$
         regex_priority: 100
@@ -244,6 +250,7 @@ services:
     routes:
       - name: iot-device-ws-live
         protocols: [http, https]
+__KONG_API_HOSTS_YAML__
         paths:
           - ~/ws/v1/ponds/[^/]+/live$
         regex_priority: 200
@@ -259,6 +266,7 @@ services:
     routes:
       - name: feeding-vision-pond-feeding
         protocols: [http, https]
+__KONG_API_HOSTS_YAML__
         paths:
           - ~/api/v1/ponds/[^/]+/feeding(/.*)?$
         regex_priority: 200
@@ -285,6 +293,7 @@ services:
     routes:
       - name: ai-rag-ai
         protocols: [http, https]
+__KONG_API_HOSTS_YAML__
         paths:
           - ~/api/v1/ai(/.*)?$
         regex_priority: 100
@@ -312,6 +321,7 @@ services:
       # PUBLIC catalog viewing only (GET /api/v1/packages and GET /api/v1/packages/{packageId})
       - name: commerce-ops-packages-public
         protocols: [http, https]
+__KONG_API_HOSTS_YAML__
         methods: [GET]
         paths:
           - ~/api/v1/packages(/[^/]+)?$
@@ -321,6 +331,7 @@ services:
       # PROTECTED mutations under /api/v1/packages/*
       - name: commerce-ops-packages-protected
         protocols: [http, https]
+__KONG_API_HOSTS_YAML__
         paths:
           - ~/api/v1/packages(/.*)?$
         regex_priority: 100
@@ -339,6 +350,7 @@ services:
 
       - name: commerce-ops-orders
         protocols: [http, https]
+__KONG_API_HOSTS_YAML__
         paths:
           - ~/api/v1/orders(/.*)?$
         regex_priority: 100
@@ -357,6 +369,7 @@ services:
 
       - name: commerce-ops-warehouse
         protocols: [http, https]
+__KONG_API_HOSTS_YAML__
         paths:
           - ~/api/v1/warehouse(/.*)?$
         regex_priority: 100
@@ -375,6 +388,7 @@ services:
 
       - name: commerce-ops-tickets
         protocols: [http, https]
+__KONG_API_HOSTS_YAML__
         paths:
           - ~/api/v1/tickets(/.*)?$
         regex_priority: 100
@@ -401,6 +415,7 @@ services:
     routes:
       - name: notification-alerts
         protocols: [http, https]
+__KONG_API_HOSTS_YAML__
         paths:
           - ~/api/v1/alerts(/.*)?$
         regex_priority: 100
@@ -416,3 +431,4 @@ services:
               uri_param_names: []
               cookie_names: []
               run_on_preflight: false
+__KONG_WEB_SERVICE_YAML__

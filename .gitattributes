@@ -1,2 +1,5 @@
-# Mosquitto chạy trong Linux: giữ LF để passwd/acl/conf không bị CRLF khi checkout trên Windows
+# Các script & cấu hình chạy trong container Linux: giữ LF để không bị CRLF khi checkout trên Windows
 deploy/mosquitto/* text eol=lf
+infra/mosquitto/* text eol=lf
+infra/rabbitmq/* text eol=lf
+docker-compose.vps.yml text eol=lf
