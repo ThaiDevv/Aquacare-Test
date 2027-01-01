@@ -4,6 +4,8 @@ x-chung: &chung
   build: !reset null
   ports: !reset []
   pull_policy: never
+  healthcheck:
+    start_period: 180s  # máy chậm khởi động lâu, chưa tính là hỏng
 
 services:
   postgres:

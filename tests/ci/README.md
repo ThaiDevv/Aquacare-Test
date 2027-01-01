@@ -36,6 +36,7 @@ Tệp ở bước 4 chỉ sinh một lần. CSDL của bản dùng thử giữ m
 
 - Bật: `docker compose -f tests/ci/compose.yml up -d`. Tắt: đổi `up -d` thành `stop`.
 - Bản dùng thử: web http://localhost:18080, API http://localhost:18000. Tài khoản mẫu như `customer@aquacare.local`, mật khẩu là `SEED_USER_PASSWORD` trong tệp ở bước 4.
+- Web gọi API qua chính địa chỉ đang mở, Nginx chuyển tiếp sang Kong cùng cụm. Nhờ vậy một image web dùng được cho cả hệ thống tạm và bản dùng thử.
 - Tắt bản dùng thử khi cần RAM: `docker stop $(docker ps -q --filter name=aquacare-dung-thu)`. Lượt sau tự bật lại.
 - Xem kết quả: trang của lượt build, mục Test Result và Build Artifacts.
 
@@ -45,6 +46,8 @@ Bấm Build with Parameters, chọn `DIEN_TAP`:
 
 - `hong-unit-test`: thêm một test luôn hỏng. Pipeline phải dừng ở 5c, bản dùng thử giữ nguyên.
 - `hong-smoke-test`: tắt `svc-notification` sau khi deploy. Bước 9 phải đỏ và bản dùng thử quay về bản trước.
+
+Kết quả nghiệm thu Sprint 3: `docs/testing/sprint-3/oop-74/`.
 
 Thẻ của lượt diễn tập có đuôi `-dt` kèm số lượt nên không đè lên image thật.
 

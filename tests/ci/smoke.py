@@ -4,6 +4,7 @@ Dùng: python smoke.py <tệp env của cụm> <tệp junit xuất ra> [--ghi]
 --ghi chạy thêm ca có tạo dữ liệu, chỉ dùng cho hệ thống tạm.
 """
 import json
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -36,9 +37,22 @@ def goi(url, body=None, token=None):
         return ma, None
 
 
+def tai(duong_dan):
+    with urllib.request.urlopen("http://web" + duong_dan, timeout=10) as r:
+        return r.read().decode()
+
+
 def mo_web():
-    ma, _ = goi("http://web/")
-    assert ma == 200, f"trang web trả {ma}"
+    """Trang web mở được và gọi API của đúng cụm này, không gọi sang cụm khác."""
+    can, js = set(re.findall(r"[\w-]+\.js\b", tai("/"))), {}
+    while can - js.keys():  # tệp JS gọi tiếp tệp JS khác
+        ten = (can - js.keys()).pop()
+        js[ten] = tai("/assets/" + ten)
+        can |= set(re.findall(r"/([\w-]+-[\w-]{8}\.js)\b", js[ten]))
+    chu = "".join(js.values())
+    assert "kong.invalid" not in chu and "http://web" in chu, "web chưa trỏ về API của cụm này"
+    ma, _ = goi("http://web/api/v1/ponds")
+    assert ma == 401, f"gọi API qua web trả {ma}, cần 401 của Kong"
 
 
 def dang_nhap(vai_tro):
@@ -61,9 +75,11 @@ def khong_token():
 
 
 def goi_cong_khai():
-    ma, _ = goi(KONG + "/packages")
-    # Hiện trả 404 vì svc-commerce-ops chưa có chức năng này. Chỉ cần Kong không chặn.
-    assert ma in (200, 404), f"GET /packages trả {ma}"
+    ma, tl = goi(KONG + "/packages")
+    # svc-commerce-ops chưa có chức năng này nên tạm nhận 404 của service.
+    # 404 do Kong thiếu route thì vẫn là hỏng. Có chức năng rồi thì chỉ nhận 200.
+    cua_kong = "no Route matched" in str(tl)
+    assert ma == 200 or (ma == 404 and not cua_kong), f"GET /packages trả {ma}: {tl}"
 
 
 def danh_sach_ao():
@@ -75,12 +91,19 @@ def cheo_ao():
     chu = {}
     for ten, mac in (("a", "A1:B2:C3:D4:E5:F6"), ("b", "B1:B2:C3:D4:E5:F6")):
         tk = {"email": f"chu-ao-{ten}@example.com", "password": MAT_KHAU}
-        ma, _ = goi(KONG + "/auth/register", {**tk, "fullName": "Chủ ao " + ten})
-        assert ma == 201, f"đăng ký chủ ao {ten} trả {ma}"
-        token = goi(KONG + "/auth/login", tk)[1]["accessToken"]
-        ma, ao = goi(KONG + "/ponds", {"pondName": "Ao " + ten, "pondType": "COMMERCIAL",
-                                       "deviceMac": mac}, token)
-        assert ma == 201, f"tạo ao {ten} trả {ma}: {ao}"
+        ma, tl = goi(KONG + "/auth/login", tk)
+        if ma != 200:  # lần chạy đầu, chưa có tài khoản
+            ma, _ = goi(KONG + "/auth/register", {**tk, "fullName": "Chủ ao " + ten})
+            assert ma == 201, f"đăng ký chủ ao {ten} trả {ma}"
+            ma, tl = goi(KONG + "/auth/login", tk)
+        token = tl["accessToken"]
+        da_co = goi(KONG + "/ponds", token=token)[1]
+        if da_co:
+            ao = da_co[0]
+        else:
+            ma, ao = goi(KONG + "/ponds", {"pondName": "Ao " + ten, "pondType": "COMMERCIAL",
+                                           "deviceMac": mac}, token)
+            assert ma == 201, f"tạo ao {ten} trả {ma}: {ao}"
         chu[ten] = (token, ao["id"])
 
     ma, ds = goi(KONG + "/ponds", token=chu["a"][0])
@@ -91,7 +114,7 @@ def cheo_ao():
 
 CA = [
     ("1. 7 service đều sẵn sàng", suc_khoe),
-    ("1b. Trang web mở được", mo_web),
+    ("1b. Trang web mở được và gọi đúng API", mo_web),
     ("2a. Không token thì Kong trả 401", khong_token),
     ("2b. GET /packages không cần token", goi_cong_khai),
     ("3a. CUSTOMER đăng nhập được", lambda: dang_nhap("CUSTOMER")),

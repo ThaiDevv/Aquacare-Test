@@ -25,7 +25,7 @@ services:
     environment:
       POSTGRES_USER: sonar
       POSTGRES_DB: sonar
-      POSTGRES_PASSWORD: ${SONAR_DB_PASSWORD}
+      POSTGRES_PASSWORD: ${SONAR_DB_PASSWORD:?}
     volumes:
       - sonar-db:/var/lib/postgresql/data
     healthcheck:

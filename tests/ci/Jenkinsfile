@@ -77,7 +77,7 @@ pipeline {
             steps {
                 dir('web') {
                     sh 'npm ci --cache $CACHE/npm'
-                    sh 'VITE_KONG_BASE_URL=http://localhost:18000 npm run build'
+                    sh 'VITE_KONG_BASE_URL=http://kong.invalid npm run build'
                 }
             }
         }
@@ -206,7 +206,7 @@ class DienTapTest {
 
         stage('6. Đóng gói') {
             steps {
-                sh 'echo "-DskipTests" >> services/.mvn/maven.config'
+                sh 'echo "-Dmaven.test.skip=true" >> services/.mvn/maven.config'
                 sh '''
                     for s in identity pond-config iot-device commerce-ops notification; do
                         docker build -f services/svc-$s/Dockerfile -t aquacare-ci/svc-$s:$MA_COMMIT services
