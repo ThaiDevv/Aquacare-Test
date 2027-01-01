@@ -1,0 +1,50 @@
+=== TC-INFRA-06.01 Execution Log (2027-01-01T14:32:14.560+07:00 -> 2027-01-01T14:32:33.111+07:00, 18.551s) ===
+Broker health: healthy
+--- Certificate Metadata (Public Only) ---
+subject=CN=mqtt-broker
+issuer=CN=AquaCare-Dev-CA
+notBefore=Jan  1 07:32:17 2027 GMT
+notAfter=Jan  1 07:32:17 2028 GMT
+sha256 Fingerprint=AE:5E:10:A7:16:53:D3:15:BE:56:5D:6F:8F:58:0B:83:D7:20:18:60:82:C7:03:D2:02:72:EC:19:D5:3E:A6:96
+X509v3 Subject Alternative Name: 
+    DNS:localhost, DNS:mqtt-broker, IP Address:127.0.0.1, DNS:mqtt-qa.aquacare.local
+
+--- Variant A_valid_ca_localhost: PASSED ---
+Command: docker exec oop68-mosquitto-b9b6dc5d mosquitto_pub -h localhost -p 8883 --cafile /mosquitto/certs/ca.crt -u 441BF6FDCA24 -P ***REDACTED*** -t aquacare/nodes/441BF6FDCA24/heartbeat -m {"probe": "TC-INFRA-06.01-A", "ts": "2027-01-01T14:32:20.679+07:00"} -q 0 -d
+Exit code: 0
+STDOUT:
+Client null sending CONNECT
+Client null received CONNACK (0)
+Client null sending PUBLISH (d0, q0, r0, m1, 'aquacare/nodes/441BF6FDCA24/heartbeat', ... (68 bytes))
+Client null sending DISCONNECT
+
+--- Variant B_valid_ca_wrong_hostname: PASSED ---
+Command: docker run --rm --network oop68-net-b9b6dc5d --add-host khong-co.example:172.18.0.2 --entrypoint mosquitto_pub -v <TMP_CERT_DIR>\ca.crt:/tmp/ca.crt:ro aquacare-mosquitto-oop68:b9b6dc5d -h khong-co.example -p 8883 --cafile /tmp/ca.crt -u 441BF6FDCA24 -P ***REDACTED*** -t aquacare/nodes/441BF6FDCA24/heartbeat -m {"probe":"TC-INFRA-06.01-B"} -d
+Exit code: 14
+STDOUT:
+Client null sending CONNECT
+Error: host name verification failed.
+OpenSSL Error[0]: error:0A000086:SSL routines::certificate verify failed
+STDERR:
+Error: Protocol error
+
+--- Variant C_tls_without_ca: PASSED ---
+Command: docker exec oop68-mosquitto-b9b6dc5d mosquitto_pub -h localhost -p 8883 --capath /etc/ssl/certs -u 441BF6FDCA24 -P ***REDACTED*** -t aquacare/nodes/441BF6FDCA24/heartbeat -m {"probe":"TC-INFRA-06.01-C"} -d
+Exit code: 14
+STDOUT:
+Client null sending CONNECT
+OpenSSL Error[0]: error:0A000086:SSL routines::certificate verify failed
+STDERR:
+Error: Protocol error
+Paho-MQTT check: {"connected": false, "rc": null, "error": "SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1148)"}
+
+--- Variant D_plain_tcp_on_8883: PASSED ---
+Command: docker exec oop68-mosquitto-b9b6dc5d mosquitto_pub -h localhost -p 8883 -u 441BF6FDCA24 -P ***REDACTED*** -t aquacare/nodes/441BF6FDCA24/heartbeat -m {"probe":"TC-INFRA-06.01-D"} -d
+Exit code: 14
+STDOUT:
+Client null sending CONNECT
+OpenSSL Error[0]: error:0A000086:SSL routines::certificate verify failed
+STDERR:
+Error: Protocol error
+Paho-MQTT check: {"connected": false, "rc": null, "error": "connect_timeout_or_closed"}
+Raw plain-TCP MQTT probe: {"connected_mqtt": false, "detail": "TLS alert / closed (not MQTT CONNACK)", "response_hex": ""}
