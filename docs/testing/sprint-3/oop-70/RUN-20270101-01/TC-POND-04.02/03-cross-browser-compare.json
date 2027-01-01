@@ -1,0 +1,57 @@
+{
+  "identical": true,
+  "chromeCards": [
+    {
+      "kind": "PH",
+      "col": "1 / span 3",
+      "row": "1 / span 2"
+    },
+    {
+      "kind": "TDS",
+      "col": "4 / span 3",
+      "row": "1 / span 2"
+    },
+    {
+      "kind": "TEMP",
+      "col": "7 / span 3",
+      "row": "1 / span 2"
+    },
+    {
+      "kind": "LEVEL",
+      "col": "10 / span 3",
+      "row": "1 / span 2"
+    },
+    {
+      "kind": "PUMP",
+      "col": "1 / span 6",
+      "row": "3 / span 2"
+    }
+  ],
+  "edgeCards": [
+    {
+      "kind": "PH",
+      "col": "1 / span 3",
+      "row": "1 / span 2"
+    },
+    {
+      "kind": "TDS",
+      "col": "4 / span 3",
+      "row": "1 / span 2"
+    },
+    {
+      "kind": "TEMP",
+      "col": "7 / span 3",
+      "row": "1 / span 2"
+    },
+    {
+      "kind": "LEVEL",
+      "col": "10 / span 3",
+      "row": "1 / span 2"
+    },
+    {
+      "kind": "PUMP",
+      "col": "1 / span 6",
+      "row": "3 / span 2"
+    }
+  ]
+}

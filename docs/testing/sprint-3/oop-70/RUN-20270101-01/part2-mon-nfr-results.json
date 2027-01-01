@@ -1,0 +1,120 @@
+{
+  "TC-MON-01.04": {
+    "status": "PASSED",
+    "startedAt": "2027-01-01T05:46:34.068Z",
+    "finishedAt": "2027-01-01T05:48:24.426Z",
+    "details": {
+      "step1Text": "Kết nốiOnlineLiên lạc cuối lúc 12:46:36",
+      "stoppedAt": "2027-01-01T05:46:42.621Z",
+      "step2Text": "Kết nốiOfflineLiên lạc cuối lúc 12:46:36",
+      "restartedAt": "2027-01-01T05:48:22.849Z",
+      "step3Text": "Kết nốiOnlineLiên lạc cuối lúc 12:48:24",
+      "backOnline": true
+    }
+  },
+  "TC-MON-01.05": {
+    "status": "FAILED",
+    "startedAt": "2027-01-01T05:48:24.648Z",
+    "finishedAt": "2027-01-01T05:49:32.721Z",
+    "details": {
+      "phBefore": "Độ pH7.20 pHNgưỡng 6.8 – 7.6 pHTrong ngưỡng12:48:32",
+      "connDuringOffline": "Kết nốiOnlineLiên lạc cuối lúc 12:48:26",
+      "phDuringOffline": "Độ pHChưa có mẫu mớiNgưỡng 6.8 – 7.6 pH",
+      "connAfterOnline": "Kết nốiOnlineLiên lạc cuối lúc 12:49:26",
+      "phAfterOnline": "Độ pH7.20 pHNgưỡng 6.8 – 7.6 pHTrong ngưỡng12:49:32",
+      "offlineShown": false,
+      "reconnected": false
+    }
+  },
+  "TC-MON-01.09": {
+    "status": "BLOCKED",
+    "startedAt": "2027-01-01T05:49:32.746Z",
+    "finishedAt": "2027-01-01T05:49:59.101Z",
+    "details": {
+      "states": [
+        {
+          "ph": 7.2,
+          "cardText": "Độ pH7.20 pHNgưỡng 6.8 – 7.6 pHTrong ngưỡng12:49:47",
+          "cardClass": "db-content db-reading",
+          "labelText": "Trong ngưỡng"
+        },
+        {
+          "ph": 8.6,
+          "cardText": "Độ pH8.60 pHNgưỡng 6.8 – 7.6 pHTrên ngưỡng12:49:51",
+          "cardClass": "db-content db-reading db-warning",
+          "labelText": "Trên ngưỡng"
+        },
+        {
+          "ph": 12,
+          "cardText": "Độ pH12.00 pHNgưỡng 6.8 – 7.6 pHTrên ngưỡng12:49:55",
+          "cardClass": "db-content db-reading db-warning",
+          "labelText": "Trên ngưỡng"
+        }
+      ],
+      "reason": "V-38 chưa chốt ranh giới giữa mức Cảnh báo và Nguy hiểm; giao diện hiện tại hiển thị 2 mức (Trong ngưỡng vs Trên ngưỡng/db-warning) cho cả pH 8.6 và 12.0."
+    }
+  },
+  "TC-MON-02.07": {
+    "status": "PASSED",
+    "startedAt": "2027-01-01T05:49:59.118Z",
+    "finishedAt": "2027-01-01T05:50:20.136Z",
+    "details": {
+      "phFaultText": "Độ pHLỗi đầu dòOUT_OF_RANGE12:50:11",
+      "tdsDuringFault": "360",
+      "tempDuringFault": "28.1",
+      "levelDuringFault": "80.5",
+      "phRecoveredText": "Độ pH7.22 pHNgưỡng 6.8 – 7.6 pHTrong ngưỡng12:50:16"
+    }
+  },
+  "TC-NFR-13.02": {
+    "status": "PASSED",
+    "startedAt": "2027-01-01T05:50:21.708Z",
+    "finishedAt": "2027-01-01T05:51:32.399Z",
+    "details": {
+      "scores": [
+        {
+          "route": "/farmer",
+          "finalUrl": "http://localhost:5173/farmer",
+          "email": "customer@aquacare.local",
+          "score": 100,
+          "failedAudits": []
+        },
+        {
+          "route": "/admin",
+          "finalUrl": "http://localhost:5173/admin",
+          "email": "admin@aquacare.local",
+          "score": 100,
+          "failedAudits": []
+        },
+        {
+          "route": "/warehouse",
+          "finalUrl": "http://localhost:5173/warehouse",
+          "email": "warehouse@aquacare.local",
+          "score": 100,
+          "failedAudits": []
+        },
+        {
+          "route": "/installation",
+          "finalUrl": "http://localhost:5173/installation",
+          "email": "delivery@aquacare.local",
+          "score": 100,
+          "failedAudits": []
+        },
+        {
+          "route": "/maintenance",
+          "finalUrl": "http://localhost:5173/maintenance",
+          "email": "maintenance@aquacare.local",
+          "score": 100,
+          "failedAudits": []
+        },
+        {
+          "route": "/support",
+          "finalUrl": "http://localhost:5173/support",
+          "email": "support@aquacare.local",
+          "score": 100,
+          "failedAudits": []
+        }
+      ]
+    }
+  }
+}

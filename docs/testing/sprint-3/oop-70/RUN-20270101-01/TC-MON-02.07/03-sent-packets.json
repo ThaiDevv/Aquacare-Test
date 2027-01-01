@@ -1,0 +1,176 @@
+{
+  "faultPackets": [
+    {
+      "seq": 940001,
+      "recordedAt": "2027-01-01T05:50:09.683Z",
+      "readings": {
+        "TDS": 351,
+        "TEMP": 28.1,
+        "LEVEL": 80.5
+      },
+      "faults": {
+        "PH": "OUT_OF_RANGE"
+      }
+    },
+    {
+      "seq": 940002,
+      "recordedAt": "2027-01-01T05:50:09.883Z",
+      "readings": {
+        "TDS": 352,
+        "TEMP": 28.1,
+        "LEVEL": 80.5
+      },
+      "faults": {
+        "PH": "OUT_OF_RANGE"
+      }
+    },
+    {
+      "seq": 940003,
+      "recordedAt": "2027-01-01T05:50:10.083Z",
+      "readings": {
+        "TDS": 353,
+        "TEMP": 28.1,
+        "LEVEL": 80.5
+      },
+      "faults": {
+        "PH": "OUT_OF_RANGE"
+      }
+    },
+    {
+      "seq": 940004,
+      "recordedAt": "2027-01-01T05:50:10.283Z",
+      "readings": {
+        "TDS": 354,
+        "TEMP": 28.1,
+        "LEVEL": 80.5
+      },
+      "faults": {
+        "PH": "OUT_OF_RANGE"
+      }
+    },
+    {
+      "seq": 940005,
+      "recordedAt": "2027-01-01T05:50:10.483Z",
+      "readings": {
+        "TDS": 355,
+        "TEMP": 28.1,
+        "LEVEL": 80.5
+      },
+      "faults": {
+        "PH": "OUT_OF_RANGE"
+      }
+    },
+    {
+      "seq": 940006,
+      "recordedAt": "2027-01-01T05:50:10.683Z",
+      "readings": {
+        "TDS": 356,
+        "TEMP": 28.1,
+        "LEVEL": 80.5
+      },
+      "faults": {
+        "PH": "OUT_OF_RANGE"
+      }
+    },
+    {
+      "seq": 940007,
+      "recordedAt": "2027-01-01T05:50:10.883Z",
+      "readings": {
+        "TDS": 357,
+        "TEMP": 28.1,
+        "LEVEL": 80.5
+      },
+      "faults": {
+        "PH": "OUT_OF_RANGE"
+      }
+    },
+    {
+      "seq": 940008,
+      "recordedAt": "2027-01-01T05:50:11.083Z",
+      "readings": {
+        "TDS": 358,
+        "TEMP": 28.1,
+        "LEVEL": 80.5
+      },
+      "faults": {
+        "PH": "OUT_OF_RANGE"
+      }
+    },
+    {
+      "seq": 940009,
+      "recordedAt": "2027-01-01T05:50:11.283Z",
+      "readings": {
+        "TDS": 359,
+        "TEMP": 28.1,
+        "LEVEL": 80.5
+      },
+      "faults": {
+        "PH": "OUT_OF_RANGE"
+      }
+    },
+    {
+      "seq": 940010,
+      "recordedAt": "2027-01-01T05:50:11.483Z",
+      "readings": {
+        "TDS": 360,
+        "TEMP": 28.1,
+        "LEVEL": 80.5
+      },
+      "faults": {
+        "PH": "OUT_OF_RANGE"
+      }
+    }
+  ],
+  "goodPackets": [
+    {
+      "seq": 940020,
+      "recordedAt": "2027-01-01T05:50:15.407Z",
+      "readings": {
+        "PH": 7.22,
+        "TDS": 352,
+        "TEMP": 28.2,
+        "LEVEL": 80.8
+      }
+    },
+    {
+      "seq": 940021,
+      "recordedAt": "2027-01-01T05:50:15.607Z",
+      "readings": {
+        "PH": 7.22,
+        "TDS": 352,
+        "TEMP": 28.2,
+        "LEVEL": 80.8
+      }
+    },
+    {
+      "seq": 940022,
+      "recordedAt": "2027-01-01T05:50:15.807Z",
+      "readings": {
+        "PH": 7.22,
+        "TDS": 352,
+        "TEMP": 28.2,
+        "LEVEL": 80.8
+      }
+    },
+    {
+      "seq": 940023,
+      "recordedAt": "2027-01-01T05:50:16.007Z",
+      "readings": {
+        "PH": 7.22,
+        "TDS": 352,
+        "TEMP": 28.2,
+        "LEVEL": 80.8
+      }
+    },
+    {
+      "seq": 940024,
+      "recordedAt": "2027-01-01T05:50:16.207Z",
+      "readings": {
+        "PH": 7.22,
+        "TDS": 352,
+        "TEMP": 28.2,
+        "LEVEL": 80.8
+      }
+    }
+  ]
+}

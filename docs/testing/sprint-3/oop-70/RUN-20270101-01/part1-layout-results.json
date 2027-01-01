@@ -1,0 +1,220 @@
+{
+  "TC-POND-03.01": {
+    "status": "PASSED",
+    "startedAt": "2027-01-01T05:44:03.130Z",
+    "finishedAt": "2027-01-01T05:44:30.115Z",
+    "details": {
+      "countBefore": 5,
+      "countAfterAdd": 6,
+      "countAfterRemove": 5,
+      "hasTdsTile": 0,
+      "putLog": [
+        {
+          "url": "http://localhost:8000/api/v1/ponds/c54328fe-b1e2-406f-b3b3-ae56be9c407d/layout",
+          "status": 204,
+          "at": "2027-01-01T05:44:28.415Z"
+        },
+        {
+          "url": "http://localhost:8000/api/v1/ponds/c54328fe-b1e2-406f-b3b3-ae56be9c407d/layout",
+          "status": 204,
+          "at": "2027-01-01T05:44:29.469Z"
+        }
+      ],
+      "apiLayoutCount": 5,
+      "tdsSamplingEnabled": true
+    }
+  },
+  "TC-POND-03.02": {
+    "status": "PASSED",
+    "startedAt": "2027-01-01T05:53:24.135Z",
+    "finishedAt": "2027-01-01T05:53:34.149Z",
+    "details": {
+      "ph": {
+        "widgetType": "SENSOR",
+        "targetCode": "PH",
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "h": 2
+      },
+      "pump": {
+        "widgetType": "RELAY",
+        "targetCode": "PUMP",
+        "x": 6,
+        "y": 2,
+        "w": 6,
+        "h": 2
+      },
+      "tds": {
+        "widgetType": "SENSOR",
+        "targetCode": "TDS",
+        "x": 0,
+        "y": 2,
+        "w": 3,
+        "h": 2
+      },
+      "overlap": null,
+      "putLog": [
+        {
+          "url": "http://localhost:8000/api/v1/ponds/c54328fe-b1e2-406f-b3b3-ae56be9c407d/layout",
+          "status": 204,
+          "at": "2027-01-01T05:53:33.515Z"
+        }
+      ],
+      "layout": [
+        {
+          "widgetType": "SENSOR",
+          "targetCode": "PH",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 2
+        },
+        {
+          "widgetType": "SENSOR",
+          "targetCode": "TEMP",
+          "x": 6,
+          "y": 0,
+          "w": 3,
+          "h": 2
+        },
+        {
+          "widgetType": "SENSOR",
+          "targetCode": "LEVEL",
+          "x": 9,
+          "y": 0,
+          "w": 3,
+          "h": 2
+        },
+        {
+          "widgetType": "SENSOR",
+          "targetCode": "TDS",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "h": 2
+        },
+        {
+          "widgetType": "RELAY",
+          "targetCode": "PUMP",
+          "x": 6,
+          "y": 2,
+          "w": 6,
+          "h": 2
+        }
+      ]
+    }
+  },
+  "TC-POND-04.01": {
+    "status": "PASSED",
+    "startedAt": "2027-01-01T05:44:37.931Z",
+    "finishedAt": "2027-01-01T05:44:51.706Z",
+    "details": {
+      "aBefore": 5,
+      "aAfter": 5,
+      "bBefore": 2,
+      "bAfter": 2,
+      "matchA": true,
+      "matchB": true
+    }
+  },
+  "TC-POND-04.02": {
+    "status": "PASSED",
+    "startedAt": "2027-01-01T05:44:51.733Z",
+    "finishedAt": "2027-01-01T05:45:07.454Z",
+    "details": {
+      "identical": true,
+      "chromeCount": 5,
+      "edgeCount": 5,
+      "chromeCards": [
+        {
+          "kind": "PH",
+          "col": "1 / span 3",
+          "row": "1 / span 2"
+        },
+        {
+          "kind": "TDS",
+          "col": "4 / span 3",
+          "row": "1 / span 2"
+        },
+        {
+          "kind": "TEMP",
+          "col": "7 / span 3",
+          "row": "1 / span 2"
+        },
+        {
+          "kind": "LEVEL",
+          "col": "10 / span 3",
+          "row": "1 / span 2"
+        },
+        {
+          "kind": "PUMP",
+          "col": "1 / span 6",
+          "row": "3 / span 2"
+        }
+      ],
+      "edgeCards": [
+        {
+          "kind": "PH",
+          "col": "1 / span 3",
+          "row": "1 / span 2"
+        },
+        {
+          "kind": "TDS",
+          "col": "4 / span 3",
+          "row": "1 / span 2"
+        },
+        {
+          "kind": "TEMP",
+          "col": "7 / span 3",
+          "row": "1 / span 2"
+        },
+        {
+          "kind": "LEVEL",
+          "col": "10 / span 3",
+          "row": "1 / span 2"
+        },
+        {
+          "kind": "PUMP",
+          "col": "1 / span 6",
+          "row": "3 / span 2"
+        }
+      ]
+    }
+  },
+  "TC-POND-04.03": {
+    "status": "PASSED",
+    "startedAt": "2027-01-01T05:45:07.586Z",
+    "finishedAt": "2027-01-01T05:45:17.994Z",
+    "details": {
+      "offlineMsg": "Đã lưu tạm trên máy. Sẽ gửi lại khi có mạng.Thử lạiBỏ bản tạm",
+      "syncedMsg": "Đã lưu bố cục.",
+      "offlinePhPos": {
+        "col": "10 / span 3",
+        "row": "1 / span 2"
+      },
+      "afterF5PhPos": {
+        "col": "10 / span 3",
+        "row": "1 / span 2"
+      },
+      "putLog": [
+        {
+          "status": 204,
+          "at": "2027-01-01T05:45:15.066Z"
+        }
+      ]
+    }
+  },
+  "TC-POND-04.04": {
+    "status": "PASSED",
+    "startedAt": "2027-01-01T05:45:18.008Z",
+    "finishedAt": "2027-01-01T05:45:50.376Z",
+    "details": {
+      "conflictDetected": true,
+      "bothEqual": true,
+      "matchesLastPut": true,
+      "putCount": 2,
+      "cardCount": 5
+    }
+  }
+}

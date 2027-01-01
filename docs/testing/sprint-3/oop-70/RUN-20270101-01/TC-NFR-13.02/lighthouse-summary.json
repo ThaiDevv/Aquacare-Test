@@ -1,0 +1,44 @@
+[
+  {
+    "route": "/farmer",
+    "finalUrl": "http://localhost:5173/farmer",
+    "email": "customer@aquacare.local",
+    "score": 100,
+    "failedAudits": []
+  },
+  {
+    "route": "/admin",
+    "finalUrl": "http://localhost:5173/admin",
+    "email": "admin@aquacare.local",
+    "score": 100,
+    "failedAudits": []
+  },
+  {
+    "route": "/warehouse",
+    "finalUrl": "http://localhost:5173/warehouse",
+    "email": "warehouse@aquacare.local",
+    "score": 100,
+    "failedAudits": []
+  },
+  {
+    "route": "/installation",
+    "finalUrl": "http://localhost:5173/installation",
+    "email": "delivery@aquacare.local",
+    "score": 100,
+    "failedAudits": []
+  },
+  {
+    "route": "/maintenance",
+    "finalUrl": "http://localhost:5173/maintenance",
+    "email": "maintenance@aquacare.local",
+    "score": 100,
+    "failedAudits": []
+  },
+  {
+    "route": "/support",
+    "finalUrl": "http://localhost:5173/support",
+    "email": "support@aquacare.local",
+    "score": 100,
+    "failedAudits": []
+  }
+]

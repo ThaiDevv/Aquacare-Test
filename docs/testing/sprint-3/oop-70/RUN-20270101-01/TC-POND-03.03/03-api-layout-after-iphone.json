@@ -1,0 +1,37 @@
+{
+  "pondId": "c54328fe-b1e2-406f-b3b3-ae56be9c407d",
+  "layout": [
+    {
+      "widgetType": "SENSOR",
+      "targetCode": "LEVEL",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 2
+    },
+    {
+      "widgetType": "RELAY",
+      "targetCode": "PUMP",
+      "x": 1,
+      "y": 0,
+      "w": 1,
+      "h": 2
+    },
+    {
+      "widgetType": "RELAY",
+      "targetCode": "AERATOR",
+      "x": 0,
+      "y": 2,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "widgetType": "SENSOR",
+      "targetCode": "PH",
+      "x": 0,
+      "y": 3,
+      "w": 2,
+      "h": 1
+    }
+  ]
+}

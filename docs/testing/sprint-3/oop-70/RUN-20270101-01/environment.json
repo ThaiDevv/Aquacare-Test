@@ -1,0 +1,19 @@
+{
+  "os": "Microsoft Windows 11 Home Single Language 10.0.26300",
+  "docker": "28.3.0",
+  "compose": "2.38.1-desktop.1",
+  "node": "v24.15.0",
+  "python": "3.12.6",
+  "chrome": "159.0.8154.113",
+  "edge": "159.0.4402.78",
+  "mobile_real_device": "iPhone OS 18_7 / Safari 27.3.1 (Mobile/15E148)",
+  "stack_containers": [
+    "aquacare-postgres",
+    "aquacare-event-bus",
+    "aquacare-mqtt-broker",
+    "aquacare-api-gateway",
+    "aquacare-svc-identity",
+    "aquacare-svc-pond-config",
+    "aquacare-svc-iot-device"
+  ]
+}
