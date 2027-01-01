@@ -1,0 +1,60 @@
+{
+  "offlineMsg": "Đã lưu tạm trên máy. Sẽ gửi lại khi có mạng.Thử lạiBỏ bản tạm",
+  "syncedMsg": "Đã lưu bố cục.",
+  "offlinePhPos": {
+    "col": "10 / span 3",
+    "row": "1 / span 2"
+  },
+  "afterF5PhPos": {
+    "col": "10 / span 3",
+    "row": "1 / span 2"
+  },
+  "putLog": [
+    {
+      "status": 204,
+      "at": "2027-01-01T05:45:15.066Z"
+    }
+  ],
+  "apiLayout": [
+    {
+      "widgetType": "SENSOR",
+      "targetCode": "LEVEL",
+      "x": 0,
+      "y": 0,
+      "w": 3,
+      "h": 2
+    },
+    {
+      "widgetType": "SENSOR",
+      "targetCode": "TDS",
+      "x": 3,
+      "y": 0,
+      "w": 3,
+      "h": 2
+    },
+    {
+      "widgetType": "SENSOR",
+      "targetCode": "TEMP",
+      "x": 6,
+      "y": 0,
+      "w": 3,
+      "h": 2
+    },
+    {
+      "widgetType": "SENSOR",
+      "targetCode": "PH",
+      "x": 9,
+      "y": 0,
+      "w": 3,
+      "h": 2
+    },
+    {
+      "widgetType": "RELAY",
+      "targetCode": "PUMP",
+      "x": 0,
+      "y": 2,
+      "w": 6,
+      "h": 2
+    }
+  ]
+}

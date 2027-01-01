@@ -5,5 +5,6 @@ Nhánh tích hợp là `sprint-3`. Mỗi task có PR riêng vào nhánh này. Cu
 | Task Jira | Phạm vi | Kiểm thử và hồ sơ |
 |-----------|---------|--------------------|
 | OOP-72 | Kiểm chứng bộ giả lập bo mạch: nhận lệnh, trả ACK và gửi bù (OOP-36) | [Cách chạy & đặc tả ca](oop-72/README.md) · [Báo cáo và bằng chứng](../../docs/testing/sprint-3/oop-72/) |
+| OOP-70 | Kiểm chứng web: lưới thẻ kéo thả, thẻ 4 cảm biến và lưu bố cục theo từng ao (OOP-44) | [Cách chạy](oop-70/README.md) · [Báo cáo và bằng chứng](../../docs/testing/sprint-3/oop-70/) |
 
-Đặt mã kiểm thử và tài liệu kịch bản trong `tests/sprint-3/<mã-task-jira>/` và hồ sơ tương ứng trong `docs/testing/sprint-3/<mã-task-jira>/`. Dùng chữ thường cho tên thư mục, ví dụ `oop-72`.
+Đặt mã kiểm thử và tài liệu kịch bản trong `tests/sprint-3/<mã-task-jira>/` và hồ sơ tương ứng trong `docs/testing/sprint-3/<mã-task-jira>/`. Dùng chữ thường cho tên thư mục, ví dụ `oop-70`, `oop-72`.

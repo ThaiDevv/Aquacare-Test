@@ -1,0 +1,341 @@
+{
+  "offAt": "2027-01-01T05:48:32.333Z",
+  "onAt": "2027-01-01T05:49:02.432Z",
+  "wsEvents": [
+    {
+      "event": "ws_open",
+      "url": "ws://localhost:5173/?token=Z5LvxcCEljX4",
+      "at": "2027-01-01T05:48:25.392Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"connected\"}",
+      "at": "2027-01-01T05:48:25.411Z"
+    },
+    {
+      "event": "ws_open",
+      "url": "ws://localhost:8000/ws/v1/ponds/c54328fe-b1e2-406f-b3b3-ae56be9c407d/live",
+      "at": "2027-01-01T05:48:30.329Z"
+    },
+    {
+      "event": "sent",
+      "payload": "{\"type\":\"auth\",\"token\":\"<REDACTED>\"}",
+      "at": "2027-01-01T05:48:30.446Z"
+    },
+    {
+      "event": "ws_open",
+      "url": "ws://localhost:8000/ws/v1/ponds/e3d8eb44-1efc-42b5-94bb-61f996cacae7/live",
+      "at": "2027-01-01T05:48:30.467Z"
+    },
+    {
+      "event": "sent",
+      "payload": "{\"type\":\"auth\",\"token\":\"<REDACTED>\"}",
+      "at": "2027-01-01T05:48:30.516Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"device_status\",\"pondId\":\"e3d8eb44-1efc-42b5-94bb-61f996cacae7\",\"deviceMac\":\"B1:B2:C3:D4:E5:F6\",\"status\":\"ONLINE\",\"online\":true,\"lastHeartbeatAt\":\"2027-01-01T05:48:25.835826Z\",\"fwVersion\":\"sim-0.2.0\",\"rssi\":-68,\"",
+      "at": "2027-01-01T05:48:30.722Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"device_status\",\"pondId\":\"c54328fe-b1e2-406f-b3b3-ae56be9c407d\",\"deviceMac\":\"A1:B2:C3:D4:E5:F6\",\"status\":\"ONLINE\",\"online\":true,\"lastHeartbeatAt\":\"2027-01-01T05:48:26.191091Z\",\"fwVersion\":\"sim-0.2.0\",\"rssi\":-66,\"",
+      "at": "2027-01-01T05:48:30.735Z"
+    },
+    {
+      "event": "ws_open",
+      "url": "ws://localhost:5173/?token=Z5LvxcCEljX4",
+      "at": "2027-01-01T05:48:30.983Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"connected\"}",
+      "at": "2027-01-01T05:48:31.005Z"
+    },
+    {
+      "event": "ws_open",
+      "url": "ws://localhost:8000/ws/v1/ponds/c54328fe-b1e2-406f-b3b3-ae56be9c407d/live",
+      "at": "2027-01-01T05:48:31.648Z"
+    },
+    {
+      "event": "sent",
+      "payload": "{\"type\":\"auth\",\"token\":\"<REDACTED>\"}",
+      "at": "2027-01-01T05:48:31.690Z"
+    },
+    {
+      "event": "ws_open",
+      "url": "ws://localhost:8000/ws/v1/ponds/e3d8eb44-1efc-42b5-94bb-61f996cacae7/live",
+      "at": "2027-01-01T05:48:31.709Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"device_status\",\"pondId\":\"c54328fe-b1e2-406f-b3b3-ae56be9c407d\",\"deviceMac\":\"A1:B2:C3:D4:E5:F6\",\"status\":\"ONLINE\",\"online\":true,\"lastHeartbeatAt\":\"2027-01-01T05:48:26.191091Z\",\"fwVersion\":\"sim-0.2.0\",\"rssi\":-66,\"",
+      "at": "2027-01-01T05:48:31.751Z"
+    },
+    {
+      "event": "sent",
+      "payload": "{\"type\":\"auth\",\"token\":\"<REDACTED>\"}",
+      "at": "2027-01-01T05:48:31.758Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"device_status\",\"pondId\":\"e3d8eb44-1efc-42b5-94bb-61f996cacae7\",\"deviceMac\":\"B1:B2:C3:D4:E5:F6\",\"status\":\"ONLINE\",\"online\":true,\"lastHeartbeatAt\":\"2027-01-01T05:48:25.835826Z\",\"fwVersion\":\"sim-0.2.0\",\"rssi\":-68,\"",
+      "at": "2027-01-01T05:48:31.819Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"telemetry\",\"pondId\":\"c54328fe-b1e2-406f-b3b3-ae56be9c407d\",\"deviceMac\":\"A1B2C3D4E5F6\",\"seq\":920002,\"recordedAt\":\"2027-01-01T05:48:32.193Z\",\"isOfflineSynced\":false,\"readings\":{\"PH\":7.2,\"TDS\":348.0,\"TEMP\":28.1,\"LE",
+      "at": "2027-01-01T05:48:32.249Z"
+    },
+    {
+      "event": "sent",
+      "payload": "{\"type\":\"ping\"}",
+      "at": "2027-01-01T05:49:00.997Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"telemetry\",\"pondId\":\"e3d8eb44-1efc-42b5-94bb-61f996cacae7\",\"deviceMac\":\"B1B2C3D4E5F6\",\"seq\":700227,\"recordedAt\":\"2027-01-01T05:48:34.115Z\",\"isOfflineSynced\":false,\"readings\":{\"PH\":7.4,\"TDS\":353.0,\"TEMP\":28.1,\"LE",
+      "at": "2027-01-01T05:49:02.441Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"telemetry\",\"pondId\":\"e3d8eb44-1efc-42b5-94bb-61f996cacae7\",\"deviceMac\":\"B1B2C3D4E5F6\",\"seq\":700228,\"recordedAt\":\"2027-01-01T05:48:37.118Z\",\"isOfflineSynced\":false,\"readings\":{\"PH\":7.4,\"TDS\":350.0,\"TEMP\":28.1,\"LE",
+      "at": "2027-01-01T05:49:02.446Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"telemetry\",\"pondId\":\"c54328fe-b1e2-406f-b3b3-ae56be9c407d\",\"deviceMac\":\"A1B2C3D4E5F6\",\"seq\":920003,\"recordedAt\":\"2027-01-01T05:48:35.198Z\",\"isOfflineSynced\":false,\"readings\":{\"PH\":7.2,\"TDS\":349.0,\"TEMP\":28.0,\"LE",
+      "at": "2027-01-01T05:49:02.456Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"telemetry\",\"pondId\":\"c54328fe-b1e2-406f-b3b3-ae56be9c407d\",\"deviceMac\":\"A1B2C3D4E5F6\",\"seq\":920004,\"recordedAt\":\"2027-01-01T05:48:38.192Z\",\"isOfflineSynced\":false,\"readings\":{\"PH\":7.2,\"TDS\":350.0,\"TEMP\":27.9,\"LE",
+      "at": "2027-01-01T05:49:02.463Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"telemetry\",\"pondId\":\"e3d8eb44-1efc-42b5-94bb-61f996cacae7\",\"deviceMac\":\"B1B2C3D4E5F6\",\"seq\":700229,\"recordedAt\":\"2027-01-01T05:48:40.095Z\",\"isOfflineSynced\":false,\"readings\":{\"PH\":7.4,\"TDS\":351.0,\"TEMP\":28.0,\"LE",
+      "at": "2027-01-01T05:49:02.463Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"device_status\",\"pondId\":\"e3d8eb44-1efc-42b5-94bb-61f996cacae7\",\"deviceMac\":\"B1:B2:C3:D4:E5:F6\",\"status\":\"ONLINE\",\"online\":true,\"lastHeartbeatAt\":\"2027-01-01T05:48:40.856755Z\",\"fwVersion\":\"sim-0.2.0\",\"rssi\":-51,\"",
+      "at": "2027-01-01T05:49:02.463Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"telemetry\",\"pondId\":\"e3d8eb44-1efc-42b5-94bb-61f996cacae7\",\"deviceMac\":\"B1B2C3D4E5F6\",\"seq\":700230,\"recordedAt\":\"2027-01-01T05:48:43.117Z\",\"isOfflineSynced\":false,\"readings\":{\"PH\":7.4,\"TDS\":355.0,\"TEMP\":28.0,\"LE",
+      "at": "2027-01-01T05:49:02.463Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"telemetry\",\"pondId\":\"e3d8eb44-1efc-42b5-94bb-61f996cacae7\",\"deviceMac\":\"B1B2C3D4E5F6\",\"seq\":700231,\"recordedAt\":\"2027-01-01T05:48:46.100Z\",\"isOfflineSynced\":false,\"readings\":{\"PH\":7.4,\"TDS\":354.0,\"TEMP\":27.9,\"LE",
+      "at": "2027-01-01T05:49:02.463Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"telemetry\",\"pondId\":\"e3d8eb44-1efc-42b5-94bb-61f996cacae7\",\"deviceMac\":\"B1B2C3D4E5F6\",\"seq\":700232,\"recordedAt\":\"2027-01-01T05:48:49.119Z\",\"isOfflineSynced\":false,\"readings\":{\"PH\":7.4,\"TDS\":353.0,\"TEMP\":27.9,\"LE",
+      "at": "2027-01-01T05:49:02.463Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"telemetry\",\"pondId\":\"e3d8eb44-1efc-42b5-94bb-61f996cacae7\",\"deviceMac\":\"B1B2C3D4E5F6\",\"seq\":700233,\"recordedAt\":\"2027-01-01T05:48:52.090Z\",\"isOfflineSynced\":false,\"readings\":{\"PH\":7.4,\"TDS\":354.0,\"TEMP\":28.0,\"LE",
+      "at": "2027-01-01T05:49:02.463Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"telemetry\",\"pondId\":\"e3d8eb44-1efc-42b5-94bb-61f996cacae7\",\"deviceMac\":\"B1B2C3D4E5F6\",\"seq\":700234,\"recordedAt\":\"2027-01-01T05:48:55.112Z\",\"isOfflineSynced\":false,\"readings\":{\"PH\":7.4,\"TDS\":350.0,\"TEMP\":28.0,\"LE",
+      "at": "2027-01-01T05:49:02.463Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"device_status\",\"pondId\":\"e3d8eb44-1efc-42b5-94bb-61f996cacae7\",\"deviceMac\":\"B1:B2:C3:D4:E5:F6\",\"status\":\"ONLINE\",\"online\":true,\"lastHeartbeatAt\":\"2027-01-01T05:48:55.879169Z\",\"fwVersion\":\"sim-0.2.0\",\"rssi\":-65,\"",
+      "at": "2027-01-01T05:49:02.463Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"telemetry\",\"pondId\":\"e3d8eb44-1efc-42b5-94bb-61f996cacae7\",\"deviceMac\":\"B1B2C3D4E5F6\",\"seq\":700235,\"recordedAt\":\"2027-01-01T05:48:58.093Z\",\"isOfflineSynced\":false,\"readings\":{\"PH\":7.4,\"TDS\":351.0,\"TEMP\":28.0,\"LE",
+      "at": "2027-01-01T05:49:02.463Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"telemetry\",\"pondId\":\"e3d8eb44-1efc-42b5-94bb-61f996cacae7\",\"deviceMac\":\"B1B2C3D4E5F6\",\"seq\":700236,\"recordedAt\":\"2027-01-01T05:49:01.094Z\",\"isOfflineSynced\":false,\"readings\":{\"PH\":7.4,\"TDS\":348.0,\"TEMP\":28.1,\"LE",
+      "at": "2027-01-01T05:49:02.463Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"device_status\",\"pondId\":\"c54328fe-b1e2-406f-b3b3-ae56be9c407d\",\"deviceMac\":\"A1:B2:C3:D4:E5:F6\",\"status\":\"ONLINE\",\"online\":true,\"lastHeartbeatAt\":\"2027-01-01T05:48:41.208796Z\",\"fwVersion\":\"sim-0.2.0\",\"rssi\":-54,\"",
+      "at": "2027-01-01T05:49:02.500Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"telemetry\",\"pondId\":\"c54328fe-b1e2-406f-b3b3-ae56be9c407d\",\"deviceMac\":\"A1B2C3D4E5F6\",\"seq\":920005,\"recordedAt\":\"2027-01-01T05:48:41.200Z\",\"isOfflineSynced\":false,\"readings\":{\"PH\":7.2,\"TDS\":351.0,\"TEMP\":27.9,\"LE",
+      "at": "2027-01-01T05:49:02.505Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"telemetry\",\"pondId\":\"c54328fe-b1e2-406f-b3b3-ae56be9c407d\",\"deviceMac\":\"A1B2C3D4E5F6\",\"seq\":920006,\"recordedAt\":\"2027-01-01T05:48:44.207Z\",\"isOfflineSynced\":false,\"readings\":{\"PH\":7.2,\"TDS\":348.0,\"TEMP\":28.0,\"LE",
+      "at": "2027-01-01T05:49:02.512Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"telemetry\",\"pondId\":\"c54328fe-b1e2-406f-b3b3-ae56be9c407d\",\"deviceMac\":\"A1B2C3D4E5F6\",\"seq\":920007,\"recordedAt\":\"2027-01-01T05:48:47.211Z\",\"isOfflineSynced\":false,\"readings\":{\"PH\":7.2,\"TDS\":351.0,\"TEMP\":27.9,\"LE",
+      "at": "2027-01-01T05:49:02.519Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"telemetry\",\"pondId\":\"c54328fe-b1e2-406f-b3b3-ae56be9c407d\",\"deviceMac\":\"A1B2C3D4E5F6\",\"seq\":920008,\"recordedAt\":\"2027-01-01T05:48:50.198Z\",\"isOfflineSynced\":false,\"readings\":{\"PH\":7.2,\"TDS\":354.0,\"TEMP\":28.0,\"LE",
+      "at": "2027-01-01T05:49:02.523Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"telemetry\",\"pondId\":\"c54328fe-b1e2-406f-b3b3-ae56be9c407d\",\"deviceMac\":\"A1B2C3D4E5F6\",\"seq\":920009,\"recordedAt\":\"2027-01-01T05:48:53.210Z\",\"isOfflineSynced\":false,\"readings\":{\"PH\":7.2,\"TDS\":351.0,\"TEMP\":28.0,\"LE",
+      "at": "2027-01-01T05:49:02.530Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"device_status\",\"pondId\":\"c54328fe-b1e2-406f-b3b3-ae56be9c407d\",\"deviceMac\":\"A1:B2:C3:D4:E5:F6\",\"status\":\"ONLINE\",\"online\":true,\"lastHeartbeatAt\":\"2027-01-01T05:48:56.212526Z\",\"fwVersion\":\"sim-0.2.0\",\"rssi\":-60,\"",
+      "at": "2027-01-01T05:49:02.536Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"telemetry\",\"pondId\":\"c54328fe-b1e2-406f-b3b3-ae56be9c407d\",\"deviceMac\":\"A1B2C3D4E5F6\",\"seq\":920010,\"recordedAt\":\"2027-01-01T05:48:56.206Z\",\"isOfflineSynced\":false,\"readings\":{\"PH\":7.2,\"TDS\":351.0,\"TEMP\":28.1,\"LE",
+      "at": "2027-01-01T05:49:02.542Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"telemetry\",\"pondId\":\"c54328fe-b1e2-406f-b3b3-ae56be9c407d\",\"deviceMac\":\"A1B2C3D4E5F6\",\"seq\":920011,\"recordedAt\":\"2027-01-01T05:48:59.198Z\",\"isOfflineSynced\":false,\"readings\":{\"PH\":7.2,\"TDS\":353.0,\"TEMP\":28.1,\"LE",
+      "at": "2027-01-01T05:49:02.546Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"telemetry\",\"pondId\":\"c54328fe-b1e2-406f-b3b3-ae56be9c407d\",\"deviceMac\":\"A1B2C3D4E5F6\",\"seq\":920012,\"recordedAt\":\"2027-01-01T05:49:02.211Z\",\"isOfflineSynced\":false,\"readings\":{\"PH\":7.2,\"TDS\":353.0,\"TEMP\":28.1,\"LE",
+      "at": "2027-01-01T05:49:02.550Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"telemetry\",\"pondId\":\"e3d8eb44-1efc-42b5-94bb-61f996cacae7\",\"deviceMac\":\"B1B2C3D4E5F6\",\"seq\":700237,\"recordedAt\":\"2027-01-01T05:49:04.105Z\",\"isOfflineSynced\":false,\"readings\":{\"PH\":7.4,\"TDS\":349.0,\"TEMP\":28.1,\"LE",
+      "at": "2027-01-01T05:49:04.152Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"telemetry\",\"pondId\":\"c54328fe-b1e2-406f-b3b3-ae56be9c407d\",\"deviceMac\":\"A1B2C3D4E5F6\",\"seq\":920013,\"recordedAt\":\"2027-01-01T05:49:05.200Z\",\"isOfflineSynced\":false,\"readings\":{\"PH\":7.2,\"TDS\":352.0,\"TEMP\":28.0,\"LE",
+      "at": "2027-01-01T05:49:05.233Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"telemetry\",\"pondId\":\"e3d8eb44-1efc-42b5-94bb-61f996cacae7\",\"deviceMac\":\"B1B2C3D4E5F6\",\"seq\":700238,\"recordedAt\":\"2027-01-01T05:49:07.111Z\",\"isOfflineSynced\":false,\"readings\":{\"PH\":7.4,\"TDS\":349.0,\"TEMP\":28.0,\"LE",
+      "at": "2027-01-01T05:49:07.138Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"telemetry\",\"pondId\":\"c54328fe-b1e2-406f-b3b3-ae56be9c407d\",\"deviceMac\":\"A1B2C3D4E5F6\",\"seq\":920014,\"recordedAt\":\"2027-01-01T05:49:08.204Z\",\"isOfflineSynced\":false,\"readings\":{\"PH\":7.2,\"TDS\":353.0,\"TEMP\":28.1,\"LE",
+      "at": "2027-01-01T05:49:08.254Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"telemetry\",\"pondId\":\"e3d8eb44-1efc-42b5-94bb-61f996cacae7\",\"deviceMac\":\"B1B2C3D4E5F6\",\"seq\":700239,\"recordedAt\":\"2027-01-01T05:49:10.113Z\",\"isOfflineSynced\":false,\"readings\":{\"PH\":7.4,\"TDS\":347.0,\"TEMP\":27.9,\"LE",
+      "at": "2027-01-01T05:49:10.130Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"device_status\",\"pondId\":\"e3d8eb44-1efc-42b5-94bb-61f996cacae7\",\"deviceMac\":\"B1:B2:C3:D4:E5:F6\",\"status\":\"ONLINE\",\"online\":true,\"lastHeartbeatAt\":\"2027-01-01T05:49:10.933866Z\",\"fwVersion\":\"sim-0.2.0\",\"rssi\":-68,\"",
+      "at": "2027-01-01T05:49:10.938Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"device_status\",\"pondId\":\"c54328fe-b1e2-406f-b3b3-ae56be9c407d\",\"deviceMac\":\"A1:B2:C3:D4:E5:F6\",\"status\":\"ONLINE\",\"online\":true,\"lastHeartbeatAt\":\"2027-01-01T05:49:11.203829Z\",\"fwVersion\":\"sim-0.2.0\",\"rssi\":-68,\"",
+      "at": "2027-01-01T05:49:11.218Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"telemetry\",\"pondId\":\"c54328fe-b1e2-406f-b3b3-ae56be9c407d\",\"deviceMac\":\"A1B2C3D4E5F6\",\"seq\":920015,\"recordedAt\":\"2027-01-01T05:49:11.200Z\",\"isOfflineSynced\":false,\"readings\":{\"PH\":7.2,\"TDS\":355.0,\"TEMP\":28.2,\"LE",
+      "at": "2027-01-01T05:49:11.263Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"telemetry\",\"pondId\":\"e3d8eb44-1efc-42b5-94bb-61f996cacae7\",\"deviceMac\":\"B1B2C3D4E5F6\",\"seq\":700240,\"recordedAt\":\"2027-01-01T05:49:13.109Z\",\"isOfflineSynced\":false,\"readings\":{\"PH\":7.4,\"TDS\":347.0,\"TEMP\":28.0,\"LE",
+      "at": "2027-01-01T05:49:13.143Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"telemetry\",\"pondId\":\"c54328fe-b1e2-406f-b3b3-ae56be9c407d\",\"deviceMac\":\"A1B2C3D4E5F6\",\"seq\":920016,\"recordedAt\":\"2027-01-01T05:49:14.206Z\",\"isOfflineSynced\":false,\"readings\":{\"PH\":7.2,\"TDS\":353.0,\"TEMP\":28.2,\"LE",
+      "at": "2027-01-01T05:49:14.235Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"telemetry\",\"pondId\":\"e3d8eb44-1efc-42b5-94bb-61f996cacae7\",\"deviceMac\":\"B1B2C3D4E5F6\",\"seq\":700241,\"recordedAt\":\"2027-01-01T05:49:16.094Z\",\"isOfflineSynced\":false,\"readings\":{\"PH\":7.4,\"TDS\":346.0,\"TEMP\":28.1,\"LE",
+      "at": "2027-01-01T05:49:16.117Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"telemetry\",\"pondId\":\"c54328fe-b1e2-406f-b3b3-ae56be9c407d\",\"deviceMac\":\"A1B2C3D4E5F6\",\"seq\":920017,\"recordedAt\":\"2027-01-01T05:49:17.185Z\",\"isOfflineSynced\":false,\"readings\":{\"PH\":7.2,\"TDS\":349.0,\"TEMP\":28.2,\"LE",
+      "at": "2027-01-01T05:49:17.211Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"telemetry\",\"pondId\":\"e3d8eb44-1efc-42b5-94bb-61f996cacae7\",\"deviceMac\":\"B1B2C3D4E5F6\",\"seq\":700242,\"recordedAt\":\"2027-01-01T05:49:19.102Z\",\"isOfflineSynced\":false,\"readings\":{\"PH\":7.4,\"TDS\":342.0,\"TEMP\":28.0,\"LE",
+      "at": "2027-01-01T05:49:19.124Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"telemetry\",\"pondId\":\"c54328fe-b1e2-406f-b3b3-ae56be9c407d\",\"deviceMac\":\"A1B2C3D4E5F6\",\"seq\":920018,\"recordedAt\":\"2027-01-01T05:49:20.190Z\",\"isOfflineSynced\":false,\"readings\":{\"PH\":7.2,\"TDS\":353.0,\"TEMP\":28.2,\"LE",
+      "at": "2027-01-01T05:49:20.213Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"telemetry\",\"pondId\":\"e3d8eb44-1efc-42b5-94bb-61f996cacae7\",\"deviceMac\":\"B1B2C3D4E5F6\",\"seq\":700243,\"recordedAt\":\"2027-01-01T05:49:22.105Z\",\"isOfflineSynced\":false,\"readings\":{\"PH\":7.4,\"TDS\":340.0,\"TEMP\":28.1,\"LE",
+      "at": "2027-01-01T05:49:22.142Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"telemetry\",\"pondId\":\"c54328fe-b1e2-406f-b3b3-ae56be9c407d\",\"deviceMac\":\"A1B2C3D4E5F6\",\"seq\":920019,\"recordedAt\":\"2027-01-01T05:49:23.200Z\",\"isOfflineSynced\":false,\"readings\":{\"PH\":7.2,\"TDS\":356.0,\"TEMP\":28.2,\"LE",
+      "at": "2027-01-01T05:49:23.223Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"telemetry\",\"pondId\":\"e3d8eb44-1efc-42b5-94bb-61f996cacae7\",\"deviceMac\":\"B1B2C3D4E5F6\",\"seq\":700244,\"recordedAt\":\"2027-01-01T05:49:25.097Z\",\"isOfflineSynced\":false,\"readings\":{\"PH\":7.4,\"TDS\":344.0,\"TEMP\":28.1,\"LE",
+      "at": "2027-01-01T05:49:25.246Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"device_status\",\"pondId\":\"e3d8eb44-1efc-42b5-94bb-61f996cacae7\",\"deviceMac\":\"B1:B2:C3:D4:E5:F6\",\"status\":\"ONLINE\",\"online\":true,\"lastHeartbeatAt\":\"2027-01-01T05:49:25.938439Z\",\"fwVersion\":\"sim-0.2.0\",\"rssi\":-57,\"",
+      "at": "2027-01-01T05:49:25.971Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"telemetry\",\"pondId\":\"c54328fe-b1e2-406f-b3b3-ae56be9c407d\",\"deviceMac\":\"A1B2C3D4E5F6\",\"seq\":920020,\"recordedAt\":\"2027-01-01T05:49:26.187Z\",\"isOfflineSynced\":false,\"readings\":{\"PH\":7.2,\"TDS\":357.0,\"TEMP\":28.2,\"LE",
+      "at": "2027-01-01T05:49:26.210Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"device_status\",\"pondId\":\"c54328fe-b1e2-406f-b3b3-ae56be9c407d\",\"deviceMac\":\"A1:B2:C3:D4:E5:F6\",\"status\":\"ONLINE\",\"online\":true,\"lastHeartbeatAt\":\"2027-01-01T05:49:26.265032Z\",\"fwVersion\":\"sim-0.2.0\",\"rssi\":-57,\"",
+      "at": "2027-01-01T05:49:26.275Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"telemetry\",\"pondId\":\"e3d8eb44-1efc-42b5-94bb-61f996cacae7\",\"deviceMac\":\"B1B2C3D4E5F6\",\"seq\":700245,\"recordedAt\":\"2027-01-01T05:49:28.111Z\",\"isOfflineSynced\":false,\"readings\":{\"PH\":7.4,\"TDS\":342.0,\"TEMP\":28.1,\"LE",
+      "at": "2027-01-01T05:49:28.157Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"telemetry\",\"pondId\":\"c54328fe-b1e2-406f-b3b3-ae56be9c407d\",\"deviceMac\":\"A1B2C3D4E5F6\",\"seq\":920021,\"recordedAt\":\"2027-01-01T05:49:29.214Z\",\"isOfflineSynced\":false,\"readings\":{\"PH\":7.2,\"TDS\":356.0,\"TEMP\":28.1,\"LE",
+      "at": "2027-01-01T05:49:29.256Z"
+    },
+    {
+      "event": "sent",
+      "payload": "{\"type\":\"ping\"}",
+      "at": "2027-01-01T05:49:30.993Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"telemetry\",\"pondId\":\"e3d8eb44-1efc-42b5-94bb-61f996cacae7\",\"deviceMac\":\"B1B2C3D4E5F6\",\"seq\":700246,\"recordedAt\":\"2027-01-01T05:49:31.117Z\",\"isOfflineSynced\":false,\"readings\":{\"PH\":7.4,\"TDS\":344.0,\"TEMP\":28.0,\"LE",
+      "at": "2027-01-01T05:49:31.136Z"
+    },
+    {
+      "event": "recv",
+      "payload": "{\"type\":\"telemetry\",\"pondId\":\"c54328fe-b1e2-406f-b3b3-ae56be9c407d\",\"deviceMac\":\"A1B2C3D4E5F6\",\"seq\":920022,\"recordedAt\":\"2027-01-01T05:49:32.215Z\",\"isOfflineSynced\":false,\"readings\":{\"PH\":7.2,\"TDS\":353.0,\"TEMP\":28.2,\"LE",
+      "at": "2027-01-01T05:49:32.238Z"
+    }
+  ]
+}
