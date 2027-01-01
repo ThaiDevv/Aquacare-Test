@@ -1,0 +1,7 @@
+=== TC-POND-10.03 Disable TEMP Missing Confirm (409) Then Retry Confirmed (200) (2027-01-01T21:56:27.617+07:00) ===
+Step 1 - Disable TEMP (no confirm, K_TEMP) -> HTTP 409 {"code":"SAFETY_CONFIRMATION_REQUIRED","message":"Cần xác nhận thay đổi hồ sơ an toàn cho ăn.","correlationId":"0b51f57f-c475-44cd-900c-15052d07a73b"}
+Extra - Disable TEMP (confirm=false) -> HTTP 409 {"code":"SAFETY_CONFIRMATION_REQUIRED","message":"Cần xác nhận thay đổi hồ sơ an toàn cho ăn.","correlationId":"8be2bb21-f524-42a3-984b-4dec99cfb4e0"}
+Extra - Hide+Disable TEMP (no confirm) -> HTTP 409 {"code":"SAFETY_CONFIRMATION_REQUIRED","message":"Cần xác nhận thay đổi hồ sơ an toàn cho ăn.","correlationId":"e1a80c1a-a17a-4a26-99cb-7a1dacf3760c"}
+Step 2 - GET TEMP={'channel': 'TEMP', 'isHidden': False, 'isSamplingEnabled': True, 'syncStatus': 'PENDING_SYNC', 'threshold': {'min': 25.0, 'max': 32.0, 'holdSeconds': 60}}, K_TEMP rows=0 (not burned), outbox/audit unchanged.
+Step 3 - Retry Disable TEMP (confirmed, K_TEMP) -> HTTP 200 {"channel":"TEMP","isHidden":false,"isSamplingEnabled":false,"syncStatus":"PENDING_SYNC","threshold":{"min":25.0,"max":32.0,"holdSeconds":60}}
+Restore Enable TEMP -> HTTP 200 {"channel":"TEMP","isHidden":false,"isSamplingEnabled":true,"syncStatus":"PENDING_SYNC","threshold":{"min":25.0,"max":32.0,"holdSeconds":60}}

@@ -45,9 +45,9 @@
     "priority": "P1",
     "version": "1.1",
     "preconditions": "Tài khoản CUSTOMER A sở hữu pondA và pondB.",
-    "data": "Bố cục A gồm 4 thẻ (PH, TEMP, TDS, LEVEL) và bố cục B gồm 4 thẻ khác (LEVEL, AERATOR, FEEDER, PH); payload xóa [].",
+    "data": "Bố cục A gồm 5 thẻ BC-01 (PH, TDS, TEMP, LEVEL, PUMP) và bố cục B gồm 4 thẻ khác (LEVEL, AERATOR, FEEDER, PH); payload xóa [].",
     "steps": [
-      "Lưu bố cục 4 thẻ cho pondA và bố cục 4 thẻ khác cho pondB qua PUT /api/v1/ponds/{id}/layout.",
+      "Lưu bố cục 5 thẻ BC-01 cho pondA và bố cục 4 thẻ khác cho pondB qua PUT /api/v1/ponds/{id}/layout.",
       "Khởi động lại container svc-pond-config, rồi đọc GET /ponds/{pondA}, GET /ponds/{pondB} và GET /ponds.",
       "Gửi [] tới PUT /ponds/{pondA}/layout và đọc lại cả hai ao."
     ],
@@ -61,7 +61,7 @@
     "type": "MAINTAINABILITY;SECURITY",
     "priority": "P1",
     "version": "1.1",
-    "preconditions": "Mã nguồn ngnsusinn/aquacare-oosd PR #53 (merge commit c6b0396cf13d0fe9630692921784f6b6f2e19442300a9e17d95ed2fbecaca2ef); stack Docker cô lập gồm PostgreSQL 15, RabbitMQ 3.13, Mosquitto 2.0, svc-identity, svc-pond-config, svc-iot-device và Kong 3.8.",
+    "preconditions": "Mã nguồn ngnsusinn/aquacare-oosd sprint-3 tại merge commit PR #54 / OOP-38 (120e7cc282bdfa411ae9c2f5e09cfc10617b5628805245dea1e93039c8759198, gồm toàn bộ OOP-37 PR #53 và API lịch sử telemetry của OOP-38); stack Docker cô lập gồm PostgreSQL 15, RabbitMQ 3.13, Mosquitto 2.0, svc-identity, svc-pond-config, svc-iot-device và Kong 3.8.",
     "data": "svc-pond-config Maven Checkstyle; Flyway V1..V4 (dashboard_widgets, sensor_patch_results); role runtime svc_pond_config.",
     "steps": [
       "Chạy Maven Checkstyle (google_checks.xml) cho svc-common và svc-pond-config.",
@@ -177,14 +177,15 @@
     "type": "FUNCTIONAL",
     "priority": "P1",
     "version": "1.0",
-    "preconditions": "pondA đang bật và hiện kênh TDS; mở lắng nghe MQTT aquacare/nodes/A1B2C3D4E5F6/commands và queue giám sát RabbitMQ aquacare.events.",
-    "data": "PATCH /api/v1/ponds/{pondA}/sensors/TDS với {\"isHidden\":true}.",
+    "preconditions": "pondA đang bật và hiện kênh TDS; mở lắng nghe MQTT aquacare/nodes/A1B2C3D4E5F6/commands bằng đúng tài khoản node A1B2C3D4E5F6 (MQTT_SIM_PASS — vì ACL chỉ cho tài khoản này đọc commands, còn aquacare_iot chỉ được ghi).",
+    "data": "Bản tin đối chứng PROBE_CHECK gửi vào aquacare/nodes/A1B2C3D4E5F6/commands trước khi test; sau đó gửi PATCH /api/v1/ponds/{pondA}/sensors/TDS với {\"isHidden\":true}.",
     "steps": [
-      "Ghi mốc outbox_events, audit_logs và khởi động tiến trình theo dõi MQTT topic commands của MAC A1B2C3D4E5F6.",
-      "Gửi PATCH /api/v1/ponds/{pondA}/sensors/TDS với {\"isHidden\":true}.",
-      "Chờ đủ 10 giây theo đặc tả POND.md, đọc toàn bộ bản tin MQTT đã bắt được, kiểm tra outbox_events và audit_logs."
+      "Mở tiến trình mosquitto_sub lắng nghe topic aquacare/nodes/A1B2C3D4E5F6/commands bằng tài khoản A1B2C3D4E5F6 / MQTT_SIM_PASS.",
+      "Gửi bản tin đối chứng (probe) bằng aquacare_iot vào topic commands và xác nhận bộ nghe bắt được đúng bản tin đó.",
+      "Ghi mốc outbox_events, audit_logs; mở bộ nghe mới bằng A1B2C3D4E5F6, gửi PATCH /api/v1/ponds/{pondA}/sensors/TDS với {\"isHidden\":true} và chờ đủ 10 giây.",
+      "Kiểm tra toàn bộ bản tin MQTT bắt được, outbox_events, audit_logs và khôi phục hiện lại kênh TDS."
     ],
-    "expected": "Bước 2 trả HTTP 200 với isHidden=true, isSamplingEnabled=true. Sau 10 giây: 0 lệnh SET_MASK trên MQTT, 0 sự kiện SensorMaskChanged và 0 dòng audit mới."
+    "expected": "Bước đối chứng nhận đúng 1 bản tin probe. Bước ẩn TDS trả HTTP 200 với isHidden=true, isSamplingEnabled=true. Sau 10 giây: 0 lệnh SET_MASK trên MQTT, 0 sự kiện SensorMaskChanged và 0 dòng audit mới."
   },
   {
     "id": "TC-POND-05.02",
@@ -202,7 +203,7 @@
       "Đếm lại số dòng TDS trong telemetry_logs (phải tăng đúng 12).",
       "Gọi GET /api/v1/ponds/{pondA}/telemetry?channel=TDS&from=...&to=... cho cửa sổ 60 giây đó và đối chiếu 12 điểm."
     ],
-    "expected": "Số dòng TDS trong CSDL tăng đúng 12; API GET /ponds/{pondA}/telemetry trả 200 với đúng 12 điểm. (Nếu API telemetry chưa được triển khai trong PR #53 thì ghi BLOCKED kèm bằng chứng thực tế.)"
+    "expected": "Số dòng TDS trong CSDL tăng đúng 12; API GET /ponds/{pondA}/telemetry trả HTTP 200 với đúng 12 điểm."
   },
   {
     "id": "TC-POND-10.03",
@@ -249,13 +250,13 @@
     "priority": "P1",
     "version": "1.0",
     "preconditions": "identity_schema.audit_logs đã có ít nhất 1 dòng từ các ca trước.",
-    "data": "UPDATE, DELETE, TRUNCATE bằng svc_identity và postgres (trigger bất biến); SELECT, UPDATE, DELETE từ svc_pond_config.",
+    "data": "UPDATE, DELETE, TRUNCATE bằng svc_identity và postgres (trigger bất biến); SELECT, UPDATE, DELETE từ đủ 6 role service còn lại (svc_pond_config, svc_iot_device, svc_feeding_vision, svc_ai_rag, svc_commerce_ops, svc_notification).",
     "steps": [
       "Bằng role svc_identity thử UPDATE, DELETE, TRUNCATE bảng identity_schema.audit_logs.",
       "Bằng role postgres thử UPDATE, DELETE, TRUNCATE bảng identity_schema.audit_logs (kiểm tra trigger bất biến).",
-      "Bằng role svc_pond_config thử SELECT, UPDATE, DELETE trên identity_schema.audit_logs.",
+      "Bằng đủ 6 role service còn lại thử SELECT, UPDATE, DELETE trên identity_schema.audit_logs (18 phép thử chéo schema).",
       "Kiểm tra số dòng bảng audit_logs không đổi."
     ],
-    "expected": "Mọi lệnh đều bị từ chối với SQLSTATE 42501 / permission denied / append-only trigger; số dòng và nội dung bảng audit_logs giữ nguyên."
+    "expected": "24/24 lệnh đều bị từ chối với SQLSTATE 42501 / permission denied / append-only trigger; số dòng và nội dung bảng audit_logs giữ nguyên."
   }
 ]

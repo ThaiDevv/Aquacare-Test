@@ -330,7 +330,7 @@ def build_docx(template_path: Path, run_dir: Path, out_docx: Path, version: str)
 
     date_str = datetime.now(TZ_VN).strftime("%Y-%m-%d")
     t1_rows = [
-        ["Mã tài liệu / Task QA", f"DOC-OOP-62 / {run_json['task']} (kiểm chứng {run_json['source']}, PR #53)"],
+        ["Mã tài liệu / Task QA", f"DOC-OOP-62 / {run_json['task']} (kiểm chứng {run_json['source']} @ sprint-3 120e7cc)"],
         ["Phiên bản / Ngày chạy", f"{version} / {date_str} ({run_json['run']})"],
         ["Sprint / Nhánh", f"Sprint {run_json['sprint']} / test/OOP-62-pond-config-layout → sprint-3"],
         ["Người thực hiện", run_json["tester"]],
@@ -340,13 +340,14 @@ def build_docx(template_path: Path, run_dir: Path, out_docx: Path, version: str)
 
     body.append(make_p("1. Kết luận kiểm thử", bold=True, size_half_pt=24, keep_next=True, space_before=180, space_after=60, style="Heading1"))
     conclusion = (
-        f"Đã hoàn tất kiểm chứng độc lập {summary['total']} ca kiểm thử theo đúng mã Jira OOP-62 và bộ đặc tả "
-        f"docs/testing/test-cases/POND.md, NFR.md trên bản hợp nhất PR #53 (commit {run_json['build'][:12]}). "
+        f"Đã hoàn tất kiểm chứng độc lập {summary['total']} ca kiểm thử theo đúng mô tả Jira OOP-62 và bộ đặc tả "
+        f"docs/testing/test-cases/POND.md, NFR.md trên nhánh sprint-3 tại merge commit PR #54 / OOP-38 ({run_json['build'][:12]}, "
+        f"gồm đầy đủ OOP-37 PR #53 và API lịch sử telemetry của OOP-38). "
         f"Kết quả lượt {run_json['run']}: {summary['PASSED']} PASSED, {summary['FAILED']} FAILED, "
         f"{summary['BLOCKED']} BLOCKED, {summary['SKIPPED']} SKIPPED "
         f"(tỷ lệ đạt {summary['pass_rate']}, tỷ lệ đã kết luận {summary['concluded_rate']}). "
         f"Đủ điều kiện đề xuất chốt phạm vi API backend của OOP-37 với 1 lỗi quyền tối thiểu không chặn merge (xử lý ở Sprint 4) "
-        f"và 3 ca BLOCKED do phụ thuộc ngoài OOP-37 / chờ chốt V-34; đang chờ rà soát chéo."
+        f"và {summary['BLOCKED']} ca BLOCKED do chờ chốt V-34 / phụ thuộc ngoài OOP-37; đang chờ rà soát chéo."
     )
     body.append(make_p(conclusion, size_half_pt=20, space_after=80))
 
@@ -379,19 +380,21 @@ def build_docx(template_path: Path, run_dir: Path, out_docx: Path, version: str)
     body.append(make_p(
         f"Lịch sử sửa đổi:\n"
         f"- v1.0 (2027-01-01) — {run_json['tester']}: Báo cáo lượt đầu RUN-20270101-01 (11 ca: 10 PASSED, 1 FAILED).\n"
-        f"- {version} ({date_str}) — {run_json['tester']}: Chạy lại {run_json['run']} theo góp ý PR #41 — "
-        f"đồng bộ toàn bộ mã ca với Jira và POND.md/NFR.md, bổ sung đủ 6 ca (TC-POND-03.04/03.05/03.06/05.02/10.03/10.04), "
-        f"bổ sung theo dõi MQTT 10 giây ẩn kênh TDS cho TC-POND-05.01, chuẩn hóa Mục 5 theo docs/testing/README.md, "
-        f"chuẩn hóa LF cho JSON/CSV để khớp SHA256SUMS.json.",
+        f"- v2.0 (2027-01-01) — {run_json['tester']}: Lượt RUN-20270101-02 (15 ca: 11 PASSED, 1 FAILED, 3 BLOCKED).\n"
+        f"- {version} ({date_str}) — {run_json['tester']}: Chạy lại {run_json['run']} theo góp ý PR #41 (commit bcaaac5) — "
+        f"chuyển bản kiểm chứng sang sprint-3 tại commit 120e7cc (đã có OOP-38 / PR #54) để kiểm lại TC-POND-05.02 qua API GET /telemetry; "
+        f"sửa TC-POND-05.01 nghe MQTT commands bằng tài khoản A1B2C3D4E5F6 kèm bước đối chứng PROBE_CHECK; "
+        f"mở rộng TC-NFR-08.02 kiểm đủ 6 role service ngoài svc_identity (24 phép thử); "
+        f"kiểm từng dòng health của 7 container ở TC-OOP37-04 và đồng bộ dữ liệu 5 thẻ BC-01 ở TC-OOP37-03.",
         size_half_pt=18, italic=True, space_after=80,
     ))
 
     body.append(make_p("3. Build, môi trường và phương pháp", bold=True, size_half_pt=24, keep_next=True, space_before=160, space_after=60, style="Heading1"))
     t3_rows = [
-        ["Build / Commit", f"ngnsusinn/aquacare-oosd PR #53 (merge commit {run_json['build']})"],
+        ["Build / Commit", f"ngnsusinn/aquacare-oosd sprint-3 @ {run_json['build']} (gồm OOP-37 PR #53 và OOP-38 PR #54)"],
         ["Môi trường / Dữ liệu", f"{run_json['environment']} — stack Docker Compose cô lập (aquacare-oop62); cổng loopback 18000 (Kong HTTP), 18443 (Kong HTTPS), 15673 (RabbitMQ UI), 18883 (Mosquitto TLS); bộ bố cục BC-01 5 thẻ, tài khoản giả lập và khóa RSA-2048 sinh tạm thời."],
         ["Nền tảng / Công cụ", run_json["platform"]],
-        ["Phụ thuộc / Giới hạn", "Chưa kiểm thử bo thật STM32/ESP32 & ACK (OOP-41); telemetry phát qua mosquitto_pub QoS 1 dưới tài khoản ACL A1B2C3D4E5F6; API GET /telemetry và GET /feeding/profile chưa có trong PR #53 nên 2 ca tương ứng ghi BLOCKED trung thực."],
+        ["Phụ thuộc / Giới hạn", "Chưa kiểm thử bo thật STM32/ESP32 & ACK (OOP-41); telemetry phát qua mosquitto_pub QoS 1 dưới tài khoản ACL A1B2C3D4E5F6; TC-POND-03.06 chờ chốt V-34; API GET /feeding/profile chưa có trong commit 120e7cc (TC-POND-10.04 giữ BLOCKED trung thực)."],
         ["Thời gian / Thực hiện", f"{rows[0]['Started_At']} → {rows[-1]['Finished_At']} ({run_json['run']})"],
     ]
     body.append(make_table(["Thành phần", "Cấu hình thực tế"], t3_rows, [2800, 6800]))
@@ -409,7 +412,7 @@ def build_docx(template_path: Path, run_dir: Path, out_docx: Path, version: str)
         ev_short = ", ".join(ev_names[:6]) + (f" (+{len(ev_names)-6})" if len(ev_names) > 6 else "")
         t4_rows.append([
             f"{row['Test_Case_ID']}\n({row['Requirement_IDs']})",
-            f"{row['Test_Case_Title']}\nKỳ vọng: {row['Expected_Result']}",
+            f"{row['Test_Case_Title']}\nDữ liệu: {row['Test_Data']}\nKỳ vọng: {row['Expected_Result']}",
             row["Actual_Result"],
             f"{row['Status']}\n{row['Execution_Mode']}\n{ev_short}",
         ])
@@ -443,9 +446,11 @@ def build_docx(template_path: Path, run_dir: Path, out_docx: Path, version: str)
         "Theo dõi tại các task kiểm chứng tương ứng trong Sprint 3/4.",
     ])
     t5_rows.append([
-        "Ghi chú lượt chạy trước",
-        "Lượt RUN-20270101-01 trước đó đánh dấu lỗi quyền sensor_patch_results ở mã EXE-OOP-62-20270101-01-0001 (khi đó đặt tên TC-OOP37-01). Đã đổi về đúng mã TC-OOP37-04 ở lượt RUN-20270101-02.",
-        "Giữ nguyên hồ sơ RUN-20270101-01 để bảo toàn dấu vết lịch sử (không xóa).",
+        "Ghi chú các lượt chạy trước",
+        "RUN-20270101-01 (PR #53 c6b0396): lỗi quyền sensor_patch_results mang mã EXE-OOP-62-20270101-01-0001 (khi đó đặt tên TC-OOP37-01). "
+        "RUN-20270101-02 (PR #53 c6b0396): đã chuẩn hóa mã sang TC-OOP37-04 (EXE-OOP-62-20270101-02-0004), riêng TC-POND-05.02 bị BLOCKED do PR #53 chưa có OOP-38. "
+        "RUN-20270101-03 (sprint-3 @ 120e7cc gồm OOP-38 PR #54): đã kiểm chứng lại đầy đủ TC-POND-05.01 (ACL A1B2C3D4E5F6 + probe), TC-POND-05.02 (GET /telemetry), TC-NFR-08.02 (6 role) và sức khỏe từng container.",
+        "Giữ nguyên hồ sơ RUN-20270101-01 và RUN-20270101-02 để bảo toàn dấu vết lịch sử.",
     ])
     body.append(make_table(["Mã / loại", "Ảnh hưởng và bằng chứng", "Xử lý / kết quả retest"], t5_rows, [2300, 4300, 3000], font_sz=16))
 
@@ -462,7 +467,7 @@ def build_docx(template_path: Path, run_dir: Path, out_docx: Path, version: str)
     body.append(make_p("7. Điều kiện chốt và bàn giao", bold=True, size_half_pt=24, keep_next=True, space_before=160, space_after=60, style="Heading1"))
     body.append(make_p(
         f"Tất cả {summary['total']} ca trong phạm vi OOP-62 đã được đồng bộ đúng mã Jira và POND.md/NFR.md, có đầy đủ CSV 27 cột, "
-        f"steps.jsonl, run.json, summary.json, SHA256SUMS.json (LF nhất quán với Git), ảnh chụp GUI (Postman, Brave, PowerShell) "
+        f"steps.jsonl, run.json, summary.json, SHA256SUMS.json (LF nhất quán với Git), ảnh chụp GUI (Postman, PowerShell) "
         f"và nhật ký gốc (.log).\n"
         f"Liên kết bàn giao: docs/testing/sprint-3/oop-62/{run_json['run']}/ · tests/sprint-3/oop-62/ · "
         f".github/workflows/oop62-verification.yml (CI đã khai báo danh sách ca FAILED/BLOCKED đã biết để kiểm soát hồi quy chặt chẽ).",

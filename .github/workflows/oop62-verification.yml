@@ -10,7 +10,7 @@ on:
       implementation_ref:
         description: Implementation ref or commit SHA-256 in ngnsusinn/aquacare-oosd
         required: true
-        default: c6b0396cf13d0fe9630692921784f6b6f2e19442300a9e17d95ed2fbecaca2ef
+        default: 120e7cc282bdfa411ae9c2f5e09cfc10617b5628805245dea1e93039c8759198
 
 permissions:
   contents: read
@@ -20,11 +20,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
-      EXPECTED_SHA: c6b0396cf13d0fe9630692921784f6b6f2e19442300a9e17d95ed2fbecaca2ef
-      # Known product defect & blocked dependencies explicitly accepted for Sprint 3 PR #53.
+      EXPECTED_SHA: 120e7cc282bdfa411ae9c2f5e09cfc10617b5628805245dea1e93039c8759198
+      # Known product defect & blocked dependencies explicitly accepted for Sprint 3 (120e7cc = OOP-37 + OOP-38).
       # Any OTHER FAILED/BLOCKED/SKIPPED case will still fail CI.
       KNOWN_FAILED_CASES: TC-OOP37-04
-      KNOWN_BLOCKED_CASES: TC-POND-03.06,TC-POND-05.02,TC-POND-10.04
+      KNOWN_BLOCKED_CASES: TC-POND-03.06,TC-POND-10.04
     steps:
       - uses: actions/checkout@v4
         with:
@@ -44,7 +44,7 @@ jobs:
           git init --object-format=sha256 .qa-ci-source
           git -C .qa-ci-source remote add origin https://github.com/ngnsusinn/aquacare-oosd.git
           if ! git -C .qa-ci-source fetch --depth 1 origin "$target_ref" 2>/dev/null; then
-            git -C .qa-ci-source fetch --depth 1 origin refs/pull/53/head
+            git -C .qa-ci-source fetch --depth 1 origin refs/pull/54/head
           fi
           git -C .qa-ci-source checkout --detach FETCH_HEAD
           echo "SOURCE_SHA=$(git -C .qa-ci-source rev-parse HEAD)" >> "$GITHUB_ENV"

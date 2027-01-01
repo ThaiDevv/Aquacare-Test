@@ -1,0 +1,18 @@
+=== OOP-73 Unit Tests (2027-01-01T16:30:18.620+07:00 -> 2027-01-01T16:33:34.934+07:00, 196.314s) ===
+Compile exit code: 0
+Run exit code: 0
+--- Run Output ---
+=== OOP-73 Java Unit Tests: ThresholdEvaluator (TC-MON-03.02, TC-MON-03.03) ===
+[PASS] TC-MON-03.02 - Giá trị đúng bằng ngưỡng không phải là vượt
+  [OK] value=6.49 | expected=BREACHED (vượt ngưỡng) | actual=BREACHED/BREACHED
+  [OK] value=6.50 | expected=NONE/NORMAL (trong ngưỡng) | actual=NONE/NORMAL
+  [OK] value=6.51 | expected=NONE/NORMAL (trong ngưỡng) | actual=NONE/NORMAL
+  [OK] value=8.49 | expected=NONE/NORMAL (trong ngưỡng) | actual=NONE/NORMAL
+  [OK] value=8.50 | expected=NONE/NORMAL (trong ngưỡng) | actual=NONE/NORMAL
+  [OK] value=8.51 | expected=BREACHED (vượt ngưỡng) | actual=BREACHED/BREACHED
+[PASS] TC-MON-03.03 - Vượt ngắn hơn thời gian duy trì thì không báo
+  [OK] Chuỗi A (vượt 59s rồi về 7.2) | expected=0 ThresholdBreached | actual=0 ThresholdBreached
+  [OK] Chuỗi B (vượt 61s liên tục) | expected=1 ThresholdBreached | actual=1 ThresholdBreached
+  [OK] Chuỗi C (vượt 50s -> về 7.2 5s -> vượt tiếp 50s) | expected=0 ThresholdBreached (reset bộ đếm) | actual=0 ThresholdBreached
+Summary: 2 PASSED, 0 FAILED, total 2
+---TEST_EXIT=0---

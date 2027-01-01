@@ -1,0 +1,9 @@
+=== TC-OOP37-01 Idempotency Replay, Restart, Conflict & Concurrency (2027-01-01T21:50:29.395+07:00) ===
+A (Disable PH) -> 200 {"channel":"PH","isHidden":false,"isSamplingEnabled":false,"syncStatus":"PENDING_SYNC","threshold":{"min":7.0,"max":8.5,"holdSeconds":60}}
+B (Enable PH)  -> 200 {"channel":"PH","isHidden":false,"isSamplingEnabled":true,"syncStatus":"PENDING_SYNC","threshold":{"min":7.0,"max":8.5,"holdSeconds":60}}
+A (Replay)     -> 200 {"channel":"PH","isHidden":false,"isSamplingEnabled":false,"syncStatus":"PENDING_SYNC","threshold":{"min":7.0,"max":8.5,"holdSeconds":60}}
+Replay A after restart -> HTTP 200, GET PH isSamplingEnabled=True
+Outbox delta ok: {'MacBound:': 1, 'SensitiveActionPerformed:MAC_BOUND': 1, 'SensitiveActionPerformed:SAFETY_PROFILE_CHANGED': 14, 'SensitiveActionPerformed:SENSOR_DISABLED': 9, 'SensorMaskChanged:false': 9, 'SensorMaskChanged:true': 9} -> {'MacBound:': 1, 'SensitiveActionPerformed:MAC_BOUND': 1, 'SensitiveActionPerformed:SAFETY_PROFILE_CHANGED': 16, 'SensitiveActionPerformed:SENSOR_DISABLED': 10, 'SensorMaskChanged:false': 10, 'SensorMaskChanged:true': 10}; Audit delta ok: {'MAC_BOUND': 1, 'SAFETY_PROFILE_CHANGED': 14, 'SENSOR_DISABLED': 9} -> {'MAC_BOUND': 1, 'SAFETY_PROFILE_CHANGED': 16, 'SENSOR_DISABLED': 10}
+Key A conflict checks -> 409, 409 (IDEMPOTENCY_KEY_REUSED)
+Same Key A on TEMP -> HTTP 200
+5 concurrent Disable PH codes=[200, 200, 200, 200, 200], delta SensorMaskChanged:false=1

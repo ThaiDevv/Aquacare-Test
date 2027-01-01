@@ -1,0 +1,22 @@
+{
+  "task": "OOP-73",
+  "feature_task": "OOP-43",
+  "test_run_id": "RUN-OOP-73-20270101-01",
+  "build_commit": "13895a7d5c4d7352033a5c64fbcc48175e3d9c9d19f554c54f9a7e10b2af7112",
+  "oop43_merge_commit": "0c4ad99367657030c912ad9f33c0b76def78597259073d66d15b224c8561846c",
+  "tester": "Nguyễn Sun Sin (ngnsusinn)",
+  "started_at": "2027-01-01T16:27:29+07:00",
+  "finished_at": "2027-01-01T16:33:34.934+07:00",
+  "unit_duration_seconds": 196.314,
+  "integration_duration_seconds": 333.86,
+  "total": 20,
+  "status": {
+    "PASSED": 20,
+    "FAILED": 0,
+    "BLOCKED": 0,
+    "SKIPPED": 0,
+    "NOT_RUN": 0
+  },
+  "pass_rate": 100.0,
+  "conclusion_rate": 100.0
+}

@@ -1,0 +1,11 @@
+=== Hardware USB/Serial Probe (2027-01-01T15:14:52.830+07:00) ===
+ESP32-S3 USB/UART Bridge Detected: False
+
+Name                                       DeviceID                                                                                                Status
+----                                       --------                                                                                                ------
+Realtek RealManage COM1                    PCI\VEN_10EC&DEV_816A&SUBSYS_508117AA&REV_0E\4&13684C17&0&0112                                          OK    
+Standard Serial over Bluetooth link (COM4) BTHENUM\{00001101-0000-1000-8000-00805F9B34FB}_LOCALMFG&0000\8&BA2EED9&0&000000000000_00000000          OK    
+Standard Serial over Bluetooth link (COM6) BTHENUM\{00001101-0000-1000-8000-00805F9B34FB}_LOCALMFG&0000\8&BA2EED9&0&000000000000_00000001          OK    
+Standard Serial over Bluetooth link (COM3) BTHENUM\{00001101-0000-1000-8000-00805F9B34FB}_VID&000105D6_PID&000A\8&BA2EED9&0&A4C1396528E8_C00000000 OK    
+Standard Serial over Bluetooth link (COM7) BTHENUM\{00001101-0000-1000-8000-00805F9B34FB}_VID&000105D6_PID&000A\8&BA2EED9&0&82B6E88466E1_C00000000 OK    
+Realtek RealManage COM2                    PCI\VEN_10EC&DEV_816B&SUBSYS_508117AA&REV_0E\4&13684C17&0&0212                                          OK

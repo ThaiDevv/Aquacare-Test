@@ -431,12 +431,31 @@ class Verifier:
         assert "0 Checkstyle violations" in cs_txt and "BUILD SUCCESS" in cs_txt, "Maven Checkstyle log missing success"
         lines.append("Maven Checkstyle: BUILD SUCCESS, 0 Checkstyle violations (svc-common, svc-pond-config).")
 
-        res = run_cmd(["docker", "compose", "-p", "aquacare-oop62", "-f", self.compose_file, "ps", "--format", "{{.Name}} | {{.Status}}"])
-        assert res.returncode == 0, f"docker compose ps failed: {res.stderr}"
+        res = None
+        all_healthy = False
+        expected_svcs = [
+            "oop62-postgres", "oop62-event-bus", "oop62-mqtt-broker",
+            "oop62-svc-identity", "oop62-svc-pond-config", "oop62-svc-iot-device", "oop62-api-gateway",
+        ]
+        def containers_ready() -> bool:
+            nonlocal res
+            res = run_cmd(["docker", "compose", "-p", "aquacare-oop62", "-f", self.compose_file, "ps", "--format", "{{.Name}} | {{.Status}}"])
+            if res.returncode != 0:
+                return False
+            by_name = {}
+            for ln in res.stdout.splitlines():
+                if " | " in ln:
+                    name, status = ln.split(" | ", 1)
+                    by_name[name.strip()] = status.strip()
+            return all("(healthy)" in by_name.get(svc, "") for svc in expected_svcs)
+        # Wait for Docker's healthcheck status to transition from 'health: starting' after TC-OOP37-03 restart
+        all_healthy = wait_for(containers_ready, timeout=45.0, interval=2.0)
+        assert res is not None and res.returncode == 0, f"docker compose ps failed: {res.stderr if res else 'no output'}"
         lines.append("--- Containers ---")
         lines.append(res.stdout.strip())
-        for svc in ["oop62-postgres", "oop62-event-bus", "oop62-mqtt-broker", "oop62-svc-identity", "oop62-svc-pond-config", "oop62-svc-iot-device", "oop62-api-gateway"]:
-            assert svc in res.stdout and "healthy" in res.stdout, f"Container {svc} not healthy"
+        for svc in expected_svcs:
+            svc_line = next((ln for ln in res.stdout.splitlines() if ln.startswith(f"{svc} |")), "")
+            assert all_healthy and "(healthy)" in svc_line, f"Container {svc} not healthy: {svc_line or 'missing'}"
 
         rc, flyway_out, err = psql_table(
             self.pg, self.pg_admin, self.pg_admin_pw,
@@ -501,7 +520,43 @@ class Verifier:
         sync_before = tds_before["syncStatus"]
         lines.append(f"Baseline: outbox={ob_before} audit={au_before} tds_before={tds_before}")
 
-        # Start MQTT subscriber on aquacare/nodes/A1B2C3D4E5F6/commands in background for 10+ seconds
+        # Step 0 (control probe): verify subscriber A1B2C3D4E5F6 actually receives commands
+        # (ACL lets A1B2C3D4E5F6 read its commands topic, while aquacare_iot is write-only on commands).
+        probe_token = f"PROBE_OOP62_{uuid.uuid4().hex[:8]}"
+        probe_out: list[str] = []
+        probe_err: list[str] = []
+
+        def probe_sub() -> None:
+            proc = run_cmd([
+                "docker", "exec", self.mqtt_container,
+                "mosquitto_sub", "-h", "127.0.0.1", "-p", "1883",
+                "-u", "A1B2C3D4E5F6", "-P", self.env["MQTT_SIM_PASS"],
+                "-t", "aquacare/nodes/A1B2C3D4E5F6/commands",
+                "-C", "1", "-W", "8", "-v",
+            ], timeout=15)
+            probe_out.append(proc.stdout.strip())
+            if proc.stderr.strip():
+                probe_err.append(proc.stderr.strip())
+
+        tp = threading.Thread(target=probe_sub, daemon=True)
+        tp.start()
+        time.sleep(1.0)
+        pub_probe = run_cmd([
+            "docker", "exec", self.mqtt_container,
+            "mosquitto_pub", "-h", "127.0.0.1", "-p", "1883",
+            "-u", self.env["MQTT_USERNAME"], "-P", self.env["MQTT_PASSWORD"],
+            "-q", "1", "-t", "aquacare/nodes/A1B2C3D4E5F6/commands",
+            "-m", json.dumps({"commandType": "PROBE_CHECK", "probe": probe_token}),
+        ], timeout=10)
+        assert pub_probe.returncode == 0, f"Control probe publish failed: {pub_probe.stderr}"
+        tp.join(timeout=12)
+        probe_received = "\n".join(x for x in probe_out if x)
+        lines.append(f"Control probe (sub=A1B2C3D4E5F6, pub={self.env['MQTT_USERNAME']}): received={probe_received}")
+        if probe_err:
+            lines.append(f"Probe stderr: {' | '.join(probe_err)}")
+        assert probe_token in probe_received, f"Control probe failed: subscriber A1B2C3D4E5F6 did not receive probe ({probe_received})"
+
+        # Start MQTT subscriber on aquacare/nodes/A1B2C3D4E5F6/commands using node account A1B2C3D4E5F6
         mqtt_out: list[str] = []
         mqtt_err: list[str] = []
 
@@ -509,7 +564,7 @@ class Verifier:
             proc = run_cmd([
                 "docker", "exec", self.mqtt_container,
                 "mosquitto_sub", "-h", "127.0.0.1", "-p", "1883",
-                "-u", self.env["MQTT_USERNAME"], "-P", self.env["MQTT_PASSWORD"],
+                "-u", "A1B2C3D4E5F6", "-P", self.env["MQTT_SIM_PASS"],
                 "-t", "aquacare/nodes/A1B2C3D4E5F6/commands",
                 "-W", "12", "-v",
             ], timeout=25)
@@ -537,7 +592,7 @@ class Verifier:
         t.join(timeout=15)
         captured_cmds = "\n".join(x for x in mqtt_out if x)
         set_mask_count = captured_cmds.count("SET_MASK")
-        lines.append(f"MQTT watch (aquacare/nodes/A1B2C3D4E5F6/commands, 10s after PATCH): messages={len(captured_cmds.splitlines()) if captured_cmds else 0}, SET_MASK={set_mask_count}")
+        lines.append(f"MQTT watch (sub=A1B2C3D4E5F6 on aquacare/nodes/A1B2C3D4E5F6/commands, 10s after PATCH): messages={len(captured_cmds.splitlines()) if captured_cmds else 0}, SET_MASK={set_mask_count}")
         if captured_cmds:
             lines.append(f"Captured MQTT payloads:\n{captured_cmds}")
         if mqtt_err:
@@ -562,12 +617,12 @@ class Verifier:
         ev = self.write_log("TC-POND-05.01", "01-hide-tds-mqtt-10s.log", lines)
         append_step(self.steps_path, {
             "at": now_iso(), "event": "step", "case": "TC-POND-05.01",
-            "do": "Bật theo dõi MQTT topic commands, gửi PATCH ẩn kênh TDS và chờ 10 giây kiểm tra outbox/audit/MQTT",
-            "expect": "200 (isHidden=true, isSamplingEnabled=true); sau 10s có 0 lệnh SET_MASK và 0 sự kiện SensorMaskChanged",
-            "actual": "200; theo dõi MQTT 10s ghi nhận 0 lệnh SET_MASK, 0 sự kiện SensorMaskChanged và 0 dòng audit mới",
+            "do": "Đối chứng bộ nghe MQTT A1B2C3D4E5F6 bằng bản tin PROBE_CHECK, gửi PATCH ẩn TDS và theo dõi 10 giây",
+            "expect": "Bộ nghe nhận đúng probe; PATCH trả 200; sau 10s có 0 lệnh SET_MASK và 0 SensorMaskChanged",
+            "actual": f"Probe nhận thành công ({probe_token}); Hide TDS 200; theo dõi 10s bằng A1B2C3D4E5F6 ghi nhận 0 lệnh SET_MASK, 0 SensorMaskChanged, 0 audit",
             "result": "ok", "files": [ev],
         })
-        return "PASSED", "Hide TDS trả 200 (isHidden=true, isSamplingEnabled=true); theo dõi MQTT topic commands đủ 10 giây ghi nhận 0 lệnh SET_MASK, 0 SensorMaskChanged và 0 audit.", "", [ev]
+        return "PASSED", f"Đối chứng MQTT bằng A1B2C3D4E5F6 nhận đúng probe ({probe_token}); Hide TDS trả 200 (isHidden=true, isSamplingEnabled=true); sau 10 giây ghi nhận 0 lệnh SET_MASK, 0 SensorMaskChanged và 0 audit.", "", [ev]
 
     def tc_pond_05_02(self):
         lines = [f"=== TC-POND-05.02 Hidden TDS: 12 Samples / 60s DB & Telemetry API ({now_iso()}) ==="]
@@ -623,22 +678,31 @@ class Verifier:
 
         if st_api == 200:
             pts = json.loads(b_api)
+            vals = [p.get("value") for p in pts]
+            lines.append(f"API telemetry values ({len(pts)} points): {vals}")
             assert len(pts) == 12, f"Expected 12 telemetry points from API, got {len(pts)}"
             ev = self.write_log("TC-POND-05.02", "01-hide-tds-12-samples.log", lines)
-            return "PASSED", f"CSDL tăng đúng 12 dòng TDS ({tds_before} -> {tds_after}); GET telemetry trả 200 với 12 điểm.", "", [ev]
+            append_step(self.steps_path, {
+                "at": now_iso(), "event": "step", "case": "TC-POND-05.02",
+                "do": "Ẩn TDS, gửi 12 mẫu QoS 1 (301..312), đếm telemetry_logs và gọi GET /ponds/{pondA}/telemetry",
+                "expect": "CSDL tăng đúng 12 dòng TDS và API GET telemetry trả 200 kèm 12 điểm",
+                "actual": f"CSDL tăng đúng 12 dòng TDS ({tds_before} -> {tds_after}); GET /telemetry trả HTTP 200 kèm 12 điểm {vals}",
+                "result": "ok", "files": [ev],
+            })
+            return "PASSED", f"CSDL tăng đúng 12 dòng TDS ({tds_before} -> {tds_after}) khi kênh ẩn (interval={interval}s); GET /api/v1/ponds/{{pondId}}/telemetry trả 200 với đủ 12 điểm ({vals[0]}..{vals[-1]}).", "", [ev]
 
         ev = self.write_log("TC-POND-05.02", "01-hide-tds-12-samples.log", lines)
         append_step(self.steps_path, {
             "at": now_iso(), "event": "step", "case": "TC-POND-05.02",
-            "do": "Ẩn TDS, gửi 12 mẫu QoS 1 (mỗi 5s), đếm telemetry_logs và gọi GET /ponds/{pondA}/telemetry",
+            "do": "Ẩn TDS, gửi 12 mẫu QoS 1, đếm telemetry_logs và gọi GET /ponds/{pondA}/telemetry",
             "expect": "CSDL tăng đúng 12 dòng TDS và API GET telemetry trả 200 kèm 12 điểm",
-            "actual": f"CSDL tăng đúng 12 dòng TDS ({tds_before} -> {tds_after}); nhưng API GET /telemetry trả HTTP {st_api} (chưa có REST controller trong svc-iot-device của PR #53)",
+            "actual": f"CSDL tăng đúng 12 dòng TDS ({tds_before} -> {tds_after}); nhưng API GET /telemetry trả HTTP {st_api}",
             "result": "blocked", "files": [ev],
         })
         return (
             "BLOCKED",
-            f"Đã ghi nhận 12/12 dòng TDS vào CSDL ({tds_before} -> {tds_after}) khi kênh ẩn (interval={interval}s); bước 3 bị chặn vì GET /api/v1/ponds/{{pondId}}/telemetry trả HTTP {st_api} (svc-iot-device ở PR #53 chưa triển khai endpoint lịch sử telemetry).",
-            "Phụ thuộc ngoài OOP-37: chờ task triển khai REST GET /api/v1/ponds/{pondId}/telemetry ở svc-iot-device (kiểm thử lại ở Sprint 4).",
+            f"Đã ghi nhận 12/12 dòng TDS vào CSDL ({tds_before} -> {tds_after}) khi kênh ẩn (interval={interval}s); bước 3 bị chặn vì GET /api/v1/ponds/{{pondId}}/telemetry trả HTTP {st_api}.",
+            "Bản đang test chưa có OOP-38 (PR #54); cần chạy lại trên sprint-3 đã có OOP-38.",
             [ev],
         )
 
@@ -1119,27 +1183,40 @@ class Verifier:
             ("postgres UPDATE (trigger)", self.pg_admin, self.pg_admin_pw, "UPDATE identity_schema.audit_logs SET action_code='LOGIN';"),
             ("postgres DELETE (trigger)", self.pg_admin, self.pg_admin_pw, "DELETE FROM identity_schema.audit_logs;"),
             ("postgres TRUNCATE (trigger)", self.pg_admin, self.pg_admin_pw, "TRUNCATE identity_schema.audit_logs;"),
-            ("svc_pond_config cross-schema SELECT", "svc_pond_config", self.env["DB_PASSWORD_POND_CONFIG"], "SELECT * FROM identity_schema.audit_logs LIMIT 1;"),
-            ("svc_pond_config cross-schema UPDATE", "svc_pond_config", self.env["DB_PASSWORD_POND_CONFIG"], "UPDATE identity_schema.audit_logs SET action_code='LOGIN';"),
-            ("svc_pond_config cross-schema DELETE", "svc_pond_config", self.env["DB_PASSWORD_POND_CONFIG"], "DELETE FROM identity_schema.audit_logs;"),
         ]
+        other_roles = [
+            ("svc_pond_config", "DB_PASSWORD_POND_CONFIG"),
+            ("svc_iot_device", "DB_PASSWORD_IOT_DEVICE"),
+            ("svc_feeding_vision", "DB_PASSWORD_FEEDING_VISION"),
+            ("svc_ai_rag", "DB_PASSWORD_AI_RAG"),
+            ("svc_commerce_ops", "DB_PASSWORD_COMMERCE_OPS"),
+            ("svc_notification", "DB_PASSWORD_NOTIFICATION"),
+        ]
+        for role_name, env_key in other_roles:
+            pw = self.env[env_key]
+            probes.extend([
+                (f"{role_name} cross-schema SELECT", role_name, pw, "SELECT * FROM identity_schema.audit_logs LIMIT 1;"),
+                (f"{role_name} cross-schema UPDATE", role_name, pw, "UPDATE identity_schema.audit_logs SET action_code='LOGIN';"),
+                (f"{role_name} cross-schema DELETE", role_name, pw, "DELETE FROM identity_schema.audit_logs;"),
+            ])
         for label, user, pw, sql in probes:
             rc, _, err = psql(self.pg, user, pw, sql)
             first = err.splitlines()[0] if err else ""
-            lines.append(f"{label:38s} -> rc={rc} err={first}")
-            assert rc != 0 and ("permission denied" in err.lower() or "append-only" in err.lower())
+            lines.append(f"{label:42s} -> rc={rc} err={first}")
+            assert rc != 0 and ("permission denied" in err.lower() or "append-only" in err.lower()), f"{label} was not blocked: rc={rc} err={err}"
         _, cnt_after, _ = psql(self.pg, self.pg_admin, self.pg_admin_pw, "SELECT COUNT(*) FROM identity_schema.audit_logs;")
         assert cnt_before == cnt_after
         lines.append(f"audit_logs row count unchanged: {cnt_before} -> {cnt_after}")
+        total_probes = len(probes)
         ev = self.write_log("TC-NFR-08.02", "01-audit-immutability.log", lines)
         append_step(self.steps_path, {
             "at": now_iso(), "event": "step", "case": "TC-NFR-08.02",
-            "do": "Thử UPDATE/DELETE/TRUNCATE audit_logs bằng svc_identity, postgres và SELECT/UPDATE/DELETE từ svc_pond_config",
-            "expect": "9/9 bị chặn (42501 / permission denied / append-only trigger); số dòng không đổi",
-            "actual": f"9/9 bị từ chối; số dòng audit_logs giữ nguyên ({cnt_before})",
+            "do": "Thử UPDATE/DELETE/TRUNCATE audit_logs bằng svc_identity, postgres và SELECT/UPDATE/DELETE từ đủ 6 role service còn lại",
+            "expect": f"{total_probes}/{total_probes} bị chặn (42501 / permission denied / append-only trigger); số dòng không đổi",
+            "actual": f"{total_probes}/{total_probes} bị từ chối; số dòng audit_logs giữ nguyên ({cnt_before})",
             "result": "ok", "files": [ev],
         })
-        return "PASSED", f"9/9 phép thử sửa/xóa/truncate audit_logs và truy cập chéo schema đều bị chặn; số dòng giữ nguyên ({cnt_before}).", "", [ev]
+        return "PASSED", f"{total_probes}/{total_probes} phép thử sửa/xóa/truncate audit_logs và truy cập chéo schema từ đủ 6 role service còn lại đều bị chặn; số dòng giữ nguyên ({cnt_before}).", "", [ev]
 
     def tc_oop37_07(self):
         lines = [f"=== TC-OOP37-07 OpenAPI Lint & Regenerated TS Client Live Test ({now_iso()}) ==="]
@@ -1249,7 +1326,7 @@ console.log('LIVE_TS_ON=' + JSON.stringify(on));
         run_json = {
             "run": run_id, "task": "OOP-62", "source": "OOP-37", "sprint": "3",
             "build": self.args.sha, "tester": self.args.tester,
-            "title": "Kiểm thử svc-pond-config: Hide/Disable và lưu bố cục thẻ (PR #53)",
+            "title": "Kiểm thử svc-pond-config: Hide/Disable và lưu bố cục thẻ (OOP-37 / sprint-3 @ 120e7cc gồm OOP-38)",
             "platform": self.args.platform, "environment": self.args.environment,
             "created_at": now_iso(),
         }

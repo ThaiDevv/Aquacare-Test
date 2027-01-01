@@ -1,0 +1,26 @@
+=== TC-NFR-08.02 Audit Log Immutability & Cross-Schema Isolation (2027-01-01T21:56:29.484+07:00) ===
+svc_identity UPDATE                        -> rc=1 err=ERROR:  permission denied for table audit_logs
+svc_identity DELETE                        -> rc=1 err=ERROR:  permission denied for table audit_logs
+svc_identity TRUNCATE                      -> rc=1 err=ERROR:  permission denied for table audit_logs
+postgres UPDATE (trigger)                  -> rc=1 err=ERROR:  identity_schema.audit_logs is append-only; UPDATE is forbidden
+postgres DELETE (trigger)                  -> rc=1 err=ERROR:  identity_schema.audit_logs is append-only; DELETE is forbidden
+postgres TRUNCATE (trigger)                -> rc=1 err=ERROR:  identity_schema.audit_logs is append-only; TRUNCATE is forbidden
+svc_pond_config cross-schema SELECT        -> rc=1 err=ERROR:  permission denied for schema identity_schema
+svc_pond_config cross-schema UPDATE        -> rc=1 err=ERROR:  permission denied for schema identity_schema
+svc_pond_config cross-schema DELETE        -> rc=1 err=ERROR:  permission denied for schema identity_schema
+svc_iot_device cross-schema SELECT         -> rc=1 err=ERROR:  permission denied for schema identity_schema
+svc_iot_device cross-schema UPDATE         -> rc=1 err=ERROR:  permission denied for schema identity_schema
+svc_iot_device cross-schema DELETE         -> rc=1 err=ERROR:  permission denied for schema identity_schema
+svc_feeding_vision cross-schema SELECT     -> rc=1 err=ERROR:  permission denied for schema identity_schema
+svc_feeding_vision cross-schema UPDATE     -> rc=1 err=ERROR:  permission denied for schema identity_schema
+svc_feeding_vision cross-schema DELETE     -> rc=1 err=ERROR:  permission denied for schema identity_schema
+svc_ai_rag cross-schema SELECT             -> rc=1 err=ERROR:  permission denied for schema identity_schema
+svc_ai_rag cross-schema UPDATE             -> rc=1 err=ERROR:  permission denied for schema identity_schema
+svc_ai_rag cross-schema DELETE             -> rc=1 err=ERROR:  permission denied for schema identity_schema
+svc_commerce_ops cross-schema SELECT       -> rc=1 err=ERROR:  permission denied for schema identity_schema
+svc_commerce_ops cross-schema UPDATE       -> rc=1 err=ERROR:  permission denied for schema identity_schema
+svc_commerce_ops cross-schema DELETE       -> rc=1 err=ERROR:  permission denied for schema identity_schema
+svc_notification cross-schema SELECT       -> rc=1 err=ERROR:  permission denied for schema identity_schema
+svc_notification cross-schema UPDATE       -> rc=1 err=ERROR:  permission denied for schema identity_schema
+svc_notification cross-schema DELETE       -> rc=1 err=ERROR:  permission denied for schema identity_schema
+audit_logs row count unchanged: 56 -> 56

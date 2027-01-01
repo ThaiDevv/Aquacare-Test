@@ -1,0 +1,10 @@
+[TC-OOP4-08] X-Correlation-ID rules & Kong routing (20 alerts + 4 services)
+svc-identity       | abc123=ok | missing/blank/129chars -> UUID v4 ok
+svc-pond-config    | abc123=ok | missing/blank/129chars -> UUID v4 ok
+svc-iot-device     | abc123=ok | missing/blank/129chars -> UUID v4 ok
+svc-commerce-ops   | abc123=ok | missing/blank/129chars -> UUID v4 ok
+svc-notification   | abc123=ok | missing/blank/129chars -> UUID v4 ok
+
+Kong routing: 20/20 GET /api/v1/alerts -> svc-notification (HTTP 404 Spring Boot)
+Other 4 services via Kong: 4/4 HTTP 404 Spring Boot
+JSON logstash log match (service + correlationId): 24/24 -> PASS
