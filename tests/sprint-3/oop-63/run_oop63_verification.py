@@ -253,7 +253,7 @@ def write_bundle(
             platform_str,
             case["requirements"],
             tc_id,
-            "1.0",
+            str(case.get("version", "1.0")),
             case["title"],
             case["level"],
             case["type"],
@@ -325,22 +325,62 @@ def start_monitor_server(html_path: Path, state_path: Path, port: int) -> tuple[
     return httpd, t
 
 
+def _parse_allowlist(raw: str) -> set[str]:
+    return {item.strip() for item in (raw or "").split(",") if item.strip()}
+
+
+def evaluate_gate(
+    plan: list[dict[str, Any]],
+    records: dict[str, dict[str, Any]],
+    *,
+    errors_count: int,
+    skipped_count: int,
+    known_failed: set[str],
+    known_blocked: set[str],
+) -> list[str]:
+    """Trả về danh sách lỗi cổng CI; rỗng nghĩa là đạt (chỉ có FAILED/BLOCKED nằm trong allowlist)."""
+    problems: list[str] = []
+    if errors_count > 0:
+        problems.append(f"unittest có {errors_count} ERROR")
+    if skipped_count > 0:
+        problems.append(f"unittest có {skipped_count} ca bị SKIP")
+    expected_ids = [c["id"] for c in plan]
+    for tc_id in expected_ids:
+        rec = records.get(tc_id)
+        if rec is None:
+            problems.append(f"{tc_id}: không có kết quả thực thi")
+            continue
+        st = rec["status"]
+        if st == "FAILED" and tc_id not in known_failed:
+            problems.append(f"{tc_id}: FAILED ngoài danh sách lỗi đã ghi nhận")
+        elif st == "BLOCKED" and tc_id not in known_blocked:
+            problems.append(f"{tc_id}: BLOCKED ngoài danh sách đã ghi nhận")
+        elif st not in ("PASSED", "FAILED", "BLOCKED"):
+            problems.append(f"{tc_id}: trạng thái không được phép ({st})")
+    return problems
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Chạy bộ kiểm chứng OOP-63 (OOP-41)")
     parser.add_argument("--source", required=True, type=Path, help="Đường dẫn bản checkout aquacare-oosd ở commit PR #58")
     parser.add_argument("--sha", required=True, help="Full 64-char SHA-256 commit của PR #58")
-    parser.add_argument("--evidence", required=True, type=Path, help="Thư mục gốc docs/testing/sprint-3/oop-63")
+    parser.add_argument("--plan", type=Path, help="Đường dẫn ke-hoach.json (mặc định <evidence>/ke-hoach.json)")
+    parser.add_argument("--evidence", required=True, type=Path, help="Thư mục gốc docs/testing/sprint-3/oop-63 hoặc thư mục artifact CI")
     parser.add_argument("--run-id", default=f"RUN-{datetime.now(VN_TZ).strftime('%Y%m%d')}-01")
     parser.add_argument("--tester", default="Trần Hồng Sơn")
     parser.add_argument("--environment", default="LOCAL")
     parser.add_argument("--sprint", default="3")
     parser.add_argument("--mode", default="HYBRID")
+    parser.add_argument("--known-failed", default="", help="Danh sách mã ca FAILED đã ghi nhận (cách nhau dấu phẩy) để CI không chặn")
+    parser.add_argument("--known-blocked", default="", help="Danh sách mã ca BLOCKED đã ghi nhận (cách nhau dấu phẩy)")
     parser.add_argument("--keep-stack", action="store_true", help="Giữ cụm Compose chạy sau khi xong để chụp ảnh GUI")
     parser.add_argument("--stack-state-out", type=Path, help="Lưu JSON thông số cụm (cổng, URL) để chụp ảnh Postman/Brave")
     parser.add_argument("--rewrite-only", action="store_true", help="Chỉ cập nhật lại summary/steps/CSV/SHA256SUMS sau khi bổ sung ảnh PNG")
     args = parser.parse_args()
 
-    plan_path = args.evidence / "ke-hoach.json"
+    plan_path = args.plan.resolve() if args.plan else (args.evidence / "ke-hoach.json")
+    if not plan_path.is_file():
+        raise FileNotFoundError(f"Không tìm thấy tệp kế hoạch kiểm thử: {plan_path}")
     run_dir = args.evidence / args.run_id
     run_dir.mkdir(parents=True, exist_ok=True)
     platform_str = _detect_platform()
@@ -400,6 +440,21 @@ def main() -> None:
     )
     print(json.dumps(summary, indent=2))
     print(f"unittest errors={len(result.errors)} failures={len(result.failures)} skipped={len(result.skipped)}")
+
+    problems = evaluate_gate(
+        plan,
+        suite_mod.CASE_RECORDS,
+        errors_count=len(result.errors),
+        skipped_count=len(result.skipped),
+        known_failed=_parse_allowlist(args.known_failed),
+        known_blocked=_parse_allowlist(args.known_blocked),
+    )
+    if problems:
+        print("CI GATE FAILED:", file=sys.stderr)
+        for item in problems:
+            print("  -", item, file=sys.stderr)
+        sys.exit(1)
+    print("CI gate OK: mọi ca ngoài allowlist đều PASSED, không có error/skip/unrun.")
 
 
 if __name__ == "__main__":

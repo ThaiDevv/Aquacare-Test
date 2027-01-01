@@ -27,9 +27,11 @@
 python tests/sprint-3/oop-63/run_oop63_verification.py `
   --source <duong-dan-checkout-pr58> `
   --sha 13895a7d5c4d7352033a5c64fbcc48175e3d9c9d19f554c54f9a7e10b2af7112 `
-  --evidence docs/testing/sprint-3/oop-63 `
+  --plan docs/testing/sprint-3/oop-63/ke-hoach.json `
+  --evidence qa-evidence `
   --run-id RUN-20270101-01 `
-  --tester "Trần Hồng Sơn"
+  --tester "Trần Hồng Sơn" `
+  --known-failed "TC-POND-06.01,TC-POND-06.07,TC-POND-07.01,TC-POND-07.02,TC-POND-07.04"
 
 python tests/sprint-3/oop-63/build_report.py `
   --template docs/testing/templates/TEST-REPORT-TEMPLATE.docx `
@@ -37,6 +39,8 @@ python tests/sprint-3/oop-63/build_report.py `
   --out docs/testing/sprint-3/oop-63/REPORT.docx
 ```
 
+Lưu ý: `docs/testing/sprint-3/oop-63/.gitattributes` giữ nguyên byte (`-text`) cho `*.csv` (CRLF) và `*.log` để `SHA256SUMS.json` khớp 100% với blob trên Git.
+
 ## CI
 
-Workflow: `.github/workflows/oop63-verification.yml` (`workflow_dispatch` hỗ trợ `implementation_ref` SHA-256).
+Workflow: `.github/workflows/oop63-verification.yml` (`--plan`, `--known-failed`, trả mã thoát khác 0 nếu có lỗi ngoài 5 ca `FAILED` đã ghi nhận hoặc có `ERROR`/`SKIP`/`BLOCKED`/thiếu ca; checkout `aquacare-oosd` bằng `--object-format=sha256`).

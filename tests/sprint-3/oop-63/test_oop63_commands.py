@@ -1393,7 +1393,7 @@ class TestOop63Commands(unittest.TestCase):
         notes = "Sai lệch giữa đặc tả POND.md v1.0 và contracts/openapi.yaml + svc-pond-config OOP-37 (409 NO_BOUND_DEVICE). Cần chốt lại yêu cầu ở Sprint 4."
         record_case(tc, status="PASSED" if pond_md_match else "FAILED", started_at=started, finished_at=finished, actual=actual, notes=notes, log_lines=log_lines)
         self._push_monitor_snapshot(tc)
-        # Không raise assertFail để bộ test vẫn chạy tiếp nhóm Offline (01.06, 07.01, 07.02, 07.04)
+        self.assertTrue(pond_md_match, actual)
 
     # ------------------------------------------------------------------
     # Nhóm 4: Offline tests (TC-DEV-01.06, TC-POND-07.01, 07.02, 07.04)
@@ -1430,6 +1430,14 @@ class TestOop63Commands(unittest.TestCase):
         log_71.append(f"  PATCH /sensors/TDS offline: HTTP {r_dis.status_code} body={r_dis.text}")
         log_71.append(f"  Sau 5s offline: SET_MASK count={len(masks_while_off)}, DB desired={rt_mid['desired_adc_mask']} sync={rt_mid['mask_sync_status']}")
 
+        # Chờ đúng 5 phút (300 giây) trước khi bật lại GL-NODE theo đặc tả TC-DEV-01.06 trong DEV.md
+        wait_reconnect_s = float(os.environ.get("OOP63_OFFLINE_RELAY_WAIT_SECONDS", "300"))
+        log_dev.append(f"  Chờ {wait_reconnect_s:.0f}s trước khi bật lại GL-NODE (kiểm tra không tồn lệnh RELAY cũ)...")
+        t_wait = time.monotonic()
+        while (elapsed := time.monotonic() - t_wait) < wait_reconnect_s:
+            time.sleep(min(30.0, wait_reconnect_s - elapsed))
+        waited_s = round(time.monotonic() - t_wait, 1)
+
         # Kết nối lại GL-NODE để kiểm chứng cả 01.06 (không nhận RELAY cũ) và 07.01 (tự gửi SET_MASK 13)
         m_idx_rec = self.mqtt_tap.mark()
         self.sim.start()
@@ -1439,7 +1447,7 @@ class TestOop63Commands(unittest.TestCase):
             lambda e: e["topic"].endswith("/commands") and e["payload"].get("cmd") == "SET_MASK" and e["payload"].get("adcMask") == 13,
             timeout_s=60,
         )
-        time.sleep(3.0)
+        time.sleep(15.0)
         stale_relays = [e for e in self.mqtt_tap.since(m_idx_rec, "/commands") if e["payload"].get("cmd") == "RELAY"]
         all_masks_rec = [e for e in self.mqtt_tap.since(m_idx_rec, "/commands") if e["payload"].get("cmd") == "SET_MASK"]
         rt_after = self._runtime_row()
@@ -1452,19 +1460,20 @@ class TestOop63Commands(unittest.TestCase):
             r_off.status_code == 409
             and r_off.json().get("code") == "DEVICE_OFFLINE"
             and elapsed_ms < 2000.0
+            and waited_s >= 300.0
             and len(relay_cmds_off) == 0
             and len(stale_relays) == 0
             and sim_after.get("relays", {}).get("PUMP") is False
         )
-        log_dev.append(f"  Sau reconnect GL-NODE: stale MQTT RELAY={len(stale_relays)}, simRelays={sim_after.get('relays')}")
+        log_dev.append(f"  Sau {waited_s}s offline và reconnect GL-NODE (+15s): stale MQTT RELAY={len(stale_relays)}, simRelays={sim_after.get('relays')}")
         f_dev = now_vn_iso()
         record_case(
             tc_dev,
             status="PASSED" if ok_dev else "FAILED",
             started_at=s0,
             finished_at=f_dev,
-            actual=f"Offline sau {wait_sec}s: POST /relays/PUMP trả ngay HTTP {r_off.status_code} ({r_off.json().get('code')}) trong {elapsed_ms} ms; 0 lệnh RELAY lúc offline và 0 lệnh cũ khi nối lại; PUMP={sim_after.get('relays', {}).get('PUMP')}.",
-            notes="Ghi chú: chờ reconnect ngay sau khi xác nhận offline + kiểm tra không tồn lệnh trên Mosquitto (không ngủ 5 phút).",
+            actual=f"Offline sau {wait_sec}s: POST /relays/PUMP trả ngay HTTP {r_off.status_code} ({r_off.json().get('code')}) trong {elapsed_ms} ms; chờ {waited_s}s rồi bật lại GL-NODE (+15s), 0 lệnh RELAY lúc offline và {len(stale_relays)} lệnh cũ khi nối lại; PUMP={sim_after.get('relays', {}).get('PUMP')}.",
+            notes="",
             log_lines=log_dev,
         )
 
@@ -1495,6 +1504,10 @@ class TestOop63Commands(unittest.TestCase):
             log_lines=log_71,
         )
         self._push_monitor_snapshot(tc_p71)
+        with self.subTest(tc=tc_dev):
+            self.assertTrue(ok_dev, f"{tc_dev} không đạt (waited={waited_s}s, stale={len(stale_relays)})")
+        with self.subTest(tc=tc_p71):
+            self.assertTrue(ok_71, f"{tc_p71} không đạt (GET /ponds TDS.syncStatus='{tds_after['syncStatus']}')")
 
     def test_14_offline_pond_07_02_multiple_changes_final_state(self) -> None:
         self._ensure_all_channels_on_and_relays_off()
@@ -1556,6 +1569,7 @@ class TestOop63Commands(unittest.TestCase):
             log_lines=log_lines,
         )
         self._push_monitor_snapshot(tc)
+        self.assertTrue(ok, f"{tc} không đạt (GET /ponds TDS={tds_cfg['syncStatus']} LEVEL={lvl_cfg['syncStatus']})")
 
     def test_15_offline_pond_07_04_service_restart_pending_mask(self) -> None:
         if self.stack is None:
@@ -1619,3 +1633,4 @@ class TestOop63Commands(unittest.TestCase):
         )
         self._ensure_all_channels_on_and_relays_off()
         self._push_monitor_snapshot(tc)
+        self.assertTrue(ok, f"{tc} không đạt (GET /ponds TDS.syncStatus='{tds_cfg['syncStatus']}')")
