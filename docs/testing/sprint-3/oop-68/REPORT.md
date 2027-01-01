@@ -4,11 +4,11 @@
 
 | Kiểm soát tài liệu | Thông tin |
 |---|---|
-| Mã tài liệu / task | `REPORT-OOP-68` / Task tính năng: `OOP-33` / Task kiểm thử: `OOP-68` |
-| Phiên bản / ngày lập | `1.0` / `01/01/2027` (`+07:00`) |
+| Mã tài liệu / task | `RPT-OOP-68` / Task tính năng: `OOP-33` / Task kiểm thử: `OOP-68` |
+| Phiên bản / ngày lập | `1.1` / `01/01/2027` (`+07:00`) |
 | Đợt kiểm thử / sprint | `RUN-OOP-68-20270101-01` / `Sprint 3` |
 | Người lập / người thực hiện | Nguyễn Sun Sin (kiểm thử độc lập — khác người viết OOP-33: Trần Văn Thái, Trần Văn Ngọc Thắng); công cụ tự động: `run_infra06_and_broker_oop33.py`, `run_host_tests.py` |
-| Người rà soát / trạng thái | Chưa phân công / `PENDING` |
+| Người rà soát / trạng thái | Trần Văn Thái / `PENDING` (đã cập nhật theo review PR #34 ngày `01/01/2027`, chờ rà soát lại) |
 
 ---
 
@@ -54,7 +54,8 @@ Trong đợt chạy `RUN-OOP-68-20270101-01`, toàn bộ phần kiểm thử **k
 
 | Phiên bản | Ngày | Người sửa | Nội dung thay đổi |
 |---|---|---|---|
-| `1.0` | `01/01/2027` | Nguyễn Sun Sin | Lập báo cáo đợt chạy đầu tiên `RUN-OOP-68-20270101-01` (định dạng Markdown theo yêu cầu bàn giao). |
+| `1.0` | `01/01/2027` | Nguyễn Sun Sin | Lập báo cáo đợt chạy đầu tiên `RUN-OOP-68-20270101-01` trên PR #34. |
+| `1.1` | `01/01/2027` | Nguyễn Sun Sin | Khắc phục 2 điểm review PR #34 của Trần Văn Thái: bổ sung [REPORT.docx](REPORT.docx) từ `TEST-REPORT-TEMPLATE.docx`, bổ sung người theo dõi/Sprint 4/dẫn chiếu `EXE-OOP-68-20270101-01-0004` & tham số `--out-dir` vào lệnh tái hiện; sửa `run_host_tests.py` trả mã thoát khác `0` (`1`) khi test C++ thất bại và chạy xác minh lại. |
 
 ---
 
@@ -66,7 +67,7 @@ Trong đợt chạy `RUN-OOP-68-20270101-01`, toàn bộ phần kiểm thử **k
 | Môi trường / dữ liệu | `LOCAL` (MT-1/MT-2) cho 4 ca tự động (`TC-INFRA-06.01`, `TC-OOP33-BROKER-01`, `UT-FW-CORE`, `UT-FW-HB-EDGE`); `QA` (MT-3) cho 6 ca phần cứng (`BLOCKED`). Dữ liệu thử nghiệm dùng 2 MAC giả lập (`441BF6FDCA24`, `552CA7EDDB35`) và mật khẩu sinh ngẫu nhiên trong RAM, không dùng bí mật thật. |
 | Nền tảng / công cụ | Windows 11 (AMD64); Docker Engine `29.10.2`; Eclipse Mosquitto `2.0` (build từ `infra/mosquitto/`); Python `3.15.3` (`paho-mqtt`, `PyYAML`); Docker Alpine `3.20` với `g++ (Alpine 13.2.1_git20240309) 13.2.1`. |
 | Phụ thuộc / cấu hình | Broker Mosquitto cô lập trên Docker network riêng, ánh xạ cổng `127.0.0.1:<ephemeral> -> 8883`, bật `MQTT_NODE_ACCOUNTS` (2 MAC) và `MQTT_TLS_EXTRA_SAN=DNS:mqtt-qa.aquacare.local,IP:127.0.0.1`. Chứng chỉ CA công khai trích xuất vào thư mục tạm ngoài repo và tự xóa ngay sau khi chạy xong. |
-| Thời gian / thực hiện | `2027-01-01T14:30:09.064+07:00` → `2027-01-01T14:32:52.755+07:00`; tự động (`AUTOMATED`) cho phần hạ tầng/broker & unit test C++; thủ công/kết hợp (`MANUAL`/`HYBRID`) cho phần bo thật (hiện `BLOCKED`). |
+| Thời gian / thực hiện | `TC-INFRA-06.01` & `TC-OOP33-BROKER-01`: `2027-01-01T14:32:14+07:00` → `14:32:50+07:00`; `UT-FW` (xác minh lại mã thoát runner): `2027-01-01T15:14:41+07:00` → `15:14:52+07:00` (`run_rc=1`); tự động (`AUTOMATED`) cho phần hạ tầng/broker & unit test C++; thủ công/kết hợp (`MANUAL`/`HYBRID`) cho phần bo thật (hiện `BLOCKED`). |
 
 ### Phương pháp thực thi và kiểm soát bảo mật
 1. **Kiểm chứng TLS và ACL Mosquitto (`tests/sprint-3/oop-68/run_infra06_and_broker_oop33.py`):**
@@ -123,7 +124,7 @@ Trong đợt chạy `RUN-OOP-68-20270101-01`, toàn bộ phần kiểm thử **k
 
 | Mã tạm / Loại | Liên kết | Ảnh hưởng và nguyên nhân đã xác minh | Hướng xử lý / Kiểm thử lại |
 |---|---|---|---|
-| **Lỗi #1 (Sản phẩm — `FAILED`)** | Task tính năng: `OOP-33`<br>Ca: `UT-FW-HB-EDGE` (`UT-FW-07`)<br>`EXE-OOP-68-20270101-01-0004` | **Tái hiện:** Chạy `python firmware/esp32-iot/tests/run_host_tests.py` (mục `UT-FW-07`). Cấu hình `hb_sec = 15` (giá trị biên hợp lệ theo `contracts/asyncapi.yaml`: 15–30s), mô phỏng TLS RSA-2048 handshake 3,0s + subscribe 0,2s.<br>**Kết quả thực tế:** `HB#1` phát ở `13200 ms`, `HB#2` phát ở `25000 ms`, khoảng cách chỉ còn **`11,8 giây` < `15,0 giây`** (lệch `contracts/asyncapi.yaml` và tiêu chí `TC-OOP33-02`). Ngay cả với mặc định `hb_sec = 20s`, nếu mạng yếu khiến TLS handshake (timeout 8s) + subscribe mất > 5s thì cặp heartbeat đầu tiên cũng tụt dưới 15s.<br>**Nguyên nhân gốc:** Trong `firmware/esp32-iot/esp32-iot.ino:546` biến `now = millis()` được chụp **trước** hai lệnh mạng blocking `gMqtt.connect(...)` (dòng 565) và `gMqtt.subscribe(...)` (dòng 575), sau đó dòng 581 gán `gLastHeartbeatMs = now;` thay vì `gLastHeartbeatMs = millis();` sau `publishHeartbeat()`. | Đưa vào báo cáo tuần 3 (mục 5) để tạo task sửa lỗi đầu Sprint 4 ở repo `aquacare-oosd` (đổi dòng 581 thành `gLastHeartbeatMs = millis();`).<br>Sau khi đồng bộ bản sửa, chạy lại `run_host_tests.py` tạo dòng CSV mới tham chiếu `EXE-OOP-68-20270101-01-0004`. |
+| **Lỗi #1 (Sản phẩm — `FAILED`)** | Task tính năng: `OOP-33`<br>Ca: `UT-FW-HB-EDGE` (`UT-FW-07`)<br>CSV: [`EXE-OOP-68-20270101-01-0004`](RUN-OOP-68-20270101-01/test-results.csv)<br>Log: [execution.log](RUN-OOP-68-20270101-01/UT-FW/execution.log), [evidence.json](RUN-OOP-68-20270101-01/UT-FW/evidence.json), [results.json](RUN-OOP-68-20270101-01/UT-FW/results.json) | **Tái hiện:** Chạy `python firmware/esp32-iot/tests/run_host_tests.py --out-dir docs/testing/sprint-3/oop-68/RUN-OOP-68-20270101-01/UT-FW` (chương trình test C++ và runner cùng thoát mã `1`). Cấu hình `hb_sec = 15` (giá trị biên hợp lệ theo `contracts/asyncapi.yaml`: 15–30s), mô phỏng TLS RSA-2048 handshake 3,0s + subscribe 0,2s.<br>**Kết quả thực tế:** `HB#1` phát ở `13200 ms`, `HB#2` phát ở `25000 ms`, khoảng cách chỉ còn **`11,8 giây` < `15,0 giây`** (lệch `contracts/asyncapi.yaml` và tiêu chí `TC-OOP33-02`). Ngay cả với mặc định `hb_sec = 20s`, nếu mạng yếu khiến TLS handshake (timeout 8s) + subscribe mất > 5s thì cặp heartbeat đầu tiên cũng tụt dưới 15s.<br>**Nguyên nhân gốc:** Trong `firmware/esp32-iot/esp32-iot.ino:546` biến `now = millis()` được chụp **trước** hai lệnh mạng blocking `gMqtt.connect(...)` (dòng 565) và `gMqtt.subscribe(...)` (dòng 575), sau đó dòng 581 gán `gLastHeartbeatMs = now;` thay vì `gLastHeartbeatMs = millis();` sau `publishHeartbeat()`. | **Trạng thái:** giữ `FAILED` (không tạo Bug trong Sprint 3).<br>**Người theo dõi:** Nguyễn Sun Sin (QA phụ trách OOP-68; chuyển Test Lead Trần Văn Thái gom vào báo cáo tuần 3 để tạo task sửa lỗi ở repo `aquacare-oosd`).<br>**Sprint xử lý:** **Sprint 4** (đổi dòng 581 thành `gLastHeartbeatMs = millis();`).<br>**Kiểm thử lại:** sau khi đồng bộ bản sửa, chạy lại `python firmware/esp32-iot/tests/run_host_tests.py --out-dir docs/testing/sprint-3/oop-68/<RUN_MỚI>/UT-FW` (kỳ vọng mã thoát `0` và `delta >= 15,0s`), ghi dòng CSV mới tham chiếu `EXE-OOP-68-20270101-01-0004`. |
 
 ### 5.2. Lưu ý và rủi ro phát hiện qua rà soát tĩnh (ghi nhận để theo dõi khi chạy bo thật / Sprint 4)
 
@@ -154,10 +155,10 @@ Mọi tệp bằng chứng nằm trong thư mục `docs/testing/sprint-3/oop-68/
 | `EV-03` | [RUN-OOP-68-20270101-01/TC-OOP33-BROKER-01/execution.log](RUN-OOP-68-20270101-01/TC-OOP33-BROKER-01/execution.log)<br>`2027-01-01T14:32:33+07:00` → `14:32:50+07:00` | Tóm tắt 7/7 hạng mục đạt của `TC-OOP33-BROKER-01` (anonymous, sai mật khẩu, sai CA, SAN mở rộng, ma trận ACL 2 MAC, AsyncAPI contract, validation entrypoint). |
 | `EV-04` | [RUN-OOP-68-20270101-01/TC-OOP33-BROKER-01/evidence.json](RUN-OOP-68-20270101-01/TC-OOP33-BROKER-01/evidence.json)<br>`2027-01-01T14:32:50+07:00` | Chi tiết ma trận ACL, mã lý do CONNACK (`rc=5`), lỗi TLS (`SSLCertVerificationError`), kiểm định 4 payload AsyncAPI và 3 mẫu `MQTT_NODE_ACCOUNTS` sai dạng. |
 | `EV-05` | [RUN-OOP-68-20270101-01/TC-OOP33-BROKER-01/mosquitto.log](RUN-OOP-68-20270101-01/TC-OOP33-BROKER-01/mosquitto.log)<br>`2027-01-01T14:32:50+07:00` | Nhật ký Mosquitto broker (đã lọc bí mật) xác nhận các kết nối hợp lệ theo MAC, từ chối `not authorised`, `unknown ca` và `wrong version number` (plain TCP trên 8883). |
-| `EV-06` | [RUN-OOP-68-20270101-01/UT-FW/execution.log](RUN-OOP-68-20270101-01/UT-FW/execution.log)<br>`2027-01-01T14:30:09+07:00` → `14:30:19+07:00` | Nhật ký biên dịch `g++ -std=c++17` (`compile_rc=0`) và kết quả chạy 10 mục `UT-FW-01`..`10` (9 PASSED, 1 FAILED ở `UT-FW-07`). |
-| `EV-07` | [RUN-OOP-68-20270101-01/UT-FW/evidence.json](RUN-OOP-68-20270101-01/UT-FW/evidence.json); [results.json](RUN-OOP-68-20270101-01/UT-FW/results.json)<br>`2027-01-01T14:30:19+07:00` | JSON chi tiết từng mục unit test, phiên bản trình biên dịch và thông số đo `HB#1@13200ms, HB#2@25000ms -> delta=11.8s` của `UT-FW-07`. |
-| `EV-08` | [RUN-OOP-68-20270101-01/HARDWARE-BLOCKER/serial-probe.log](RUN-OOP-68-20270101-01/HARDWARE-BLOCKER/serial-probe.log); [environment.json](RUN-OOP-68-20270101-01/environment.json)<br>`2027-01-01T14:32:51+07:00` | Kết quả dò cổng `Win32_PnPEntity` chứng minh không có bo ESP32-S3 kết nối USB tại máy kiểm thử; thông tin build/môi trường đầy đủ. |
-| `EV-09` | [RUN-OOP-68-20270101-01/test-results.csv](RUN-OOP-68-20270101-01/test-results.csv); [SHA256SUMS.json](RUN-OOP-68-20270101-01/SHA256SUMS.json)<br>`2027-01-01T14:32:52+07:00` | Nhật ký thực thi CSV 10 dòng chuẩn 27 cột (UTF-8 BOM, CRLF) và bảng mã băm SHA-256 kiểm toàn vẹn toàn bộ 11 tệp bằng chứng. |
+| `EV-06` | [RUN-OOP-68-20270101-01/UT-FW/execution.log](RUN-OOP-68-20270101-01/UT-FW/execution.log)<br>`2027-01-01T15:14:41+07:00` → `15:14:52+07:00` | Nhật ký biên dịch `g++ -std=c++17` (`compile_rc=0`) và kết quả chạy 10 mục `UT-FW-01`..`10` (9 PASSED, 1 FAILED ở `UT-FW-07`, `run_rc=1`). |
+| `EV-07` | [RUN-OOP-68-20270101-01/UT-FW/evidence.json](RUN-OOP-68-20270101-01/UT-FW/evidence.json); [results.json](RUN-OOP-68-20270101-01/UT-FW/results.json)<br>`2027-01-01T15:14:52+07:00` | JSON chi tiết từng mục unit test, phiên bản trình biên dịch và thông số đo `HB#1@13200ms, HB#2@25000ms -> delta=11.8s` của `UT-FW-07`. |
+| `EV-08` | [RUN-OOP-68-20270101-01/HARDWARE-BLOCKER/serial-probe.log](RUN-OOP-68-20270101-01/HARDWARE-BLOCKER/serial-probe.log); [environment.json](RUN-OOP-68-20270101-01/environment.json)<br>`2027-01-01T15:14:52+07:00` | Kết quả dò cổng `Win32_PnPEntity` chứng minh không có bo ESP32-S3 kết nối USB tại máy kiểm thử; thông tin build/môi trường đầy đủ. |
+| `EV-09` | [RUN-OOP-68-20270101-01/test-results.csv](RUN-OOP-68-20270101-01/test-results.csv); [SHA256SUMS.json](RUN-OOP-68-20270101-01/SHA256SUMS.json)<br>`2027-01-01T15:14:53+07:00` | Nhật ký thực thi CSV 10 dòng chuẩn 27 cột (UTF-8 BOM, CRLF) và bảng mã băm SHA-256 kiểm toàn vẹn toàn bộ 11 tệp bằng chứng. |
 
 ---
 
@@ -167,16 +168,16 @@ Mọi tệp bằng chứng nằm trong thư mục `docs/testing/sprint-3/oop-68/
 - [x] **Tính độc lập người test:** Người thực hiện kiểm thử (Nguyễn Sun Sin) khác hoàn toàn người viết OOP-33 (Trần Văn Thái, Trần Văn Ngọc Thắng).
 - [x] **Không sửa mã sản phẩm và không sửa CSV chung:** Chỉ thêm tệp trong `docs/testing/sprint-3/oop-68/`, `tests/sprint-3/oop-68/` và `firmware/esp32-iot/tests/`; tệp `docs/testing/test-results.csv` chung giữ nguyên.
 - [x] **An toàn & bảo mật dữ liệu:** Không có mật khẩu MQTT, mật khẩu WiFi hay chứng chỉ/khóa riêng trong git, log hoặc tệp JSON.
-- [x] **Bàn giao hồ sơ & mã test đúng vị trí:** CSV + bằng chứng tại `docs/testing/sprint-3/oop-68/RUN-OOP-68-20270101-01/`, báo cáo tại `docs/testing/sprint-3/oop-68/REPORT.md` (định dạng `.md` theo yêu cầu bàn giao), mã test tích hợp & đặc tả 5 ca mới tại `tests/sprint-3/oop-68/`, unit test firmware C++ tại `firmware/esp32-iot/tests/` theo `README-TEST.md`.
-- [x] **Xử lý ca lỗi đúng quy trình Sprint 3:** Ghi `FAILED` trong CSV và mô tả chi tiết lỗi `UT-FW-07` tại mục 5, không tạo Bug Jira trong sprint này.
+- [x] **Bàn giao hồ sơ & mã test đúng vị trí:** CSV + bằng chứng tại `docs/testing/sprint-3/oop-68/RUN-OOP-68-20270101-01/`, báo cáo Word chuẩn mẫu tại [REPORT.docx](REPORT.docx) (kèm bản Markdown đồng bộ `REPORT.md`), mã test tích hợp & đặc tả 5 ca mới tại `tests/sprint-3/oop-68/`, unit test firmware C++ tại `firmware/esp32-iot/tests/` theo `README-TEST.md`.
+- [x] **Xử lý ca lỗi đúng quy trình Sprint 3:** Ghi `FAILED` trong CSV (`EXE-OOP-68-20270101-01-0004`) và mô tả chi tiết lỗi `UT-FW-07` kèm người theo dõi và Sprint 4 tại mục 5, không tạo Bug Jira trong sprint này.
 - [ ] **Chưa hoàn tất phần cứng thật (phần còn mở):** 6 ca `TC-DEV-04.02`, `TC-OOP33-01`..`TC-OOP33-05` đang `BLOCKED` do chưa có bo ESP32-S3-N16R8 thật và điểm phát WiFi riêng. Cần cấp thiết bị để chạy lượt `RUN-OOP-68-<ngày>-02` nhằm kết luận phần hệ thống trên bo thật.
 
 | Mục rà soát | Thông tin ghi nhận |
 |---|---|
-| Đề xuất của người lập | **Chốt có điều kiện** cho hồ sơ đợt 1 (`RUN-OOP-68-20270101-01`) để duyệt PR vào `sprint-3`; giữ mở phần kiểm thử trên bo thật (`6 ca BLOCKED`) sang lượt chạy khi có bo ESP32-S3, và tạo task sửa lỗi `esp32-iot.ino:581` (`UT-FW-07`) đầu Sprint 4. |
+| Đề xuất của người lập | **Chốt có điều kiện** cho hồ sơ đợt 1 (`RUN-OOP-68-20270101-01`) để duyệt PR #34 vào `sprint-3`; giữ mở phần kiểm thử trên bo thật (`6 ca BLOCKED`) sang lượt chạy khi có bo ESP32-S3, và tạo task sửa lỗi `esp32-iot.ino:581` (`UT-FW-07`) đầu Sprint 4. |
 | Kết quả rà soát | `PENDING` |
-| Người rà soát / thời điểm | Chưa rà soát |
-| Ý kiến / điều kiện còn mở | Chờ người rà soát kiểm tra 5 ca viết thêm (`TC-OOP33-01`..`05`), bằng chứng đợt chạy và xác nhận kế hoạch bàn giao bo ESP32-S3 thật. |
+| Người rà soát / thời điểm | Trần Văn Thái (đã gửi lại bản `v1.1` sau khi khắc phục review ngày `01/01/2027`; chưa phê duyệt) |
+| Ý kiến / điều kiện còn mở | Đã bổ sung `REPORT.docx`, người theo dõi/Sprint 4/dẫn chiếu `EXE-OOP-68-20270101-01-0004` + `--out-dir` và sửa mã thoát khác `0` cho `run_host_tests.py`. Chờ rà soát lại 5 ca viết thêm (`TC-OOP33-01`..`05`), hồ sơ `v1.1` và kế hoạch bàn giao bo ESP32-S3 thật. |
 
 ---
 

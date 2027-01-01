@@ -204,6 +204,10 @@ def main() -> int:
     print(run_stdout if run_stdout else compile_stderr)
     if compile_rc != 0:
         return 2
+    if run_rc != 0:
+        return run_rc
+    if not parsed_results or parsed_results.get("failed", 0) > 0:
+        return 1
     return 0
 
 

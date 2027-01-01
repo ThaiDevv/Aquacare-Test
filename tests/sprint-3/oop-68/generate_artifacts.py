@@ -278,7 +278,7 @@ def main() -> int:
             "Priority": "P1",
             "Preconditions": "Mã nguồn firmware/esp32-iot/ nguyên bản (không sửa mã sản phẩm); bộ mock C++17 trong firmware/esp32-iot/tests/mocks/ dùng đồng hồ giả, không gọi mạng thật.",
             "Test_Data": "9 nhóm test dữ liệu biên/phân vùng (UT-FW-01..06, UT-FW-08..10), mô phỏng 600 giây vòng lặp heartbeat với hb_sec=20s.",
-            "Test_Steps": "Chạy python firmware/esp32-iot/tests/run_host_tests.py (biên dịch trực tiếp config_store.cpp, uart_bridge.cpp, serial_cli.cpp, portal_web.cpp và esp32-iot.ino bằng g++ -std=c++17).",
+            "Test_Steps": f"Chạy python firmware/esp32-iot/tests/run_host_tests.py --out-dir docs/testing/{rel_prefix}/UT-FW (biên dịch trực tiếp config_store.cpp, uart_bridge.cpp, serial_cli.cpp, portal_web.cpp và esp32-iot.ino bằng g++ -std=c++17).",
             "Expected_Result": "9/9 mục UT-FW-01..06 và UT-FW-08..10 đạt toàn bộ assertion theo contracts/asyncapi.yaml và tiêu chí OOP-33.",
             "Actual_Result": (
                 f"{core_passed}/{len(core_tests)} mục PASSED (compile_rc={ut_ev['compile_returncode']}): "
@@ -313,7 +313,7 @@ def main() -> int:
             "Priority": "P1",
             "Preconditions": "Mã nguồn firmware/esp32-iot/esp32-iot.ino nguyên bản biên dịch với đồng hồ giả; cấu hình biên dưới hợp lệ heartbeatIntervalSec=15s.",
             "Test_Data": "hb_sec=15s (hợp lệ theo contracts/asyncapi.yaml 15..30s); mô phỏng TLS RSA-2048 handshake mất 3000ms và MQTT subscribe mất 200ms.",
-            "Test_Steps": "Chạy python firmware/esp32-iot/tests/run_host_tests.py thực thi UT-FW-07 trên vòng lặp loop() 40 giây đồng hồ giả và đo delta giữa HB#1 và HB#2.",
+            "Test_Steps": f"Chạy python firmware/esp32-iot/tests/run_host_tests.py --out-dir docs/testing/{rel_prefix}/UT-FW thực thi UT-FW-07 trên vòng lặp loop() 40 giây đồng hồ giả và đo delta giữa HB#1 và HB#2.",
             "Expected_Result": "Khoảng cách giữa hai bản tin heartbeat liên tiếp luôn nằm trong [15.0, 30.0] giây theo contracts/asyncapi.yaml và TC-OOP33-02.",
             "Actual_Result": f"KHÔNG ĐẠT ở giá trị biên: {edge_detail}. Nguyên nhân: esp32-iot.ino:581 gán gLastHeartbeatMs = now (chụp trước gMqtt.connect() và subscribe()) thay vì millis() sau publishHeartbeat().",
             "Status": edge_status,
@@ -325,7 +325,7 @@ def main() -> int:
             "Review_Status": "",
             "Notes": (
                 f"{base_note}; lỗi phát hiện trong mã firmware (esp32-iot.ino:581) lệch contracts/asyncapi.yaml (15..30s). "
-                "Theo quy định Sprint 3 không tạo Bug Jira trong sprint này; mô tả chi tiết trong REPORT.md mục 5 để tạo task sửa lỗi đầu Sprint 4."
+                "Người theo dõi: Nguyễn Sun Sin; sprint xử lý: Sprint 4 (không tạo Bug Jira trong Sprint 3; mô tả chi tiết tại REPORT.docx mục 5)."
             ),
         },
         # 5. TC-DEV-04.02 (BLOCKED - thiếu bo thật)

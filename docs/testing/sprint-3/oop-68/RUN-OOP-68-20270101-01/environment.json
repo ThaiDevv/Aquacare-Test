@@ -2,7 +2,7 @@
   "task_id": "OOP-68",
   "feature_task_id": "OOP-33",
   "test_run_id": "RUN-OOP-68-20270101-01",
-  "generated_at": "2027-01-01T14:32:52.750+07:00",
+  "generated_at": "2027-01-01T15:14:53.922+07:00",
   "tester": "Nguyễn Sun Sin",
   "feature_authors": [
     "Trần Văn Thái (ThaiDevv)",
@@ -23,7 +23,7 @@
     "cpp_compiler": "Docker (aquacare-cpp-host-test:alpine; g++ (Alpine 13.2.1_git20240309) 13.2.1 20240309)"
   },
   "hardware_probe": {
-    "checked_at": "2027-01-01T14:32:51.707+07:00",
+    "checked_at": "2027-01-01T15:14:52.830+07:00",
     "esp32_s3_detected": false,
     "raw_output": "Name                                       DeviceID                                                                                                Status\n----                                       --------                                                                                                ------\nRealtek RealManage COM1                    PCI\\VEN_10EC&DEV_816A&SUBSYS_508117AA&REV_0E\\4&13684C17&0&0112                                          OK    \nStandard Serial over Bluetooth link (COM4) BTHENUM\\{00001101-0000-1000-8000-00805F9B34FB}_LOCALMFG&0000\\8&BA2EED9&0&000000000000_00000000          OK    \nStandard Serial over Bluetooth link (COM6) BTHENUM\\{00001101-0000-1000-8000-00805F9B34FB}_LOCALMFG&0000\\8&BA2EED9&0&000000000000_00000001          OK    \nStandard Serial over Bluetooth link (COM3) BTHENUM\\{00001101-0000-1000-8000-00805F9B34FB}_VID&000105D6_PID&000A\\8&BA2EED9&0&A4C1396528E8_C00000000 OK    \nStandard Serial over Bluetooth link (COM7) BTHENUM\\{00001101-0000-1000-8000-00805F9B34FB}_VID&000105D6_PID&000A\\8&BA2EED9&0&82B6E88466E1_C00000000 OK    \nRealtek RealManage COM2                    PCI\\VEN_10EC&DEV_816B&SUBSYS_508117AA&REV_0E\\4&13684C17&0&0212                                          OK"
   }

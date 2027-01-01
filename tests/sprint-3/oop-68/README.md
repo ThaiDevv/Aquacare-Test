@@ -14,6 +14,7 @@ Thư mục này chứa đặc tả ca kiểm thử bổ sung, bộ kiểm thử 
 | `tests/sprint-3/oop-68/run_infra06_and_broker_oop33.py` | Tự động dựng Mosquitto từ `infra/mosquitto/`, chạy `TC-INFRA-06.01` (4 biến thể A/B/C/D) và `TC-OOP33-BROKER-01` (tài khoản theo MAC, ACL, SAN, tiêu cực TLS/Auth, contract AsyncAPI). |
 | `tests/sprint-3/oop-68/hardware_verifier.py` | Công cụ hỗ trợ thu log & kiểm chứng tự động khi có bo ESP32-S3 thật (`heartbeat-watch`, `wifi-flap`, `offline-watch`, `check-portal`). |
 | `tests/sprint-3/oop-68/generate_artifacts.py` | Tổng hợp kết quả thực thi JSON thành `test-results.csv` (UTF-8 BOM, CRLF) và `SHA256SUMS.json`. |
+| `tests/sprint-3/oop-68/build_report.py` | Sinh báo cáo Word đơn sắc `docs/testing/sprint-3/oop-68/REPORT.docx` từ mẫu `docs/testing/templates/TEST-REPORT-TEMPLATE.docx`. |
 | `firmware/esp32-iot/tests/` | Bộ unit test C++ biên dịch và chạy trực tiếp mã nguồn `firmware/esp32-iot/` trên máy tính (theo `README-TEST.md`). |
 
 ## Cách chạy phần không cần bo thật
