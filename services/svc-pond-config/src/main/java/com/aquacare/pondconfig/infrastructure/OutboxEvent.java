@@ -106,6 +106,12 @@ public class OutboxEvent {
     }
   }
 
+  /** Records a transient broker outage without incrementing retryCount or failing the event. */
+  public void recordBrokerFailure(String errorMessage, Instant retryAt) {
+    this.lastError = truncate(errorMessage);
+    this.nextRetryAt = Objects.requireNonNull(retryAt, "retryAt must not be null");
+  }
+
   private static String truncate(String message) {
     if (message == null) {
       return "Unknown publish failure";

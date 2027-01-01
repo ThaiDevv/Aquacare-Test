@@ -17,7 +17,7 @@ Nền tảng IoT và Thị giác máy tính hỗ trợ giám sát, cho ăn thíc
 
 - Node.js và npm tương thích với các dependencies trong package.json.
 - Java chỉ cần khi sinh lại API client bằng OpenAPI Generator.
-- Kong API Gateway và các dịch vụ đang chạy. OOP-26 cung cấp đăng nhập, OOP-28 quản lý ao và MAC, OOP-29 cung cấp trạng thái thiết bị và luồng pH.
+- Kong API Gateway và các dịch vụ đang chạy. OOP-26 cung cấp đăng nhập, OOP-28 quản lý ao và MAC, OOP-29 cung cấp trạng thái thiết bị, OOP-37 lưu bố cục theo ao và OOP-38 cung cấp dữ liệu thời gian thực cho bốn kênh.
 
 Môi trường phát triển đã sử dụng: Node.js 24, npm 11 và Java 24.
 
@@ -31,7 +31,7 @@ if (!(Test-Path .env.local)) { Copy-Item .env.example .env.local }
 npm run dev
 ```
 
-Mở đường dẫn Vite in ra trong terminal, thường là http://localhost:5173/login. Nếu đã cài thư viện và cấu hình Kong, chỉ cần chạy `npm run dev` trong `web/`.
+Mở đường dẫn Vite in ra trong terminal, thường là http://localhost:5173. Nếu đã cài thư viện và cấu hình Kong, chỉ cần chạy `npm run dev` trong `web/`.
 
 ## 4. Cấu hình môi trường
 
@@ -41,10 +41,10 @@ File `.env.local`:
 VITE_KONG_BASE_URL=http://localhost:8000
 ```
 
-Cổng `8000` là ví dụ cho Kong của dự án. Nếu bộ Docker cục bộ ánh xạ Kong ra cổng `18030`, có thể đặt biến trong cùng cửa sổ PowerShell trước khi chạy Vite:
+Cổng `8000` là ví dụ cho Kong của dự án. Nếu bộ Docker cục bộ ánh xạ Kong ra cổng `18080`, có thể đặt biến trong cùng cửa sổ PowerShell trước khi chạy Vite:
 
 ```powershell
-$env:VITE_KONG_BASE_URL = "http://127.0.0.1:18030"
+$env:VITE_KONG_BASE_URL = "http://127.0.0.1:18080"
 npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
@@ -70,7 +70,7 @@ Không commit `.env.local` lên repository.
 | /maintenance | KTV bảo trì |
 | /support | CSKH |
 
-Từ Sprint 2, `/` đưa người chưa đăng nhập đến `/login`, người đã đăng nhập đến cổng theo vai trò. Đăng ký người nuôi tại `/register`.
+`/` là trang chủ giới thiệu cho người chưa đăng nhập, và đưa người đã đăng nhập đến cổng theo vai trò. Chưa đăng nhập mà mở đường dẫn khác thì được đưa về `/login`. Đăng ký người nuôi tại `/register`.
 
 Sau khi đăng nhập, mở cổng của vai trò khác sẽ hiện cảnh báo quyền truy cập. Đường dẫn không tồn tại hiển thị trang 404.
 
@@ -80,26 +80,67 @@ Phạm vi gồm UI-001 và UI-002 theo FR-AUTH-001 và FR-POND-001. Cổng quả
 
 UI-001 dùng dịch vụ danh tính qua Kong. Trình duyệt giữ access token trong bộ nhớ và refresh token trong `sessionStorage` theo tab. Ứng dụng làm mới phiên trước khi access token hết hạn và khi tải lại trang. Nếu phiên hết hạn, người dùng được đưa về `/login`. Dịch vụ phía máy chủ phải kiểm tra vai trò và quyền sở hữu ao.
 
-UI-002 dành cho người nuôi. Tại `/farmer`, chọn **Tạo ao**, nhập tên, mô hình nuôi và địa chỉ MAC của bo. Chọn một ao để sửa hồ sơ, gỡ hoặc gắn bo. Trên điện thoại có thể dùng **Chuyển nhanh**. Danh sách hiển thị **Chưa gắn bo** cho ao chưa có thiết bị và **Chưa rõ** khi chưa nhận được trạng thái hợp lệ.
+UI-002 dành cho người nuôi. Tại `/farmer`, chọn **Tạo ao**, nhập tên, mô hình nuôi và địa chỉ MAC của bo. Chọn một ao để sửa hồ sơ, gỡ hoặc gắn bo. Trên điện thoại, chạm tên ao hiện tại để mở danh sách rồi chọn ao khác. Danh sách hiển thị **Chưa gắn bo** cho ao chưa có thiết bị và **Chưa rõ** khi chưa nhận được trạng thái hợp lệ.
 
 Khi gỡ bo, web gửi MAC đã xác nhận qua `DELETE /ponds/{pondId}/mac/{expectedMac}`. Cần triển khai phiên bản `svc-pond-config` hỗ trợ endpoint này trước hoặc cùng lúc với web. Nếu liên kết thay đổi (409), web tải lại hồ sơ và yêu cầu xác nhận lại. Web không tự chuyển sang lệnh gỡ chỉ có mã ao.
 
 Khi nhập MAC, dùng 12 ký tự hệ thập lục phân, có thể phân cách từng cặp bằng dấu hai chấm. Nếu trùng MAC, kiểm tra bo đã gắn ở ao khác chưa. Nếu MAC lạ, đối chiếu mã trên bo với danh mục thiết bị. Khi mất kết nối lúc lưu và chưa rõ kết quả, kết nối lại rồi tải lại danh sách trước khi thử lại.
 
+### Bảng điều khiển ao (UI-003)
+
+Tại `/farmer`, người nuôi theo dõi pH, nhiệt độ (°C), tổng chất rắn hòa tan (TDS, ppm) và mực nước (%) của ao đang chọn. Thẻ **Kết nối** hiển thị trạng thái bo. Gỡ thẻ chỉ thay đổi bố cục, cảm biến vẫn lấy mẫu.
+
+- Dashboard dùng xanh navy và trắng. Mũi tên chỉ hướng vượt ngưỡng. Viền đứt kèm dấu chấm than báo lỗi đầu dò.
+- Trên điện thoại và máy tính bảng, chạm tên ao hiện tại rồi chọn ao trong danh sách. Chỉ màn hình rộng từ 1024 px mới có thanh tên ao cuộn ngang khi thiếu chỗ. Có thể mở **Tất cả ao** để chuyển ao. Từ 5 ao, danh sách hỗ trợ tìm theo tên và lọc theo trạng thái.
+- Chọn **Tùy chỉnh** rồi chạm vào một thẻ. Kéo cạnh phải để đổi chiều rộng, cạnh dưới để đổi chiều cao hoặc góc dưới bên phải để đổi cả hai. Thẻ ghim cần được bỏ ghim trước khi kéo. Dùng **Nhỏ**, **Rộng** hoặc **Lớn** để đổi kích thước. Chọn **Gỡ thẻ** để bỏ thẻ khỏi bố cục. Khi còn thẻ chưa hiển thị, nút **Thêm thẻ** mở danh sách để thêm lại.
+- Trên máy tính, kéo trực tiếp thẻ. Trên điện thoại, kéo tay nắm sáu chấm và vuốt thân thẻ để cuộn trang. Cũng có thể chọn thẻ, nhấn **Đổi chỗ** rồi chạm thẻ đích, hoặc dùng các phím mũi tên trên thẻ được chọn.
+- **Ghim** đưa một cảm biến lên đầu và đặt các cảm biến khác cạnh nó, hoặc bên dưới trên màn hình hẹp. Chọn **Bỏ ghim** để thu các cảm biến về cỡ nhỏ. Bấm **Hoàn tác** để trở về bố cục ngay trước thao tác. Thẻ ghim giữ vị trí đến khi bỏ ghim, chọn cỡ mới, gỡ thẻ hoặc ghim cảm biến khác.
+- **Xếp gọn** xuất hiện khi có khoảng trống có thể lấp. **Về mặc định** đặt lại bảy thẻ. **Hủy** bỏ các thay đổi chưa lưu. Chọn **Lưu bố cục** trước khi chuyển sang ao khác.
+
+#### OOP-45 · Điều khiển cảm biến và thiết bị (UI-004, UI-007)
+
+Trên thẻ cảm biến, bấm **•••** để mở cài đặt khi không chỉnh bố cục.
+
+- **Ẩn thẻ** chỉ đổi hiển thị của kênh trong ao. Cảm biến đang bật tiếp tục lấy mẫu và ghi dữ liệu. Nếu nhiều thẻ cùng hiển thị một kênh, tất cả cùng ẩn. Trong **Thẻ ẩn**, chọn tên kênh rồi **Hiện thẻ** để khôi phục. Muốn bỏ riêng một thẻ, dùng **Tùy chỉnh → Gỡ thẻ**.
+- **Tắt cảm biến** yêu cầu bo ngừng đo. Chọn **Bật cảm biến** để lấy mẫu lại. Khi bo offline, web vẫn gửi cấu hình đến máy chủ và hiển thị **Pending Sync** trong lúc chờ bo đồng bộ. Nếu chính trình duyệt mất mạng, web báo lỗi gửi.
+- Khi tắt pH hoặc nhiệt độ, đọc hồ sơ an toàn cho ăn mới trước khi chọn **Xác nhận tắt**. `NO_PH` bỏ kiểm tra pH, `NO_TEMP` bỏ kiểm tra nhiệt độ và `NO_TEMP_NO_PH` bỏ cả hai. Chọn **Hủy** hoặc nhấn Esc để thoát mà không gửi yêu cầu.
+- Trên thẻ **Máy bơm** hoặc **Sục khí**, chạm công tắc để gửi lệnh. Khi **Đang chuyển**, công tắc giữ vị trí cũ. Bo offline thì không thể gửi lệnh. Nếu sau 3 giây chưa có ACK, web báo **Không phản hồi**. Kiểm tra thiết bị trước khi thử lại vì ACK có thể đến muộn.
+
+Web dùng `PATCH /ponds/{pondId}/sensors/{channel}` cho từng thay đổi riêng và `POST /ponds/{pondId}/relays/{relay}` cho rơ-le qua Kong. Mỗi thao tác có một `Idempotency-Key`. HTTP 202 chỉ xác nhận đã nhận lệnh. Web lấy trạng thái ban đầu từ `device_status` và đối chiếu `command_result` theo ao, MAC, rơ-le và mã lệnh trên WebSocket của ao.
+
+Khi thử với [bộ giả lập OOP-36](../tools/node-simulator/README.md), dùng ao thử và MAC tương ứng. So sánh số đo trước và sau khi ẩn thẻ, hủy tắt pH rồi kiểm tra không có PATCH. Tắt kênh khi bo offline rồi nối lại để đối chiếu mặt nạ. Thử cả hai công tắc với ACK bình thường, `--no-ack` và `--ack-delay 4`.
+
+#### Dữ liệu và đồng bộ
+
+- Các thẻ dùng chung WebSocket với danh sách ao. Mỗi kênh theo dõi thời điểm nhận mẫu riêng. Sau 12 giây thiếu mẫu mới, thẻ ẩn số cũ. Khi nhận mã lỗi trong `faults`, thẻ hiện **Lỗi đầu dò** và mã lỗi đến khi có mẫu hợp lệ mới hoặc mẫu hết hạn.
+- Web đọc bố cục bằng `GET /api/v1/ponds/{pondId}` và gửi mảng `WidgetCard` bằng `PUT /api/v1/ponds/{pondId}/layout` (204). Lưới mặc định có 4 cột. Trên máy tính, lưới rộng giữ tọa độ đã lưu. Thẻ hẹp tách đơn vị khỏi số đo và hàng tự tăng chiều cao để hiện cảnh báo, mã lỗi và giờ đo. Nếu lưới quá rộng, cuộn ngang bên trong lưới. Mở tùy chỉnh rồi lưu khi chưa sửa sẽ không gửi PUT. Các cỡ Nhỏ, Rộng, Lớn lần lượt chiếm 1×1, 2×1, 2×2. Thao tác **Ghim** lưu loại thẻ `PINNED_SENSOR` ở (0, 0), cỡ 2×3, giữ nguyên mã cảm biến và ID. Thẻ `SENSOR` ở cùng vị trí vẫn cho phép kéo và đổi cỡ. Bố cục cũ chưa phân biệt hai trường hợp, nên cần ghim lại nếu muốn khóa vị trí. Màn hình hẹp hiển thị 2 cột. Chỉ khi chỉnh và lưu trên điện thoại, web mới ghi bố cục 2 cột theo đúng ô thả, kể cả ô trống.
+- Khi API chi tiết ao trả 503, web tiếp tục hiển thị thẻ và ngưỡng từ danh sách ao nếu có. Chọn **Thử lại** để tải chi tiết trước khi chỉnh bố cục.
+- Thẻ **Kết nối** dùng `lastHeartbeatAt` từ `device_status` để hiển thị lần liên lạc cuối của bo theo giờ Việt Nam. Thời gian này độc lập với lúc trình duyệt nhận số đo.
+- Dải đo của nguyên mẫu gồm pH 0–14, nhiệt độ 0–60 °C, TDS 0–1.000 ppm và mực nước 0–100%. Ngoài dải đo, thẻ hiện **Lỗi đầu dò**. Trong dải đo nhưng vượt ngưỡng của ao, thẻ vẫn hiện số kèm cảnh báo.
+- Khi mất mạng sau khi mở ao, web lưu bản gốc và bản đang chờ gửi trong `localStorage` theo máy chủ, tài khoản và ao. Bản tạm không chứa token. Nếu bộ nhớ đầy, giữ trang đang mở, giải phóng dung lượng rồi nhấn **Lưu bố cục** lần nữa. Khi chưa ghi được bản tạm, tải lại trang sẽ mất thay đổi. Web đối chiếu lại với máy chủ khi có mạng, khi mở lại ao hoặc khi chọn **Thử lại**.
+- Nếu bố cục đã thay đổi ở phiên khác, chọn **Dùng bản máy chủ** để bỏ bản tạm hoặc **Giữ bản của tôi** để ghi đè. Web Locks giúp các tab cùng nguồn lần lượt lưu trên trình duyệt có hỗ trợ. API chưa kiểm tra phiên bản nên hai thiết bị cùng đọc một bản rồi ghi đồng thời vẫn có thể ghi đè nhau.
+
 ## 6. Cấu trúc mã nguồn
 
 ```text
 web/
+├── public/              # favicon
 ├── src/
 │   ├── api/
 │   │   ├── generated/
 │   │   ├── client.ts
 │   │   └── gateway.ts
+│   ├── assets/          # font và ảnh, nguồn ở images/CREDITS.md
 │   ├── components/
+│   │   ├── common/      # logo, dải tiêu đề trang
+│   │   └── water/       # cá, sóng, bọt nước
 │   ├── config/
 │   ├── features/
-│   │   ├── access/
-│   │   └── pond/
+│   │   ├── access/      # đăng nhập, đăng ký, quản lý ao
+│   │   ├── dashboard/  # lưới thẻ, kéo thả và đồng bộ bố cục
+│   │   ├── home/        # trang chủ
+│   │   ├── pond/        # WebSocket và dữ liệu cảm biến
+│   │   └── portals/     # khung cổng nhân sự
 │   ├── layouts/
 │   ├── pages/
 │   ├── routes/
@@ -111,6 +152,15 @@ web/
 ├── package.json
 └── package-lock.json
 ```
+
+### Giao diện
+
+Màu, bo góc và nhịp chuyển động khai báo thành biến CSS ở đầu `src/styles/global.css`. Dùng lại các biến này, không ghi mã màu mới trong từng trang.
+
+- `<Wave>` vẽ mép sóng giữa hai vùng màu. `<Swimmers>` thả đàn cá và bọt nước vào vùng chứa nó. Đặt vùng cá bơi tách khỏi chữ và số đo.
+- Mọi chuyển động đều tắt khi hệ điều hành bật chế độ giảm chuyển động (`prefers-reduced-motion`).
+- Trang chủ mô tả phạm vi theo SRS, gồm cả phần chưa xây xong. Số đo và ao thử cho ăn trên trang là minh họa, không gửi lệnh tới thiết bị.
+- Ảnh lấy từ Wikimedia Commons, phải giữ ghi công ở chân trang chủ. Khi đổi ảnh, sửa cả `src/assets/images/CREDITS.md` và `src/features/home/credits.ts`.
 
 ## 7. API Client và Contract-First
 
@@ -126,7 +176,7 @@ npm run build
 
 Không sửa thủ công các file trong `src/api/generated/`.
 
-Client dùng chung nằm ở `src/api/client.ts`. Với OOP-30, `src/features/access/session.ts` dùng trực tiếp `IdentityApi` và `PondConfigApi` được sinh từ hợp đồng OpenAPI 0.2.2. Module này quản lý token, gửi Bearer token cho yêu cầu cần xác thực và dùng chung một lần làm mới phiên khi nhiều yêu cầu cùng trả về 401. Khi gặp lỗi mạng hoặc 503, ứng dụng giữ refresh token để thử lại. Việc gia hạn phiên giữ nguyên các WebSocket đang mở. Khi kết nối lại, mỗi ao dùng access token mới nhất.
+Client dùng chung nằm ở `src/api/client.ts`. `src/features/access/session.ts` dùng trực tiếp `IdentityApi` và `PondConfigApi` được sinh từ hợp đồng OpenAPI 0.2.3. Module này quản lý token, gửi Bearer token cho yêu cầu cần xác thực và dùng chung một lần làm mới phiên khi nhiều yêu cầu cùng trả về 401. Khi gặp lỗi mạng hoặc 503, ứng dụng giữ refresh token để thử lại. Việc gia hạn phiên giữ nguyên các WebSocket đang mở. Khi kết nối lại, mỗi ao dùng access token mới nhất.
 
 Ví dụ lấy danh sách ao sau khi đăng nhập, từ `src/features/access/Ponds.tsx`:
 
@@ -147,6 +197,15 @@ npm run lint
 npm audit
 npm audit --omit=dev
 ```
+
+### Kiểm thử bảng điều khiển
+
+Để kiểm tra với dịch vụ thật, dùng tài khoản người nuôi và bo hoặc simulator có MAC đã gắn với ao.
+
+1. Kéo thẻ bằng tay nắm trên điện thoại, đổi cỡ rồi lưu. Tải lại, chuyển ao và đăng nhập trên thiết bị khác để đối chiếu từng bố cục.
+2. Chuyển DevTools sang Offline sau khi mở ao. Lưu thay đổi, bật mạng lại và kiểm tra web tự gửi bố cục.
+3. Sửa cùng một ao ở hai tab. Lưu tab thứ nhất, sau đó lưu thay đổi khác ở tab thứ hai. Kiểm tra cảnh báo trước khi ghi đè.
+4. Gửi `faults.PH` với mã `OPEN_CIRCUIT`. Kiểm tra thẻ pH ẩn số cũ, các kênh khác vẫn cập nhật và thẻ pH phục hồi khi có mẫu hợp lệ.
 
 ## 9. Kết quả kiểm thử OOP-8
 

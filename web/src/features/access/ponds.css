@@ -1,0 +1,127 @@
+/* Scope the two-colour palette to the farmer's dashboard and its controls. */
+.shell:has(.ponds){
+  --blue:var(--navy);--ink:var(--navy);--muted:var(--navy);--foam:white;
+  --mist:white;--mist-2:white;--danger:var(--navy);--koi:var(--navy);
+  color:var(--navy);background:white
+}
+.shell:has(.ponds) .btn{transition-property:transform}
+.shell:has(.ponds) .btn-ghost{background:none;border:1px solid white}
+.shell:has(.ponds) .btn-ghost:hover{background:white;color:var(--navy)}
+.shell:has(.ponds) :is(.shell-bar,.pond-strip) :focus-visible{outline-color:white}
+.pond-strip .btn-white:hover{text-decoration:underline}
+.ponds :is(.notice,.alert){background:white;color:var(--navy);border:1px dashed currentColor;border-left:5px solid}
+.ponds .btn:disabled{opacity:1;border-style:dashed;font-weight:400}
+.ponds .field :is(input,select){border-color:var(--navy);box-shadow:none}
+.ponds .field :is(input,select):focus{outline:2px solid var(--navy);outline-offset:2px}
+.ponds .field ::placeholder{color:var(--navy)}
+.ponds .pond-form .btn,.ponds .notice .btn,.ponds .alert .btn{border:1px solid var(--navy)}
+.pond-strip{color:white;background:var(--navy);padding-top:4px}
+.pond-strip .pond-wave{height:clamp(24px,3vw,40px);margin-top:10px}
+.shell:has(.db[data-still=true]) .pond-wave .wave-front{animation-play-state:paused}
+.shell:has(.ponds) .page.ponds{padding-top:clamp(12px,1.4vw,22px)}
+@media(min-width:761px){
+  .shell:has(.ponds) .brand{font-size:24px}
+  .shell:has(.ponds) .shell-portal{font-size:16px}
+}
+.pond-strip-inner{display:flex;align-items:center;gap:14px}
+@media(min-width:721px){.pond-strip-inner>.row{margin-left:auto}}
+.pond-strip .row{flex:none;gap:8px}
+.pond-strip .btn,.pond-item{border-radius:999px;font-size:15px;padding:10px 20px;min-height:46px}
+.pond-list{display:flex;gap:5px;align-items:center;min-width:0;overflow-x:auto;scroll-snap-type:x proximity;
+  scrollbar-width:thin;scrollbar-color:white transparent;padding:3px 0}
+.pond-item{display:flex;flex:none;align-items:center;gap:12px;scroll-snap-align:start;max-width:min(330px,90%);
+  background:none;border:none;color:#fff}
+.pond-item b{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-weight:600}
+.pond-item:hover,.pond-item:focus-visible{outline:1px solid currentColor;outline-offset:-3px}
+.pond-item[aria-pressed=true]{background:white;color:var(--navy)}
+.pond-item:disabled,.pond-strip .btn:disabled{cursor:default}
+.pond-list>strong{padding:8px 16px}
+.state{display:inline-flex;align-items:center;gap:5px;font-weight:600;white-space:nowrap}
+.state::before{content:"";width:9px;height:9px;border:1.5px dotted currentColor;border-radius:50%}
+.state-on::before{background:currentColor;border-style:solid}
+.state-off::before{border-style:solid;background:linear-gradient(135deg,transparent 40%,currentColor 40% 60%,transparent 60%)}
+.pond-item .state{font-size:12px}
+.ponds,.pond-detail{grid-template-columns:minmax(0,1fr)}
+.pond-detail{display:grid;gap:20px}
+.pond-device{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:8px 0;color:var(--navy)}
+.pond-device span{font-size:14px;color:var(--navy);margin-right:14px;display:inline-block}
+.pond-device strong{font-weight:600;letter-spacing:.03em;font-variant-numeric:tabular-nums;display:inline-block}
+.pond-device .btn{border:1px solid currentColor;background:#fff;font-size:15px;border-radius:999px}
+.pond-device .btn:hover{background:var(--navy);color:white}
+.pond-form{width:min(100%,630px);justify-self:center}
+.pond-form h2{font-size:clamp(22px,2.2vw,28px)}
+.empty,.wait{display:grid;justify-items:center;gap:12px;padding:34px 12px;text-align:center}
+@media(max-width:720px){
+  .pond-strip-inner{flex-direction:column;align-items:stretch;gap:8px}
+  .pond-strip .row{justify-content:flex-end}
+  .pond-strip .btn,.pond-item{padding:8px 12px;font-size:13px}
+  .pond-list{align-self:flex-start;max-width:100%}
+  .pond-item{gap:6px}
+  .pond-device{padding:10px 12px}
+  .pond-device>div{flex:1 1 138px}
+  .pond-device strong,.pond-device span{font-size:13px}
+  .pond-device .btn{padding-inline:14px}
+}
+@media(max-width:480px){
+  .pond-strip-inner.wrap,.ponds.wrap{width:calc(100% - 24px)}
+  .pond-item{flex:1;min-width:120px;flex-direction:column;gap:2px;padding:6px 9px}
+  .pond-item b{max-width:100%}
+  .pond-list{width:100%}
+}
+
+/* The quick tabs and the full directory share the same pond selection. */
+.pond-strip .pond-picker{flex:none;gap:10px;background:var(--navy);color:white;border:1px solid white}
+.pond-picker svg{flex:none}
+.picker-current{display:none}
+.pond-picker:disabled{cursor:default}
+body:has(.pond-dialog[open]){overflow:hidden}
+.pond-dialog{border:1px solid var(--navy);border-radius:24px;padding:0;color:var(--navy);background:white;
+  width:min(540px,94vw);max-width:none;max-height:none;margin:auto;overflow:hidden}
+.pond-dialog::backdrop{background:var(--navy);opacity:.45}
+.pond-sheet{display:flex;flex-direction:column;max-height:86vh;max-height:86dvh;padding:18px 22px;gap:14px}
+.pond-sheet header,.pond-sheet label,.pond-choice,.pond-filters{display:flex;align-items:center;gap:10px}
+.pond-sheet header{justify-content:space-between}
+.pond-sheet h2{font-size:23px}
+.pond-sheet button{background:white;color:var(--navy);border:1px solid;border-radius:24px;min-height:40px}
+.pond-sheet header button{width:40px;font-size:25px;line-height:1}
+.pond-sheet label{border:1px solid;border-radius:14px;padding:0 14px;min-height:46px}
+.pond-sheet input{background:white;border:0;min-width:0;flex:1;font-size:16px;outline:none}
+.pond-sheet input::placeholder{color:var(--navy);opacity:1}
+.pond-sheet label:focus-within,.pond-sheet button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.pond-filters{flex-wrap:wrap;gap:6px}
+.pond-filters button{font-size:13px;font-weight:600;padding:6px 12px}
+.pond-sheet button:is([aria-current=true],[aria-pressed=true]){background:var(--navy);color:white;border-color:var(--navy)}
+.pond-results{height:min(430px,56dvh);overflow-y:auto;overscroll-behavior:contain;scrollbar-color:var(--navy) white;min-height:64px;padding:4px}
+.pond-dialog[data-short=true] .pond-results{height:auto}
+.pond-choice{width:100%;padding:10px 14px;text-align:left;font-size:15px}
+.pond-sheet .pond-choice{border-radius:14px;border-color:transparent}
+.pond-choice+.pond-choice{margin-top:4px}
+.pond-choice>span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+.pond-choice small{display:block;margin-top:3px}
+.pond-choice .state{font-size:12px}
+.pond-choice:not([aria-current=true]){padding-right:42px}
+.pond-results p{padding:16px 0;text-align:center}
+.pond-results p:not(:only-child){display:none}
+@media(hover:hover){.pond-sheet button:hover{border-color:var(--navy);text-decoration:underline}}
+@media(max-width:1023px){
+  .pond-picker~.pond-list,.picker-total{display:none}
+  .pond-strip .pond-picker{background:white;color:var(--navy);flex:0 1 auto;width:min(100%,380px);min-width:0;padding:10px 16px}
+  .picker-current{display:flex;align-items:center;gap:8px;flex:1;min-width:0;justify-content:space-between}
+  .picker-current b{overflow:hidden;text-overflow:ellipsis}
+  .picker-current .state{font-size:12px}
+}
+@media(max-width:720px){
+  .pond-strip .pond-picker{width:100%}
+  .pond-dialog{width:100%;margin:auto 0 0;border-radius:24px 24px 0 0}
+  .pond-sheet{padding:14px 12px max(12px,env(safe-area-inset-bottom));gap:10px}
+  .pond-sheet h2{font-size:21px}
+  .pond-filters{display:grid;grid-template-columns:repeat(6,1fr)}
+  .pond-filters button{grid-column:span 2;padding-inline:3px}
+  .pond-filters button:nth-child(n+4){grid-column:span 3}
+  .pond-choice{padding-inline:9px;font-size:14px}
+  .pond-choice:not([aria-current=true]){padding-right:37px}
+  @media(prefers-reduced-motion:no-preference){.pond-dialog[open]{animation:pond-up .22s ease-out}}
+}
+@media(max-height:510px){.pond-sheet{max-height:95dvh;overflow-y:auto}.pond-results{height:auto;flex:none;overflow:visible}}
+@keyframes pond-up{from{transform:translateY(100%)}}

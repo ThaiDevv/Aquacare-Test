@@ -4,6 +4,7 @@ import com.aquacare.iotdevice.IotProperties;
 import com.aquacare.iotdevice.domain.DeviceMac;
 import com.aquacare.iotdevice.domain.DeviceRuntimeState;
 import com.aquacare.iotdevice.domain.HeartbeatRecord;
+import com.aquacare.iotdevice.domain.MaskSyncStatus;
 import com.aquacare.iotdevice.domain.PondMacEvent;
 import com.aquacare.iotdevice.infrastructure.DeviceOutboxPublisher;
 import com.aquacare.iotdevice.infrastructure.DeviceRuntimeStateRepository;
@@ -37,6 +38,7 @@ public class DeviceRuntimeService {
   private final ProcessedEventRepository processedEventRepository;
   private final DeviceOutboxPublisher outboxPublisher;
   private final LiveTelemetryHub liveHub;
+  private final DeviceCommandService deviceCommandService;
   private final IotProperties properties;
   private final Clock clock;
 
@@ -45,12 +47,14 @@ public class DeviceRuntimeService {
       ProcessedEventRepository processedEventRepository,
       DeviceOutboxPublisher outboxPublisher,
       LiveTelemetryHub liveHub,
+      DeviceCommandService deviceCommandService,
       IotProperties properties,
       Clock clock) {
     this.stateRepository = stateRepository;
     this.processedEventRepository = processedEventRepository;
     this.outboxPublisher = outboxPublisher;
     this.liveHub = liveHub;
+    this.deviceCommandService = deviceCommandService;
     this.properties = properties;
     this.clock = clock;
   }
@@ -118,25 +122,61 @@ public class DeviceRuntimeService {
             event.eventId());
         return;
       }
-      stateRepository.updateBinding(otherHolder.deviceMac(), null, event.occurredAt(), now);
+      stateRepository.updateBindingResettingMask(
+          otherHolder.deviceMac(),
+          null,
+          event.occurredAt(),
+          DeviceRuntimeState.DEFAULT_ADC_MASK,
+          MaskSyncStatus.SYNCED,
+          now);
+      deviceCommandService.resetPendingCommandsForBindingChangeTx(otherHolder.deviceMac(), now);
+      deviceCommandService.discardObsoletePendingMasksOnUnboundTx(
+          otherHolder.deviceMac(), event.pondId(), event.occurredAt(), now);
     }
 
     UUID previousPondId = target.logicalPondId();
     if (event.pondId().equals(previousPondId)) {
+      DeviceRuntimeState current = target;
       if (target.bindingUpdatedAt() == null
           || event.occurredAt().isAfter(target.bindingUpdatedAt())) {
-        stateRepository.updateBinding(targetMac, event.pondId(), event.occurredAt(), now);
+        current =
+            stateRepository.updateBinding(targetMac, event.pondId(), event.occurredAt(), now);
+      }
+      DeviceRuntimeState synced = deviceCommandService.applyPendingMasksOnMacBoundTx(current, now);
+      if (synced.maskSyncStatus() == MaskSyncStatus.PENDING_SYNC) {
+        publishStatusAfterCommit(event.pondId(), DeviceStatusSnapshot.from(synced));
+        if (synced.online()) {
+          dispatchPendingMaskAfterCommit(targetMac);
+        }
       }
       return;
     }
 
+    // Khi gắn MAC sang ao mới, reset desired_adc_mask về mặc định 15 (đủ 4 kênh bật) và xóa
+    // mask_updated_at của ao cũ. Nếu mặt nạ vật lý active_adc_mask hiện khác 15 (do ao cũ từng tắt
+    // kênh), đặt PENDING_SYNC để tự gửi SET_MASK(15) bật lại đủ kênh cho ao mới (FR-POND-003).
+    MaskSyncStatus initialMaskSyncStatus =
+        target.activeAdcMask() == DeviceRuntimeState.DEFAULT_ADC_MASK
+            ? MaskSyncStatus.SYNCED
+            : MaskSyncStatus.PENDING_SYNC;
     DeviceRuntimeState updated =
-        stateRepository.updateBinding(targetMac, event.pondId(), event.occurredAt(), now);
+        stateRepository.updateBindingResettingMask(
+            targetMac,
+            event.pondId(),
+            event.occurredAt(),
+            DeviceRuntimeState.DEFAULT_ADC_MASK,
+            initialMaskSyncStatus,
+            now);
+    deviceCommandService.resetPendingCommandsForBindingChangeTx(targetMac, now);
+    updated = deviceCommandService.applyPendingMasksOnMacBoundTx(updated, now);
 
     if (previousPondId != null) {
       publishStatusAfterCommit(previousPondId, DeviceStatusSnapshot.unbound(previousPondId, now));
     }
     publishStatusAfterCommit(event.pondId(), DeviceStatusSnapshot.from(updated));
+    if (updated.online() && updated.maskSyncStatus() == MaskSyncStatus.PENDING_SYNC) {
+      dispatchPendingMaskAfterCommit(targetMac);
+    }
     LOG.info(
         "Đã cập nhật ánh xạ MAC {} -> pondId={} (eventId={})",
         event.deviceMac().colonSeparated(),
@@ -174,6 +214,8 @@ public class DeviceRuntimeService {
       if (existing.bindingUpdatedAt() == null
           || event.occurredAt().isAfter(existing.bindingUpdatedAt())) {
         stateRepository.updateBinding(targetMac, null, event.occurredAt(), now);
+        deviceCommandService.discardObsoletePendingMasksOnUnboundTx(
+            targetMac, event.pondId(), event.occurredAt(), now);
         LOG.info(
             "Ghi nhận mốc gỡ ánh xạ MacUnbound cho MAC {} (chưa gắn ao) tại occurredAt={}"
                 + " (eventId={})",
@@ -193,7 +235,18 @@ public class DeviceRuntimeService {
       return;
     }
 
-    stateRepository.updateBinding(targetMac, null, event.occurredAt(), now);
+    deviceCommandService.preserveNewerChannelMasksBeforeUnbindTx(
+        existing, event.pondId(), event.occurredAt(), now);
+    stateRepository.updateBindingResettingMask(
+        targetMac,
+        null,
+        event.occurredAt(),
+        DeviceRuntimeState.DEFAULT_ADC_MASK,
+        MaskSyncStatus.SYNCED,
+        now);
+    deviceCommandService.resetPendingCommandsForBindingChangeTx(targetMac, now);
+    deviceCommandService.discardObsoletePendingMasksOnUnboundTx(
+        targetMac, event.pondId(), event.occurredAt(), now);
     publishStatusAfterCommit(event.pondId(), DeviceStatusSnapshot.unbound(event.pondId(), now));
     LOG.info(
         "Đã gỡ ánh xạ MAC {} khỏi pondId={} (eventId={})",
@@ -239,6 +292,8 @@ public class DeviceRuntimeService {
             heartbeat.fwVersion(),
             heartbeat.uptimeSec(),
             effectiveRssi,
+            heartbeat.relayBitmap(),
+            heartbeat.adcMask(),
             receivedAt,
             statusChangedAt);
 
@@ -251,6 +306,9 @@ public class DeviceRuntimeService {
     }
     if (updated.logicalPondId() != null) {
       publishStatusAfterCommit(updated.logicalPondId(), DeviceStatusSnapshot.from(updated));
+      if (updated.maskSyncStatus() == MaskSyncStatus.PENDING_SYNC) {
+        dispatchPendingMaskAfterCommit(mac.compact());
+      }
     }
     return updated;
   }
@@ -300,6 +358,20 @@ public class DeviceRuntimeService {
           });
     } else {
       liveHub.publishDeviceStatus(pondId, snapshot);
+    }
+  }
+
+  private void dispatchPendingMaskAfterCommit(String compactMac) {
+    if (TransactionSynchronizationManager.isSynchronizationActive()) {
+      TransactionSynchronizationManager.registerSynchronization(
+          new TransactionSynchronization() {
+            @Override
+            public void afterCommit() {
+              deviceCommandService.dispatchPendingMaskIfNeeded(compactMac);
+            }
+          });
+    } else {
+      deviceCommandService.dispatchPendingMaskIfNeeded(compactMac);
     }
   }
 }

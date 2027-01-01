@@ -1,0 +1,218 @@
+# =============================================================================
+# AquaCare VPS Production Override Compose (S3-14)
+#
+# Kết hợp với docker-compose.yml gốc:
+#   - Pull toàn bộ 10 image dựng sẵn từ GHCR (GitHub Actions, gồm cả aquacare-postgres đóng gói sẵn db/init), KHÔNG build trên VPS.
+#   - Chỉ mở công khai các cổng: 80 (ACME HTTP-01 + redirect), 443 (Kong HTTPS/WSS), 8883 (Mosquitto TLS).
+#   - Tách 2 tên miền cho Web (WEB_DOMAIN) và API/WS (API_DOMAIN), cộng MQTT_DOMAIN.
+#   - Kong và Mosquitto dùng chứng chỉ Let's Encrypt gắn ngoài (read-only).
+#   - Container microservice KHÔNG giữ tài khoản migration (FLYWAY_ENABLED=false, xóa FLYWAY_USER/PASSWORD).
+#   - Toàn bộ container có restart: unless-stopped để tự chạy lại sau reboot VPS.
+#
+# Cách chạy (nên dùng deploy/vps/scripts/deploy.sh):
+#   docker compose --env-file /etc/aquacare/vps.env \
+#     -f docker-compose.yml -f docker-compose.vps.yml \
+#     --profile local-db pull
+#   docker compose --env-file /etc/aquacare/vps.env \
+#     -f docker-compose.yml -f docker-compose.vps.yml \
+#     --profile local-db up -d --no-build
+# =============================================================================
+
+x-vps-java-hardening: &vps-java-hardening
+  healthcheck:
+    start_period: 90s
+    retries: 10
+  volumes:
+    - ${VPS_SECRETS_DIR:-/etc/aquacare/secrets}/jwt/jwt-public.pem:/run/secrets/jwt-public.pem:ro
+
+x-vps-python-hardening: &vps-python-hardening
+  environment:
+    JWT_PUBLIC_KEY: ""
+    JWT_PUBLIC_KEY_LOCATION: file:/run/secrets/jwt-public.pem
+  volumes:
+    - ${VPS_SECRETS_DIR:-/etc/aquacare/secrets}/jwt/jwt-public.pem:/run/secrets/jwt-public.pem:ro
+
+services:
+  # Cổng 80 chỉ phục vụ gia hạn chứng chỉ Let's Encrypt (HTTP-01) và chuyển hướng HTTPS
+  acme-http:
+    image: nginx:1.27-alpine
+    container_name: aquacare-acme-http
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    labels:
+      aquacare.config.sha256: "${ACME_HTTP_CONFIG_SHA256:-}"
+    environment:
+      WEB_DOMAIN: ${WEB_DOMAIN:?Missing WEB_DOMAIN in vps.env}
+      API_DOMAIN: ${API_DOMAIN:?Missing API_DOMAIN in vps.env}
+      MQTT_DOMAIN: ${MQTT_DOMAIN:?Missing MQTT_DOMAIN in vps.env}
+    ports:
+      - "80:80"
+    volumes:
+      - ./deploy/vps/nginx/acme-http.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ${VPS_CERTBOT_WEBROOT:-/var/www/certbot}:/var/www/certbot:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:80/healthz >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    networks:
+      - aquacare-net
+
+  # Bản production của web/ kéo sẵn từ GHCR; tiêm VITE_KONG_BASE_URL lúc khởi động vào /env-config.js
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    image: ${IMAGE_REGISTRY:-ghcr.io/ngnsusinn}/aquacare-web:${IMAGE_TAG:-latest}
+    container_name: aquacare-web
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      VITE_KONG_BASE_URL: https://${API_DOMAIN:?Missing API_DOMAIN in vps.env}
+    expose:
+      - "80"
+    networks:
+      - aquacare-net
+
+  # Kong Gateway: chấm dứt TLS 443 bằng chứng chỉ Let's Encrypt SAN (WEB_DOMAIN + API_DOMAIN)
+  api-gateway:
+    ports: !override
+      - "443:8443"
+    labels:
+      aquacare.config.sha256: "${KONG_CONFIG_SHA256:-}"
+    environment:
+      KONG_PROXY_LISTEN: "0.0.0.0:8443 ssl"
+      KONG_SSL_CERT: /etc/kong/certs/fullchain.pem
+      KONG_SSL_CERT_KEY: /etc/kong/certs/privkey.pem
+      KONG_WEB_DOMAIN: ${WEB_DOMAIN:?Missing WEB_DOMAIN in vps.env}
+      KONG_API_DOMAIN: ${API_DOMAIN:?Missing API_DOMAIN in vps.env}
+      KONG_WEB_UPSTREAM_URL: http://web:80
+      KONG_CORS_ORIGINS: https://${WEB_DOMAIN:?Missing WEB_DOMAIN in vps.env}
+      JWT_PUBLIC_KEY: ""
+      JWT_PUBLIC_KEY_LOCATION: file:/run/secrets/jwt-public.pem
+    volumes:
+      - ${VPS_CERTS_DIR:-/etc/aquacare/certs}/kong:/etc/kong/certs:ro
+      - ${VPS_SECRETS_DIR:-/etc/aquacare/secrets}/jwt/jwt-public.pem:/run/secrets/jwt-public.pem:ro
+    depends_on:
+      web:
+        condition: service_healthy
+
+  # RabbitMQ: nới start_period & timeout cho máy 2 vCPU khi toàn bộ 13 container khởi động cùng lúc sau reboot
+  event-bus:
+    labels:
+      aquacare.config.sha256: "${RABBITMQ_CONFIG_SHA256:-}"
+    healthcheck:
+      timeout: 15s
+      retries: 10
+      start_period: 90s
+
+  # PostgreSQL 15 + pgvector dựng riêng theo từng commit (đóng gói sẵn db/init trong image GHCR, KHÔNG bind-mount db/init từ host)
+  postgres:
+    build:
+      context: ./db/init
+      dockerfile: Dockerfile
+    image: ${IMAGE_REGISTRY:-ghcr.io/ngnsusinn}/aquacare-postgres:${IMAGE_TAG:-latest}
+    volumes: !override
+      - postgres-data:/var/lib/postgresql/data
+
+  # Mosquitto Broker: pull image sẵn từ GHCR, chỉ mở 8883/TLS bằng chứng chỉ Let's Encrypt
+  mqtt-broker:
+    image: ${IMAGE_REGISTRY:-ghcr.io/ngnsusinn}/aquacare-mqtt-broker:${IMAGE_TAG:-latest}
+    ports: !override
+      - "8883:8883"
+    labels:
+      aquacare.config.sha256: "${MQTT_CONFIG_SHA256:-}"
+    environment:
+      MQTT_TLS_EXTRA_SAN: ""
+      MQTT_TLS_HEALTHCHECK_HOST: ${MQTT_DOMAIN:?Missing MQTT_DOMAIN in vps.env}
+    volumes: !override
+      - ./infra/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./infra/mosquitto/healthcheck.sh:/usr/local/bin/healthcheck.sh:ro
+      - mosquitto-data:/mosquitto/data
+      - ${VPS_CERTS_DIR:-/etc/aquacare/certs}/mosquitto:/mosquitto/certs:ro
+
+  # 5 Java microservices: pull từ GHCR, không mở port ra host, KHÔNG giữ tài khoản migration
+  svc-identity:
+    image: ${IMAGE_REGISTRY:-ghcr.io/ngnsusinn}/aquacare-svc-identity:${IMAGE_TAG:-latest}
+    ports: !reset []
+    healthcheck:
+      start_period: 90s
+      retries: 10
+    environment:
+      FLYWAY_ENABLED: "false"
+      FLYWAY_URL: !reset null
+      FLYWAY_USER: !reset null
+      FLYWAY_PASSWORD: !reset null
+      JWT_PRIVATE_KEY: ""
+      JWT_PRIVATE_KEY_LOCATION: file:/run/secrets/jwt-private.pem
+      JWT_PUBLIC_KEY: ""
+      JWT_PUBLIC_KEY_LOCATION: file:/run/secrets/jwt-public.pem
+      JWT_ALLOW_EPHEMERAL_KEY: "false"
+      SEED_USERS_ENABLED: "false"
+      SEED_USER_PASSWORD: !reset null
+    volumes:
+      - ${VPS_SECRETS_DIR:-/etc/aquacare/secrets}/jwt/jwt-public.pem:/run/secrets/jwt-public.pem:ro
+      - ${VPS_SECRETS_DIR:-/etc/aquacare/secrets}/jwt/jwt-private.pem:/run/secrets/jwt-private.pem:ro
+
+  svc-pond-config:
+    <<: *vps-java-hardening
+    image: ${IMAGE_REGISTRY:-ghcr.io/ngnsusinn}/aquacare-svc-pond-config:${IMAGE_TAG:-latest}
+    ports: !reset []
+    environment:
+      FLYWAY_ENABLED: "false"
+      FLYWAY_URL: !reset null
+      FLYWAY_USER: !reset null
+      FLYWAY_PASSWORD: !reset null
+      JWT_PUBLIC_KEY: ""
+      JWT_PUBLIC_KEY_LOCATION: file:/run/secrets/jwt-public.pem
+
+  svc-iot-device:
+    <<: *vps-java-hardening
+    image: ${IMAGE_REGISTRY:-ghcr.io/ngnsusinn}/aquacare-svc-iot-device:${IMAGE_TAG:-latest}
+    ports: !reset []
+    environment:
+      FLYWAY_ENABLED: "false"
+      FLYWAY_URL: !reset null
+      FLYWAY_USER: !reset null
+      FLYWAY_PASSWORD: !reset null
+      JWT_PUBLIC_KEY: ""
+      JWT_PUBLIC_KEY_LOCATION: file:/run/secrets/jwt-public.pem
+      WS_ALLOWED_ORIGIN_PATTERNS: https://${WEB_DOMAIN:?Missing WEB_DOMAIN in vps.env}
+
+  svc-commerce-ops:
+    <<: *vps-java-hardening
+    image: ${IMAGE_REGISTRY:-ghcr.io/ngnsusinn}/aquacare-svc-commerce-ops:${IMAGE_TAG:-latest}
+    ports: !reset []
+    environment:
+      FLYWAY_ENABLED: "false"
+      FLYWAY_URL: !reset null
+      FLYWAY_USER: !reset null
+      FLYWAY_PASSWORD: !reset null
+      JWT_PUBLIC_KEY: ""
+      JWT_PUBLIC_KEY_LOCATION: file:/run/secrets/jwt-public.pem
+
+  svc-notification:
+    <<: *vps-java-hardening
+    image: ${IMAGE_REGISTRY:-ghcr.io/ngnsusinn}/aquacare-svc-notification:${IMAGE_TAG:-latest}
+    ports: !reset []
+    environment:
+      FLYWAY_ENABLED: "false"
+      FLYWAY_URL: !reset null
+      FLYWAY_USER: !reset null
+      FLYWAY_PASSWORD: !reset null
+      JWT_PUBLIC_KEY: ""
+      JWT_PUBLIC_KEY_LOCATION: file:/run/secrets/jwt-public.pem
+
+  # 2 Python microservices: pull từ GHCR, không mở port ra host, chỉ gắn public key
+  svc-feeding-vision:
+    <<: *vps-python-hardening
+    image: ${IMAGE_REGISTRY:-ghcr.io/ngnsusinn}/aquacare-svc-feeding-vision:${IMAGE_TAG:-latest}
+    ports: !reset []
+
+  svc-ai-rag:
+    <<: *vps-python-hardening
+    image: ${IMAGE_REGISTRY:-ghcr.io/ngnsusinn}/aquacare-svc-ai-rag:${IMAGE_TAG:-latest}
+    ports: !reset []

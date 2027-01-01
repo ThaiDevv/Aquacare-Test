@@ -1,0 +1,25 @@
+/* Be Vietnam Pro (SIL OFL 1.1), chứa sẵn trong dự án để không phụ thuộc máy chủ font. */
+@font-face{font-family:"Be Vietnam Pro";font-weight:300;font-display:swap;
+  src:url("../assets/fonts/be-vietnam-pro-vietnamese-300-normal.woff2") format("woff2");
+  unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+306,U+308-309,U+31B,U+323,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Be Vietnam Pro";font-weight:300;font-display:swap;
+  src:url("../assets/fonts/be-vietnam-pro-latin-300-normal.woff2") format("woff2");
+  unicode-range:U+0-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215}
+@font-face{font-family:"Be Vietnam Pro";font-weight:400;font-display:swap;
+  src:url("../assets/fonts/be-vietnam-pro-vietnamese-400-normal.woff2") format("woff2");
+  unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+306,U+308-309,U+31B,U+323,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Be Vietnam Pro";font-weight:400;font-display:swap;
+  src:url("../assets/fonts/be-vietnam-pro-latin-400-normal.woff2") format("woff2");
+  unicode-range:U+0-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215}
+@font-face{font-family:"Be Vietnam Pro";font-weight:600;font-display:swap;
+  src:url("../assets/fonts/be-vietnam-pro-vietnamese-600-normal.woff2") format("woff2");
+  unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+306,U+308-309,U+31B,U+323,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Be Vietnam Pro";font-weight:600;font-display:swap;
+  src:url("../assets/fonts/be-vietnam-pro-latin-600-normal.woff2") format("woff2");
+  unicode-range:U+0-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215}
+@font-face{font-family:"Be Vietnam Pro";font-weight:700;font-display:swap;
+  src:url("../assets/fonts/be-vietnam-pro-vietnamese-700-normal.woff2") format("woff2");
+  unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+306,U+308-309,U+31B,U+323,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Be Vietnam Pro";font-weight:700;font-display:swap;
+  src:url("../assets/fonts/be-vietnam-pro-latin-700-normal.woff2") format("woff2");
+  unicode-range:U+0-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215}

@@ -2,6 +2,9 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
 import './styles/global.css';
+import './components/water/water.css';
+import './layouts/shell.css';
+import Brand from './components/common/Brand';
 
 const container = document.getElementById('root')!;
 
@@ -27,33 +30,22 @@ async function bootstrap() {
     console.error('[AquaCare] Startup error:', error);
 
     root.render(
-      <main className="startup-error">
-        <section
-          className="startup-error-card"
-          role="alert"
-        >
-          <div className="startup-error-icon">!</div>
-
-          <span className="startup-error-label">
-            AQUACARE / CONFIGURATION
-          </span>
-
-          <h1>Lỗi khởi động ứng dụng</h1>
-
-          <p>{message}</p>
-
-          <div className="startup-error-help">
-            Vui lòng kiểm tra cấu hình môi trường
-            và khởi động lại ứng dụng.
-          </div>
-
-          <button
-            type="button"
-            onClick={() => window.location.reload()}
-          >
-            Thử lại
-          </button>
-        </section>
+      <main className="solo">
+        <div className="solo-card">
+          <span className="brand"><Brand /></span>
+          <section className="panel" role="alert">
+            <h1>Lỗi khởi động ứng dụng</h1>
+            <p className="alert">{message}</p>
+            <p>Vui lòng kiểm tra cấu hình môi trường và khởi động lại ứng dụng.</p>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => window.location.reload()}
+            >
+              Thử lại
+            </button>
+          </section>
+        </div>
       </main>,
     );
   }

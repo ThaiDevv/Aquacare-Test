@@ -18,6 +18,7 @@ models/FirmwareRelease.ts
 models/GateBlocked.ts
 models/HardwarePackage.ts
 models/ModelError.ts
+models/NotifyChannel.ts
 models/Order.ts
 models/OtaJob.ts
 models/PatchPondsSensorsRequest.ts
@@ -45,6 +46,8 @@ models/PostWarehouseOrdersScan200Response.ts
 models/PostWarehouseOrdersScanRequest.ts
 models/PutPondMacRequest.ts
 models/Registration.ts
+models/RelayCommandResponse.ts
+models/RelayCommandResponseRelays.ts
 models/RelaySchedule.ts
 models/RelaySchedules.ts
 models/SensorChannel.ts

@@ -1,5 +1,5 @@
-import { Configuration, FetchError, IdentityApi, PondConfigApi, ResponseError } from '../../api/generated';
-import type { ModelError, Pond as ApiPond, PondCreate, TokenPair } from '../../api/generated';
+import { Configuration, FetchError, IdentityApi, IotDeviceApi, PondConfigApi, ResponseError } from '../../api/generated';
+import type { ModelError, PatchPondsSensorsRequest, SensorChannel, Pond as ApiPond, PondCreate, TokenPair, WidgetCard } from '../../api/generated';
 import { REST_API_BASE_URL } from '../../api/gateway';
 import { knownRole, renewalDelay, types, type Pond } from './model';
 
@@ -195,7 +195,7 @@ function toPond(value: ApiPond): Pond {
   const { id, pondName, pondType, deviceMac } = value ?? {};
   if (!id || !pondName || !pondType || !Object.prototype.hasOwnProperty.call(types, pondType))
     throw new InvalidData('Dữ liệu ao không hợp lệ. Hãy tải lại danh sách.');
-  return { id, pondName, pondType, deviceMac };
+  return { id, pondName, pondType, deviceMac, layout: value.layout, sensors: value.sensors };
 }
 export const listPonds = () => authorized(async token =>
   (await ponds.getPonds(auth(token))).map(toPond));
@@ -209,3 +209,50 @@ export const bindMac = (pondId: string, deviceMac: string) => authorized(token =
   ponds.putPondMac({ pondId, putPondMacRequest: { deviceMac } }, auth(token)));
 export const unbindMac = (pondId: string, expectedMac: string) => authorized(token =>
   ponds.deleteConfirmedPondMac({ pondId, expectedMac }, auth(token)));
+
+export const dashboardDetails = (pondId: string) => authorized(token =>
+  ponds.getPond({ pondId }, { ...auth(token), cache: 'no-store' }));
+export const saveDashboard = (pondId: string, widgetCard: WidgetCard[]) => authorized(token =>
+  ponds.putPondsLayout({ pondId, widgetCard }, auth(token)));
+
+// Only namespaces local layouts. The service authorizes every read and write.
+export function dashboardOwner() {
+  try {
+    const payload = pair?.accessToken.split('.')[1];
+    if (!payload) return;
+    const { sub } = JSON.parse(atob(payload.replace(/-/g, '+').replace(/_/g, '/')));
+    if (typeof sub === 'string' && sub) return sub;
+  } catch { return; }
+}
+
+// Preserve generated headers (especially Idempotency-Key) on the initial call and JWT retry.
+const iot = new IotDeviceApi(config);
+const bearer = (token: string) => async ({ init }: { init: RequestInit }) => {
+  const headers = new Headers(init.headers);
+  headers.set('Authorization', 'Bearer ' + token);
+  return { headers };
+};
+
+// On a phone using a LAN development URL, randomUUID may require HTTPS.
+function commandKey() {
+  if (typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  bytes[6] = (bytes[6] & 15) | 64;
+  bytes[8] = (bytes[8] & 63) | 128;
+  return Array.from(bytes, (b, i) => ([4,6,8,10].includes(i) ? '-' : '') +
+    b.toString(16).padStart(2,'0')).join('');
+}
+
+export function sendRelay(pondId: string, relay: 'PUMP' | 'AERATOR', on: boolean) {
+  const idempotencyKey = commandKey();
+  return authorized(token => iot.postPondsRelays({
+    pondId, relay, idempotencyKey, postPondsRelaysRequest: { on },
+  }, bearer(token)));
+}
+
+export function changeSensor(pondId: string, channel: SensorChannel, patch: PatchPondsSensorsRequest) {
+  const idempotencyKey = commandKey();
+  return authorized(token => ponds.patchPondsSensors({
+    pondId, channel, idempotencyKey, patchPondsSensorsRequest: patch,
+  }, bearer(token)));
+}

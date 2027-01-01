@@ -1,9 +1,12 @@
 package com.aquacare.pondconfig.api;
 
+import com.aquacare.pondconfig.application.NotifyChannelJson;
 import com.aquacare.pondconfig.application.PondDetails;
+import com.aquacare.pondconfig.application.SensorPatchResult;
 import com.aquacare.pondconfig.domain.Pond;
 import com.aquacare.pondconfig.domain.SensorChannelConfig;
 import com.aquacare.pondconfig.domain.ThresholdRule;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.List;
 import org.springframework.stereotype.Component;
 
@@ -12,8 +15,6 @@ import org.springframework.stereotype.Component;
  *
  * <p>Deferred placeholders (owned by subsequent sprint tasks):
  * <ul>
- *   <li>Dashboard widget {@code layout}: returns empty placeholder until Sprint 3 FR-POND-002
- *       ({@code PUT /api/v1/ponds/{pondId}/layout}).
  *   <li>Relay schedules ({@code actuator_configs}): persisted with defaults here; exposed via
  *       {@code GET/PUT /api/v1/ponds/{pondId}/relay-schedules/{relay}} in Sprint 3/4.
  *   <li>Raw {@code cameraStreamUrl}: intentionally omitted per OOP-25; short-lived viewing tokens
@@ -23,7 +24,11 @@ import org.springframework.stereotype.Component;
 @Component
 public class PondMapper {
 
-  private static final List<WidgetCardResponse> EMPTY_WIDGET_LAYOUT_PLACEHOLDER = List.of();
+  private final ObjectMapper objectMapper;
+
+  public PondMapper(ObjectMapper objectMapper) {
+    this.objectMapper = objectMapper;
+  }
 
   public PondResponse toResponse(PondDetails details) {
     Pond pond = details.pond();
@@ -35,16 +40,30 @@ public class PondMapper {
         pond.getPondType(),
         pond.getDeviceMac(),
         sensors,
-        EMPTY_WIDGET_LAYOUT_PLACEHOLDER);
+        details.layout().stream()
+            .map(c -> new WidgetCardResponse(
+                c.id(), c.widgetType(), c.targetCode(), c.x(), c.y(), c.w(), c.h()))
+            .toList());
   }
 
-  private SensorChannelConfigResponse toSensorResponse(SensorChannelConfig config) {
+  public SensorChannelConfigResponse toSensorResponse(SensorChannelConfig config) {
     ThresholdRule rule = config.getThreshold();
     return new SensorChannelConfigResponse(
         config.getChannelCode(),
         config.isHidden(),
         config.isSamplingEnabled(),
         config.getSyncStatus(),
-        new ThresholdRuleResponse(rule.getMin(), rule.getMax(), rule.getHoldSeconds()));
+        new ThresholdRuleResponse(rule.getMin(), rule.getMax(), rule.getHoldSeconds()),
+        NotifyChannelJson.decode(objectMapper, config.getNotifyChannelsJson()));
+  }
+
+  public SensorChannelConfigResponse toSensorResponse(SensorPatchResult result) {
+    return new SensorChannelConfigResponse(
+        result.channel(),
+        result.hidden(),
+        result.enabled(),
+        result.status(),
+        new ThresholdRuleResponse(result.min(), result.max(), result.holdSeconds()),
+        result.notifyChannels());
   }
 }

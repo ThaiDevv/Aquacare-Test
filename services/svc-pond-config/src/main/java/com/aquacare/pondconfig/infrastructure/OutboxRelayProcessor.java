@@ -1,6 +1,7 @@
 package com.aquacare.pondconfig.infrastructure;
 
 import com.aquacare.common.web.CorrelationIdContext;
+import com.rabbitmq.client.ShutdownSignalException;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
@@ -11,12 +12,14 @@ import java.util.List;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicInteger;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.amqp.AmqpConnectException;
 import org.springframework.amqp.AmqpException;
 import org.springframework.amqp.AmqpIOException;
+import org.springframework.amqp.AmqpResourceNotAvailableException;
 import org.springframework.amqp.AmqpTimeoutException;
 import org.springframework.amqp.core.Message;
 import org.springframework.amqp.core.MessageDeliveryMode;
@@ -40,6 +43,7 @@ public class OutboxRelayProcessor {
   private final OutboxEventRepository outboxEventRepository;
   private final RabbitTemplate rabbitTemplate;
   private final OutboxProperties properties;
+  private final AtomicInteger consecutiveBrokerFailures = new AtomicInteger(0);
 
   public OutboxRelayProcessor(
       OutboxEventRepository outboxEventRepository,
@@ -110,6 +114,7 @@ public class OutboxRelayProcessor {
       awaitBrokerConfirm(correlationData);
 
       event.markPublished(Instant.now());
+      consecutiveBrokerFailures.set(0);
       LOGGER.info(
           "Published outbox event id={} type={} routingKey={}",
           event.getId(),
@@ -118,21 +123,32 @@ public class OutboxRelayProcessor {
       return PublishOutcome.PUBLISHED;
     } catch (RuntimeException ex) {
       Instant failedAt = Instant.now();
-      long delaySeconds = computeBackoffSeconds(event.getRetryCount());
-      Instant nextRetryAt = failedAt.plusSeconds(delaySeconds);
+      boolean brokerUnavailable = isBrokerConnectionFailure(ex);
       String errorMessage = extractErrorMessage(ex);
-      event.recordFailure(errorMessage, nextRetryAt, properties.maxRetries());
+      long delaySeconds;
+      if (brokerUnavailable) {
+        // Broker outages must not consume maxRetries, otherwise config events stick in FAILED.
+        int attempt =
+            consecutiveBrokerFailures.updateAndGet(v -> Math.min(v + 1, MAX_BACKOFF_SHIFT + 1)) - 1;
+        delaySeconds = computeBackoffSeconds(attempt);
+        event.recordBrokerFailure(errorMessage, failedAt.plusSeconds(delaySeconds));
+      } else {
+        consecutiveBrokerFailures.set(0);
+        delaySeconds = computeBackoffSeconds(event.getRetryCount());
+        event.recordFailure(
+            errorMessage, failedAt.plusSeconds(delaySeconds), properties.maxRetries());
+      }
       LOGGER.warn(
-          "Failed to publish outbox event id={} type={} routingKey={} retryCount={} status={}: {}",
+          "Failed to publish outbox event id={} type={} routingKey={} retryCount={} status={}"
+              + " brokerUnavailable={}: {}",
           event.getId(),
           event.getEventType(),
           event.getRoutingKey(),
           event.getRetryCount(),
           event.getStatus(),
+          brokerUnavailable,
           errorMessage);
-      return isBrokerConnectionFailure(ex)
-          ? PublishOutcome.BROKER_UNAVAILABLE
-          : PublishOutcome.FAILED;
+      return brokerUnavailable ? PublishOutcome.BROKER_UNAVAILABLE : PublishOutcome.FAILED;
     } finally {
       if (previousCorrelationId == null) {
         MDC.remove(CorrelationIdContext.MDC_KEY);
@@ -188,7 +204,9 @@ public class OutboxRelayProcessor {
     while (current != null) {
       if (current instanceof AmqpConnectException
           || current instanceof AmqpIOException
+          || current instanceof AmqpResourceNotAvailableException
           || current instanceof AmqpTimeoutException
+          || (current instanceof ShutdownSignalException sse && sse.isHardError())
           || current instanceof IOException
           || current instanceof TimeoutException
           || current instanceof InterruptedException) {

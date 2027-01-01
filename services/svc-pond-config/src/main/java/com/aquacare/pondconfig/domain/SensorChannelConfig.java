@@ -13,8 +13,10 @@ import java.util.UUID;
 import org.hibernate.annotations.ColumnTransformer;
 
 /**
- * Per-channel sensor configuration for a pond (SRS B.2 SENSOR_CONFIGS, B.5.2 SensorChannelConfig).
- * Stores Hide/Disable flags and alert thresholds without performing threshold evaluation.
+ * Per-channel sensor configuration for a pond (SRS B.2 SENSOR_CONFIGS, B.5.2
+ * SensorChannelConfig).
+ * Stores Hide/Disable flags and alert thresholds without performing threshold
+ * evaluation.
  */
 @Entity
 @Table(name = "sensor_configs", schema = "pond_config_schema")
@@ -71,8 +73,7 @@ public class SensorChannelConfig {
     this.samplingEnabled = samplingEnabled;
     this.syncStatus = Objects.requireNonNull(syncStatus, "syncStatus must not be null");
     this.threshold = Objects.requireNonNull(threshold, "threshold must not be null");
-    this.notifyChannelsJson =
-        Objects.requireNonNull(notifyChannelsJson, "notifyChannelsJson must not be null");
+    this.notifyChannelsJson = Objects.requireNonNull(notifyChannelsJson, "notifyChannelsJson must not be null");
     this.updatedAt = Objects.requireNonNull(updatedAt, "updatedAt must not be null");
   }
 
@@ -110,5 +111,29 @@ public class SensorChannelConfig {
 
   public Instant getUpdatedAt() {
     return updatedAt;
+  }
+
+  public void changeVisibility(boolean hide, Instant now) {
+    hidden = hide;
+    updatedAt = now;
+  }
+
+  public void changeSampling(boolean enabled, Instant now) {
+    samplingEnabled = enabled;
+    syncStatus = SyncStatus.PENDING_SYNC;
+    updatedAt = now;
+  }
+
+  public void changeThreshold(ThresholdRule nextThreshold, Instant now) {
+    Objects.requireNonNull(nextThreshold, "nextThreshold must not be null");
+    nextThreshold.validate();
+    threshold = nextThreshold;
+    updatedAt = now;
+  }
+
+  public void changeNotifyChannels(String nextNotifyChannelsJson, Instant now) {
+    notifyChannelsJson =
+        Objects.requireNonNull(nextNotifyChannelsJson, "nextNotifyChannelsJson must not be null");
+    updatedAt = now;
   }
 }

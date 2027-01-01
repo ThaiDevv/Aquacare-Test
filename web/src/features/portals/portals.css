@@ -1,0 +1,12 @@
+.staff{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:stretch}
+.staff h2{font-size:22px}
+.jobs{display:grid;gap:26px;margin-top:26px}
+.jobs li{position:relative;padding-left:40px}
+/* giọt nước đánh dấu từng việc */
+.jobs li::before{content:"";position:absolute;left:4px;top:5px;width:17px;height:17px;background:var(--blue);border-radius:2px 50% 50% 50%;transform:rotate(45deg)}
+.jobs h3{font-size:18px;letter-spacing:-.01em}
+.jobs p{margin-top:4px;color:var(--muted)}
+.staff-tank{position:relative;isolation:isolate;overflow:hidden;min-height:340px;border-radius:var(--r-panel);background:var(--water);color:#fff;padding:clamp(20px,2.4vw,30px)}
+.staff-tank .swimmers{z-index:-1}
+.staff-tank p{margin-top:10px;max-width:32ch;color:#dbe9f8}
+@media (max-width:820px){.staff{grid-template-columns:minmax(0,1fr)}.staff-tank{min-height:280px}}

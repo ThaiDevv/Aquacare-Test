@@ -1,5 +1,8 @@
 import NotFoundPage from '../pages/NotFoundPage';
-import PortalIcon from '../components/common/PortalIcon';
+import Brand from '../components/common/Brand';
+import Fish from '../components/water/Fish';
+import PageBand from '../components/common/PageBand';
+import AppShell from '../layouts/AppShell';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { portals } from '../config/portals';
@@ -8,7 +11,8 @@ import { current, notice, subscribe, logout, restore, canRestore } from '../feat
 import Login from '../features/access/Login';
 import Ponds from '../features/access/Ponds';
 import PondPage from '../features/pond/PondPage';
-import '../features/access/style.css';
+import HomePage from '../features/home/HomePage';
+import StaffPortal from '../features/portals/StaffPortal';
 
 function pondIdFrom(path: string) {
   const segment = path.split('/')[3];
@@ -24,15 +28,22 @@ function Workspace() {
   const { pathname, state } = useLocation();
   const path = pathname.replace(/\/+$/, '') || '/';
   useEffect(() => { void restore().finally(() => setReady(true)); }, []);
-  if (!ready) return <p role="status">Đang kiểm tra phiên…</p>;
-  if (!user && canRestore()) return <main className="aq aq-home">
-    <p role="alert">{info}</p>
-    <button onClick={() => {
-      setReady(false);
-      void restore().finally(() => setReady(true));
-    }}>Thử lại</button>
-    <button onClick={() => void logout()}>Về trang đăng nhập</button>
-  </main>;
+  if (!ready) return <main className="solo"><div className="solo-wait">
+    <Fish kind="koi" size={92}/><p role="status">Đang kiểm tra phiên…</p></div></main>;
+  if (!user && canRestore()) return <main className="solo"><div className="solo-card">
+    <span className="brand"><Brand/></span>
+    <section className="panel">
+      <h1>Chưa mở lại được phiên</h1>
+      <p className="alert" role="alert">{info}</p>
+      <div className="row">
+        <button className="btn btn-primary" onClick={() => {
+          setReady(false);
+          void restore().finally(() => setReady(true));
+        }}>Thử lại</button>
+        <button className="btn" onClick={() => void logout()}>Về trang đăng nhập</button>
+      </div>
+    </section></div></main>;
+  if (!user && path === '/') return <HomePage info={info}/>;
   if (!user) return path === '/login' || path === '/register'
     ? <Login key={path} registerMode={path === '/register'} info={info}/>
     : <Navigate replace to="/login" state={{returnTo: path}}/>;
@@ -45,21 +56,16 @@ function Workspace() {
   }
   const found = Object.keys(homes).some(role => permitted(role as keyof typeof homes, path));
   const portal = portals.find(item => item.path === home)!;
-  return <div className="aq">
-    <header><div className="aq-row"><Link className="aq-brand" to={home}><span><PortalIcon path="/farmer" size={24}/></span>AquaCare</Link>
-      <Link to={home}>{portal.name}</Link></div>
-      <div className="aq-row">
-        <button onClick={() => void logout()}>Đăng xuất</button>
-      </div></header>
-    <main className="aq-home">
-      {info && <p role="status">{info}</p>}
-      {!found ? <NotFoundPage/> : !permitted(user.role, path)
-      ? <section className="aq-panel aq-denied"><span><PortalIcon path="/admin" size={32}/></span><h1>Không có quyền truy cập</h1>
-        <p role="alert">Tài khoản {portal.name} không thể mở trang này.</p><Link to={home}>Về cổng {portal.name} →</Link></section>
+  return <AppShell home={home} portalName={portal.name} onLogout={() => void logout()}>
+    {info && <div className="wrap"><p className="notice shell-info" role="status">{info}</p></div>}
+    {!found ? <NotFoundPage/> : !permitted(user.role, path)
+      ? <><PageBand title="Không có quyền truy cập"/>
+        <div className="wrap page"><section className="panel lost">
+          <p role="alert">Tài khoản {portal.name} không thể mở trang này.</p>
+          <Link className="btn btn-primary" to={home}>Về cổng {portal.name} →</Link></section></div></>
       : user.role === 'CUSTOMER' ? <Ponds id={pondIdFrom(path)}/>
-      : <section className="aq-panel"><small>KHÔNG GIAN LÀM VIỆC</small><h1>Cổng {portal.name}</h1><p>{portal.description}</p></section>}
-    </main>
-  </div>;
+      : <StaffPortal portal={portal}/>}
+  </AppShell>;
 }
 export default function AppRouter() {
   return <BrowserRouter>

@@ -1,0 +1,5 @@
+# Only allow the explicit tracked bootstrap script and companion SQL into the build context
+*
+!01-init-schemas-roles.sh
+!sql/
+!sql/init-schemas-roles.sql

@@ -49,11 +49,20 @@ aquacare:
     client-id: ${MQTT_CLIENT_ID:svc-iot-device}
   ws:
     allowed-origin-patterns: ${WS_ALLOWED_ORIGIN_PATTERNS:http://localhost:5173,http://127.0.0.1:5173}
+    keepalive-interval-ms: ${WS_KEEPALIVE_INTERVAL_MS:25000}
+    keepalive-check-interval-ms: ${WS_KEEPALIVE_CHECK_INTERVAL_MS:5000}
   heartbeat:
     offline-timeout-seconds: ${HEARTBEAT_OFFLINE_TIMEOUT_SECONDS:90}
     offline-check-interval-ms: ${HEARTBEAT_OFFLINE_CHECK_INTERVAL_MS:5000}
     reboot-tolerance-seconds: ${HEARTBEAT_REBOOT_TOLERANCE_SECONDS:5}
     detector-enabled: ${HEARTBEAT_DETECTOR_ENABLED:true}
+  threshold:
+    max-future-skew-seconds: ${THRESHOLD_MAX_FUTURE_SKEW_SECONDS:300}
+  command:
+    ack-timeout-ms: ${COMMAND_ACK_TIMEOUT_MS:3000}
+    timeout-check-interval-ms: ${COMMAND_TIMEOUT_CHECK_INTERVAL_MS:250}
+    mqtt-publish-timeout-ms: ${COMMAND_MQTT_PUBLISH_TIMEOUT_MS:2000}
+    timeout-detector-enabled: ${COMMAND_TIMEOUT_DETECTOR_ENABLED:true}
   outbox:
     exchange: ${OUTBOX_EXCHANGE:aquacare.events}
     poll-delay-ms: ${OUTBOX_POLL_DELAY_MS:500}

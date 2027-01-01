@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.time.format.DateTimeParseException;
+import java.time.temporal.ChronoUnit;
 import java.util.UUID;
 
 /**
@@ -71,7 +72,7 @@ public record PondMacEvent(
       if (parsed.getYear() < 1970 || parsed.getYear() > 9999) {
         throw new IllegalArgumentException(field + " phải thuộc các năm 1970 đến 9999");
       }
-      return parsed.toInstant();
+      return parsed.toInstant().truncatedTo(ChronoUnit.MICROS);
     } catch (DateTimeParseException ex) {
       throw new IllegalArgumentException(field + " không đúng định dạng date-time ISO-8601", ex);
     }

@@ -1,29 +1,108 @@
-import PortalIcon from '../../components/common/PortalIcon';
+import Wave from '../../components/water/Wave';
 import { onBindingChange, useDeviceStatus } from '../pond/usePondPh';
 import { useEffect, useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import PhCard from '../pond/PhCard';
+import Dashboard from '../dashboard/Dashboard';
+import { useOtherLayouts } from '../dashboard/useLayout';
 import { types, macOf, type Pond } from './model';
 import { bindMac, unbindMac, createPond, describe, editPond, listPonds, status } from './session';
+import './ponds.css';
 
 type Mode = 'create'|'edit'|'bind'|'unbind';
 const titles = { create: 'Tạo ao mới', edit: 'Sửa hồ sơ ao', bind: 'Gắn bo', unbind: 'Gỡ bo' };
-function Badge({row}: {row:Pond}) {
+const filters = ['Tất cả','Online','Offline','Chưa gắn bo','Chưa rõ'] as const;
+type Filter = typeof filters[number];
+function StateLabel({label}: {label:Filter}) {
+  const icon = label === 'Online' ? ' state-on' : label === 'Offline' ? ' state-off' : '';
+  return <span className={'state' + icon}>{label}</span>;
+}
+function useStatusLabel(row:Pond) {
   const online = useDeviceStatus(row.id, row.deviceMac);
-  if (!row.deviceMac) return <span>Chưa gắn bo</span>;
-  return <span className={online ? 'aq-green' : ''}>● {online === true ? 'Online' : online === false ? 'Offline' : 'Chưa rõ'}</span>;
+  return !row.deviceMac ? 'Chưa gắn bo' : online === true ? 'Online' : online === false ? 'Offline' : 'Chưa rõ';
 }
-function Monitor({id,mac}: {id:string;mac:string}) {
-  const online = useDeviceStatus(id,mac);
-  return online === false ? <div className="aq-idle"><PortalIcon path="/farmer" size={30}/><h2>Bo đang Offline</h2>
-    <p>Kiểm tra nguồn và kết nối của bo. Trạng thái sẽ tự cập nhật khi bo gửi tín hiệu.</p></div>
-    : <div className="pond aq-ph"><PhCard pondId={id} mac={mac}/></div>;
+function Badge({row}: {row:Pond}) {
+  return <StateLabel label={useStatusLabel(row)}/>;
 }
+function Choice({row, filter, active, choose}: {
+  row:Pond; filter:Filter; active:boolean; choose:(id:string)=>void;
+}) {
+  const label = useStatusLabel(row);
+  if (filter !== 'Tất cả' && label !== filter) return null;
+  return <button className="pond-choice" aria-current={active} onClick={() => choose(row.id)}>
+    <span><b>{row.pondName}</b><small>{types[row.pondType]}</small></span>
+    <StateLabel label={label}/>
+    {active && <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">
+      <path d="m3 10 5 5 9-10" fill="none" stroke="currentColor" strokeWidth="2"/>
+    </svg>}
+  </button>;
+}
+const fold = (text:string) => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/đ/g,'d').trim();
+
+function PondPicker({rows, current, disabled, select}: {
+  rows:Pond[]; current?:Pond; disabled:boolean; select:(id:string)=>void;
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [query,setQuery] = useState('');
+  const [filter,setFilter] = useState<Filter>('Tất cả');
+  const [visible,setVisible] = useState(false);
+  const short = rows.length < 5;
+  const term = short ? '' : fold(query);
+  const activeFilter = short ? 'Tất cả' : filter;
+  function choose(id:string) {
+    dialog.current?.close();
+    if (!disabled) select(id);
+  }
+  function show() {
+    setQuery(''); setFilter('Tất cả'); setVisible(true);
+    dialog.current?.showModal();
+  }
+  return <>
+    <button className="btn pond-picker" aria-haspopup="dialog" disabled={disabled} onClick={show}>
+      <span className="picker-total">Tất cả ao ({rows.length})</span>
+      <span className="picker-current">
+        <b>{current?.pondName ?? 'Chọn ao'}</b>
+        {current && <Badge row={current}/>}
+      </span>
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="m3 6 5 5 5-5" stroke="currentColor" strokeWidth="2" fill="none"/>
+      </svg>
+    </button>
+    <dialog ref={dialog} className="pond-dialog" data-short={short} aria-labelledby="pond-title"
+      onClose={() => setVisible(false)} onClick={e => {if (e.target === e.currentTarget) dialog.current?.close();}}>
+      <div className="pond-sheet">
+        <header>
+          <h2 id="pond-title">Tất cả ao ({rows.length})</h2>
+          <button aria-label="Đóng danh sách ao" onClick={() => dialog.current?.close()}>×</button>
+        </header>
+        {!short && <>
+          <label>
+            <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" aria-hidden="true">
+              <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+            </svg>
+            <input type="search" aria-label="Tìm theo tên ao" placeholder="Tìm theo tên ao" value={query}
+              onChange={e => setQuery(e.target.value)}/>
+          </label>
+          <div className="pond-filters" role="group" aria-label="Trạng thái ao">
+            {filters.map(item => <button key={item} aria-pressed={filter === item}
+              onClick={() => setFilter(item)}>{item}</button>)}
+          </div>
+        </>}
+        <div className="pond-results" key={term + ':' + activeFilter}>
+          {visible && rows.filter(row => fold(row.pondName).includes(term)).map(row =>
+            <Choice key={row.id} row={row} filter={activeFilter} active={current?.id === row.id} choose={choose}/>)}
+          <p role="status">Không tìm thấy ao phù hợp.</p>
+        </div>
+      </div>
+    </dialog>
+  </>;
+}
+
 export default function Ponds({ id }: { id?: string }) {
   const navigate = useNavigate();
   const [rows, setRows] = useState<Pond[]>([]);
   const [revision, setRevision] = useState(0);
   const [loading, setLoading] = useState(true);
+  const [arranging, setArranging] = useState(false);
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState('');
   const [error, setError] = useState('');
@@ -36,7 +115,14 @@ export default function Ponds({ id }: { id?: string }) {
   const bindingVersion = useRef(0);
   const [verifiedVersion, setVerifiedVersion] = useState(0);
   const action = useRef<{ id: string; mac?: string }>();
+  const tabs = useRef<HTMLElement>(null);
   const selected = id ? rows.find(p => p.id === id) : rows[0];
+  useOtherLayouts(rows, selected?.id);
+  useEffect(() => {
+    const nav = tabs.current;
+    const current = nav?.querySelector<HTMLElement>('[aria-pressed=true]');
+    if (nav && current) nav.scrollLeft = current.offsetLeft - nav.offsetLeft - 5;
+  }, [selected?.id,loading,mode]);
   const bindingForm = mode === 'bind' || mode === 'unbind';
   const changed = bindingForm && (action.current?.id !== selected?.id || action.current?.mac !== selected?.deviceMac);
   const stale = verifiedVersion !== bindingVersion.current;
@@ -91,27 +177,42 @@ export default function Ponds({ id }: { id?: string }) {
   function select(next: string) {
     open(); navigate('/farmer/ponds/' + encodeURIComponent(next));
   }
-  if (loading) return <p role="status">Đang tải danh sách ao…</p>;
-  if (failure) return <section className="aq-panel"><p role="alert">{failure}</p>
-    <button onClick={() => setRevision(v => v+1)}>Thử lại</button></section>;
+  if (loading || failure) return <div className="wrap page ponds">
+    <section className="panel wait">
+      <h1>Ao của tôi</h1>
+      {loading ? <p role="status">Đang tải danh sách ao…</p> : <>
+        <p className="alert" role="alert">{failure}</p>
+        <button className="btn btn-primary" onClick={() => setRevision(v => v+1)}>Thử lại</button>
+      </>}
+    </section>
+  </div>;
   return <>
-    <div className="aq-row aq-heading"><div><h1>Ao của tôi</h1>
-      <p>{rows.length} ao · {rows.filter(p => p.deviceMac).length} bo đã gắn</p></div>
-      <div className="aq-row"><button disabled={busy} onClick={() => {open();setRevision(v => v+1);}}>Tải lại</button>
-      <button disabled={busy} className="aq-primary" onClick={() => open('create')}>＋ Tạo ao</button></div></div>
-    {stale ? <div role="alert">
+    <div className="pond-strip">
+      <div className="wrap pond-strip-inner">
+        {!!rows.length && <PondPicker rows={rows} current={mode === 'create' ? undefined : selected}
+          disabled={busy || arranging} select={select}/>}
+        <nav ref={tabs} className="pond-list" aria-label="Danh sách ao">
+          {rows.map(row => <button className="pond-item" disabled={busy || arranging} key={row.id}
+            aria-pressed={selected?.id === row.id && mode !== 'create'} title={row.pondName}
+            onClick={() => select(row.id)}><b>{row.pondName}</b><Badge row={row}/></button>)}
+          {!rows.length && <strong>Ao của tôi</strong>}
+        </nav>
+        {!arranging && <div className="row">
+          <button className="btn btn-ghost" disabled={busy} onClick={() => {open();setRevision(v => v+1);}}>Tải lại</button>
+          <button disabled={busy} className="btn btn-white" onClick={() => open('create')}>＋ Tạo ao</button>
+        </div>}
+      </div>
+      <Wave under="white" className="pond-wave"/>
+    </div>
+    <div className="wrap page ponds">
+    {!rows.length && !mode && <section className="panel empty"><h1>Chưa có ao</h1><p>Chọn Tạo ao để gắn bo đầu tiên.</p></section>}
+    {stale ? <div className="alert" role="alert">
       {sync ? 'Đang kiểm tra liên kết bo…' : 'Chưa đồng bộ được hồ sơ ao. Tạm khóa gắn/gỡ bo cho đến khi tải lại thành công.'}
-      {!sync && <button type="button" disabled={busy} onClick={() => setSync(n => n + 1)}>Thử lại</button>}
-    </div> : syncNote && <p role="status">{syncNote}</p>}
-    {note && <p role="status">{note}</p>}
-    {id && !selected && mode !== 'create' && <p role="alert">Không tìm thấy ao trong tài khoản này. Hãy chọn ao khác.</p>}
-    <div className="aq-grid">
-      <section className="aq-list"><h2><PortalIcon path="/farmer" size={22}/> Danh sách ao</h2>
-        {!rows.length && <p>Chọn Tạo ao để gắn bo đầu tiên.</p>}
-        {rows.map(row => <button disabled={busy} key={row.id} aria-pressed={selected?.id === row.id && mode !== 'create'}
-          onClick={() => select(row.id)}><div><b>{row.pondName}</b><small>{types[row.pondType]}</small></div><Badge row={row}/></button>)}
-      </section>
-      {mode && (mode === 'create' || selected) ? <form className="aq-panel" key={mode + id} onSubmit={async event => {
+      {!sync && <button className="btn" type="button" disabled={busy} onClick={() => setSync(n => n + 1)}>Thử lại</button>}
+    </div> : syncNote && <p className="notice" role="status">{syncNote}</p>}
+    {note && <p className="notice" role="status">{note}</p>}
+    {id && !selected && mode !== 'create' && <p className="alert" role="alert">Không tìm thấy ao trong tài khoản này. Hãy chọn ao khác.</p>}
+      {mode && (mode === 'create' || selected) ? <form className="panel form pond-form" key={mode + id} onSubmit={async event => {
         event.preventDefault();
         if (blocked || (bindingForm && verifiedVersion !== bindingVersion.current)) return;
         const form = new FormData(event.currentTarget);
@@ -161,31 +262,25 @@ export default function Ponds({ id }: { id?: string }) {
         <h2>{titles[mode]}</h2>
         {mode !== 'create' && <p>{selected?.pondName}</p>}
         {(mode === 'create' || mode === 'edit') && <>
-          <label>Tên ao<input name="name" maxLength={120} required defaultValue={mode === 'edit' ? selected?.pondName : ''}/></label>
-          <label>Mô hình nuôi<select name="type" defaultValue={mode === 'edit' ? selected?.pondType : 'COMMERCIAL'}>
+          <label className="field">Tên ao<input name="name" maxLength={120} required defaultValue={mode === 'edit' ? selected?.pondName : ''}/></label>
+          <label className="field">Mô hình nuôi<select name="type" defaultValue={mode === 'edit' ? selected?.pondType : 'COMMERCIAL'}>
             {Object.entries(types).map(([key,name]) => <option key={key} value={key}>{name}</option>)}
           </select></label></>}
-        {(mode === 'create' || mode === 'bind') && <label>Địa chỉ MAC của bo<input name="mac" maxLength={17} onChange={() => { if (!uncertain) setError(''); }} required placeholder="A1:B2:C3:D4:E5:F8"/><span className="aq-hint">Nhập 12 ký tự trên nhãn bo, có thể bỏ dấu hai chấm.</span></label>}
+        {(mode === 'create' || mode === 'bind') && <label className="field">Địa chỉ MAC của bo<input name="mac" maxLength={17} onChange={() => { if (!uncertain) setError(''); }} required placeholder="A1:B2:C3:D4:E5:F8"/><span className="hint">Nhập 12 ký tự trên nhãn bo, có thể bỏ dấu hai chấm.</span></label>}
         {mode === 'unbind' && <p>Gỡ bo {selected?.deviceMac}? Ao sẽ ngừng nhận dữ liệu từ bo này. Bạn có thể gắn bo mới sau đó.</p>}
-        {error && <p role="alert">{error}</p>}
-        {uncertain && <button type="button" disabled={!!sync} onClick={() => setSync(n => n + 1)}>
+        {error && <p className="alert" role="alert">{error}</p>}
+        {uncertain && <button className="btn" type="button" disabled={!!sync} onClick={() => setSync(n => n + 1)}>
           {sync ? 'Đang đối chiếu…' : 'Đối chiếu danh sách ao'}
         </button>}
-        <div className="aq-row"><button disabled={blocked} className="aq-primary">{busy ? 'Đang lưu…' : mode === 'unbind' ? 'Xác nhận gỡ' : 'Lưu'}</button>
-          <button disabled={busy} type="button" onClick={() => open()}>Hủy</button></div>
-      </form> : selected ? <section className="aq-panel aq-details">
-        <label className="aq-switch">Chuyển nhanh<select value={selected.id} onChange={e => select(e.target.value)}>
-          {rows.map(r => <option key={r.id} value={r.id}>{r.pondName}</option>)}
-        </select></label>
-        <div className="aq-summary">
-          <div><h2>{selected.pondName}</h2><p>{types[selected.pondType]} · <Badge row={selected}/></p></div>
-          <button onClick={() => open('edit')}>Sửa ao</button>
-        </div>
-        {selected.deviceMac && <Monitor id={selected.id} mac={selected.deviceMac}/>}
-        {!selected.deviceMac && <div className="aq-idle"><h2>Ao chưa gắn bo</h2><p>Gắn bo để bắt đầu theo dõi pH.</p></div>}
-        <div className="aq-summary aq-device"><div><small>BO ĐIỀU KHIỂN</small>
+        <div className="row"><button disabled={blocked} className="btn btn-primary">{busy ? 'Đang lưu…' : mode === 'unbind' ? 'Xác nhận gỡ' : 'Lưu'}</button>
+          <button className="btn" disabled={busy} type="button" onClick={() => open()}>Hủy</button></div>
+      </form> : selected ? <section className="pond-detail">
+        <Dashboard key={selected.id} summary={selected} mac={selected.deviceMac} name={selected.pondName}
+          info={<>{types[selected.pondType]} · <Badge row={selected}/></>}
+          onEditing={setArranging} onEditPond={() => open('edit')}/>
+        <div className="pond-device"><div><span>Bo điều khiển</span>
           <strong>{selected.deviceMac ?? 'Chưa gắn bo'}</strong></div>
-          <button disabled={stale || !!sync} onClick={() => open(selected.deviceMac ? 'unbind' : 'bind')}>{selected.deviceMac ? 'Gỡ bo' : 'Gắn bo'}</button>
+          <button className="btn" disabled={arranging || stale || !!sync} onClick={() => open(selected.deviceMac ? 'unbind' : 'bind')}>{selected.deviceMac ? 'Gỡ bo' : 'Gắn bo'}</button>
         </div>
       </section> : null}
     </div>

@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: AquaCare Public API (qua api-gateway)
-  version: 0.2.2
+  version: 0.2.5
   description: |
     Hợp đồng REST Bắc – Nam giữa SPA React và 7 microservices, đi qua `api-gateway` (Kong).
     Hợp đồng Sprint 1 và các phần mở rộng cho Sprint 2–4.
@@ -385,6 +385,7 @@ paths:
       tags: [pond-config]
       x-service: svc-pond-config
       summary: Lưu bố cục thẻ dashboard (FR-POND-002)
+      description: Thay toàn bộ bố cục của ao. Gửi [] để xóa. Các thẻ không chồng lấn và id nếu có phải duy nhất trong ao.
       requestBody:
         required: true
         content:
@@ -407,12 +408,20 @@ paths:
         schema: { $ref: '#/components/schemas/SensorChannel' }
     patch:
       operationId: patchPondsSensors
+      parameters: [ { $ref: '#/components/parameters/IdempotencyKey' } ]
       tags: [pond-config]
       x-service: svc-pond-config
       summary: Hide / Disable kênh và cài ngưỡng (FR-POND-003, FR-POND-004)
-      description: |
-        `isHidden` chỉ đổi giao diện. `isSamplingEnabled = false` phát sự kiện `SensorMaskChanged`
-        để `svc-iot-device` gửi lệnh `SET_MASK` xuống STM32. Đổi `threshold` phát `ThresholdUpdated`.
+      description: |-
+        Chỉ phát SensorMaskChanged khi isSamplingEnabled đổi giá trị. Cần có bo khi đổi lấy mẫu.
+        Mỗi thao tác dùng Idempotency-Key UUID mới. Khi thử lại, giữ nguyên khóa và nội dung.
+        Trong phạm vi người dùng, ao và kênh, yêu cầu thành công được lưu cùng giao dịch.
+        Gửi lại trả kết quả ban đầu, không áp dụng lại thay đổi. Dùng GET để đọc trạng thái mới nhất.
+        Dùng lại khóa với nội dung khác trả 409 IDEMPOTENCY_KEY_REUSED.
+        `isHidden` chỉ đổi giao diện. Thay đổi lấy mẫu phát `SensorMaskChanged`
+        để `svc-iot-device` gửi lệnh `SET_MASK` xuống STM32. Đổi `threshold` phát
+        `ThresholdUpdated` (không yêu cầu bo mạch đã gắn; giữ nguyên `holdSeconds` nếu bỏ trống).
+        `notifyChannels` cập nhật kênh thông báo độc lập và không phát `ThresholdUpdated`.
       requestBody:
         required: true
         content:
@@ -423,10 +432,13 @@ paths:
               properties:
                 isHidden: { type: boolean }
                 isSamplingEnabled: { type: boolean }
+                confirmSafetyProfileChange:
+                  type: boolean
+                  description: Phải là true khi tắt PH hoặc TEMP. Không tự thay đổi trạng thái kênh.
                 threshold: { $ref: '#/components/schemas/ThresholdRule' }
                 notifyChannels:
                   type: array
-                  items: { type: string, enum: [WEB_PUSH, EMAIL, MESSAGING] }
+                  items: { $ref: '#/components/schemas/NotifyChannel' }
       responses:
         '200':
           description: OK, trả trạng thái kênh (có thể là PENDING_SYNC nếu bo mạch đang offline)
@@ -436,8 +448,8 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
-        '409': { description: 'Kênh đang dùng cho cổng an toàn cho ăn, cần xác nhận (FR-POND-003)' }
-        '422': { description: Ngưỡng không hợp lệ (min >= max hoặc ngoài dải đo) }
+        '409': { description: 'Thiếu xác nhận tắt PH/TEMP, chưa gắn bo hoặc trùng khóa với nội dung khác' }
+        '422': { description: 'Thiếu hoặc sai UUID Idempotency-Key, kênh, notifyChannels hoặc ngưỡng không hợp lệ (min >= max, holdSeconds < 0 hoặc ngoài dải PH 0-14, TDS 0-1000, TEMP 0-60, LEVEL 0-100)' }
 
   /ponds/{pondId}/telemetry:
     parameters: [ { $ref: '#/components/parameters/PondId' } ]
@@ -446,21 +458,42 @@ paths:
       tags: [iot-device]
       x-service: svc-iot-device
       summary: Chuỗi lịch sử đo (FR-MON-001)
+      description: |
+        Trả lịch sử số đo của một kênh theo thứ tự thời gian tăng dần.
+
+        - `from` và `to` là thời gian ISO-8601 có múi giờ (`Z` hoặc `±HH:mm`), được chuyển về UTC;
+          biên truy vấn là khoảng đóng `[from, to]`.
+        - `from >= to` trả `422 INVALID_TIME_RANGE`; khoảng lớn hơn 366 ngày trả
+          `422 TIME_RANGE_TOO_LARGE`. Thiếu hoặc sai định dạng tham số trả `422 VALIDATION_ERROR`.
+        - `channel` phải khớp chính xác `PH`, `TDS`, `TEMP`, `LEVEL`.
+        - Quyền sở hữu ao được kiểm tra fail-closed (OOP-27): không phải chủ ao, `pondId` không tồn
+          tại hoặc không đúng định dạng UUID trả `403 FORBIDDEN`. Ao hợp lệ chưa có mẫu trả
+          `200 []`; kênh đã tắt vẫn trả lịch sử cũ (hoặc `[]`), không trả `409`.
+        - Chính sách gộp mẫu: khoảng `<= 1h` trả mẫu thô nếu `<= 1000` mẫu, ngược lại gộp theo
+          bucket là bội số của 60 giây (tối thiểu 60 giây); khoảng `1h..24h` trả mẫu thô nếu
+          `<= 1000` mẫu, ngược lại gộp bucket 5 phút (tối đa 289 điểm); khoảng `24h..7d` gộp
+          bucket 30 phút; khoảng `7d..30d` gộp bucket 2 giờ; khoảng `> 30d` gộp bucket là bội số
+          của 1 giờ để không vượt quá 360 điểm.
+        - Khi gộp mẫu: `value` là trung bình các mẫu không lỗi, `isOfflineSynced` là phép OR của
+          bucket và `faultCode` là mã lỗi mới nhất trong bucket (nếu có).
       parameters:
         - { name: channel, in: query, required: true, schema: { $ref: '#/components/schemas/SensorChannel' } }
         - { name: from, in: query, required: true, schema: { type: string, format: date-time } }
         - { name: to, in: query, required: true, schema: { type: string, format: date-time } }
       responses:
         '200':
-          description: OK
+          description: Danh sách điểm theo thứ tự thời gian tăng dần; rỗng nếu chưa có mẫu
           content:
             application/json:
               schema:
                 type: array
                 items: { $ref: '#/components/schemas/TelemetryPoint' }
         '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-        '404': { $ref: '#/components/responses/NotFound' }
+        '403':
+          description: Không phải chủ ao, pondId không tồn tại hoặc không đúng định dạng UUID (fail-closed OOP-27)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
         '422': { $ref: '#/components/responses/UnprocessableEntity' }
   /ponds/{pondId}/relays/{relay}:
     parameters:
@@ -486,12 +519,25 @@ paths:
               properties:
                 "on": { type: boolean }
       responses:
-        '202': { description: 'Đã gửi lệnh, chờ ACK qua WebSocket' }
+        '202':
+          description: Đã gửi lệnh xuống bo mạch qua MQTT QoS 1; chờ ACK và kết quả qua WebSocket
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RelayCommandResponse' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
+        '409':
+          description: Ao chưa gắn bo mạch, bo đang ngoại tuyến hoặc trùng Idempotency-Key với nội dung khác
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
         '422': { $ref: '#/components/responses/UnprocessableEntity' }
-        '504': { description: Bo mạch không phản hồi trong 3 giây }
+        '503':
+          description: Broker MQTT tạm thời không khả dụng, không thể gửi lệnh xuống bo mạch (MQTT_UNAVAILABLE)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
   /devices/firmware-releases:
     get:
       operationId: getFirmwareReleases
@@ -1032,7 +1078,10 @@ components:
       properties:
         min: { type: number }
         max: { type: number }
-        holdSeconds: { type: integer, minimum: 0, default: 60 }
+        holdSeconds: { type: integer, minimum: 0 }
+    NotifyChannel:
+      type: string
+      enum: [WEB_PUSH, EMAIL, MESSAGING]
     SensorChannelConfig:
       type: object
       properties:
@@ -1041,17 +1090,20 @@ components:
         isSamplingEnabled: { type: boolean }
         syncStatus: { type: string, enum: [APPLIED, PENDING_SYNC] }
         threshold: { $ref: '#/components/schemas/ThresholdRule' }
+        notifyChannels:
+          type: array
+          items: { $ref: '#/components/schemas/NotifyChannel' }
     WidgetCard:
       type: object
       required: [widgetType, x, y, w, h]
       properties:
         id: { type: string, format: uuid }
-        widgetType: { type: string }
+        widgetType: { type: string, minLength: 1 }
         targetCode: { type: string }
-        x: { type: integer }
-        y: { type: integer }
-        w: { type: integer }
-        h: { type: integer }
+        x: { type: integer, minimum: 0 }
+        y: { type: integer, minimum: 0 }
+        w: { type: integer, minimum: 1 }
+        h: { type: integer, minimum: 1 }
     PondCreate:
       type: object
       required: [pondName, pondType, deviceMac]
@@ -1157,11 +1209,52 @@ components:
         stockQty: { type: integer, minimum: 0 }
     TelemetryPoint:
       type: object
+      required: [recordedAt, value, isOfflineSynced, faultCode]
       properties:
         recordedAt: { type: string, format: date-time }
-        value: { type: number }
-        isOfflineSynced: { type: boolean }
-        faultCode: { type: [string, 'null'] }
+        value:
+          type: [number, 'null']
+          description: Giá trị đo hoặc trung bình bucket; null khi điểm chỉ báo lỗi đầu dò (không vẽ giá trị nhiễu, FR-MON-001)
+        isOfflineSynced:
+          type: boolean
+          description: true nếu mẫu được đồng bộ bù từ bộ nhớ Flash; khi gộp mẫu là OR của bucket
+        faultCode:
+          type: [string, 'null']
+          maxLength: 64
+          description: Mã lỗi đầu dò mới nhất của điểm/bucket; null khi bình thường
+    RelayCommandResponse:
+      type: object
+      required:
+        - commandId
+        - pondId
+        - deviceMac
+        - relay
+        - desiredOn
+        - confirmedOn
+        - relayBitmap
+        - relays
+        - status
+        - requestedAt
+        - timeoutAt
+      properties:
+        commandId: { type: string }
+        pondId: { type: string, format: uuid }
+        deviceMac: { $ref: '#/components/schemas/MacAddress' }
+        relay: { type: string, enum: [PUMP, AERATOR] }
+        desiredOn: { type: boolean }
+        confirmedOn: { type: boolean }
+        relayBitmap: { type: integer, minimum: 0, maximum: 255 }
+        relays:
+          type: object
+          required: [PUMP, AERATOR]
+          properties:
+            PUMP: { type: boolean }
+            AERATOR: { type: boolean }
+          additionalProperties: false
+        status: { type: string, enum: [PENDING, APPLIED, REJECTED_LOCAL, DUPLICATE, TIMEOUT, SUPERSEDED] }
+        detail: { type: [string, 'null'] }
+        requestedAt: { type: string, format: date-time }
+        timeoutAt: { type: string, format: date-time }
     FeedingProfile:
       type: object
       required: [dailyQuotaGrams, cooldownMinutes, scheduleWindows]

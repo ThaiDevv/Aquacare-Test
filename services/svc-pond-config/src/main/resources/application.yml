@@ -47,3 +47,9 @@ aquacare:
     max-retry-delay-seconds: ${OUTBOX_MAX_RETRY_DELAY_SECONDS:60}
     publish-confirm-timeout-ms: ${OUTBOX_PUBLISH_CONFIRM_TIMEOUT_MS:5000}
     relay-enabled: ${OUTBOX_RELAY_ENABLED:true}
+  threshold-sync:
+    enabled: ${THRESHOLD_SYNC_ENABLED:true}
+    initial-delay-ms: ${THRESHOLD_SYNC_INITIAL_DELAY_MS:0}
+    poll-delay-ms: ${THRESHOLD_SYNC_POLL_DELAY_MS:5000}
+    threshold-queue: ${THRESHOLD_SYNC_THRESHOLD_QUEUE:svc-iot-device.pond.threshold.updated}
+    sensor-mask-queue: ${THRESHOLD_SYNC_SENSOR_MASK_QUEUE:svc-iot-device.pond.sensor-mask.changed}

@@ -5,6 +5,11 @@
 infra/.env
 infra/.env.*
 !infra/.env.example
+deploy/vps/.env
+deploy/vps/.env.*
+!deploy/vps/.env.vps.example
+!deploy/vps/.env.migration.example
+deploy/vps/runtime/
 
 # Generated TLS certificates & keys
 *.key

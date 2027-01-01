@@ -1,0 +1,339 @@
+.db,.db-viewport,.db-grid,.db-tile,.db-heading{min-width:0}
+.db{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;container:dashboard / inline-size;color:var(--navy)}
+.db-bar,.db-actions,.db-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.db-bar{justify-content:space-between;gap:12px}
+.db-heading{flex:1 1 200px}
+.db-heading h1{font-size:clamp(27px,2.8vw,38px);font-weight:700;letter-spacing:-.035em;overflow-wrap:anywhere}
+.db-heading p{margin-top:5px;font-size:15px}
+.db .btn,.db-sizes button{font-size:15px;min-height:46px;padding:10px 20px;border-radius:999px;
+  border:1px solid var(--navy);background:white;color:var(--navy)}
+.db .btn-primary,.db .btn[aria-pressed=true],.db-sizes button[aria-pressed=true],
+.db .btn:enabled:hover,.db-sizes button:enabled:hover{background:var(--navy);color:white}
+.db .btn-primary:hover{text-decoration:underline;text-underline-offset:3px}
+.db .btn:disabled{cursor:default}
+.db-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.db .notice .db-actions{margin-top:10px}
+.db-saved{font-size:14px;font-weight:600}
+.db-saved:before{content:"✓ ";font-weight:700}
+
+/* Size the row from its tallest reading. Keep every grid line, even in sparse layouts. */
+.db-viewport{overflow-x:auto;padding:5px;margin:-5px;scrollbar-color:var(--navy) white}
+.db-grid{display:grid;grid-auto-rows:minmax(clamp(170px,15cqi,186px),auto);gap:clamp(12px,1.5cqi,18px)}
+.db-grid.db-dense{
+  --gap:8px;gap:var(--gap);grid-auto-rows:minmax(174px,auto);
+  /* At least 68 px per track for a four-digit reading, with local scrolling on very wide grids. */
+  min-width:calc(var(--columns) * (68px + var(--gap)) - var(--gap))
+}
+.db-tile{position:relative;display:flex;flex-direction:column;background:white;color:var(--navy);
+  border:1px solid currentColor;border-radius:clamp(16px,1.8cqi,24px);isolation:isolate;container-type:inline-size}
+.db-content{display:flex;flex:1 0 auto;flex-direction:column;justify-content:space-between;gap:10px;
+  padding:clamp(16px,7cqi,22px);position:relative;isolation:isolate;border-radius:inherit;overflow-wrap:anywhere}
+.db-content h4{margin:0;font-size:16px;font-weight:600;display:flex;align-items:center;gap:9px;line-height:1.3}
+.db-content h4 svg{flex:none;width:32px;height:32px;padding:5px;border-radius:50%;background:var(--navy);color:white}
+.db-content strong{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 7px;font-size:clamp(30px,16cqi,48px);
+  line-height:1.12;font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.db-number,.db-unit,.db-content time{white-space:nowrap}
+.db-unit{font-weight:400;font-size:17px;letter-spacing:0}
+.db-content small{display:flex;gap:4px 6px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  line-height:1.4;font-size:13px}
+.db-content time{font-variant-numeric:tabular-nums}
+.db-label{font-weight:600}
+.db-label::before{content:"✓ ";font-weight:700}
+@container (min-width:255px){
+  .db-reading time::before{content:"";display:inline-block;vertical-align:-1px;margin-right:5px;
+    width:11px;height:11px;border:1.4px solid;border-radius:50%;
+    background:linear-gradient(currentColor,currentColor) center 24%/1px 36% no-repeat,
+      linear-gradient(currentColor,currentColor) 75% center/36% 1px no-repeat}
+  .db-switch h4 svg{color:var(--navy);background:white;padding:2px;border:1px solid}
+}
+.db-warning .db-label{background:var(--navy);color:white;padding:3px 10px;border-radius:999px;font-weight:700}
+.db-label[data-level=high]::before{content:"↑ "}
+.db-label[data-level=low]::before{content:"↓ "}
+.db-reading b{font-size:18px;line-height:1.3}
+.db-fault{outline:2px dashed currentColor;outline-offset:-6px}
+.db-fault b::before{content:"!";display:inline-grid;place-content:center;border-radius:50%;width:1.35em;height:1.35em;
+  background:var(--navy);color:white;margin-right:5px}
+.db-code{font-family:monospace;font-weight:700;overflow-wrap:anywhere;min-width:0}
+.db-range{font-size:14px}
+.db-featured .db-content{padding:clamp(18px,6cqi,36px)}
+.db-featured strong{font-size:clamp(42px,13cqi,78px)}
+.db-featured .db-unit{font-size:22px}
+.db-pin{position:absolute;top:18px;right:18px;display:inline-flex;gap:5px;align-items:center;font-size:12px;
+  background:var(--navy);color:white;border-radius:24px;padding:6px 10px;font-weight:600}
+.db-tile[data-kind=CONNECTION]{background:var(--navy)}
+.db-link{color:white}
+.db-link h4 svg{width:24px;height:24px;padding:0}
+.db-link strong{font-size:27px;letter-spacing:-.02em;align-items:center;gap:8px}
+.db-link i{flex:none;width:12px;height:12px;border:2px solid;border-radius:50%}
+.db-link .db-on{background:white}
+
+/* Keep the illustration in its own clipped layer, away from sensor values. */
+.db .btn.db-motion{display:none;padding:0;width:46px}
+.db-waterline,.db-wide-range{display:none}
+.db-waterline,.db-current{
+  position:absolute;overflow:hidden;pointer-events:none;z-index:-1
+}
+.db-current{width:38%;height:104px;top:50%;right:0;transform:translateY(-50%)}
+.db-waves{position:absolute;top:38%;height:62%;width:200%;max-width:none;left:0}
+.db-pond{position:absolute;inset:0 0 0 auto;width:43%;background:var(--navy)}
+.db-shore{position:absolute;left:-1px;width:40%;height:100%;top:0}
+.db-reeds{position:absolute;bottom:-2px;right:0;width:24%;max-height:58%}
+.db-pond:has(.db-probe)::before{content:"";position:absolute;top:0;bottom:50%;right:34.5%;width:1.5px;
+  transform:translateX(50%);background:white;z-index:1}
+.db-probe{position:absolute;right:8%;width:53%;height:100%;top:0}
+.db-surface{position:absolute;inset:0 0 auto;height:28%;background:white}
+.db-content .swimmers{container-type:size}
+.db-content .swimmer{line-height:0}
+.db-content .fish{width:min(29cqi,106px);height:auto}
+.db-pond .swimmer:nth-child(2) .fish{width:min(14cqi,55px)}
+.db-pond .swimmer:nth-child(3) .fish{width:min(19cqi,68px)}
+.db-pond .bubble{border:1px solid white;background:none;opacity:1}
+.db-current .fish{width:min(37cqi,68px)}
+@media (prefers-reduced-motion:no-preference){
+  .db .btn.db-motion{display:inline-flex;justify-content:center}
+  .db-waves{animation:drift 11s linear infinite}
+  .db-probe{animation:db-float 4s ease-in-out infinite alternate}
+  .db-content .swimmer{left:0;animation-name:db-swim}
+  .db-content .swimmer-back{animation-direction:reverse}
+  .db-pond .bubble{animation-name:db-rise}
+  .db[data-still=true] :is(.db-pond,.db-current) *{animation-play-state:paused}
+}
+@keyframes db-swim{
+  0%{transform:translate(-105%,0)}
+  35%{transform:translate(calc(35cqi - 65%),6px) rotate(2deg)}
+  65%{transform:translate(calc(65cqi - 35%),-5px) rotate(-3deg)}
+  100%{transform:translate(101cqi,0)}
+}
+@keyframes db-rise{
+  from{transform:translate(0,0)}
+  55%{transform:translate(7px,calc(-55cqh - 12px))}
+  to{transform:translate(-3px,calc(-100cqh - 28px))}
+}
+@keyframes db-float{from{transform:translateY(-4px)}to{transform:translateY(4px)}}
+@container (min-width:350px){
+  .db-grid .db-tile:not(.db-line,.db-featured) .db-waterline{
+    display:block;inset:0;border-radius:inherit
+  }
+  .db-edit .db-tile:not(.db-line,.db-featured):has(.db-waterline) :is(.db-grip,.db-right,.db-corner){
+    color:white
+  }
+  .db-edit .db-tile:not(.db-line,.db-featured):has(.db-waterline) .db-grip{
+    background:radial-gradient(circle closest-side,var(--navy) 75%,transparent 76%)
+  }
+  .db-tile:not(.db-line) .db-reading small{justify-content:flex-start;gap:8px}
+}
+@container (min-width:350px) and (max-width:430px){
+  .db-tile:not(.db-line) .db-reading:has(.db-waterline) small{
+    flex-direction:column;align-items:flex-start;gap:4px
+  }
+}
+@container (min-width:640px){
+  .db-pond{width:48%}
+  .db-tile:not(.db-line) .db-reading{padding:21px 30px;gap:6px}
+  .db-tile:not(.db-line) .db-reading strong{font-size:clamp(50px,5.6cqi,68px);letter-spacing:-.05em}
+  .db-reading .db-unit{font-weight:400;font-size:21px}
+  .db-tile:not(.db-line) .db-reading small{gap:16px;font-size:14px}
+  .db-reading time{border-left:1px solid;padding-left:16px}
+}
+@container (min-width:860px){
+  .db-tile:not(.db-line,.db-featured) .db-range{
+    display:grid;gap:4px;position:absolute;left:32%;top:50%;transform:translateY(-50%);
+    max-width:20%;padding-left:2.5cqi;border-left:1px solid;line-height:1.4
+  }
+  .db-range span{font-size:clamp(16px,1.8cqi,22px);font-weight:600}
+}
+
+/* Controls for the selected card. */
+.db-tools{position:sticky;top:8px;z-index:3;margin:0;padding:9px;min-width:0;border:1px solid;border-radius:22px;background:white}
+.db-tools strong{padding-inline:10px;font-size:14px}
+.db-tools .db-actions{gap:4px}
+.db-tools .btn,.db-sizes button{padding:8px 12px;font-size:14px;min-height:44px;gap:5px;border-color:transparent}
+.db-tools .db-remove{border:1px dashed currentColor}
+.db-sizes{display:flex;gap:2px;border-radius:999px;padding:3px;border:1px solid}
+.db-sizes button{font-weight:600}
+.db-extra{margin-left:auto}
+.db-options,.db-tools .hint{flex-basis:100%;padding:6px 4px 0;border-top:1px solid}
+.db-edit .db-tile{user-select:none;-webkit-user-select:none}
+.db-handle{position:absolute;inset:0;width:100%;height:100%;display:flex;justify-content:flex-end;
+  cursor:grab;border:none;padding:0;touch-action:pan-y;background:none;color:var(--navy);-webkit-touch-callout:none}
+.db-handle:focus-visible{outline-offset:-4px;border-radius:inherit}
+.db-grip{display:grid;place-items:center;touch-action:none;width:42px;height:44px;font:24px/1 Arial}
+.db-tile[data-kind=CONNECTION] :is(.db-grip,.db-resize,.db-handle){color:white;outline-color:white}
+.db-edit .db-content{padding-bottom:clamp(18px,7cqi,24px)}
+.db-edit .db-content h4{padding-right:42px}
+.db-edit .db-tile:hover{border-style:dashed}
+.db-edit .db-selected{outline:3px solid var(--navy);outline-offset:1px}
+.db-edit .db-moving{outline:3px dashed var(--navy)}
+.db-moving>.db-content{visibility:hidden}
+.db-ghost{position:fixed;pointer-events:none;z-index:100;transform:rotate(-2deg);outline:2px solid var(--navy)}
+@container dashboard (max-width:719px){
+  .db-grid{gap:11px;grid-auto-rows:minmax(166px,auto)}
+  .db-tools{gap:4px}
+  .db-tools .db-actions{gap:2px}
+  .db-bar{gap:10px}
+  .db .btn{font-size:13px;padding:8px 12px}
+  .db-tools .btn,.db-sizes button{font-size:13px;padding:6px 9px}
+  .db-extra{margin-left:0}
+}
+@container dashboard (max-width:480px){
+  .db-bar{align-items:flex-start}
+  .db-heading{flex-basis:100%}
+  .db-actions{gap:6px}
+  .db-tools{padding:6px}
+  .db-tools strong{padding-inline:4px;font-size:13px}
+  .db-tools .btn{gap:3px;font-size:12px;padding-inline:7px}
+  .db-tools .btn svg{width:15px}
+  .db-tools .db-actions{width:100%;justify-content:space-between}
+  .db>.db-extra{justify-content:flex-end}
+  .db-tools .db-actions:nth-child(2) .btn{padding-inline:5px}
+  .db-grid{gap:10px}
+}
+@container (max-width:254px){
+  .db-reading small{flex-direction:column;align-items:flex-start}
+  .db-content small{font-size:12px}
+  .db-content h4{font-size:14px;gap:6px}
+  .db-content h4 svg{width:28px;height:28px;padding:5px}
+  .db-content strong{font-size:clamp(24px,16cqi,36px)}
+  .db-unit{font-size:14px}
+  .db-content b{font-size:15px}
+  .db-link strong{font-size:18px}
+  .db-content{padding:13px}
+  .db-edit .db-content h4 svg{display:none}
+}
+@container (max-width:170px){
+  .db-content{padding:11px;gap:7px}
+  .db-content h4{font-size:13px}
+  .db-content strong{font-size:23px}
+  .db-unit{font-size:13px}
+  .db-link strong{font-size:16px}
+  .db-content small{font-size:12px}
+  .db-warning .db-label{padding:2px 4px}
+}
+@container (max-width:127px){
+  .db-content{padding:10px 6px;gap:6px;align-items:center;text-align:center}
+  .db-content h4,.db-content strong,.db-content small{justify-content:center;align-items:center}
+  .db-content h4 svg,.db-link i{display:none}
+  .db-reading strong,.db-content small{flex-direction:column}
+  .db-content strong{font-size:clamp(17px,28cqi,24px)}
+  .db-content small,.db-code,.db-range{font-size:11px}
+  .db-link strong,.db-reading b{font-size:14px}
+  .db-fault{padding-inline:8px}
+  .db-edit .db-tile:not(.db-featured) .db-content{padding-top:37px}
+  .db-edit .db-content h4{padding-right:0}
+  .db-edit .db-grip{width:100%;height:34px}
+}
+@container (max-width:340px){
+  .db-current{display:none}
+  .db-link strong{font-size:16px}
+  .db-featured .db-pin{font-size:11px;padding:4px;top:16px}
+  .db-featured .db-pin svg{width:15px}
+}
+@container (max-width:235px){
+  .db-featured .db-content{padding-top:54px}
+  .db-featured .db-content h4{padding-right:0}
+}
+
+/* A pin and its three neighbours can grow when a label or fault wraps. */
+.db-spotlight{grid-template-rows:repeat(3,minmax(96px,auto))}
+.db-featured .db-handle{cursor:pointer}
+.db-line .db-content{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;
+  padding:12px 20px;align-content:center;gap:5px 12px;align-items:center}
+.db-line .db-content h4{padding:0;font-size:15px}
+.db-line .db-content h4 svg{width:28px;height:28px;padding:4px}
+.db-line .db-content strong,.db-line .db-content b{grid-column:2;grid-row:1/3}
+.db-line .db-content strong{font-size:clamp(26px,6cqi,35px)}
+.db-line .db-unit{font-size:15px}
+.db-line .db-content b{font-size:15px;max-width:16ch}
+.db-line .db-content small{flex-direction:row;justify-content:flex-start;gap:4px 10px;font-size:12px}
+.db-edit .db-line .db-content{padding-right:52px;padding-bottom:17px}
+.db-line .db-grip{align-self:center}
+@container dashboard (max-width:719px){
+  .db-with-pin{grid-template-rows:repeat(3,minmax(68px,auto))}
+  .db-spotlight{grid-template-rows:repeat(3,minmax(57px,auto)) repeat(3,minmax(92px,auto))}
+  .db-spotlight .db-featured .db-content{padding:16px}
+  .db-spotlight .db-featured strong{font-size:42px}
+  .db-spotlight .db-featured h4{font-size:15px}
+  .db-spotlight .db-featured h4 svg{width:30px;height:30px;padding:5px}
+  .db-spotlight .db-featured .db-pin{top:14px}
+}
+@container (max-width:420px){
+  .db-line .db-content{padding-inline:12px;column-gap:6px}
+  .db-line .db-content h4{font-size:14px}
+  .db-line .db-content strong{font-size:23px}
+  .db-line .db-unit{font-size:13px}
+  .db-line .db-content small{font-size:11px}
+  .db-line .db-content b{max-width:10ch;font-size:13px}
+}
+@container dashboard (max-width:365px){
+  .db-tools .db-actions:nth-child(2) .btn svg{display:none}
+  .db-tools .db-actions:nth-child(2) .btn{padding-inline:4px}
+}
+@media (max-height:520px){.db-tools{position:static}}
+
+.db-resize{position:absolute;border:0;background:transparent;color:var(--navy);
+  padding:0;touch-action:none;display:grid;place-items:center}
+.db-right{right:0;top:0;bottom:24px;width:14px;cursor:ew-resize}
+.db-bottom{bottom:0;left:0;right:24px;height:14px;cursor:ns-resize}
+.db-corner{bottom:0;right:0;width:26px;height:26px;cursor:nwse-resize}
+.db-resize::after{content:"";border-radius:4px;background:currentColor}
+.db-right::after{width:3px;height:20px}
+.db-bottom::after{height:3px;width:20px}
+.db-corner::after{width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;background:none}
+.db-resize:focus-visible{outline-offset:-3px}
+.db-edit .db-grip{margin-right:12px}
+
+/* UI-004 and UI-007. Reserve touch targets without covering readings or drag handles. */
+.db-sensor-head{display:flex;align-items:center;flex-wrap:wrap;gap:3px 6px}
+.db-configure{display:grid;place-items:center;background:white;color:var(--navy);border:1px solid;
+  border-radius:50%;width:40px;height:40px;padding:0;letter-spacing:1px;font-size:12px;margin-left:auto}
+.db-configure:hover,.db-configure:focus-visible{background:var(--navy);color:white}
+.db-featured .db-configure{margin-left:4px}
+.db-featured:has(.db-configure) .db-sensor-head{padding-right:94px}
+.db-switch button{width:60px;max-width:100%;min-height:44px;padding:0;background:transparent;
+  color:var(--navy);border:none;position:relative;border-radius:22px;display:grid;align-items:center}
+.db-switch button::before,.db-switch button span{content:"";display:block;grid-area:1/1}
+.db-switch button::before{height:30px;border:2px solid;border-radius:20px;background:white}
+.db-switch button span{background:var(--navy);width:22px;height:22px;border-radius:50%;margin:0 6px;z-index:1}
+.db-switch button[aria-checked=true]::before{background:var(--navy)}
+.db-switch button[aria-checked=true] span{background:white;justify-self:end}
+.db-switch button:disabled::before{border-style:dashed}
+.db-switch button[data-unknown=true] span{justify-self:center;background:none;border:2px solid}
+.db-switch button[aria-busy=true]{cursor:progress}
+.db-switch small,.db-sensor-head button{font-weight:600}
+body:has(.db-dialog[open]){overflow:hidden}
+.db-dialog{margin:auto;width:min(460px,calc(100% - 24px));max-height:90dvh;overflow:auto;
+  border:1px solid;border-radius:24px;color:var(--navy);background:white;padding:clamp(18px,4vw,28px)}
+.db-dialog::backdrop{background:var(--navy);opacity:.48}
+.db-dialog h2{font-size:22px;line-height:1.3}
+.db-dialog p{line-height:1.55;font-size:15px;margin:12px 0}
+.db-dialog .db-actions{justify-content:flex-end;margin-top:20px}
+.db-option{margin-top:18px}
+.db-option+.db-option{padding-top:18px;border-top:1px dashed}
+.db-option p{margin:6px 0 0}
+.db-dialog [role=alert]{font-weight:700}
+.db-dialog button:focus-visible,.db-tile button:focus-visible{outline:3px double var(--navy);outline-offset:3px}
+@container (max-width:260px){
+  .db-sensor-head{justify-content:space-between}
+  .db-featured:has(.db-configure) .db-sensor-head{padding-right:0;padding-top:28px}
+  .db-sensor-head .db-configure{width:36px;height:36px}
+}
+@container (max-width:172px){
+  .db-sensor-head:has(.db-configure) h4 svg{display:none}
+}
+@container (max-width:128px){
+  .db-sensor-head{justify-content:center}
+  .db-sensor-head .db-configure{margin:0}
+}
+
+.db-state{display:inline-flex;align-items:center;gap:6px;line-height:1.4}
+.db-indicator{flex:none;width:1.25em;height:1.25em}
+.db-indicator[data-kind-icon=stopped]{fill:currentColor}
+.db-switch .db-retry{width:100%;font-weight:400}
+@container (max-width:127px){
+  .db-state{flex-direction:column;gap:3px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .db[data-still=false] .db-indicator[data-kind-icon=running]{animation:db-rotate 3s linear infinite}
+  .db[data-still=false] .db-indicator[data-kind-icon=busy]{animation:db-rotate .9s linear infinite}
+}
+@keyframes db-rotate{to{transform:rotate(1turn)}}

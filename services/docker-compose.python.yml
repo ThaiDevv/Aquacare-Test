@@ -8,6 +8,10 @@ services:
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true
+    depends_on:
+      postgres:
+        condition: service_healthy
+        required: false
     environment:
       SERVICE_NAME: svc-feeding-vision
       SERVER_PORT: "8084"
@@ -52,6 +56,10 @@ services:
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true
+    depends_on:
+      postgres:
+        condition: service_healthy
+        required: false
     environment:
       SERVICE_NAME: svc-ai-rag
       SERVER_PORT: "8085"
