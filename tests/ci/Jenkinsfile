@@ -71,5 +71,49 @@ pipeline {
                 }
             }
         }
+
+        stage('4a. Unit test web') {
+            agent {
+                docker {
+                    image 'node:24-slim'
+                    args '--security-opt label=disable'
+                    reuseNode true
+                }
+            }
+            environment {
+                OOSD_WEB_DIR = "${WORKSPACE}/web"
+            }
+            steps {
+                dir('tests/sprint-2/oop-49') {
+                    sh 'npm ci --cache $CACHE/npm'
+                    sh 'npx vitest run --reporter=default --reporter=junit --outputFile.junit=ket-qua/junit.xml'
+                }
+            }
+            post {
+                always {
+                    junit 'tests/sprint-2/oop-49/ket-qua/junit.xml'
+                }
+            }
+        }
+
+        stage('4b. Unit test Java') {
+            agent {
+                docker {
+                    image 'maven:3.9.9-eclipse-temurin-21'
+                    args '--security-opt label=disable'
+                    reuseNode true
+                }
+            }
+            steps {
+                dir('services') {
+                    sh 'mvn -B -ntp -Dcheckstyle.skip -Dmaven.repo.local=$CACHE/m2 test'
+                }
+            }
+            post {
+                always {
+                    junit 'services/*/target/surefire-reports/TEST-*.xml'
+                }
+            }
+        }
     }
 }
