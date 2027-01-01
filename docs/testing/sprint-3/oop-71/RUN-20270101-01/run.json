@@ -1,0 +1,12 @@
+{
+  "run": "RUN-20270101-01",
+  "task": "OOP-71",
+  "source": "OOP-45",
+  "sprint": "3",
+  "build": "d9aa23f07ad10e3ba0364b20789cfe9c4ee2fb705a35e714bca858531ee0a218",
+  "tester": "Trần Văn Thái",
+  "title": "Kiểm thử web: Hide/Disable và công tắc bơm, sục khí (OOP-45)",
+  "platform": "Fedora 44; GNOME 50.7 Wayland; Firefox 162.0.2; Bruno 4.3.0; DBeaver 26.3.1; Docker 29.10.2; Node v22.23.4; Python 3.15.2",
+  "environment": "LOCAL",
+  "created_at": "2027-01-01T21:28:29.097+07:00"
+}

@@ -1,0 +1,20 @@
+=== TC-POND-10.02-DB ===
+
+[2027-01-01 22:04:07 exit=0 ~/orca/workspaces/Aquacare-Test/burbot]
+$ docker exec aquacare-qa-postgres-1 psql -U postgres -d postgres -c "SELECT id, action_code, detail, logged_at FROM identity_schema.audit_logs ORDER BY logged_at DESC LIMIT 15;"
+                  id                  |   action_code   |                                                               detail                                                               |           logged_at           
+--------------------------------------+-----------------+------------------------------------------------------------------------------------------------------------------------------------+-------------------------------
+ 649ac67e-ed8e-4588-8f51-66f5531957a0 | SENSOR_DISABLED | {"pondId": "216340e0-ceb5-4cf3-b2b3-64f3136c3ae5", "channel": "LEVEL", "deviceMac": "A1:B2:C3:D4:E5:F6", "samplingEnabled": false} | 2027-01-01 14:49:55.137+00
+ 31077f6b-8cd2-4783-ad5d-2d87117fbac9 | SENSOR_DISABLED | {"pondId": "216340e0-ceb5-4cf3-b2b3-64f3136c3ae5", "channel": "TDS", "deviceMac": "A1:B2:C3:D4:E5:F6", "samplingEnabled": false}   | 2027-01-01 14:49:51.204651+00
+ 89238455-4663-4a84-b787-a81f08ef3db6 | LOGIN           | {"role": "CUSTOMER", "stage": "LOGIN", "outcome": "SUCCESS"}                                                                       | 2027-01-01 14:44:32.904086+00
+ a28dafed-d7da-43d3-a0b2-febf26e038ea | LOGIN           | {"role": "CUSTOMER", "stage": "LOGIN", "outcome": "SUCCESS"}                                                                       | 2027-01-01 14:40:26.370463+00
+ 0d3f8358-197f-4588-b87d-e12d0a42a9bc | LOGIN           | {"role": "CUSTOMER", "stage": "LOGIN", "outcome": "SUCCESS"}                                                                       | 2027-01-01 14:31:43.913809+00
+ 24fa69c3-64f6-4fe6-a63f-2674d8ce4451 | LOGIN           | {"role": "CUSTOMER", "stage": "LOGIN", "outcome": "SUCCESS"}                                                                       | 2027-01-01 14:31:31.038672+00
+ 1a9db87a-6a73-4a80-9017-4e81fc8f4911 | LOGIN           | {"role": "CUSTOMER", "stage": "LOGIN", "outcome": "SUCCESS"}                                                                       | 2027-01-01 14:31:14.276835+00
+ 06106349-5433-4ad0-aff6-d1fc01b0966c | MAC_BOUND       | {"pondId": "216340e0-ceb5-4cf3-b2b3-64f3136c3ae5", "source": "POND_CREATED", "deviceMac": "A1:B2:C3:D4:E5:F6"}                     | 2027-01-01 14:30:45.001435+00
+ 3a61f097-26cc-45c3-b124-d8817dca50b0 | LOGIN           | {"role": "CUSTOMER", "stage": "LOGIN", "outcome": "SUCCESS"}                                                                       | 2027-01-01 14:30:44.421151+00
+(9 rows)
+
+
+[2027-01-01 22:04:09 exit=0 ~/orca/workspaces/Aquacare-Test/burbot]
+$ exit
