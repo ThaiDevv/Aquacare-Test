@@ -51,4 +51,6 @@ GRANT SELECT, INSERT ON TABLE pond_config_schema.sensor_patch_results TO svc_pon
 ## Bằng chứng liên quan
 
 - [`../TC-OOP37-01/01-build-flyway-grants.log`](../TC-OOP37-01/01-build-flyway-grants.log)
-- [`../TC-OOP37-01/02-powershell-stack-flyway-grants.png`](../TC-OOP37-01/02-powershell-stack-flyway-grants.png)
+- [`../TC-OOP37-01/02-powershell-stack-flyway-grants.jpg`](../TC-OOP37-01/02-powershell-stack-flyway-grants.jpg)
+
+> *Ghi chú lịch sử:* Tệp này thuộc lượt `RUN-20270101-01` (khi đó ca lỗi quyền tạm mang mã `TC-OOP37-01`). Theo quy trình Sprint 3 của nhóm, chưa tạo Bug Jira và lỗi được xử lý ở Sprint 4. Tại lượt `RUN-20270101-02`, ca này đã được chuyển về đúng mã `TC-OOP37-04`.

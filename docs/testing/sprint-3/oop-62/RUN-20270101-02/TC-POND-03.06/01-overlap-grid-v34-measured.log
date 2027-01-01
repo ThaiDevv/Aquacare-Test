@@ -1,0 +1,12 @@
+=== TC-POND-03.06 Overlapping & Out-of-Grid Variants (Measured; BLOCKED Pending V-34) (2027-01-01T21:01:43.652+07:00) ===
+A: two cards at (0,0,3,2)        -> HTTP 422 {"code":"VALIDATION_ERROR","message":"Các thẻ không được chồng lấn.","correlationId":"8bec6fc4-51a7-4e21-b4c3-12035be71a57"}
+B: negative x=-1                 -> HTTP 422 {"code":"VALIDATION_ERROR","message":"Vị trí hoặc kích thước thẻ không hợp lệ: x","correlationId":"ac69492e-ec6b-44c4-b681-a8730f887d6b"}
+C: zero width w=0                -> HTTP 422 {"code":"VALIDATION_ERROR","message":"Vị trí hoặc kích thước thẻ không hợp lệ: w","correlationId":"95eb2428-62b8-4f1d-b24a-5e37b6fb4077"}
+D: x+w=14 (>12 cols assumed)     -> HTTP 204 
+E: duplicate targetCode=PH       -> HTTP 204 
+F: empty array []                -> HTTP 204 
+Extra: blank widgetType          -> HTTP 422 {"code":"VALIDATION_ERROR","message":"Loại thẻ hoặc mã đích không hợp lệ.","correlationId":"11585978-318e-4fdc-bb4c-468690f75bc0"}
+Extra: non-UUID id               -> HTTP 422 {"code":"VALIDATION_ERROR","message":"Mã thẻ phải là UUID.","correlationId":"8e2ae89d-c7b7-4b5d-954b-43691aec7cfa"}
+Extra: duplicate id              -> HTTP 422 {"code":"VALIDATION_ERROR","message":"Mã thẻ sai định dạng hoặc bị trùng.","correlationId":"019de051-8058-4ad8-914b-a33bd7d55135"}
+Extra: overlap near INT_MAX      -> HTTP 422 {"code":"VALIDATION_ERROR","message":"Các thẻ không được chồng lấn.","correlationId":"3c048915-c5c9-4528-b278-798207e0b944"}
+BLOCKED reason: V-34 in docs/testing/TEST-PLAN.md is not yet finalized (column count and whether server must reject duplicate targetCode / x+w > cols).
