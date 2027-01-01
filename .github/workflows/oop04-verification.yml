@@ -11,7 +11,7 @@ on:
       implementation_ref:
         description: Ref in ngnsusinn/aquacare-oosd to verify (branch, tag or PR ref; recorded as full SHA-256 commit ID)
         required: true
-        default: 9a9bc347982384e206ab3200fc2aa97513c567d02a24add2079ca4ea2bbe714b
+        default: sprint-1
 
 permissions:
   contents: read
@@ -27,7 +27,7 @@ jobs:
       - name: Checkout ngnsusinn/aquacare-oosd (SHA-256 repo)
         shell: bash
         run: |
-          target_ref="${{ inputs.implementation_ref || '9a9bc347982384e206ab3200fc2aa97513c567d02a24add2079ca4ea2bbe714b' }}"
+          target_ref="${{ inputs.implementation_ref || 'sprint-1' }}"
           git init --object-format=sha256 .qa-ci-source
           git -C .qa-ci-source remote add origin https://github.com/ngnsusinn/aquacare-oosd.git
           git -C .qa-ci-source fetch --depth 1 origin "$target_ref"
