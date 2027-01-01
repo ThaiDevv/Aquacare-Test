@@ -1,0 +1,12 @@
+=== TC-OOP37-03 Validation, Idempotency-Key & JWT Auth (2027-01-01T16:08:33.244+07:00) ===
+Missing Idempotency-Key      -> HTTP 422 (exp 422) code=VALIDATION_ERROR cid=True
+Empty Idempotency-Key        -> HTTP 422 (exp 422) code=VALIDATION_ERROR cid=True
+Malformed Idempotency-Key    -> HTTP 422 (exp 422) code=VALIDATION_ERROR cid=True
+Unknown channel OXYGEN       -> HTTP 422 (exp 422) code=VALIDATION_ERROR cid=True
+Empty body                   -> HTTP 422 (exp 422) code=VALIDATION_ERROR cid=True
+Non-boolean isHidden         -> HTTP 422 (exp 422) code=VALIDATION_ERROR cid=True
+Unknown field foo            -> HTTP 422 (exp 422) code=VALIDATION_ERROR cid=True
+Out-of-scope threshold       -> HTTP 422 (exp 422) code=VALIDATION_ERROR cid=True
+Out-of-scope notifyChannels  -> HTTP 422 (exp 422) code=VALIDATION_ERROR cid=True
+Missing JWT                  -> HTTP 401 (exp 401) code=UNAUTHORIZED cid=True
+Invalid JWT                  -> HTTP 401 (exp 401) code=UNAUTHORIZED cid=True
