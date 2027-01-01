@@ -1,0 +1,104 @@
+{
+  "compiler_environment": "Docker (aquacare-cpp-host-test:alpine; g++ (Alpine 13.2.1_git20240309) 13.2.1 20240309)",
+  "started_at": "2027-01-01T15:14:41.276+07:00",
+  "finished_at": "2027-01-01T15:14:52.665+07:00",
+  "duration_seconds": 11.389,
+  "compile_returncode": 0,
+  "run_returncode": 1,
+  "sources_compiled": [
+    "config_store.cpp",
+    "uart_bridge.cpp",
+    "serial_cli.cpp",
+    "portal_web.cpp",
+    "tests/test_esp32_oop33.cpp"
+  ],
+  "summary": {
+    "total": 10,
+    "passed": 9,
+    "failed": 1
+  },
+  "tests": [
+    {
+      "id": "UT-FW-01",
+      "group": "UT-FW-CORE",
+      "title": "Hop dong protocol_contract.h: topic, TLS/Data mode, CRC-16 va hang so",
+      "status": "PASSED",
+      "note": "",
+      "failures": []
+    },
+    {
+      "id": "UT-FW-02",
+      "group": "UT-FW-CORE",
+      "title": "ConfigStore NVS: mac dinh TLS=ca, gioi han bien heartbeat 15..30s va portal_pass ben vung",
+      "status": "PASSED",
+      "note": "",
+      "failures": []
+    },
+    {
+      "id": "UT-FW-03",
+      "group": "UT-FW-CORE",
+      "title": "SerialCli: doi WiFi/MQTT khong nap lai firmware, chan bien interval va che mat khau",
+      "status": "PASSED",
+      "note": "",
+      "failures": []
+    },
+    {
+      "id": "UT-FW-04",
+      "group": "UT-FW-CORE",
+      "title": "PortalWeb: Digest Auth LAN, /api/status no-store khong lo mat khau, /save doi WiFi & XSS escape",
+      "status": "PASSED",
+      "note": "",
+      "failures": []
+    },
+    {
+      "id": "UT-FW-05",
+      "group": "UT-FW-CORE",
+      "title": "Bao mat TLS=ca: thieu CA khong ket noi & khong ha insecure; MAC user mac dinh; backoff khi loi auth/TLS",
+      "status": "PASSED",
+      "note": "",
+      "failures": []
+    },
+    {
+      "id": "UT-FW-06",
+      "group": "UT-FW-CORE",
+      "title": "Heartbeat 10 phut (600s) voi hb_sec=20s: dung schema contracts/asyncapi.yaml, QoS 0 va delta 15..30s",
+      "status": "PASSED",
+      "note": "",
+      "failures": []
+    },
+    {
+      "id": "UT-FW-07",
+      "group": "UT-FW-HB-EDGE",
+      "title": "Bien chu ky heartbeat hb_sec=15s khi TLS handshake mat 3s (doi chieu nguon asyncapi.yaml 15..30s)",
+      "status": "FAILED",
+      "note": "HB#1@13200ms, HB#2@25000ms -> delta=11.8s",
+      "failures": [
+        "Khoang cach giua HB#1 va HB#2 phai trong [15, 30]s theo contracts/asyncapi.yaml, thuc te=11.800000s (do esp32-iot.ino:581 gan gLastHeartbeatMs=now truoc TLS handshake)"
+      ]
+    },
+    {
+      "id": "UT-FW-08",
+      "group": "UT-FW-CORE",
+      "title": "UartBridge: kiem khung CRC-16 dung/sai va chong tran bo dem dong",
+      "status": "PASSED",
+      "note": "",
+      "failures": []
+    },
+    {
+      "id": "UT-FW-09",
+      "group": "UT-FW-CORE",
+      "title": "WiFi reconnect 15s, SoftAP fallback sau 30s mat WiFi va tu dong dong SoftAP sau 180s",
+      "status": "PASSED",
+      "note": "",
+      "failures": []
+    },
+    {
+      "id": "UT-FW-10",
+      "group": "UT-FW-CORE",
+      "title": "NTP guard: chua co gio NTP khong gui telemetry nhung van gui heartbeat; co NTP gui du 4 kenh UTC",
+      "status": "PASSED",
+      "note": "",
+      "failures": []
+    }
+  ]
+}

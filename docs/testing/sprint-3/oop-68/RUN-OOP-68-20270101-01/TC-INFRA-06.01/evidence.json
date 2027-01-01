@@ -1,0 +1,75 @@
+{
+  "test_case_id": "TC-INFRA-06.01",
+  "status": "PASSED",
+  "started_at": "2027-01-01T14:32:14.560+07:00",
+  "finished_at": "2027-01-01T14:32:33.111+07:00",
+  "duration_seconds": 18.551,
+  "broker_health": "healthy",
+  "certificate_metadata": "subject=CN=mqtt-broker\nissuer=CN=AquaCare-Dev-CA\nnotBefore=Jan  1 07:32:17 2027 GMT\nnotAfter=Jan  1 07:32:17 2028 GMT\nsha256 Fingerprint=AE:5E:10:A7:16:53:D3:15:BE:56:5D:6F:8F:58:0B:83:D7:20:18:60:82:C7:03:D2:02:72:EC:19:D5:3E:A6:96\nX509v3 Subject Alternative Name: \n    DNS:localhost, DNS:mqtt-broker, IP Address:127.0.0.1, DNS:mqtt-qa.aquacare.local",
+  "variants": {
+    "A_valid_ca_localhost": {
+      "description": "Đúng CA (ca.crt), tên localhost, đúng tài khoản MAC",
+      "expected": "Publish thành công (exit 0) và subscriber nhận được tin",
+      "mosquitto_pub": {
+        "command": "docker exec oop68-mosquitto-b9b6dc5d mosquitto_pub -h localhost -p 8883 --cafile /mosquitto/certs/ca.crt -u 441BF6FDCA24 -P ***REDACTED*** -t aquacare/nodes/441BF6FDCA24/heartbeat -m {\"probe\": \"TC-INFRA-06.01-A\", \"ts\": \"2027-01-01T14:32:20.679+07:00\"} -q 0 -d",
+        "returncode": 0,
+        "stdout": "Client null sending CONNECT\nClient null received CONNACK (0)\nClient null sending PUBLISH (d0, q0, r0, m1, 'aquacare/nodes/441BF6FDCA24/heartbeat', ... (68 bytes))\nClient null sending DISCONNECT",
+        "stderr": "",
+        "elapsed_sec": 0.182
+      },
+      "subscriber_received": true,
+      "passed": true
+    },
+    "B_valid_ca_wrong_hostname": {
+      "description": "Đúng CA, tên khong-co.example (đã --add-host về IP broker)",
+      "expected": "Bị từ chối do sai tên máy chủ / SAN mismatch (exit != 0)",
+      "mosquitto_pub": {
+        "command": "docker run --rm --network oop68-net-b9b6dc5d --add-host khong-co.example:172.18.0.2 --entrypoint mosquitto_pub -v <TMP_CERT_DIR>\\ca.crt:/tmp/ca.crt:ro aquacare-mosquitto-oop68:b9b6dc5d -h khong-co.example -p 8883 --cafile /tmp/ca.crt -u 441BF6FDCA24 -P ***REDACTED*** -t aquacare/nodes/441BF6FDCA24/heartbeat -m {\"probe\":\"TC-INFRA-06.01-B\"} -d",
+        "returncode": 14,
+        "stdout": "Client null sending CONNECT\nError: host name verification failed.\nOpenSSL Error[0]: error:0A000086:SSL routines::certificate verify failed",
+        "stderr": "Error: Protocol error",
+        "elapsed_sec": 0.657
+      },
+      "passed": true
+    },
+    "C_tls_without_ca": {
+      "description": "Kết nối TLS tới localhost:8883 nhưng không đưa ca.crt",
+      "expected": "Bị từ chối do lỗi xác minh chứng chỉ tự ký (exit != 0)",
+      "mosquitto_pub": {
+        "command": "docker exec oop68-mosquitto-b9b6dc5d mosquitto_pub -h localhost -p 8883 --capath /etc/ssl/certs -u 441BF6FDCA24 -P ***REDACTED*** -t aquacare/nodes/441BF6FDCA24/heartbeat -m {\"probe\":\"TC-INFRA-06.01-C\"} -d",
+        "returncode": 14,
+        "stdout": "Client null sending CONNECT\nOpenSSL Error[0]: error:0A000086:SSL routines::certificate verify failed",
+        "stderr": "Error: Protocol error",
+        "elapsed_sec": 0.146
+      },
+      "paho_check": {
+        "connected": false,
+        "rc": null,
+        "error": "SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1148)"
+      },
+      "passed": true
+    },
+    "D_plain_tcp_on_8883": {
+      "description": "Kết nối không TLS (plain MQTT TCP) vào cổng 8883",
+      "expected": "Không kết nối được (listener 8883 từ chối plain TCP bằng TLS alert / wrong version number)",
+      "mosquitto_pub": {
+        "command": "docker exec oop68-mosquitto-b9b6dc5d mosquitto_pub -h localhost -p 8883 -u 441BF6FDCA24 -P ***REDACTED*** -t aquacare/nodes/441BF6FDCA24/heartbeat -m {\"probe\":\"TC-INFRA-06.01-D\"} -d",
+        "returncode": 14,
+        "stdout": "Client null sending CONNECT\nOpenSSL Error[0]: error:0A000086:SSL routines::certificate verify failed",
+        "stderr": "Error: Protocol error",
+        "elapsed_sec": 0.142
+      },
+      "paho_check": {
+        "connected": false,
+        "rc": null,
+        "error": "connect_timeout_or_closed"
+      },
+      "raw_plain_mqtt_probe": {
+        "connected_mqtt": false,
+        "detail": "TLS alert / closed (not MQTT CONNACK)",
+        "response_hex": ""
+      },
+      "passed": true
+    }
+  }
+}
