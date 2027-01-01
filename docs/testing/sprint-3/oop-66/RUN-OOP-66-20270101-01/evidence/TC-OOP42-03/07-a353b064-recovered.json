@@ -1,0 +1,35 @@
+{
+  "beforeRetry": [
+    "0",
+    "0"
+  ],
+  "recoveryMode": "Client replay after PostgreSQL recovery",
+  "recoveryAck": {
+    "cmd": "OFFLINE_SYNC_ACK",
+    "batchId": "oop66-db-recovery-a353b064",
+    "status": "CONFIRMED",
+    "acceptedRecords": 3,
+    "duplicateRecords": 0,
+    "confirmedAt": "2027-01-01T15:00:57.625293068Z"
+  },
+  "afterRetry": [
+    "1",
+    "12"
+  ],
+  "repeatAck": {
+    "cmd": "OFFLINE_SYNC_ACK",
+    "batchId": "oop66-db-recovery-a353b064",
+    "status": "CONFIRMED",
+    "acceptedRecords": 0,
+    "duplicateRecords": 3,
+    "confirmedAt": "2027-01-01T15:00:57.625293Z"
+  },
+  "afterRepeat": [
+    "1",
+    "12"
+  ],
+  "countOrder": [
+    "batches",
+    "telemetryRows"
+  ]
+}

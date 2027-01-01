@@ -1,0 +1,7 @@
+=== TC-POND-05.01 Hide TDS: 10s MQTT Watch -> 0 SET_MASK & 0 SensorMaskChanged (2027-01-01T21:01:43.911+07:00) ===
+Baseline: outbox={'MacBound:': 1, 'SensitiveActionPerformed:MAC_BOUND': 1, 'SensitiveActionPerformed:SAFETY_PROFILE_CHANGED': 30, 'SensitiveActionPerformed:SENSOR_DISABLED': 21, 'SensorMaskChanged:false': 21, 'SensorMaskChanged:true': 21} audit={'MAC_BOUND': 1, 'SAFETY_PROFILE_CHANGED': 30, 'SENSOR_DISABLED': 21} tds_before={'channel': 'TDS', 'isHidden': False, 'isSamplingEnabled': True, 'syncStatus': 'PENDING_SYNC', 'threshold': {'min': 200.0, 'max': 800.0, 'holdSeconds': 60}}
+PATCH Hide TDS -> HTTP 200 {"channel":"TDS","isHidden":true,"isSamplingEnabled":true,"syncStatus":"PENDING_SYNC","threshold":{"min":200.0,"max":800.0,"holdSeconds":60}}
+MQTT watch (aquacare/nodes/A1B2C3D4E5F6/commands, 10s after PATCH): messages=0, SET_MASK=0
+mosquitto_sub stderr: Timed out
+After Hide TDS (10s): outbox={'MacBound:': 1, 'SensitiveActionPerformed:MAC_BOUND': 1, 'SensitiveActionPerformed:SAFETY_PROFILE_CHANGED': 30, 'SensitiveActionPerformed:SENSOR_DISABLED': 21, 'SensorMaskChanged:false': 21, 'SensorMaskChanged:true': 21} audit={'MAC_BOUND': 1, 'SAFETY_PROFILE_CHANGED': 30, 'SENSOR_DISABLED': 21}
+Restore Show TDS -> HTTP 200 {"channel":"TDS","isHidden":false,"isSamplingEnabled":true,"syncStatus":"PENDING_SYNC","threshold":{"min":200.0,"max":800.0,"holdSeconds":60}}

@@ -1,0 +1,27 @@
+=== TC-OOP37-01 Build, Checkstyle, Flyway V1-V4 & Health (2027-01-01T16:08:13.028+07:00) ===
+Maven Checkstyle: BUILD SUCCESS, 0 Checkstyle violations (svc-common, svc-pond-config).
+--- Containers ---
+oop62-api-gateway | Up 12 minutes (healthy)
+oop62-event-bus | Up 15 minutes (healthy)
+oop62-mqtt-broker | Up 13 minutes (healthy)
+oop62-postgres | Up 15 minutes (healthy)
+oop62-svc-identity | Up 13 minutes (healthy)
+oop62-svc-iot-device | Up 13 minutes (healthy)
+oop62-svc-pond-config | Up 5 minutes (healthy)
+--- Flyway History ---
+installed_rank | version |           description           | success 
+----------------+---------+---------------------------------+---------
+              1 | 0       | << Flyway Baseline >>           | t
+              2 | 1       | create pond config tables       | t
+              3 | 2       | seed provisioned mac projection | t
+              4 | 3       | dashboard widgets               | t
+              5 | 4       | sensor patch results            | t
+(5 rows)
+--- Runtime Role Grants ---
+table_name      |     grantee     |             privs              
+----------------------+-----------------+--------------------------------
+ dashboard_widgets    | svc_pond_config | DELETE, INSERT, SELECT, UPDATE
+ sensor_patch_results | svc_pond_config | DELETE, INSERT, SELECT, UPDATE
+(2 rows)
+sensor_patch_results grants line: sensor_patch_results | svc_pond_config | DELETE, INSERT, SELECT, UPDATE
+DEFECT: DELETE sensor_patch_results as svc_pond_config SUCCEEDED (rc=0) because V4__sensor_patch_results.sql lacks REVOKE UPDATE, DELETE against ALTER DEFAULT PRIVILEGES in db/init/sql/init-schemas-roles.sql.

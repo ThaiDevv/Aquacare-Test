@@ -1,0 +1,8 @@
+=== TC-OOP37-02 Cross-User & ADMIN Ownership Check (403/404) (2027-01-01T21:50:44.362+07:00) ===
+Customer B GET pondA             -> HTTP 403 (exp 403) {"code":"FORBIDDEN","message":"Bạn không có quyền thao tác trên hồ sơ ao này.","correlationId":"5e3ec1c3-5b12-4a86-bc5e-86a6c0d38043"}
+Customer B PATCH replay Key A    -> HTTP 403 (exp 403) {"code":"FORBIDDEN","message":"Bạn không có quyền thao tác trên hồ sơ ao này.","correlationId":"55c7d697-bdef-4117-acca-d0639455aa21"}
+Customer B PUT layout pondA      -> HTTP 403 (exp 403) {"code":"FORBIDDEN","message":"Bạn không có quyền thao tác trên hồ sơ ao này.","correlationId":"b55725fe-c3f6-4655-8294-d59fab891220"}
+ADMIN PATCH pondA                -> HTTP 403 (exp 403) {"code":"FORBIDDEN","message":"Tài khoản không có quyền thực hiện thao tác này.","correlationId":"beaa10c7-48c1-44a4-b2d3-ba5b37df5e8e"}
+ADMIN PUT layout pondA           -> HTTP 403 (exp 403) {"code":"FORBIDDEN","message":"Tài khoản không có quyền thực hiện thao tác này.","correlationId":"a9bc189b-16bd-416e-ad8c-c9e7eb1a290b"}
+Customer A PATCH 404             -> HTTP 404 (exp 404) {"code":"POND_NOT_FOUND","message":"Không tìm thấy hồ sơ ao: 38035da6-7ed9-470e-b1cc-4d19e124e24d.","correlationId":"66ae69ae-6d73-4a93-9dda-efaa9161c261"}
+Customer A PUT layout 404        -> HTTP 404 (exp 404) {"code":"POND_NOT_FOUND","message":"Không tìm thấy hồ sơ ao: 38035da6-7ed9-470e-b1cc-4d19e124e24d.","correlationId":"c44e4814-de5a-4084-a11d-beeaf85910d8"}

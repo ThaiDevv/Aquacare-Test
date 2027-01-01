@@ -1,0 +1,12 @@
+{
+  "run": "RUN-20270101-01",
+  "task": "OOP-63",
+  "source": "OOP-41",
+  "sprint": "3",
+  "build": "13895a7d5c4d7352033a5c64fbcc48175e3d9c9d19f554c54f9a7e10b2af7112",
+  "tester": "Trần Hồng Sơn",
+  "title": "Kiểm thử svc-iot-device: lệnh rơ-le, mặt nạ kênh SET_MASK và ACK (OOP-41)",
+  "platform": "Windows-11-10.0.26300-SP0; Python Python 3.14.10; Docker 29.6.2",
+  "environment": "LOCAL",
+  "created_at": "2027-01-01T22:32:57.956+07:00"
+}

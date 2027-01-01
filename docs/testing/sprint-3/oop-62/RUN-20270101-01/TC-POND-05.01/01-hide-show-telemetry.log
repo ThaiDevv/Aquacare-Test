@@ -1,0 +1,7 @@
+=== TC-POND-05.01 Hide/Show PH & Telemetry Continuity (2027-01-01T16:08:14.246+07:00) ===
+Baseline: outbox={'MacBound:': 1, 'SensitiveActionPerformed:MAC_BOUND': 1, 'SensitiveActionPerformed:SAFETY_PROFILE_CHANGED': 20, 'SensitiveActionPerformed:SENSOR_DISABLED': 14, 'SensorMaskChanged:false': 14, 'SensorMaskChanged:true': 14} audit={'MAC_BOUND': 1, 'SAFETY_PROFILE_CHANGED': 20, 'SENSOR_DISABLED': 14} telemetry_PH=0 ph_before={'channel': 'PH', 'isHidden': False, 'isSamplingEnabled': True, 'syncStatus': 'PENDING_SYNC', 'threshold': {'min': 7.0, 'max': 8.5, 'holdSeconds': 60}}
+PATCH Hide PH -> HTTP 200 {"channel":"PH","isHidden":true,"isSamplingEnabled":true,"syncStatus":"PENDING_SYNC","threshold":{"min":7.0,"max":8.5,"holdSeconds":60}}
+Published 4 MQTT telemetry packets while PH hidden -> telemetry_PH 0 -> 4
+After Hide: outbox={'MacBound:': 1, 'SensitiveActionPerformed:MAC_BOUND': 1, 'SensitiveActionPerformed:SAFETY_PROFILE_CHANGED': 20, 'SensitiveActionPerformed:SENSOR_DISABLED': 14, 'SensorMaskChanged:false': 14, 'SensorMaskChanged:true': 14} audit={'MAC_BOUND': 1, 'SAFETY_PROFILE_CHANGED': 20, 'SENSOR_DISABLED': 14}
+PATCH Hide PH on unbound pond -> HTTP 200 {"channel":"PH","isHidden":true,"isSamplingEnabled":true,"syncStatus":"APPLIED","threshold":{"min":6.8,"max":7.8,"holdSeconds":45}}
+PATCH Show PH -> HTTP 200 {"channel":"PH","isHidden":false,"isSamplingEnabled":true,"syncStatus":"PENDING_SYNC","threshold":{"min":7.0,"max":8.5,"holdSeconds":60}}

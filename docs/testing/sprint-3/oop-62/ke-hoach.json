@@ -1,0 +1,262 @@
+[
+  {
+    "id": "TC-OOP37-01",
+    "title": "Gửi lặp PATCH Disable PH chỉ phát đúng 1 sự kiện SensorMaskChanged",
+    "requirements": "FR-POND-003;NFR-SEC-004",
+    "level": "INTEGRATION",
+    "type": "RELIABILITY;FUNCTIONAL",
+    "priority": "P1",
+    "version": "1.1",
+    "preconditions": "pondA gắn bo MAC A1:B2:C3:D4:E5:F6 đang bật PH; ghi nhận mốc outbox_events và audit_logs trước khi chạy.",
+    "data": "UUID A (tắt PH có xác nhận), UUID B (bật lại PH), gửi lại đúng A (kể cả sau restart svc-pond-config), dùng lại A với body khác (409), dùng A trên kênh TEMP, và 5 yêu cầu đồng thời với 5 UUID mới.",
+    "steps": [
+      "Gửi tắt PH có xác nhận bằng UUID A, bật lại PH bằng UUID B, rồi gửi lại đúng yêu cầu tắt PH bằng UUID A.",
+      "Gọi GET /api/v1/ponds/{pondA} xác nhận PH vẫn đang bật, đối chiếu outbox_events và audit_logs.",
+      "Khởi động lại container svc-pond-config rồi gửi lại đúng UUID A; xác nhận không phát thêm sự kiện.",
+      "Dùng lại UUID A với body khác (expect 409 IDEMPOTENCY_KEY_REUSED) và gửi UUID A trên kênh TEMP (expect 200).",
+      "Gửi đồng thời 5 bản sao tắt PH có xác nhận với 5 UUID mới khác nhau; xác nhận chỉ tăng đúng 1 SensorMaskChanged(false), rồi bật lại PH."
+    ],
+    "expected": "Chuỗi A -> B -> A trả 200, phát lại A trả kết quả ban đầu nhưng GET pondA giữ isSamplingEnabled=true; outbox chỉ tăng 2 SensorMaskChanged (false, true), 1 SENSOR_DISABLED, 2 SAFETY_PROFILE_CHANGED. Sau restart vẫn không tăng sự kiện. Khác nội dung cùng khóa trả 409 IDEMPOTENCY_KEY_REUSED; cùng khóa khác kênh trả 200; 5 luồng đồng thời chỉ sinh 1 sự kiện tắt."
+  },
+  {
+    "id": "TC-OOP37-02",
+    "title": "Sửa cảm biến hoặc bố cục ao của người khác bị từ chối với HTTP 403",
+    "requirements": "NFR-SEC-002;FR-POND-002;FR-POND-003",
+    "level": "INTEGRATION",
+    "type": "SECURITY",
+    "priority": "P1",
+    "version": "1.1",
+    "preconditions": "CUSTOMER A sở hữu pondA; CUSTOMER B không sở hữu pondA; ADMIN (admin@aquacare.local) đã đăng nhập.",
+    "data": "pondA của A; Idempotency-Key A của A; pondId ngẫu nhiên không tồn tại.",
+    "steps": [
+      "Dùng JWT của CUSTOMER B gọi GET /ponds/{pondA}, PATCH /ponds/{pondA}/sensors/PH (kể cả replay khóa A của A) và PUT /ponds/{pondA}/layout.",
+      "Dùng JWT của ADMIN gọi PATCH /ponds/{pondA}/sensors/PH và PUT /ponds/{pondA}/layout.",
+      "Dùng JWT của CUSTOMER A gọi PATCH và PUT tới pondId không tồn tại.",
+      "Đối chiếu GET /ponds/{pondA} trước và sau để chắc chắn không đổi."
+    ],
+    "expected": "5 yêu cầu trái quyền của CUSTOMER B và ADMIN trả HTTP 403; 2 yêu cầu tới UUID không tồn tại trả HTTP 404; pondA giữ nguyên byte-for-byte."
+  },
+  {
+    "id": "TC-OOP37-03",
+    "title": "Đổi bố cục ao A không làm đổi bố cục ao B và giữ nguyên sau restart",
+    "requirements": "FR-POND-002",
+    "level": "INTEGRATION",
+    "type": "RELIABILITY;FUNCTIONAL",
+    "priority": "P1",
+    "version": "1.1",
+    "preconditions": "Tài khoản CUSTOMER A sở hữu pondA và pondB.",
+    "data": "Bố cục A gồm 5 thẻ BC-01 (PH, TDS, TEMP, LEVEL, PUMP) và bố cục B gồm 4 thẻ khác (LEVEL, AERATOR, FEEDER, PH); payload xóa [].",
+    "steps": [
+      "Lưu bố cục 5 thẻ BC-01 cho pondA và bố cục 4 thẻ khác cho pondB qua PUT /api/v1/ponds/{id}/layout.",
+      "Khởi động lại container svc-pond-config, rồi đọc GET /ponds/{pondA}, GET /ponds/{pondB} và GET /ponds.",
+      "Gửi [] tới PUT /ponds/{pondA}/layout và đọc lại cả hai ao."
+    ],
+    "expected": "Lưu và xóa trả HTTP 204; sau restart dữ liệu và thứ tự thẻ của cả hai ao khớp 100%; sau khi xóa pondA, pondA.layout=[] còn pondB.layout giữ nguyên 4 thẻ."
+  },
+  {
+    "id": "TC-OOP37-04",
+    "title": "Build Maven, Checkstyle, Flyway V1–V4 và quyền tối thiểu svc_pond_config",
+    "requirements": "CON-TECH-001;FR-POND-002;FR-POND-003",
+    "level": "INTEGRATION",
+    "type": "MAINTAINABILITY;SECURITY",
+    "priority": "P1",
+    "version": "1.1",
+    "preconditions": "Mã nguồn ngnsusinn/aquacare-oosd sprint-3 tại merge commit PR #54 / OOP-38 (120e7cc282bdfa411ae9c2f5e09cfc10617b5628805245dea1e93039c8759198, gồm toàn bộ OOP-37 PR #53 và API lịch sử telemetry của OOP-38); stack Docker cô lập gồm PostgreSQL 15, RabbitMQ 3.13, Mosquitto 2.0, svc-identity, svc-pond-config, svc-iot-device và Kong 3.8.",
+    "data": "svc-pond-config Maven Checkstyle; Flyway V1..V4 (dashboard_widgets, sensor_patch_results); role runtime svc_pond_config.",
+    "steps": [
+      "Chạy Maven Checkstyle (google_checks.xml) cho svc-common và svc-pond-config.",
+      "Kiểm tra 7 container healthy và lịch sử flyway_admin.flyway_history_svc_pond_config đủ V1..V4.",
+      "Truy vấn information_schema.role_table_grants của role svc_pond_config và thử DELETE ... WHERE false trên sensor_patch_results."
+    ],
+    "expected": "Checkstyle 0 vi phạm, 7/7 container healthy, đủ Flyway V1..V4; bảng sensor_patch_results chỉ cấp SELECT, INSERT cho svc_pond_config (chặn UPDATE/DELETE)."
+  },
+  {
+    "id": "TC-OOP37-05",
+    "title": "Tắt/bật 4 kênh phát SensorMaskChanged qua Outbox, RabbitMQ, Audit và ao chưa gắn bo",
+    "requirements": "FR-POND-003;NFR-SEC-004",
+    "level": "INTEGRATION",
+    "type": "FUNCTIONAL",
+    "priority": "P1",
+    "version": "1.1",
+    "preconditions": "pondA gắn bo MAC A1:B2:C3:D4:E5:F6; pondNoMac chưa gắn bo; queue giám sát tạm gắn vào aquacare.events; svc-identity bật AuditEventConsumer.",
+    "data": "Tắt/bật PH và TEMP (kèm confirmSafetyProfileChange=true), TDS và LEVEL (không kèm xác nhận); pondNoMac thử tắt PH và TDS.",
+    "steps": [
+      "Tắt và bật lại PH, TEMP có xác nhận; đối chiếu HTTP 200, syncStatus=PENDING_SYNC, Outbox PUBLISHED, RabbitMQ và audit_logs tại svc-identity.",
+      "Tắt và bật lại TDS, LEVEL không kèm xác nhận; xác nhận có SENSOR_DISABLED nhưng không có SAFETY_PROFILE_CHANGED.",
+      "Thử tắt PH thiếu xác nhận, tắt PH có xác nhận và tắt TDS trên pondNoMac (chưa gắn bo)."
+    ],
+    "expected": "4 kênh tắt/bật trả 200 (PENDING_SYNC), Outbox 100% PUBLISHED, svc-identity nhận đủ 4 SENSOR_DISABLED + 4 SAFETY_PROFILE_CHANGED (PH/TEMP). Trên pondNoMac: thiếu xác nhận trả 409 SAFETY_CONFIRMATION_REQUIRED; đã xác nhận/TDS trả 409 NO_BOUND_DEVICE."
+  },
+  {
+    "id": "TC-OOP37-06",
+    "title": "Kiểm tra hợp lệ PATCH cảm biến, thiếu/sai Idempotency-Key và JWT (401/422)",
+    "requirements": "FR-POND-003;CON-API-001",
+    "level": "INTEGRATION",
+    "type": "SECURITY;FUNCTIONAL",
+    "priority": "P2",
+    "version": "1.1",
+    "preconditions": "Kong gateway hoạt động tại http://127.0.0.1:18000; có token hợp lệ của CUSTOMER A.",
+    "data": "Thiếu/rỗng/sai UUID Idempotency-Key; kênh OXYGEN; body rỗng {}; kiểu sai isHidden; trường lạ/ngoài phạm vi (threshold, notifyChannels); thiếu/sai JWT.",
+    "steps": [
+      "Gửi PATCH thiếu, rỗng hoặc sai định dạng UUID ở Idempotency-Key.",
+      "Gửi PATCH tới kênh OXYGEN, body rỗng {}, giá trị sai kiểu, trường lạ, threshold và notifyChannels (ngoài phạm vi OOP-37).",
+      "Gửi PATCH không có Authorization và kèm JWT giả qua Kong."
+    ],
+    "expected": "9 ca sai payload/khóa trả HTTP 422 với cấu trúc Error chuẩn {code, message, correlationId} không lộ stack trace; 2 ca JWT trả HTTP 401."
+  },
+  {
+    "id": "TC-OOP37-07",
+    "title": "Kiểm tra hợp đồng OpenAPI và client TypeScript sinh lại gọi live qua Kong",
+    "requirements": "CON-API-001;FR-POND-003",
+    "level": "INTEGRATION",
+    "type": "CONTRACT",
+    "priority": "P2",
+    "version": "1.1",
+    "preconditions": "Node 24 (Docker node:24-alpine); bản sao tạm thư mục web/ và contracts/openapi.yaml từ PR #53.",
+    "data": "PatchPondsSensorsRequestToJSON, PondConfigApi.patchPondsSensors với confirmSafetyProfileChange=true và Idempotency-Key qua Kong.",
+    "steps": [
+      "Chạy @redocly/cli@1.25.0 lint trên contracts/openapi.yaml.",
+      "Chạy npm ci, npm run typecheck, npm run lint và npm run build trên bản sao tạm của web/.",
+      "Gọi trực tiếp PondConfigApi.patchPondsSensors qua Kong để tắt rồi bật PH trên pondA."
+    ],
+    "expected": "Redocly exit 0; web typecheck/lint/build thành công; PatchPondsSensorsRequestToJSON giữ confirmSafetyProfileChange=true; gọi thực tế qua Kong trả 200."
+  },
+  {
+    "id": "TC-POND-03.04",
+    "title": "Lưu bố cục qua API đúng hợp đồng với bộ BC-01 đủ 5 thẻ",
+    "requirements": "FR-POND-002",
+    "level": "INTEGRATION",
+    "type": "CONTRACT",
+    "priority": "P1",
+    "version": "1.0",
+    "preconditions": "TK-A đã đăng nhập; pondA tồn tại (theo docs/testing/test-cases/POND.md §1, BC-01).",
+    "data": "BC-01: PH (0,0,3,2), TDS (3,0,3,2), TEMP (6,0,3,2), LEVEL (9,0,3,2), PUMP (0,2,6,2).",
+    "steps": [
+      "Gửi PUT /api/v1/ponds/{pondA}/layout với đủ 5 thẻ BC-01.",
+      "Gửi GET /api/v1/ponds/{pondA}."
+    ],
+    "expected": "Bước 1 trả 204. Bước 2: layout có 5 phần tử, từng bộ (targetCode, x, y, w, h) khớp chính xác BC-01."
+  },
+  {
+    "id": "TC-POND-03.05",
+    "title": "Từ chối thẻ có số đo sai kiểu (thiếu w, x chuỗi, w=1.5, thân là đối tượng)",
+    "requirements": "FR-POND-002",
+    "level": "INTEGRATION",
+    "type": "CONTRACT",
+    "priority": "P2",
+    "version": "1.0",
+    "preconditions": "pondA đang lưu bộ BC-01 (sau TC-POND-03.04).",
+    "data": "A: thiếu w; B: x=\"ba\"; C: w=1.5; D: thân là object {} thay vì array [].",
+    "steps": [
+      "Gửi PUT /api/v1/ponds/{pondA}/layout lần lượt với A, B, C, D.",
+      "Gọi GET /api/v1/ponds/{pondA} kiểm tra layout."
+    ],
+    "expected": "Cả 4 biến thể trả HTTP 422 với lỗi nghiệp vụ chuẩn; layout của pondA vẫn giữ nguyên BC-01."
+  },
+  {
+    "id": "TC-POND-03.06",
+    "title": "Bố cục có thẻ đè nhau hoặc nằm ngoài lưới (chờ chốt V-34)",
+    "requirements": "FR-POND-002",
+    "level": "INTEGRATION",
+    "type": "FUNCTIONAL",
+    "priority": "P2",
+    "version": "1.0",
+    "preconditions": "V-34 đã chốt (số cột lưới và việc máy chủ có kiểm chồng lấn/ngoài lưới không). pondA đang dùng BC-01.",
+    "data": "A: 2 thẻ cùng (0,0,3,2); B: x=-1; C: w=0; D: x+w=14 (vượt 12 cột giả định); E: 2 thẻ cùng targetCode=PH; F: mảng rỗng []; thêm kiểm tràn INT_MAX và trùng id.",
+    "steps": [
+      "Chạy đo thực tế từng biến thể A–F cùng kiểm tra tràn INT_MAX và trùng id trên PUT /api/v1/ponds/{pondA}/layout.",
+      "Khôi phục BC-01 sau mỗi lần thử và ghi số liệu thực tế; chưa chốt PASSED/FAILED do V-34 chưa được chốt."
+    ],
+    "expected": "CHƯA XÁC ĐỊNH (chờ chốt V-34 trong TEST-PLAN.md). Đề xuất: A–E trả 422 và giữ BC-01, F trả 204."
+  },
+  {
+    "id": "TC-POND-05.01",
+    "title": "Ẩn thẻ TDS không phát lệnh SET_MASK và không phát SensorMaskChanged",
+    "requirements": "FR-POND-003",
+    "level": "INTEGRATION",
+    "type": "FUNCTIONAL",
+    "priority": "P1",
+    "version": "1.0",
+    "preconditions": "pondA đang bật và hiện kênh TDS; mở lắng nghe MQTT aquacare/nodes/A1B2C3D4E5F6/commands bằng đúng tài khoản node A1B2C3D4E5F6 (MQTT_SIM_PASS — vì ACL chỉ cho tài khoản này đọc commands, còn aquacare_iot chỉ được ghi).",
+    "data": "Bản tin đối chứng PROBE_CHECK gửi vào aquacare/nodes/A1B2C3D4E5F6/commands trước khi test; sau đó gửi PATCH /api/v1/ponds/{pondA}/sensors/TDS với {\"isHidden\":true}.",
+    "steps": [
+      "Mở tiến trình mosquitto_sub lắng nghe topic aquacare/nodes/A1B2C3D4E5F6/commands bằng tài khoản A1B2C3D4E5F6 / MQTT_SIM_PASS.",
+      "Gửi bản tin đối chứng (probe) bằng aquacare_iot vào topic commands và xác nhận bộ nghe bắt được đúng bản tin đó.",
+      "Ghi mốc outbox_events, audit_logs; mở bộ nghe mới bằng A1B2C3D4E5F6, gửi PATCH /api/v1/ponds/{pondA}/sensors/TDS với {\"isHidden\":true} và chờ đủ 10 giây.",
+      "Kiểm tra toàn bộ bản tin MQTT bắt được, outbox_events, audit_logs và khôi phục hiện lại kênh TDS."
+    ],
+    "expected": "Bước đối chứng nhận đúng 1 bản tin probe. Bước ẩn TDS trả HTTP 200 với isHidden=true, isSamplingEnabled=true. Sau 10 giây: 0 lệnh SET_MASK trên MQTT, 0 sự kiện SensorMaskChanged và 0 dòng audit mới."
+  },
+  {
+    "id": "TC-POND-05.02",
+    "title": "Kênh TDS đang ẩn vẫn ghi đủ 12 mẫu lịch sử trong 60 giây",
+    "requirements": "FR-POND-003",
+    "level": "INTEGRATION",
+    "type": "FUNCTIONAL",
+    "priority": "P1",
+    "version": "1.0",
+    "preconditions": "Kênh TDS của pondA đang ẩn (isHidden=true, isSamplingEnabled=true); gửi 12 mẫu mỗi 5 giây theo POND.md.",
+    "data": "12 bản tin telemetry QoS 1 (mỗi 5 giây trong khoảng 60 giây) chứa kênh TDS tăng dần 301..312.",
+    "steps": [
+      "Ghi số dòng kênh TDS trong iot_device_schema.telemetry_logs trước khi phát.",
+      "Gửi 12 mẫu cách nhau 5 giây qua MQTT broker dưới tài khoản ACL A1B2C3D4E5F6.",
+      "Đếm lại số dòng TDS trong telemetry_logs (phải tăng đúng 12).",
+      "Gọi GET /api/v1/ponds/{pondA}/telemetry?channel=TDS&from=...&to=... cho cửa sổ 60 giây đó và đối chiếu 12 điểm."
+    ],
+    "expected": "Số dòng TDS trong CSDL tăng đúng 12; API GET /ponds/{pondA}/telemetry trả HTTP 200 với đúng 12 điểm."
+  },
+  {
+    "id": "TC-POND-10.03",
+    "title": "Gọi API tắt TEMP khi chưa xác nhận trả 409, gửi lại có xác nhận trả 200",
+    "requirements": "FR-POND-003;FR-FEED-002",
+    "level": "INTEGRATION",
+    "type": "CONTRACT",
+    "priority": "P1",
+    "version": "1.1",
+    "preconditions": "pondA đang bật đủ 4 kênh (PH, TDS, TEMP, LEVEL).",
+    "data": "PATCH /sensors/TEMP không có confirmSafetyProfileChange; PATCH /sensors/TEMP với confirmSafetyProfileChange=false; PATCH /sensors/TEMP gộp isHidden=true + không xác nhận; gửi lại có confirmSafetyProfileChange=true.",
+    "steps": [
+      "Gửi PATCH /ponds/{pondA}/sensors/TEMP với {\"isSamplingEnabled\":false} (dùng khóa K_TEMP).",
+      "Gửi thêm biến thể confirmSafetyProfileChange=false và biến thể gộp {\"isHidden\":true,\"isSamplingEnabled\":false}.",
+      "Gọi GET /ponds/{pondA} xác nhận TEMP vẫn isSamplingEnabled=true và isHidden=false; khóa K_TEMP chưa bị lưu.",
+      "Gửi lại bằng khóa K_TEMP kèm {\"isSamplingEnabled\":false,\"confirmSafetyProfileChange\":true}, sau đó bật lại TEMP."
+    ],
+    "expected": "3 yêu cầu thiếu xác nhận trả 409 SAFETY_CONFIRMATION_REQUIRED và không đổi trạng thái (không áp dụng dở dang isHidden, không đốt khóa K_TEMP); gửi lại có xác nhận trả 200 và tắt TEMP; bật lại trả 200."
+  },
+  {
+    "id": "TC-POND-10.04",
+    "title": "Xác nhận tắt PH ghi đúng user_id, correlation_id trong audit_logs và safetyProfile=NO_PH",
+    "requirements": "FR-POND-003;NFR-SEC-004;FR-FEED-002",
+    "level": "INTEGRATION",
+    "type": "SECURITY",
+    "priority": "P1",
+    "version": "1.1",
+    "preconditions": "pondA đang bật 4 kênh; gửi kèm X-Correlation-ID riêng.",
+    "data": "PATCH /api/v1/ponds/{pondA}/sensors/PH với {\"isSamplingEnabled\":false,\"confirmSafetyProfileChange\":true} và header X-Correlation-ID=qa-oop62-1004-<uuid>.",
+    "steps": [
+      "Gửi yêu cầu tắt PH có xác nhận kèm X-Correlation-ID định danh.",
+      "Chờ 5 giây, truy vấn dòng SAFETY_PROFILE_CHANGED mới nhất của pondA trong identity_schema.audit_logs để kiểm tra user_id = id của CUSTOMER A và correlation_id = X-Correlation-ID đã gửi.",
+      "Gọi GET /api/v1/ponds/{pondA}/feeding/profile (qua Kong -> svc-feeding-vision) để kiểm tra safetyProfile = NO_PH.",
+      "Bật lại PH sau khi kiểm tra."
+    ],
+    "expected": "Dòng kiểm toán SAFETY_PROFILE_CHANGED đúng user_id và correlation_id; GET /ponds/{pondA}/feeding/profile trả 200 với safetyProfile=NO_PH. (Nếu endpoint feeding/profile chưa được triển khai trong PR #53 thì ghi BLOCKED kèm bằng chứng thực tế.)"
+  },
+  {
+    "id": "TC-NFR-08.02",
+    "title": "Không sửa, không xóa, không truncate được bảng audit_logs và cách ly schema DB",
+    "requirements": "NFR-SEC-004;NFR-SEC-002",
+    "level": "INTEGRATION",
+    "type": "SECURITY",
+    "priority": "P1",
+    "version": "1.0",
+    "preconditions": "identity_schema.audit_logs đã có ít nhất 1 dòng từ các ca trước.",
+    "data": "UPDATE, DELETE, TRUNCATE bằng svc_identity và postgres (trigger bất biến); SELECT, UPDATE, DELETE từ đủ 6 role service còn lại (svc_pond_config, svc_iot_device, svc_feeding_vision, svc_ai_rag, svc_commerce_ops, svc_notification).",
+    "steps": [
+      "Bằng role svc_identity thử UPDATE, DELETE, TRUNCATE bảng identity_schema.audit_logs.",
+      "Bằng role postgres thử UPDATE, DELETE, TRUNCATE bảng identity_schema.audit_logs (kiểm tra trigger bất biến).",
+      "Bằng đủ 6 role service còn lại thử SELECT, UPDATE, DELETE trên identity_schema.audit_logs (18 phép thử chéo schema).",
+      "Kiểm tra số dòng bảng audit_logs không đổi."
+    ],
+    "expected": "24/24 lệnh đều bị từ chối với SQLSTATE 42501 / permission denied / append-only trigger; số dòng và nội dung bảng audit_logs giữ nguyên."
+  }
+]

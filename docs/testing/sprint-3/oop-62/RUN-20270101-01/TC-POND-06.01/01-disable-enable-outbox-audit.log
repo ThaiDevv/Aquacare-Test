@@ -1,0 +1,40 @@
+=== TC-POND-06.01 Disable/Enable 4 Channels, Outbox, Audit & Unbound Pond (2027-01-01T16:08:19.138+07:00) ===
+Disable PH confirmed (reusing K1) -> HTTP 200 {"channel":"PH","isHidden":false,"isSamplingEnabled":false,"syncStatus":"PENDING_SYNC","threshold":{"min":7.0,"max":8.5,"holdSeconds":60}}
+Enable PH -> HTTP 200 {"channel":"PH","isHidden":false,"isSamplingEnabled":true,"syncStatus":"PENDING_SYNC","threshold":{"min":7.0,"max":8.5,"holdSeconds":60}}
+Disable TEMP confirmed -> HTTP 200 {"channel":"TEMP","isHidden":false,"isSamplingEnabled":false,"syncStatus":"PENDING_SYNC","threshold":{"min":25.0,"max":32.0,"holdSeconds":60}}
+Enable TEMP -> HTTP 200 {"channel":"TEMP","isHidden":false,"isSamplingEnabled":true,"syncStatus":"PENDING_SYNC","threshold":{"min":25.0,"max":32.0,"holdSeconds":60}}
+Disable TDS (no confirm) -> HTTP 200 {"channel":"TDS","isHidden":false,"isSamplingEnabled":false,"syncStatus":"PENDING_SYNC","threshold":{"min":200.0,"max":800.0,"holdSeconds":60}}
+Enable TDS -> HTTP 200 {"channel":"TDS","isHidden":false,"isSamplingEnabled":true,"syncStatus":"PENDING_SYNC","threshold":{"min":200.0,"max":800.0,"holdSeconds":60}}
+Disable LEVEL (no confirm) -> HTTP 200 {"channel":"LEVEL","isHidden":false,"isSamplingEnabled":false,"syncStatus":"PENDING_SYNC","threshold":{"min":60.0,"max":95.0,"holdSeconds":60}}
+Enable LEVEL -> HTTP 200 {"channel":"LEVEL","isHidden":false,"isSamplingEnabled":true,"syncStatus":"PENDING_SYNC","threshold":{"min":60.0,"max":95.0,"holdSeconds":60}}
+Outbox delta: before={'MacBound:': 1, 'SensitiveActionPerformed:MAC_BOUND': 1, 'SensitiveActionPerformed:SAFETY_PROFILE_CHANGED': 20, 'SensitiveActionPerformed:SENSOR_DISABLED': 14, 'SensorMaskChanged:false': 14, 'SensorMaskChanged:true': 14} after={'MacBound:': 1, 'SensitiveActionPerformed:MAC_BOUND': 1, 'SensitiveActionPerformed:SAFETY_PROFILE_CHANGED': 24, 'SensitiveActionPerformed:SENSOR_DISABLED': 18, 'SensorMaskChanged:false': 18, 'SensorMaskChanged:true': 18}
+Audit delta:  before={'MAC_BOUND': 1, 'SAFETY_PROFILE_CHANGED': 20, 'SENSOR_DISABLED': 14} after={'MAC_BOUND': 1, 'SAFETY_PROFILE_CHANGED': 24, 'SENSOR_DISABLED': 18}
+Unbound pond PH no confirm -> 409 {"code":"SAFETY_CONFIRMATION_REQUIRED","message":"Cần xác nhận thay đổi hồ sơ an toàn cho ăn.","correlationId":"dbe9978a-15a1-4d81-adeb-b56d3bafa217"}
+Unbound pond PH confirmed -> 409 {"code":"NO_BOUND_DEVICE","message":"Hãy gắn bo trước khi đổi lấy mẫu.","correlationId":"48233f3e-689d-42a9-b011-896ffe1cd63b"}
+Unbound pond TDS no confirm -> 409 {"code":"NO_BOUND_DEVICE","message":"Hãy gắn bo trước khi đổi lấy mẫu.","correlationId":"c863d81d-4cdf-462b-b001-462d76615b6a"}
+GET pondA sensor channel order: ['PH', 'TDS', 'TEMP', 'LEVEL']
+SAFETY_PROFILE_CHANGED details:
+PH|false|true
+PH|true|false
+TEMP|false|true
+TEMP|true|false
+PH|false|true
+PH|true|false
+PH|false|true
+PH|true|false
+PH|false|true
+PH|true|false
+PH|false|true
+PH|true|false
+TEMP|false|true
+TEMP|true|false
+PH|false|true
+PH|true|false
+PH|false|true
+PH|true|false
+PH|false|true
+PH|true|false
+PH|false|true
+PH|true|false
+TEMP|false|true
+TEMP|true|false

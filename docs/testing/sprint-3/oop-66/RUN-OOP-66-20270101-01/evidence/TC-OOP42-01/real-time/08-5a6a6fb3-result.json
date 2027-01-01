@@ -1,0 +1,13 @@
+{
+  "Case": "TC-OOP42-01",
+  "Simulated outage seconds": 1800,
+  "Started_At": "2027-01-01T15:41:12.722955+00:00",
+  "Finished_At": "2027-01-01T16:11:14.036782+00:00",
+  "Clock multiplier": 1,
+  "Wall seconds including verification": 1801.31,
+  "Simulator exit": 0,
+  "Generated records": 360,
+  "PostgreSQL rows": "1440|360|1440|3611898637|3611898996",
+  "Expected rows / sequences / offline rows / first and last seq": "1440|360|1440|3611898637|3611898996",
+  "PASS": true
+}

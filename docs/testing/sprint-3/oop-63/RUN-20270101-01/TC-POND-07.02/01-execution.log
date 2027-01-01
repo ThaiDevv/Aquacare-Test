@@ -1,0 +1,5 @@
+[2027-01-01T22:30:41.611+07:00] TC-POND-07.02: AO-A OFFLINE (87.7s), gửi 3 PATCH: tắt TDS -> bật TDS -> tắt LEVEL
+  3 PATCH HTTP: 200, 200, 200; DB desired=7 sync=PENDING_SYNC
+  SET_MASK gửi khi online lại: [7]
+  DB active=7 desired=7 sync=SYNCED, simMask=7
+  GET /ponds: TDS(en=True, sync=PENDING_SYNC), LEVEL(en=False, sync=PENDING_SYNC)

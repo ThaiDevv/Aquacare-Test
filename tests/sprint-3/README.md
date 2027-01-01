@@ -9,5 +9,7 @@ Nhánh tích hợp là `sprint-3`. Mỗi task có PR riêng vào nhánh này. Cu
 | OOP-69 | Kiểm thử triển khai VPS: tên miền, TLS, cổng mở (OOP-51) | [Cách chạy & bộ Bruno](oop-69/README.md) · [Báo cáo và bằng chứng](../../docs/testing/sprint-3/oop-69/) |
 | OOP-73 | Kiểm thử ngưỡng cảnh báo và phát hiện vượt ngưỡng (OOP-43) | [Cách chạy & đặc tả ca](oop-73/README.md) · [Báo cáo và bằng chứng](../../docs/testing/sprint-3/oop-73/) |
 | OOP-71 | Kiểm thử web: Hide/Disable và công tắc bơm, sục khí (OOP-45) | [Cách chạy & bộ Bruno](oop-71/README.md) · [Báo cáo và bằng chứng](../../docs/testing/sprint-3/oop-71/) |
+| OOP-62 | Kiểm thử svc-pond-config: Hide/Disable và lưu bố cục thẻ (OOP-37) | [Cách chạy & bộ Postman](oop-62/README.md) · [Báo cáo và bằng chứng](../../docs/testing/sprint-3/oop-62/) |
+| OOP-63 | Kiểm thử svc-iot-device: lệnh rơ-le, mặt nạ kênh SET_MASK và ACK (OOP-41) | [Cách chạy & bộ Postman](oop-63/README.md) · [Báo cáo và bằng chứng](../../docs/testing/sprint-3/oop-63/) |
 
 Đặt mã kiểm thử và tài liệu kịch bản trong `tests/sprint-3/<mã-task-jira>/` và hồ sơ tương ứng trong `docs/testing/sprint-3/<mã-task-jira>/`. Dùng chữ thường cho tên thư mục, ví dụ `oop-70`, `oop-72`.

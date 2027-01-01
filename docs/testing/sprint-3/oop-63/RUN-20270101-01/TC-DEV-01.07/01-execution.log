@@ -1,0 +1,8 @@
+[2027-01-01T22:26:46.610+07:00] TC-DEV-01.07: Kiểm tra từ chối rơ-le và body sai
+  A-FEEDER: HTTP 422 body={"code":"VALIDATION_ERROR","message":"relay chỉ chấp nhận PUMP hoặc AERATOR","correlationId":"1e55d58d-d5cf-476c-bae3-961f81239196"}
+  B-LAMP: HTTP 422 body={"code":"VALIDATION_ERROR","message":"relay chỉ chấp nhận PUMP hoặc AERATOR","correlationId":"c4ca9fe1-eb4c-4901-abf1-5d2e2ce04409"}
+  C-STR-ON: HTTP 422 body={"code":"VALIDATION_ERROR","message":"Trường 'on' là bắt buộc và phải có kiểu boolean.","correlationId":"feebb3e6-91f9-4ce8-b0d7-3f903d4a3084"}
+  D-EMPTY-OBJ: HTTP 422 body={"code":"VALIDATION_ERROR","message":"Trường 'on' là bắt buộc và phải có kiểu boolean.","correlationId":"24398b25-352f-4061-82c2-86852e894a1e"}
+  E-NO-IDEM-KEY: HTTP 422 body={"code":"VALIDATION_ERROR","message":"Idempotency-Key là bắt buộc và phải có định dạng UUID.","correlationId":"be8db719-fb47-4a29-b613-0b48c2fe8953"}
+  F-EXTRA-FIELD: HTTP 422 body={"code":"VALIDATION_ERROR","message":"Trường không được hỗ trợ: 'extra'.","correlationId":"a1216a7c-986f-4b54-bd5a-c29d0a85abe1"}
+  MQTT commands phát ra: 0
