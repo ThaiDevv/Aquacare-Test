@@ -19,7 +19,7 @@ pipeline {
     }
 
     environment {
-        NHANH = 'sprint-3'
+        NHANH = 'sprint-4'
         CACHE = "${JENKINS_HOME}/cache"
         SONAR_USER_HOME = "${JENKINS_HOME}/cache/sonar"
         JACOCO = 'org.jacoco:jacoco-maven-plugin:0.8.15'
