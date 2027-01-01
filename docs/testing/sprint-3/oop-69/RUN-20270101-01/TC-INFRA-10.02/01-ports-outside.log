@@ -1,0 +1,60 @@
+=== TC-INFRA-10.02 ===
+
+[2027-01-01 14:55:45 exit=0 /tmp/oop69-local]
+$ nc -vz -w 3 app.shyne.page 5432 2>&1 | sed -E "s/[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/<VPS_IP>/g"
+Ncat: Version 7.92 ( https://nmap.org/ncat )
+nc -vz -w 3 app.shyne.page 5672 2>&1 | sed -E "s/[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/<VPS_IP>/g"
+nc -vz -w 3 app.shyne.page 15672 2>&1 | sed -E "s/[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/<VPS_IP>/g"
+Ncat: TIMEOUT.
+
+[2027-01-01 14:55:50 exit=0 /tmp/oop69-local]
+$ nc -vz -w 3 app.shyne.page 5672 2>&1 | sed -E "s/[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/<VPS_IP>/g"
+Ncat: Version 7.92 ( https://nmap.org/ncat )
+Ncat: TIMEOUT.
+
+[2027-01-01 14:55:53 exit=0 /tmp/oop69-local]
+$ nc -vz -w 3 app.shyne.page 15672 2>&1 | sed -E "s/[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/<VPS_IP>/g"
+Ncat: Version 7.92 ( https://nmap.org/ncat )
+Ncat: TIMEOUT.
+
+[2027-01-01 14:55:56 exit=0 /tmp/oop69-local]
+$ nc -vz -w 3 app.shyne.page 1883 2>&1 | sed -E "s/[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/<VPS_IP>/g"
+Ncat: Version 7.92 ( https://nmap.org/ncat )
+nc -vz -w 3 app.shyne.page 8000 2>&1 | sed -E "s/[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/<VPS_IP>/g"
+nc -vz -w 3 app.shyne.page 8081 2>&1 | sed -E "s/[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/<VPS_IP>/g"
+Ncat: TIMEOUT.
+
+[2027-01-01 14:56:20 exit=0 /tmp/oop69-local]
+$ nc -vz -w 3 app.shyne.page 8000 2>&1 | sed -E "s/[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/<VPS_IP>/g"
+Ncat: Version 7.92 ( https://nmap.org/ncat )
+Ncat: TIMEOUT.
+
+[2027-01-01 14:56:23 exit=0 /tmp/oop69-local]
+$ nc -vz -w 3 app.shyne.page 8081 2>&1 | sed -E "s/[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/<VPS_IP>/g"
+Ncat: Version 7.92 ( https://nmap.org/ncat )
+Ncat: TIMEOUT.
+
+[2027-01-01 14:56:26 exit=0 /tmp/oop69-local]
+$ clear
+
+[2027-01-01 14:57:29 exit=0 /tmp/oop69-local]
+$ nc -vz -w 3 app.shyne.page 80 2>&1 | sed -E "s/[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/<VPS_IP>/g"
+Ncat: Version 7.92 ( https://nmap.org/ncat )
+Ncat: Connected to <VPS_IP>:80.
+Ncat: 0 bytes sent, 0 bytes received in 0.13 seconds.
+
+[2027-01-01 14:57:31 exit=0 /tmp/oop69-local]
+$ nc -vz -w 3 app.shyne.page 443 2>&1 | sed -E "s/[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/<VPS_IP>/g"
+Ncat: Version 7.92 ( https://nmap.org/ncat )
+Ncat: Connected to <VPS_IP>:443.
+Ncat: 0 bytes sent, 0 bytes received in 0.04 seconds.
+
+[2027-01-01 14:57:33 exit=0 /tmp/oop69-local]
+$ nc -vz -w 3 mqtt.shyne.page 8883 2>&1 | sed -E "s/[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/<VPS_IP>/g"
+Ncat: Version 7.92 ( https://nmap.org/ncat )
+Ncat: Connected to <VPS_IP>:8883.
+Ncat: 0 bytes sent, 0 bytes received in 0.06 seconds.
+
+[2027-01-01 14:57:35 exit=0 /tmp/oop69-local]
+$ exit
+exit

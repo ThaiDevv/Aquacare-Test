@@ -1,0 +1,12 @@
+{
+  "run": "RUN-20270101-01",
+  "task": "OOP-69",
+  "source": "OOP-51",
+  "sprint": "3",
+  "build": "935f62a7a1e291b46a56ee87af59ee8ac72cffc6edbeebe395e391e32fdd9408",
+  "tester": "Trần Văn Thái",
+  "title": "Triển khai VPS: tên miền, TLS, cổng mở (STAGING)",
+  "platform": "Fedora 44; GNOME 50.7 Wayland; Firefox 162.0.2; Bruno 4.3.0; Docker 29.10.2; OpenSSL 3.6.5",
+  "environment": "STAGING",
+  "created_at": "2027-01-01T14:28:05.264+07:00"
+}

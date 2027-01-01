@@ -1,0 +1,13 @@
+info:
+  name: TC-OOP51-03 CORS OPTIONS evil
+  type: http
+  seq: 3
+
+http:
+  method: OPTIONS
+  url: https://api.shyne.page/api/v1/packages
+  headers:
+    - name: Origin
+      value: https://evil.example
+    - name: Access-Control-Request-Method
+      value: GET
