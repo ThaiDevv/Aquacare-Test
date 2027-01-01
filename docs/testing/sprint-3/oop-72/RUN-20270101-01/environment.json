@@ -1,0 +1,9 @@
+{
+  "os": "Windows 11 (10.0.26300, AMD64)",
+  "postman": "Postman Desktop (MQTT v5, Basic Auth svc-iot-device)",
+  "docker": "Docker Engine 28.3.0 / Docker Compose v2.38.1-desktop.1",
+  "broker": "eclipse-mosquitto:2.0.20 (deploy/docker-compose.yml, 127.0.0.1:1883, ACL theo MAC)",
+  "python": "Python 3.12.6",
+  "paho_mqtt": "2.2.0",
+  "simulator_fw_version": "sim-0.2.0 (Dữ liệu giả lập AquaCare)"
+}
