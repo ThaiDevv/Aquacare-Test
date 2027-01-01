@@ -1,0 +1,101 @@
+name: OOP-37 svc-pond-config verification (OOP-62)
+
+on:
+  pull_request:
+    paths:
+      - 'tests/sprint-3/oop-62/**'
+      - '.github/workflows/oop62-verification.yml'
+  workflow_dispatch:
+    inputs:
+      implementation_ref:
+        description: Implementation ref or commit SHA-256 in ngnsusinn/aquacare-oosd
+        required: true
+        default: c6b0396cf13d0fe9630692921784f6b6f2e19442300a9e17d95ed2fbecaca2ef
+
+permissions:
+  contents: read
+
+jobs:
+  oop62-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      EXPECTED_SHA: c6b0396cf13d0fe9630692921784f6b6f2e19442300a9e17d95ed2fbecaca2ef
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Checkout ngnsusinn/aquacare-oosd (SHA-256 repo)
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          IMPLEMENTATION_REF: ${{ inputs.implementation_ref }}
+        run: |
+          if [[ "$EVENT_NAME" == "workflow_dispatch" && -n "$IMPLEMENTATION_REF" ]]; then
+            target_ref="$IMPLEMENTATION_REF"
+          else
+            target_ref="$EXPECTED_SHA"
+          fi
+          git init --object-format=sha256 .qa-ci-source
+          git -C .qa-ci-source remote add origin https://github.com/ngnsusinn/aquacare-oosd.git
+          if ! git -C .qa-ci-source fetch --depth 1 origin "$target_ref" 2>/dev/null; then
+            git -C .qa-ci-source fetch --depth 1 origin refs/pull/53/head
+          fi
+          git -C .qa-ci-source checkout --detach FETCH_HEAD
+          echo "SOURCE_SHA=$(git -C .qa-ci-source rev-parse HEAD)" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build and Checkstyle svc-pond-config
+        shell: bash
+        run: |
+          mkdir -p .qa-oop62-stack
+          mvn -B -f .qa-ci-source/services/pom.xml -pl svc-pond-config -am -DskipTests validate | tee .qa-oop62-stack/maven-checkstyle.log
+
+      - name: Run OOP-62 isolated stack verification
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tests/sprint-3/oop-62/bootstrap_stack.py --source .qa-ci-source --stack-dir .qa-oop62-stack
+          docker compose -p aquacare-oop62 -f .qa-oop62-stack/docker-compose.oop62.yml --env-file .qa-oop62-stack/.env up -d --build --wait
+          run_id="RUN-$(date -u +%Y%m%d)-CI"
+          python tests/sprint-3/oop-62/run_oop62_verification.py \
+            --source .qa-ci-source \
+            --stack-dir .qa-oop62-stack \
+            --plan docs/testing/sprint-3/oop-62/ke-hoach.json \
+            --evidence "qa-evidence/oop62/$run_id" \
+            --sha "$SOURCE_SHA" \
+            --run-id "$run_id" \
+            --tester "GitHub Actions (oop62-verify)" \
+            --environment QA \
+            --platform "Ubuntu latest; Docker; Python 3.12; Node 24"
+          # Gate: fail if any case is SKIPPED or FAILED or BLOCKED
+          python -c "
+          import json, sys
+          s = json.load(open('qa-evidence/oop62/$run_id/summary.json', encoding='utf-8'))
+          print(s)
+          sys.exit(0 if s['FAILED'] == 0 and s['SKIPPED'] == 0 and s['BLOCKED'] == 0 and s['PASSED'] == s['total'] else 1)
+          "
+
+      - name: Tear down isolated stack
+        if: always()
+        shell: bash
+        run: |
+          if [[ -f .qa-oop62-stack/docker-compose.oop62.yml ]]; then
+            docker compose -p aquacare-oop62 -f .qa-oop62-stack/docker-compose.oop62.yml down -v || true
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oop62-verification-evidence
+          path: qa-evidence/oop62
