@@ -1,0 +1,1 @@
+1798814022: New client connected from 172.24.0.1:55496 as oop66-manual-3e0587b2 (p2, c1, k30, u'A1B2C3D4E5F6').

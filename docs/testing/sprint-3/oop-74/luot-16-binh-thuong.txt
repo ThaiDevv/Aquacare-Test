@@ -1,0 +1,62 @@
+Lượt build: http://localhost:8090/job/aquacare/16/
+Kết quả: SUCCESS
+Nhánh, mã commit: sprint-3 837c807
+Diễn tập: khong
+SonarQube: http://localhost:9000/dashboard?id=aquacare-java
+SonarQube: http://localhost:9000/dashboard?id=aquacare-web-python
+Bản dùng thử: http://localhost:18080 (API: http://localhost:18000)
+
+Các dòng chính trong log:
+
+[1. Lấy mã]
+
+[2. Kiểm hồ sơ]
+
+[3a. Build Java]
+
+[3b. Build web]
+
+[4a. Unit test web]
+
+[4b. Unit test Java]
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0
+
+[5a. SonarQube Java]
+SonarQube task '53c961b0-51d9-45e3-b827-1a6c98cdadbb' completed. Quality gate is 'OK'
+
+[5b. SonarQube web và Python]
+SonarQube task '8a43afda-8d36-427a-834b-4a9fbc7c7457' completed. Quality gate is 'OK'
+
+[5c. Chốt unit test]
+
+[6. Đóng gói]
+
+[7. Test tích hợp]
+
+[7a. Dựng hệ thống tạm]
+
+[7b. Smoke test]
+ĐẠT  1. 7 service đều sẵn sàng
+ĐẠT  1b. Trang web mở được
+ĐẠT  2a. Không token thì Kong trả 401
+ĐẠT  2b. GET /packages không cần token
+ĐẠT  3a. CUSTOMER đăng nhập được
+ĐẠT  3b. ADMIN đăng nhập được
+ĐẠT  4. CUSTOMER xem được danh sách ao
+ĐẠT  5. Chủ ao không thấy ao của người khác
+
+[Bản dùng thử]
+
+[8. Deploy]
+Bật bản 837c807
+
+[9. Smoke test sau deploy]
+ĐẠT  1. 7 service đều sẵn sàng
+ĐẠT  1b. Trang web mở được
+ĐẠT  2a. Không token thì Kong trả 401
+ĐẠT  2b. GET /packages không cần token
+ĐẠT  3a. CUSTOMER đăng nhập được
+ĐẠT  3b. ADMIN đăng nhập được
+ĐẠT  4. CUSTOMER xem được danh sách ao
+Đang chạy 837c807. Các thẻ giữ lại: 837c807 
+Finished: SUCCESS

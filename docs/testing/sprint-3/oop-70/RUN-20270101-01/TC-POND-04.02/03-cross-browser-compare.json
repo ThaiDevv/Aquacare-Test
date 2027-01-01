@@ -1,0 +1,60 @@
+{
+  "firefoxVersion": "162.0.1",
+  "identical": true,
+  "chromeCount": 5,
+  "firefoxCount": 5,
+  "chromeCards": [
+    {
+      "kind": "PH",
+      "col": "1 / span 3",
+      "row": "1 / span 2"
+    },
+    {
+      "kind": "TDS",
+      "col": "4 / span 3",
+      "row": "1 / span 2"
+    },
+    {
+      "kind": "TEMP",
+      "col": "7 / span 3",
+      "row": "1 / span 2"
+    },
+    {
+      "kind": "LEVEL",
+      "col": "10 / span 3",
+      "row": "1 / span 2"
+    },
+    {
+      "kind": "PUMP",
+      "col": "1 / span 6",
+      "row": "3 / span 2"
+    }
+  ],
+  "firefoxCards": [
+    {
+      "kind": "PH",
+      "col": "1 / span 3",
+      "row": "1 / span 2"
+    },
+    {
+      "kind": "TDS",
+      "col": "4 / span 3",
+      "row": "1 / span 2"
+    },
+    {
+      "kind": "TEMP",
+      "col": "7 / span 3",
+      "row": "1 / span 2"
+    },
+    {
+      "kind": "LEVEL",
+      "col": "10 / span 3",
+      "row": "1 / span 2"
+    },
+    {
+      "kind": "PUMP",
+      "col": "1 / span 6",
+      "row": "3 / span 2"
+    }
+  ]
+}

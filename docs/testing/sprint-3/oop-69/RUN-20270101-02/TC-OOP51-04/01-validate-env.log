@@ -1,0 +1,24 @@
+=== TC-OOP51-04 ===
+
+[2027-01-01 14:29:54 exit=0 ~/.cache/aquacare-test/935f62a7a1e2]
+=== TC-OOP51-04 ===
+
+[2027-01-01 14:34:25 exit=0 ~/.cache/aquacare-test/935f62a7a1e2]
+$ ./deploy/vps/scripts/validate-env.sh --env-file /tmp/oop69-local/env-missing-default.env --skip-file-checks
+ERROR [RABBITMQ_DEFAULT_PASS]: thiếu biến môi trường bắt buộc hoặc đang để trống
+ERROR [MQTT_PASSWORD]: còn mật khẩu mặc định/placeholder hoặc quá yếu (< 12 ký tự)
+FAIL: Phát hiện 2 lỗi cấu hình môi trường VPS. Đã dừng triển khai.
+
+[2027-01-01 14:34:43 exit=1 ~/.cache/aquacare-test/935f62a7a1e2]
+$ ./deploy/vps/scripts/validate-env.sh --env-file /tmp/oop69-local/env-bad-role.env --skip-file-checks
+ERROR [DB_USER_IDENTITY]: từ chối role quản trị/migration ('postgres') cho container runtime svc-identity; bắt buộc dùng đúng role DML-only 'svc_identity'
+ERROR [FLYWAY_ENABLED]: phải đặt là 'false' trên môi trường VPS (chạy migration riêng bằng migrate.sh)
+FAIL: Phát hiện 2 lỗi cấu hình môi trường VPS. Đã dừng triển khai.
+
+[2027-01-01 14:35:03 exit=1 ~/.cache/aquacare-test/935f62a7a1e2]
+$ ./deploy/vps/scripts/validate-env.sh --env-file /tmp/oop69-local/env-valid.env --skip-file-checks
+OK: Cấu hình môi trường VPS hợp lệ (/tmp/oop69-local/env-valid.env).
+
+[2027-01-01 14:35:27 exit=0 ~/.cache/aquacare-test/935f62a7a1e2]
+$ exit
+exit

@@ -1,0 +1,6 @@
+[2027-01-01T22:27:22.344+07:00] TC-POND-06.01: Tắt kênh TDS -> kiểm tra SensorMaskChanged, SET_MASK(13), ACK và GET /ponds/{AO-A} syncStatus
+  PATCH /sensors/TDS HTTP=200 body={"channel":"TDS","isHidden":false,"isSamplingEnabled":false,"syncStatus":"PENDING_SYNC","threshold":{"min":150.0,"max":600.0,"holdSeconds":30},"notifyChannels":["WEB_PUSH","EMAIL"]}
+  RabbitMQ SensorMaskChanged count=1, SensorMaskApplied count=1
+  MQTT SET_MASK count=1 commandId=780ec2d4-9e9f-4f5a-9ddc-bfeffe4391be ack={'commandId': '780ec2d4-9e9f-4f5a-9ddc-bfeffe4391be', 'status': 'APPLIED'}
+  DB iot_device_schema.device_runtime_states: active=13 desired=13 mask_sync_status=SYNCED
+  GET /ponds/{AO-A} TDS: isSamplingEnabled=False syncStatus=PENDING_SYNC (kỳ vọng POND.md: APPLIED)

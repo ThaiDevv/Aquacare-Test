@@ -1,0 +1,11 @@
+{
+  "seq": 410062,
+  "mask": 15,
+  "relays": {
+    "PUMP": false,
+    "AERATOR": false
+  },
+  "commands": [],
+  "records": [],
+  "batch": null
+}

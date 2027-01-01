@@ -1,0 +1,4 @@
+[2027-01-01T22:27:00.568+07:00] TC-DEV-01.03: GL-NODE --no-ack, kiểm tra API 202 ngay và WS TIMEOUT sau 3–4s
+  HTTP=202 (55.4 ms) cid=a53fc631-aeee-41b6-9e3b-cb5832941f60
+  WS TIMEOUT sau 3.07s: {"type": "command_result", "commandId": "a53fc631-aeee-41b6-9e3b-cb5832941f60", "cmd": "RELAY", "pondId": "b5163b20-bc63-4107-9c97-8b10f6fef1af", "deviceMac": "A1:B2:C3:D4:E5:F6", "status": "TIMEOUT", "relay": "PUMP", "desiredOn": true, "confirmedOn": false, "relayBitmap": 0, "relays": {"PUMP": false, "AERATOR": false}, "activeAdcMask": 15, "desiredAdcMask": 15, "maskSyncStatus": "SYNCED", "detail": "Thiết bị không phản hồi lệnh", "updatedAt": "2027-01-01T15:27:05.652108Z"}
+  DB relay_bitmap=0

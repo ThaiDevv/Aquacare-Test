@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>AquaCare OOP-63 — WebSocket &amp; Command Verification Monitor</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --ink: #111827;
+      --muted: #4b5563;
+      --line: #d1d5db;
+      --ok: #065f46;
+      --ok-bg: #d1fae5;
+      --warn: #92400e;
+      --warn-bg: #fef3c7;
+      --err: #991b1b;
+      --err-bg: #fee2e2;
+      --mono: "Cascadia Mono", Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--ink); font-size: 13px; }
+    header { background: #111827; color: #fff; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { margin: 0; font-size: 16px; font-weight: 600; }
+    header .meta { font-family: var(--mono); font-size: 12px; color: #d1d5db; }
+    main { padding: 14px 20px; display: grid; gap: 12px; grid-template-columns: 360px 1fr; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; }
+    .full { grid-column: 1 / -1; }
+    h2 { margin: 0 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+    .kv { display: grid; grid-template-columns: 140px 1fr; gap: 5px 8px; font-family: var(--mono); font-size: 12px; }
+    .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-weight: 600; font-size: 11px; font-family: var(--mono); }
+    .ok { background: var(--ok-bg); color: var(--ok); }
+    .warn { background: var(--warn-bg); color: var(--warn); }
+    .err { background: var(--err-bg); color: var(--err); }
+    table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 11.5px; }
+    th, td { border: 1px solid var(--line); padding: 4px 6px; text-align: left; vertical-align: top; }
+    th { background: #f3f4f6; }
+    .bars { display: flex; align-items: flex-end; gap: 4px; height: 110px; border-bottom: 1px solid #111827; padding: 8px 4px 0; position: relative; }
+    .bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
+    .bar { width: 100%; background: #1f2937; min-height: 2px; border-radius: 2px 2px 0 0; }
+    .bar-label { font-size: 9px; font-family: var(--mono); color: var(--muted); margin-top: 2px; }
+    .threshold { position: absolute; left: 0; right: 0; border-top: 1px dashed #dc2626; font-size: 10px; color: #dc2626; font-family: var(--mono); }
+    .log-box { max-height: 290px; overflow-y: auto; }
+    .summary-strip { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill { border: 1px solid var(--line); padding: 4px 9px; border-radius: 4px; font-family: var(--mono); font-size: 12px; background: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AquaCare OOP-63 · Live WebSocket &amp; Command Verification Monitor</h1>
+    <div class="meta" id="hdrMeta">Dữ liệu giả lập AquaCare · PR #58 (13895a7d)</div>
+  </header>
+  <main>
+    <section class="card">
+      <h2>Trạng thái thiết bị (WsDeviceStatus)</h2>
+      <div class="kv" id="statusKv">
+        <span>Case / Mode:</span><strong id="caseTag">—</strong>
+        <span>WS Connection:</span><span id="wsConn">—</span>
+        <span>Pond ID:</span><span id="pondId">—</span>
+        <span>Device MAC:</span><span id="deviceMac">—</span>
+        <span>Online Status:</span><span id="onlineStatus">—</span>
+        <span>Relay Bitmap:</span><span id="relayBitmap">—</span>
+        <span>PUMP / AERATOR:</span><span id="relays">—</span>
+        <span>activeAdcMask:</span><span id="activeMask">—</span>
+        <span>desiredAdcMask:</span><span id="desiredMask">—</span>
+        <span>maskSyncStatus:</span><span id="maskSync">—</span>
+        <span>Updated At:</span><span id="updatedAt">—</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Đo độ trễ ACK 20 lần (TC-OOP41-01 · NFR-PERF-001 &lt; 1000 ms)</h2>
+      <div class="summary-strip" id="latStats" style="margin-bottom:8px;">
+        <span class="pill">Chưa nạp dữ liệu latency</span>
+      </div>
+      <div class="bars" id="latBars"></div>
+    </section>
+
+    <section class="card full">
+      <h2>Nhật ký bản tin WebSocket / Sự kiện lệnh gần nhất</h2>
+      <div class="log-box">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Thời điểm</th>
+              <th>Type</th>
+              <th>CMD</th>
+              <th>Command ID</th>
+              <th>Status</th>
+              <th>Relay / Mask</th>
+              <th>Chi tiết (redacted)</th>
+            </tr>
+          </thead>
+          <tbody id="eventsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card full">
+      <h2>Tổng hợp kết quả 16 ca kiểm thử (RUN)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>TC ID</th>
+            <th>Mức / Ưu tiên</th>
+            <th>Tiêu đề</th>
+            <th>Trạng thái</th>
+            <th>Ghi chú / Kết quả chính</th>
+          </tr>
+        </thead>
+        <tbody id="summaryBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    const fmt = (v) => (v === undefined || v === null || v === "" ? "—" : String(v));
+    function renderBadge(text, cls) {
+      return `<span class="badge ${cls}">${fmt(text)}</span>`;
+    }
+    function applyStatus(ev) {
+      if (!ev) return;
+      document.getElementById("pondId").textContent = fmt(ev.pondId);
+      document.getElementById("deviceMac").textContent = fmt(ev.deviceMac);
+      const onlineCls = ev.status === "ONLINE" ? "ok" : "err";
+      document.getElementById("onlineStatus").innerHTML = renderBadge(ev.status, onlineCls);
+      document.getElementById("relayBitmap").textContent = `${fmt(ev.relayBitmap)} (0b${Number(ev.relayBitmap || 0).toString(2).padStart(4, "0")})`;
+      const r = ev.relays || {};
+      document.getElementById("relays").textContent = `PUMP=${r.PUMP} · AERATOR=${r.AERATOR}`;
+      document.getElementById("activeMask").textContent = `${fmt(ev.activeAdcMask)} (0b${Number(ev.activeAdcMask ?? 0).toString(2).padStart(4, "0")})`;
+      document.getElementById("desiredMask").textContent = `${fmt(ev.desiredAdcMask)} (0b${Number(ev.desiredAdcMask ?? 0).toString(2).padStart(4, "0")})`;
+      const syncCls = ev.maskSyncStatus === "SYNCED" ? "ok" : "warn";
+      document.getElementById("maskSync").innerHTML = renderBadge(ev.maskSyncStatus, syncCls);
+      document.getElementById("updatedAt").textContent = fmt(ev.updatedAt);
+    }
+    function addRow(idx, ev) {
+      const tr = document.createElement("tr");
+      const statusCls = ["APPLIED", "DUPLICATE", "ONLINE", "PASSED"].includes(ev.status) ? "ok"
+        : ["TIMEOUT", "REJECTED_LOCAL", "OFFLINE", "FAILED"].includes(ev.status) ? "err" : "warn";
+      const relayOrMask = ev.cmd === "RELAY"
+        ? `${fmt(ev.relay)} desired=${fmt(ev.desiredOn)} conf=${fmt(ev.confirmedOn)} bmp=${fmt(ev.relayBitmap)}`
+        : `act=${fmt(ev.activeAdcMask)} des=${fmt(ev.desiredAdcMask)} ${fmt(ev.maskSyncStatus)} bmp=${fmt(ev.relayBitmap)}`;
+      tr.innerHTML = `<td>${idx}</td><td>${fmt(ev.updatedAt || ev.at)}</td><td>${fmt(ev.type)}</td><td>${fmt(ev.cmd)}</td><td>${fmt((ev.commandId || "").slice(0, 18))}</td><td>${renderBadge(ev.status, statusCls)}</td><td>${relayOrMask}</td><td>${fmt(ev.detail)}</td>`;
+      document.getElementById("eventsBody").prepend(tr);
+    }
+    function renderLatency(samples) {
+      if (!samples || !samples.length) return;
+      const vals = samples.map((s) => Number(s.http_to_ws_ack_ms));
+      const sorted = [...vals].sort((a, b) => a - b);
+      const avg = (vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1);
+      const p95 = sorted[Math.min(sorted.length - 1, Math.ceil(sorted.length * 0.95) - 1)].toFixed(1);
+      const max = Math.max(...vals).toFixed(1);
+      const min = Math.min(...vals).toFixed(1);
+      const under1s = vals.filter((v) => v < 1000).length;
+      document.getElementById("latStats").innerHTML = `
+        <span class="pill">n=${vals.length}</span>
+        <span class="pill">min=${min} ms</span>
+        <span class="pill">avg=${avg} ms</span>
+        <span class="pill">p95=${p95} ms</span>
+        <span class="pill">max=${max} ms</span>
+        <span class="pill"><strong>&lt;1000ms: ${under1s}/${vals.length}</strong></span>
+      `;
+      const scaleMax = Math.max(1000, ...vals) * 1.05;
+      const bars = document.getElementById("latBars");
+      bars.innerHTML = "";
+      const thrPct = (1000 / scaleMax) * 100;
+      const thr = document.createElement("div");
+      thr.className = "threshold";
+      thr.style.bottom = `${thrPct}%`;
+      thr.textContent = "1000 ms (NFR-PERF-001)";
+      bars.appendChild(thr);
+      samples.forEach((s, i) => {
+        const w = document.createElement("div");
+        w.className = "bar-wrap";
+        const b = document.createElement("div");
+        b.className = "bar";
+        b.style.height = `${Math.max(2, (Number(s.http_to_ws_ack_ms) / scaleMax) * 100)}%`;
+        b.style.background = Number(s.http_to_ws_ack_ms) < 1000 ? "#111827" : "#b91c1c";
+        b.title = `#${i + 1} ${s.relay}=${s.desired_on}: ${s.http_to_ws_ack_ms} ms`;
+        const lbl = document.createElement("div");
+        lbl.className = "bar-label";
+        lbl.textContent = `${Math.round(Number(s.http_to_ws_ack_ms))}`;
+        w.appendChild(b);
+        w.appendChild(lbl);
+        bars.appendChild(w);
+      });
+    }
+    function renderSummary(cases) {
+      const tb = document.getElementById("summaryBody");
+      tb.innerHTML = "";
+      (cases || []).forEach((c) => {
+        const cls = c.status === "PASSED" ? "ok" : c.status === "FAILED" ? "err" : "warn";
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${fmt(c.id)}</td><td>${fmt(c.level)}/${fmt(c.priority)}</td><td>${fmt(c.title)}</td><td>${renderBadge(c.status, cls)}</td><td>${fmt(c.note)}</td>`;
+        tb.appendChild(tr);
+      });
+    }
+
+    async function loadSnapshot() {
+      try {
+        const res = await fetch("/state.json", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        document.getElementById("caseTag").textContent = fmt(data.caseTag);
+        if (data.headerMeta) document.getElementById("hdrMeta").textContent = data.headerMeta;
+        document.getElementById("wsConn").innerHTML = renderBadge(data.wsConn || "READY", data.wsConn === "OPEN" ? "ok" : "warn");
+        if (data.deviceStatus) applyStatus(data.deviceStatus);
+        if (Array.isArray(data.events)) {
+          document.getElementById("eventsBody").innerHTML = "";
+          data.events.forEach((e, i) => addRow(i + 1, e));
+        }
+        renderLatency(data.latencySamples || []);
+        renderSummary(data.summaryCases || []);
+      } catch (err) {
+        console.error(err);
+      }
+    }
+    loadSnapshot();
+    const params = new URLSearchParams(location.search);
+    if (params.get("poll") === "1") {
+      setInterval(loadSnapshot, 1000);
+    }
+  </script>
+</body>
+</html>

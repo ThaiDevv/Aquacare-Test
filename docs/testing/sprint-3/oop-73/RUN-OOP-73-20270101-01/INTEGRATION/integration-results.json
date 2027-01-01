@@ -1,0 +1,1016 @@
+{
+  "test_run_id": "RUN-OOP-73-20270101-01",
+  "build_commit": "13895a7d5c4d7352033a5c64fbcc48175e3d9c9d19f554c54f9a7e10b2af7112",
+  "started_at": "2027-01-01T16:27:29+07:00",
+  "finished_at": "2027-01-01T16:33:03+07:00",
+  "duration_seconds": 333.86,
+  "total": 18,
+  "passed": 18,
+  "failed": 0,
+  "cases": [
+    {
+      "test_case_id": "TC-POND-08.01",
+      "status": "PASSED",
+      "started_at": "2027-01-01T16:27:31+07:00",
+      "finished_at": "2027-01-01T16:27:32+07:00",
+      "duration_seconds": 0.95,
+      "actual_result": "4/4 PATCH tra HTTP 200; GET AO-A: PH=6.5-8.5, TEMP=26.0-32.0; GET AO-X: PH=7.0-8.0, TEMP=24.0-28.0; threshold_projection dong bo dung cho ca 2 ao.",
+      "notes": "",
+      "details": {
+        "patch_statuses": [
+          {
+            "pond": "AO-A",
+            "channel": "PH",
+            "http": 200,
+            "threshold": {
+              "min": 6.5,
+              "max": 8.5,
+              "holdSeconds": 60
+            }
+          },
+          {
+            "pond": "AO-A",
+            "channel": "TEMP",
+            "http": 200,
+            "threshold": {
+              "min": 26.0,
+              "max": 32.0,
+              "holdSeconds": 60
+            }
+          },
+          {
+            "pond": "AO-X",
+            "channel": "PH",
+            "http": 200,
+            "threshold": {
+              "min": 7.0,
+              "max": 8.0,
+              "holdSeconds": 60
+            }
+          },
+          {
+            "pond": "AO-X",
+            "channel": "TEMP",
+            "http": 200,
+            "threshold": {
+              "min": 24.0,
+              "max": 28.0,
+              "holdSeconds": 60
+            }
+          }
+        ],
+        "ao_a": {
+          "PH": {
+            "min": 6.5,
+            "max": 8.5,
+            "holdSeconds": 60
+          },
+          "TEMP": {
+            "min": 26.0,
+            "max": 32.0,
+            "holdSeconds": 60
+          },
+          "projection": {
+            "PH": {
+              "min": 6.5,
+              "max": 8.5,
+              "hold_seconds": 60,
+              "is_sampling_enabled": true,
+              "breach_state": "NORMAL",
+              "pending_since": null,
+              "last_evaluated_at": null
+            },
+            "TEMP": {
+              "min": 26.0,
+              "max": 32.0,
+              "hold_seconds": 60,
+              "is_sampling_enabled": true,
+              "breach_state": "NORMAL",
+              "pending_since": null,
+              "last_evaluated_at": null
+            }
+          }
+        },
+        "ao_x": {
+          "PH": {
+            "min": 7.0,
+            "max": 8.0,
+            "holdSeconds": 60
+          },
+          "TEMP": {
+            "min": 24.0,
+            "max": 28.0,
+            "holdSeconds": 60
+          },
+          "projection": {
+            "PH": {
+              "min": 7.0,
+              "max": 8.0,
+              "hold_seconds": 60,
+              "is_sampling_enabled": true,
+              "breach_state": "NORMAL",
+              "pending_since": null,
+              "last_evaluated_at": null
+            },
+            "TEMP": {
+              "min": 24.0,
+              "max": 28.0,
+              "hold_seconds": 60,
+              "is_sampling_enabled": true,
+              "breach_state": "NORMAL",
+              "pending_since": null,
+              "last_evaluated_at": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "test_case_id": "TC-POND-08.02",
+      "status": "PASSED",
+      "started_at": "2027-01-01T16:27:59+07:00",
+      "finished_at": "2027-01-01T16:29:32+07:00",
+      "duration_seconds": 93.01,
+      "actual_result": "Gui pH=8.2 dong thoi 90s (19 mau/5s) vao AO-A (6.5-8.5) va AO-X (7.0-8.0), hold=60s: AO-X phat dung 1 ThresholdBreached (value=8.2, min=7.0, max=8.0); AO-A phat 0 su kien.",
+      "notes": "",
+      "details": {
+        "ao_a_breaches": [],
+        "ao_x_breaches": [
+          {
+            "received_at": "2027-01-01T09:28:59.500Z",
+            "received_ts": 1798795739.500886,
+            "routing_key": "device.threshold.breached",
+            "payload": {
+              "max": 8.0,
+              "min": 7.0,
+              "value": 8.2,
+              "pondId": "fb9742f7-f0b4-4074-92cd-32aa48e9f68f",
+              "channel": "PH",
+              "eventId": "b94f00e7-7541-47e9-b812-ecedb7bd02a3",
+              "eventType": "ThresholdBreached",
+              "occurredAt": "2027-01-01T09:28:59.472856878Z",
+              "correlationId": "b94f00e7-7541-47e9-b812-ecedb7bd02a3"
+            }
+          }
+        ],
+        "asyncapi_errors": []
+      }
+    },
+    {
+      "test_case_id": "TC-POND-08.03",
+      "status": "PASSED",
+      "started_at": "2027-01-01T16:29:32+07:00",
+      "finished_at": "2027-01-01T16:29:57+07:00",
+      "duration_seconds": 24.76,
+      "actual_result": "PATCH AO-A PH->6.5-8.0 (hold=10s) tra HTTP 200; phat 1 ThresholdUpdated; ThresholdBreached xuat hien sau 12.1s (nam trong 10-20s); threshold_projection.max_threshold=8.0; khong khoi dong lai service (PID svc-pond-config=8128, svc-iot-device=8050, RestartCount=0).",
+      "notes": "",
+      "details": {
+        "patch_http": 200,
+        "patch_at": "2027-01-01T09:29:32.543Z",
+        "threshold_updated": [
+          {
+            "received_at": "2027-01-01T09:29:32.749Z",
+            "received_ts": 1798795772.749017,
+            "routing_key": "pond.threshold.updated",
+            "payload": {
+              "max": 8.0,
+              "min": 6.5,
+              "pondId": "12e49b10-d7b4-4875-a7db-bf980ad4ad85",
+              "channel": "PH",
+              "eventId": "4747b2a4-52a5-4d50-85f5-3e0e54e7055c",
+              "eventType": "ThresholdUpdated",
+              "occurredAt": "2027-01-01T09:29:32.583858251Z",
+              "holdSeconds": 10,
+              "correlationId": "53a76612-2ea9-47c0-a19a-e1253d8eabb5"
+            }
+          }
+        ],
+        "threshold_breached": [
+          {
+            "received_at": "2027-01-01T09:29:44.646Z",
+            "received_ts": 1798795784.646165,
+            "routing_key": "device.threshold.breached",
+            "payload": {
+              "max": 8.0,
+              "min": 6.5,
+              "value": 8.2,
+              "pondId": "12e49b10-d7b4-4875-a7db-bf980ad4ad85",
+              "channel": "PH",
+              "eventId": "4dbfff61-f554-4646-b7ee-d43b642f28d3",
+              "eventType": "ThresholdBreached",
+              "occurredAt": "2027-01-01T09:29:44.549066369Z",
+              "correlationId": "4dbfff61-f554-4646-b7ee-d43b642f28d3"
+            }
+          }
+        ],
+        "breach_delay_seconds": 12.1,
+        "projection": {
+          "min": 6.5,
+          "max": 8.0,
+          "hold_seconds": 10,
+          "is_sampling_enabled": true,
+          "breach_state": "NORMAL",
+          "pending_since": null,
+          "last_evaluated_at": "2027-01-01 09:29:29.411+00"
+        },
+        "containers_before": {
+          "pond": {
+            "pid": 8128,
+            "restart_count": 0,
+            "started_at": "2027-01-01T09:24:51.385289601Z"
+          },
+          "iot": {
+            "pid": 8050,
+            "restart_count": 0,
+            "started_at": "2027-01-01T09:24:51.007096891Z"
+          }
+        },
+        "containers_after": {
+          "pond": {
+            "pid": 8128,
+            "restart_count": 0,
+            "started_at": "2027-01-01T09:24:51.385289601Z"
+          },
+          "iot": {
+            "pid": 8050,
+            "restart_count": 0,
+            "started_at": "2027-01-01T09:24:51.007096891Z"
+          }
+        }
+      }
+    },
+    {
+      "test_case_id": "TC-POND-08.05",
+      "status": "PASSED",
+      "started_at": "2027-01-01T16:27:32+07:00",
+      "finished_at": "2027-01-01T16:27:33+07:00",
+      "duration_seconds": 1.63,
+      "actual_result": "PATCH tra HTTP 200 (notifyChannels=['WEB_PUSH', 'EMAIL']); GET /api/v1/ponds/{AO-A} tra notifyChannels=['WEB_PUSH', 'EMAIL'] dung theo OpenAPI 0.2.4; khong phat thua ThresholdUpdated (0 su kien).",
+      "notes": "V-36 (TEST-PLAN.md): OOP-43 da bo sung truong notifyChannels vao SensorChannelConfig (OpenAPI 0.2.4 / PondMapper) nen web doc lai duoc kenh nhan da luu; phan svc-notification doc/gui canh bao van thuoc pham vi Sprint 4/6.",
+      "details": {
+        "patch_http": 200,
+        "patch_response": {
+          "channel": "PH",
+          "isHidden": false,
+          "isSamplingEnabled": true,
+          "syncStatus": "APPLIED",
+          "threshold": {
+            "min": 6.5,
+            "max": 8.5,
+            "holdSeconds": 60
+          },
+          "notifyChannels": [
+            "WEB_PUSH",
+            "EMAIL"
+          ]
+        },
+        "get_sensor_ph": {
+          "channel": "PH",
+          "isHidden": false,
+          "isSamplingEnabled": true,
+          "syncStatus": "APPLIED",
+          "threshold": {
+            "min": 6.5,
+            "max": 8.5,
+            "holdSeconds": 60
+          },
+          "notifyChannels": [
+            "WEB_PUSH",
+            "EMAIL"
+          ]
+        },
+        "threshold_updated_emitted": 0
+      }
+    },
+    {
+      "test_case_id": "TC-POND-09.01",
+      "status": "PASSED",
+      "started_at": "2027-01-01T16:27:33+07:00",
+      "finished_at": "2027-01-01T16:27:36+07:00",
+      "duration_seconds": 2.95,
+      "actual_result": "A(7.0-7.0)=HTTP 422, B(7.1-7.0)=HTTP 422, nguong giu nguyen 6.5-8.5, 0 ThresholdUpdated; C(7.0-7.1)=HTTP 200, luu 7.0-7.1, phat 1 ThresholdUpdated.",
+      "notes": "",
+      "details": {
+        "A": {
+          "http": 422,
+          "body": {
+            "code": "VALIDATION_ERROR",
+            "message": "Ngưỡng min phải nhỏ hơn ngưỡng max.",
+            "correlationId": "90bc0c3f-424f-4936-a802-2fe677d21f12"
+          }
+        },
+        "B": {
+          "http": 422,
+          "body": {
+            "code": "VALIDATION_ERROR",
+            "message": "Ngưỡng min phải nhỏ hơn ngưỡng max.",
+            "correlationId": "461766d3-d26c-41be-b068-c8f479a53b6f"
+          }
+        },
+        "after_AB_threshold": {
+          "min": 6.5,
+          "max": 8.5,
+          "holdSeconds": 60
+        },
+        "events_after_AB": 0,
+        "C": {
+          "http": 200,
+          "body": {
+            "channel": "PH",
+            "isHidden": false,
+            "isSamplingEnabled": true,
+            "syncStatus": "APPLIED",
+            "threshold": {
+              "min": 7.0,
+              "max": 7.1,
+              "holdSeconds": 60
+            },
+            "notifyChannels": [
+              "WEB_PUSH"
+            ]
+          },
+          "threshold": {
+            "min": 7.0,
+            "max": 7.1,
+            "holdSeconds": 60
+          }
+        },
+        "events_after_C": 1
+      }
+    },
+    {
+      "test_case_id": "TC-POND-09.02",
+      "status": "PASSED",
+      "started_at": "2027-01-01T16:27:36+07:00",
+      "finished_at": "2027-01-01T16:27:37+07:00",
+      "duration_seconds": 0.92,
+      "actual_result": "9/9 cap dung mong doi (3 cap hop le 200, 6 cap ngoai dai 422 giu nguong cu): PH(0.0..14.0)=200; PH(-0.1..14.0)=422; PH(0.0..14.1)=422; TDS(0.0..1000.0)=200; TDS(-1.0..500.0)=422; TDS(0.0..1001.0)=422; TEMP(0.0..60.0)=200; TEMP(-0.1..30.0)=422; TEMP(20.0..60.1)=422.",
+      "notes": "Luu y V-35: svc-pond-config ap dung dai vat ly SRS HW-001..003 (PH 0-14, TDS 0-1000 ppm, TEMP 0-60 C); bo gia lap dang dung TDS 0-2000 va TEMP 0-50.",
+      "details": {
+        "matrix": [
+          {
+            "channel": "PH",
+            "min": 0.0,
+            "max": 14.0,
+            "expected_http": 200,
+            "actual_http": 200,
+            "kept_previous": null,
+            "ok": true,
+            "error_code": null
+          },
+          {
+            "channel": "PH",
+            "min": -0.1,
+            "max": 14.0,
+            "expected_http": 422,
+            "actual_http": 422,
+            "kept_previous": true,
+            "ok": true,
+            "error_code": "VALIDATION_ERROR"
+          },
+          {
+            "channel": "PH",
+            "min": 0.0,
+            "max": 14.1,
+            "expected_http": 422,
+            "actual_http": 422,
+            "kept_previous": true,
+            "ok": true,
+            "error_code": "VALIDATION_ERROR"
+          },
+          {
+            "channel": "TDS",
+            "min": 0.0,
+            "max": 1000.0,
+            "expected_http": 200,
+            "actual_http": 200,
+            "kept_previous": null,
+            "ok": true,
+            "error_code": null
+          },
+          {
+            "channel": "TDS",
+            "min": -1.0,
+            "max": 500.0,
+            "expected_http": 422,
+            "actual_http": 422,
+            "kept_previous": true,
+            "ok": true,
+            "error_code": "VALIDATION_ERROR"
+          },
+          {
+            "channel": "TDS",
+            "min": 0.0,
+            "max": 1001.0,
+            "expected_http": 422,
+            "actual_http": 422,
+            "kept_previous": true,
+            "ok": true,
+            "error_code": "VALIDATION_ERROR"
+          },
+          {
+            "channel": "TEMP",
+            "min": 0.0,
+            "max": 60.0,
+            "expected_http": 200,
+            "actual_http": 200,
+            "kept_previous": null,
+            "ok": true,
+            "error_code": null
+          },
+          {
+            "channel": "TEMP",
+            "min": -0.1,
+            "max": 30.0,
+            "expected_http": 422,
+            "actual_http": 422,
+            "kept_previous": true,
+            "ok": true,
+            "error_code": "VALIDATION_ERROR"
+          },
+          {
+            "channel": "TEMP",
+            "min": 20.0,
+            "max": 60.1,
+            "expected_http": 422,
+            "actual_http": 422,
+            "kept_previous": true,
+            "ok": true,
+            "error_code": "VALIDATION_ERROR"
+          }
+        ]
+      }
+    },
+    {
+      "test_case_id": "TC-POND-09.03",
+      "status": "PASSED",
+      "started_at": "2027-01-01T16:27:37+07:00",
+      "finished_at": "2027-01-01T16:27:38+07:00",
+      "duration_seconds": 0.24,
+      "actual_result": "LEVEL 0-100=HTTP 200, -1-100=HTTP 422, 0-101=HTTP 422 (giu nguyen 0-100 sau 2 lan 422).",
+      "notes": "V-35 (TEST-PLAN.md) chua chot chinh thuc giua SRS va bo gia lap; svc-pond-config (SensorChannel.LEVEL) hien ap dung don vi phan tram [0, 100], khop tieu chi tam trong TC-POND-09.03.",
+      "details": {
+        "pairs": [
+          {
+            "min": 0.0,
+            "max": 100.0,
+            "expected_http": 200,
+            "actual_http": 200,
+            "ok": true,
+            "error_code": null
+          },
+          {
+            "min": -1.0,
+            "max": 100.0,
+            "expected_http": 422,
+            "actual_http": 422,
+            "ok": true,
+            "error_code": "VALIDATION_ERROR"
+          },
+          {
+            "min": 0.0,
+            "max": 101.0,
+            "expected_http": 422,
+            "actual_http": 422,
+            "ok": true,
+            "error_code": "VALIDATION_ERROR"
+          }
+        ]
+      }
+    },
+    {
+      "test_case_id": "TC-POND-09.04",
+      "status": "PASSED",
+      "started_at": "2027-01-01T16:27:38+07:00",
+      "finished_at": "2027-01-01T16:27:38+07:00",
+      "duration_seconds": 0.3,
+      "actual_result": "6/6 bien the dung mong doi (A=422, B=422, C=422, D=200, E=422, F=422); D luu holdSeconds=0.",
+      "notes": "",
+      "details": {
+        "variants": [
+          {
+            "variant": "A",
+            "channel": "PH",
+            "payload": {
+              "threshold": {
+                "min": "thap",
+                "max": 8.5
+              }
+            },
+            "expected_http": 422,
+            "actual_http": 422,
+            "ok": true,
+            "code": "VALIDATION_ERROR"
+          },
+          {
+            "variant": "B",
+            "channel": "PH",
+            "payload": {
+              "threshold": {
+                "min": 6.5
+              }
+            },
+            "expected_http": 422,
+            "actual_http": 422,
+            "ok": true,
+            "code": "VALIDATION_ERROR"
+          },
+          {
+            "variant": "C",
+            "channel": "PH",
+            "payload": {
+              "threshold": {
+                "min": 6.5,
+                "max": 8.5,
+                "holdSeconds": -1
+              }
+            },
+            "expected_http": 422,
+            "actual_http": 422,
+            "ok": true,
+            "code": "VALIDATION_ERROR"
+          },
+          {
+            "variant": "D",
+            "channel": "PH",
+            "payload": {
+              "threshold": {
+                "min": 6.5,
+                "max": 8.5,
+                "holdSeconds": 0
+              }
+            },
+            "expected_http": 200,
+            "actual_http": 200,
+            "ok": true,
+            "code": null
+          },
+          {
+            "variant": "E",
+            "channel": "PH",
+            "payload": {},
+            "expected_http": 422,
+            "actual_http": 422,
+            "ok": true,
+            "code": "VALIDATION_ERROR"
+          },
+          {
+            "variant": "F",
+            "channel": "O2",
+            "payload": {
+              "threshold": {
+                "min": 4.0,
+                "max": 8.0
+              }
+            },
+            "expected_http": 422,
+            "actual_http": 422,
+            "ok": true,
+            "code": "VALIDATION_ERROR"
+          }
+        ]
+      }
+    },
+    {
+      "test_case_id": "TC-MON-03.01",
+      "status": "PASSED",
+      "started_at": "2027-01-01T16:27:59+07:00",
+      "finished_at": "2027-01-01T16:30:02+07:00",
+      "duration_seconds": 123.05,
+      "actual_result": "Gui pH=9.0 trong 120s (25 mau/5s, hold=60s): phat dung 1 ThresholdBreached (pondId=b5ac2690-c313-41bc-8244-633093d288c8, channel=PH, value=9.0, min=6.5, max=8.5) sau 60.17s ke tu mau dau (trong 60-70s), khong trung lap trong 60s con lai.",
+      "notes": "",
+      "details": {
+        "first_sample_at": "2027-01-01T09:27:59.286Z",
+        "breach_count": 1,
+        "breach_delay_seconds": 60.17,
+        "breaches": [
+          {
+            "received_at": "2027-01-01T09:28:59.500Z",
+            "received_ts": 1798795739.500886,
+            "routing_key": "device.threshold.breached",
+            "payload": {
+              "max": 8.5,
+              "min": 6.5,
+              "value": 9.0,
+              "pondId": "b5ac2690-c313-41bc-8244-633093d288c8",
+              "channel": "PH",
+              "eventId": "81209958-3b62-459c-a60b-dd9ee4e88409",
+              "eventType": "ThresholdBreached",
+              "occurredAt": "2027-01-01T09:28:59.337505298Z",
+              "correlationId": "81209958-3b62-459c-a60b-dd9ee4e88409"
+            }
+          }
+        ],
+        "asyncapi_errors": []
+      }
+    },
+    {
+      "test_case_id": "TC-MON-03.04",
+      "status": "PASSED",
+      "started_at": "2027-01-01T16:28:00+07:00",
+      "finished_at": "2027-01-01T16:30:08+07:00",
+      "duration_seconds": 128.01,
+      "actual_result": "4/4 kenh duoi nguong toi thieu (hold=10s, gui 30s/kenh) deu phat dung 1 ThresholdBreached: PH(6.0<6.5)=1; TDS(50.0<100.0)=1; TEMP(20.0<26.0)=1; LEVEL(10.0<60.0)=1.",
+      "notes": "",
+      "details": {
+        "variants": [
+          {
+            "channel": "PH",
+            "sent_value": 6.0,
+            "expected_min": 6.5,
+            "breach_count": 1,
+            "payload": {
+              "max": 8.5,
+              "min": 6.5,
+              "value": 6.0,
+              "pondId": "24a90be0-0eab-4f2a-b112-2a058e622848",
+              "channel": "PH",
+              "eventId": "66725586-3d33-432b-8cab-60d1c8f6de1a",
+              "eventType": "ThresholdBreached",
+              "occurredAt": "2027-01-01T09:28:15.269763859Z",
+              "correlationId": "66725586-3d33-432b-8cab-60d1c8f6de1a"
+            },
+            "ok": true
+          },
+          {
+            "channel": "TDS",
+            "sent_value": 50.0,
+            "expected_min": 100.0,
+            "breach_count": 1,
+            "payload": {
+              "max": 400.0,
+              "min": 100.0,
+              "value": 50.0,
+              "pondId": "24a90be0-0eab-4f2a-b112-2a058e622848",
+              "channel": "TDS",
+              "eventId": "fa819480-8f0f-467e-96de-b75e0572e247",
+              "eventType": "ThresholdBreached",
+              "occurredAt": "2027-01-01T09:28:42.272544502Z",
+              "correlationId": "fa819480-8f0f-467e-96de-b75e0572e247"
+            },
+            "ok": true
+          },
+          {
+            "channel": "TEMP",
+            "sent_value": 20.0,
+            "expected_min": 26.0,
+            "breach_count": 1,
+            "payload": {
+              "max": 32.0,
+              "min": 26.0,
+              "value": 20.0,
+              "pondId": "24a90be0-0eab-4f2a-b112-2a058e622848",
+              "channel": "TEMP",
+              "eventId": "4801727e-586f-4dc1-bc32-39b3b0355d58",
+              "eventType": "ThresholdBreached",
+              "occurredAt": "2027-01-01T09:29:14.273557114Z",
+              "correlationId": "4801727e-586f-4dc1-bc32-39b3b0355d58"
+            },
+            "ok": true
+          },
+          {
+            "channel": "LEVEL",
+            "sent_value": 10.0,
+            "expected_min": 60.0,
+            "breach_count": 1,
+            "payload": {
+              "max": 90.0,
+              "min": 60.0,
+              "value": 10.0,
+              "pondId": "24a90be0-0eab-4f2a-b112-2a058e622848",
+              "channel": "LEVEL",
+              "eventId": "092030a4-08aa-4c19-b69e-dd84b6324102",
+              "eventType": "ThresholdBreached",
+              "occurredAt": "2027-01-01T09:29:46.276032259Z",
+              "correlationId": "092030a4-08aa-4c19-b69e-dd84b6324102"
+            },
+            "ok": true
+          }
+        ]
+      }
+    },
+    {
+      "test_case_id": "TC-MON-03.05",
+      "status": "PASSED",
+      "started_at": "2027-01-01T16:30:02+07:00",
+      "finished_at": "2027-01-01T16:31:35+07:00",
+      "duration_seconds": 93.0,
+      "actual_result": "Gui pH=7.2 trong 90s sau trang thai BREACHED: phat dung 1 ThresholdRecovered (channel=PH, value=7.2, sau 60.3s) va 0 ThresholdBreached moi.",
+      "notes": "",
+      "details": {
+        "recovery_started_at": "2027-01-01T09:30:02.335Z",
+        "recovered_count": 1,
+        "recovered_delay_seconds": 60.3,
+        "recovered_events": [
+          {
+            "received_at": "2027-01-01T09:31:02.638Z",
+            "received_ts": 1798795862.638282,
+            "routing_key": "device.threshold.recovered",
+            "payload": {
+              "value": 7.2,
+              "pondId": "b5ac2690-c313-41bc-8244-633093d288c8",
+              "channel": "PH",
+              "eventId": "d2c3d64a-4aee-4322-9cf3-806a7bd0c552",
+              "eventType": "ThresholdRecovered",
+              "occurredAt": "2027-01-01T09:31:02.384326923Z",
+              "correlationId": "d2c3d64a-4aee-4322-9cf3-806a7bd0c552"
+            }
+          }
+        ],
+        "new_breaches": [],
+        "asyncapi_errors": []
+      }
+    },
+    {
+      "test_case_id": "TC-MON-04.02",
+      "status": "PASSED",
+      "started_at": "2027-01-01T16:27:45+07:00",
+      "finished_at": "2027-01-01T16:27:52+07:00",
+      "duration_seconds": 6.42,
+      "actual_result": "Gui 120 mau MQTT luan phien pH=8.49/8.51 cach nhau 5s tren truc recordedAt 600s (10 phut): luu du 120/120 dong telemetry_logs, phat 0 ThresholdBreached, breach_state=NORMAL.",
+      "notes": "ThresholdEvaluator su dung moc recordedAt cua tung mau MQTT that (cach nhau 5s trong 600s = 10 phut) qua luong Mosquitto -> svc-iot-device -> PostgreSQL -> RabbitMQ.",
+      "details": {
+        "samples_sent": 120,
+        "stored_rows": 120,
+        "breach_count": 0,
+        "projection_final": {
+          "min": 6.5,
+          "max": 8.5,
+          "hold_seconds": 60,
+          "is_sampling_enabled": true,
+          "breach_state": "NORMAL",
+          "pending_since": "2027-01-01 09:27:31.504+00",
+          "last_evaluated_at": "2027-01-01 09:27:31.504+00"
+        }
+      }
+    },
+    {
+      "test_case_id": "TC-POND-05.03",
+      "status": "PASSED",
+      "started_at": "2027-01-01T16:27:59+07:00",
+      "finished_at": "2027-01-01T16:29:32+07:00",
+      "duration_seconds": 93.04,
+      "actual_result": "Kenh PH dang an (isHidden=true, isSamplingEnabled=true), gui pH=9.0 trong 90s (hold=60s): phat dung 1 ThresholdBreached cho kenh PH (value=9.0, min=6.5, max=8.5).",
+      "notes": "Bo qua buoc 3 GET /api/v1/alerts theo pham vi Sprint 3 (svc-notification thuoc Sprint 4); kiem chung su kien truc tiep tren RabbitMQ aquacare.events.",
+      "details": {
+        "sensor_ph": {
+          "channel": "PH",
+          "isHidden": true,
+          "isSamplingEnabled": true,
+          "syncStatus": "APPLIED",
+          "threshold": {
+            "min": 6.5,
+            "max": 8.5,
+            "holdSeconds": 60
+          },
+          "notifyChannels": [
+            "WEB_PUSH",
+            "EMAIL"
+          ]
+        },
+        "breach_count": 1,
+        "breaches": [
+          {
+            "received_at": "2027-01-01T09:28:59.500Z",
+            "received_ts": 1798795739.500886,
+            "routing_key": "device.threshold.breached",
+            "payload": {
+              "max": 8.5,
+              "min": 6.5,
+              "value": 9.0,
+              "pondId": "5f860be7-6312-4b86-b2bd-a03979e6ce45",
+              "channel": "PH",
+              "eventId": "f31c8a2c-1e28-48a8-9fd4-8de2fba73841",
+              "eventType": "ThresholdBreached",
+              "occurredAt": "2027-01-01T09:28:59.380083388Z",
+              "correlationId": "f31c8a2c-1e28-48a8-9fd4-8de2fba73841"
+            }
+          }
+        ],
+        "asyncapi_errors": []
+      }
+    },
+    {
+      "test_case_id": "TC-POND-06.03",
+      "status": "PASSED",
+      "started_at": "2027-01-01T16:28:00+07:00",
+      "finished_at": "2027-01-01T16:33:01+07:00",
+      "duration_seconds": 300.65,
+      "actual_result": "Tat TDS (HTTP 200), bo nhan SET_MASK(adcMask=13) va tra ACK APPLIED (device.sensor-mask.applied=1, device_runtime_states.mask_sync_status=SYNCED). Theo doi 5 phut (60 mau/5s khong co TDS): 0 dong TDS moi, 3 kenh con lai tang +60/+60/+60 dong, 0 ThresholdBreached cho TDS.",
+      "notes": "Bo qua buoc 3 GET /api/v1/alerts theo pham vi Sprint 3 (svc-notification thuoc Sprint 4); kiem chung su kien tren RabbitMQ. Ghi nhan: GET /ponds tra sensor_configs.syncStatus=PENDING_SYNC (svc-pond-config chua co consumer device.sensor-mask.applied), trong khi svc-iot-device da cap nhat mask_sync_status=SYNCED.",
+      "details": {
+        "disable_http": 200,
+        "set_mask_cmd": {
+          "cmd": "SET_MASK",
+          "commandId": "beb6913f-7be2-4bc2-b9f5-fab42057f3cd",
+          "adcMask": 13
+        },
+        "sensor_mask_applied_events": 1,
+        "runtime_synced": {
+          "logical_pond_id": "2e5f7482-b6ee-40b9-a73a-5f37729cd284",
+          "is_online": true,
+          "active_adc_mask": 13,
+          "desired_adc_mask": 13,
+          "mask_sync_status": "SYNCED"
+        },
+        "pond_config_tds_sync_status": "PENDING_SYNC",
+        "tds_delta": 0,
+        "other_deltas": {
+          "PH": 60,
+          "TEMP": 60,
+          "LEVEL": 60
+        },
+        "tds_breaches": 0
+      }
+    },
+    {
+      "test_case_id": "TC-POND-06.04",
+      "status": "PASSED",
+      "started_at": "2027-01-01T16:27:59+07:00",
+      "finished_at": "2027-01-01T16:30:03+07:00",
+      "duration_seconds": 123.56,
+      "actual_result": "Tat TDS (HTTP 200), bo khong tra ACK va van gui TDS=0 trong 120s (25 mau/5s, hold=60s): phat 0 ThresholdBreached cho TDS; GET /ponds syncStatus=PENDING_SYNC; device_runtime_states.mask_sync_status=PENDING_SYNC.",
+      "notes": "",
+      "details": {
+        "disable_http": 200,
+        "tds_config": {
+          "channel": "TDS",
+          "isHidden": false,
+          "isSamplingEnabled": false,
+          "syncStatus": "PENDING_SYNC",
+          "threshold": {
+            "min": 100.0,
+            "max": 400.0,
+            "holdSeconds": 60
+          },
+          "notifyChannels": [
+            "WEB_PUSH",
+            "EMAIL"
+          ]
+        },
+        "runtime_after": {
+          "logical_pond_id": "d5046980-25ab-4570-a870-c4a3f7be44d4",
+          "is_online": true,
+          "active_adc_mask": 15,
+          "desired_adc_mask": 13,
+          "mask_sync_status": "PENDING_SYNC"
+        },
+        "tds_breaches": 0
+      }
+    },
+    {
+      "test_case_id": "TC-POND-07.03",
+      "status": "PASSED",
+      "started_at": "2027-01-01T16:27:52+07:00",
+      "finished_at": "2027-01-01T16:27:58+07:00",
+      "duration_seconds": 6.04,
+      "actual_result": "Tat TDS khi bo offline (HTTP 200, syncStatus=PENDING_SYNC); gui lo offline-sync 20 ban ghi TDS=0 trai dai 100s recordedAt -> nhan OFFLINE_SYNC_ACK (acceptedRecords=20, luu 20 dong TDS offline), phat 0 ThresholdBreached cho TDS; SET_MASK(adcMask=13) da gui khi bo online=co.",
+      "notes": "Bo qua buoc GET /api/v1/alerts theo pham vi Sprint 3 (svc-notification thuoc Sprint 4); kiem chung truc tiep tren RabbitMQ aquacare.events.",
+      "details": {
+        "initial_online": false,
+        "disable_http": 200,
+        "disable_response": {
+          "channel": "TDS",
+          "isHidden": false,
+          "isSamplingEnabled": false,
+          "syncStatus": "PENDING_SYNC",
+          "threshold": {
+            "min": 100.0,
+            "max": 400.0,
+            "holdSeconds": 60
+          },
+          "notifyChannels": [
+            "WEB_PUSH",
+            "EMAIL"
+          ]
+        },
+        "projection_after_disable": {
+          "min": 100.0,
+          "max": 400.0,
+          "hold_seconds": 60,
+          "is_sampling_enabled": false,
+          "breach_state": "NORMAL",
+          "pending_since": null,
+          "last_evaluated_at": null
+        },
+        "runtime_pending": {
+          "logical_pond_id": "0c41a181-aee1-471a-a972-259723642e63",
+          "is_online": false,
+          "active_adc_mask": 15,
+          "desired_adc_mask": 13,
+          "mask_sync_status": "PENDING_SYNC"
+        },
+        "batch_id": "batch-oop73-ecca423e",
+        "offline_sync_ack": {
+          "cmd": "OFFLINE_SYNC_ACK",
+          "batchId": "batch-oop73-ecca423e",
+          "status": "CONFIRMED",
+          "acceptedRecords": 20,
+          "duplicateRecords": 0,
+          "confirmedAt": "2027-01-01T09:27:53.122921060Z"
+        },
+        "offline_tds_rows": 20,
+        "set_mask_dispatched": {
+          "cmd": "SET_MASK",
+          "commandId": "d138c666-afda-40b0-b6f8-803391db35d3",
+          "adcMask": 13
+        },
+        "tds_breaches": 0
+      }
+    },
+    {
+      "test_case_id": "TC-MON-03.10",
+      "status": "PASSED",
+      "started_at": "2027-01-01T16:27:59+07:00",
+      "finished_at": "2027-01-01T16:32:58+07:00",
+      "duration_seconds": 298.95,
+      "actual_result": "Tat LEVEL (SET_MASK adcMask=7, ACK APPLIED). Bo bo qua mat na van gui LEVEL=0 trong 5 phut (60 mau/5s) va gui PH=9.0 trong 50s cuoi (hold=10s): 0 ThresholdBreached cho LEVEL, dung 1 ThresholdBreached cho PH (value=9.0, min=6.5, max=8.5).",
+      "notes": "Bo qua buoc kiem tra notification_deliveries theo pham vi Sprint 3 (svc-notification thuoc Sprint 4); kiem chung su kien truc tiep tren RabbitMQ aquacare.events.",
+      "details": {
+        "disable_http": 200,
+        "set_mask_cmd": {
+          "cmd": "SET_MASK",
+          "commandId": "5ccf302a-9bd0-4f62-8822-2743318b595a",
+          "adcMask": 7
+        },
+        "sensor_mask_applied": 1,
+        "runtime_synced": {
+          "logical_pond_id": "0d62ee51-8509-499b-a418-57da5e008e86",
+          "is_online": true,
+          "active_adc_mask": 7,
+          "desired_adc_mask": 7,
+          "mask_sync_status": "SYNCED"
+        },
+        "level_breaches": 0,
+        "ph_breaches": [
+          {
+            "received_at": "2027-01-01T09:32:20.900Z",
+            "received_ts": 1798795940.900413,
+            "routing_key": "device.threshold.breached",
+            "payload": {
+              "max": 8.5,
+              "min": 6.5,
+              "value": 9.0,
+              "pondId": "0d62ee51-8509-499b-a418-57da5e008e86",
+              "channel": "PH",
+              "eventId": "782a066d-3b4c-4fa4-a99a-c70a26a25481",
+              "eventType": "ThresholdBreached",
+              "occurredAt": "2027-01-01T09:32:20.869599962Z",
+              "correlationId": "782a066d-3b4c-4fa4-a99a-c70a26a25481"
+            }
+          }
+        ],
+        "ph_asyncapi_errors": []
+      }
+    },
+    {
+      "test_case_id": "TC-OOP43-01",
+      "status": "PASSED",
+      "started_at": "2027-01-01T16:27:38+07:00",
+      "finished_at": "2027-01-01T16:27:45+07:00",
+      "duration_seconds": 7.26,
+      "actual_result": "Phat lai 2 ban sao cung eventId=eea80ef0-7fca-46b7-8141-3fd60dcd87e0 (1 nguyen van + 1 gia mao min=1/max=2/hold=999): processed_events=1 dong, threshold_projection giu nguyen (6.8-8.2, hold=10s), DLQ=0; gui pH=8.5 vuot 11s phat dung 1 ThresholdBreached voi min=6.8, max=8.2.",
+      "notes": "",
+      "details": {
+        "event_id": "eea80ef0-7fca-46b7-8141-3fd60dcd87e0",
+        "schema_errors": [],
+        "routed_exact": true,
+        "routed_tampered": true,
+        "processed_events_before": 1,
+        "processed_events_after": 1,
+        "projection_before": {
+          "min": 6.8,
+          "max": 8.2,
+          "hold_seconds": 10,
+          "is_sampling_enabled": true,
+          "breach_state": "NORMAL",
+          "pending_since": null,
+          "last_evaluated_at": null
+        },
+        "projection_after": {
+          "min": 6.8,
+          "max": 8.2,
+          "hold_seconds": 10,
+          "is_sampling_enabled": true,
+          "breach_state": "NORMAL",
+          "pending_since": null,
+          "last_evaluated_at": null
+        },
+        "dlq_before": 0,
+        "dlq_after": 0,
+        "breach_count": 1,
+        "breach_payload": {
+          "max": 8.2,
+          "min": 6.8,
+          "value": 8.5,
+          "pondId": "28824ba6-3fea-41ac-8d02-11dfec3d5995",
+          "channel": "PH",
+          "eventId": "2e030ba8-8c6c-4299-bc18-b8fa23685b49",
+          "eventType": "ThresholdBreached",
+          "occurredAt": "2027-01-01T09:27:43.368489553Z",
+          "correlationId": "2e030ba8-8c6c-4299-bc18-b8fa23685b49"
+        }
+      }
+    }
+  ]
+}

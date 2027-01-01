@@ -1,0 +1,5 @@
+[2027-01-01T22:26:47.885+07:00] TC-DEV-01.01: Bật/tắt PUMP và AERATOR, kiểm tra MQTT + ACK + WS
+  PUMP on=True: HTTP=202 cid=2bc2d2ff-df7d-462f-b33d-4bf146b9cb8f mqttCount=1 wsAck=True wsStatusBmp=1 simRelays={'PUMP': True, 'AERATOR': False}
+  PUMP on=False: HTTP=202 cid=ba25c9a1-6b29-4003-b82e-d2b45414be04 mqttCount=1 wsAck=True wsStatusBmp=0 simRelays={'PUMP': False, 'AERATOR': False}
+  AERATOR on=True: HTTP=202 cid=86b9b4ae-6674-441f-a2f8-6e6aa138e61e mqttCount=1 wsAck=True wsStatusBmp=2 simRelays={'PUMP': False, 'AERATOR': True}
+  AERATOR on=False: HTTP=202 cid=e8b548d2-82d3-4b3e-9a66-267e86f90437 mqttCount=1 wsAck=True wsStatusBmp=0 simRelays={'PUMP': False, 'AERATOR': False}

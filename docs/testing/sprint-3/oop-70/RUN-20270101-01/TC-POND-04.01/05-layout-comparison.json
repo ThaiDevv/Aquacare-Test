@@ -1,0 +1,68 @@
+{
+  "aBefore": 5,
+  "aAfter": 5,
+  "bBefore": 2,
+  "bAfter": 2,
+  "matchA": true,
+  "matchB": true,
+  "apiA": [
+    {
+      "widgetType": "SENSOR",
+      "targetCode": "PH",
+      "x": 0,
+      "y": 0,
+      "w": 3,
+      "h": 2
+    },
+    {
+      "widgetType": "SENSOR",
+      "targetCode": "TDS",
+      "x": 3,
+      "y": 0,
+      "w": 3,
+      "h": 2
+    },
+    {
+      "widgetType": "SENSOR",
+      "targetCode": "TEMP",
+      "x": 6,
+      "y": 0,
+      "w": 3,
+      "h": 2
+    },
+    {
+      "widgetType": "SENSOR",
+      "targetCode": "LEVEL",
+      "x": 9,
+      "y": 0,
+      "w": 3,
+      "h": 2
+    },
+    {
+      "widgetType": "RELAY",
+      "targetCode": "PUMP",
+      "x": 0,
+      "y": 2,
+      "w": 6,
+      "h": 2
+    }
+  ],
+  "apiB": [
+    {
+      "widgetType": "SENSOR",
+      "targetCode": "TEMP",
+      "x": 0,
+      "y": 0,
+      "w": 6,
+      "h": 2
+    },
+    {
+      "widgetType": "SENSOR",
+      "targetCode": "PH",
+      "x": 6,
+      "y": 0,
+      "w": 6,
+      "h": 2
+    }
+  ]
+}

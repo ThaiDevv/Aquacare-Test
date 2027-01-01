@@ -1,0 +1,9 @@
+=== TC-OOP51-02 ===
+
+[2027-01-01 14:55:01 exit=0 ~/.cache/aquacare-test/935f62a7a1e2]
+$ /tmp/oop69-sim-venv/bin/python tools/node-simulator/simulator.py --mac A1B2C3D4E5F6 --host mqtt.shyne.page --port 8883 --tls --ca-cert /tmp/oop69-local/fake-ca.crt --password dummy-qa-pass --count 1
+2027-01-01 14:55:04,785 ERROR Bắt tay TLS với mqtt.shyne.page:8883 thất bại: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1087)
+
+[2027-01-01 14:55:04 exit=3 ~/.cache/aquacare-test/935f62a7a1e2]
+$ exit
+exit

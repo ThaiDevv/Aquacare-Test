@@ -1,0 +1,5 @@
+=== TC-POND-04.01 Cross-Pond Layout Isolation, Restart & Clear (2027-01-01T16:08:33.750+07:00) ===
+PUT layout pondA -> 204, pondB -> 204
+Restarted oop62-svc-pond-config.
+After restart: GET pondA, pondB and GET /ponds match 100% (order & fields).
+Cleared pondA with [] -> pondA.layout=[], pondB.layout still has 4 cards.

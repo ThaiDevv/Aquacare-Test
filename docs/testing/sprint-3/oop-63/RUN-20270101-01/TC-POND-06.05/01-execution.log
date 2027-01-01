@@ -1,0 +1,6 @@
+[2027-01-01T22:27:23.556+07:00] TC-POND-06.05: Bật lại TDS -> kiểm tra SET_MASK(15), telemetry TDS mới và so ngưỡng trở lại
+  PATCH /sensors/TDS (enable): HTTP=200
+  MQTT SET_MASK(15): {'cmd': 'SET_MASK', 'commandId': 'fb84beb7-1fe1-465f-918f-c50796a77e80', 'adcMask': 15}, ACK: {'commandId': 'fb84beb7-1fe1-465f-918f-c50796a77e80', 'status': 'APPLIED'}
+  telemetry_logs TDS: before=21 after=24 delta=3
+  threshold_projection TDS: [{'is_sampling_enabled': True, 'breach_state': 'BREACHED'}]
+  ThresholdBreached TDS events: 1

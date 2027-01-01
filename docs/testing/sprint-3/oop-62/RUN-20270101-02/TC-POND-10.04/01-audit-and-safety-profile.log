@@ -1,0 +1,7 @@
+=== TC-POND-10.04 Confirm Disable PH -> Audit user_id/correlation_id & safetyProfile=NO_PH (2027-01-01T21:02:56.710+07:00) ===
+Step 1 - Disable PH confirmed (X-Correlation-ID=qa-oop62-1004-be734ebd-a2b9-4d80-8556-4cb377968bcd) -> HTTP 200 {"channel":"PH","isHidden":false,"isSamplingEnabled":false,"syncStatus":"PENDING_SYNC","threshold":{"min":7.0,"max":8.5,"holdSeconds":60}}
+Audit row: user_id=ed5d3eef-001c-457b-b83a-1519001c9023 (expected ed5d3eef-001c-457b-b83a-1519001c9023), action=SAFETY_PROFILE_CHANGED, correlation_id=qa-oop62-1004-be734ebd-a2b9-4d80-8556-4cb377968bcd, detail={"pondId": "da88bb55-497b-49fd-81af-e5da5a508206", "channel": "PH", "deviceMac": "A1:B2:C3:D4:E5:F6", "samplingEnabled": false, "confirmedDisable": true}
+GET /ponds/{pondA}/feeding/profile -> HTTP 503 body={
+  "message":"name resolution failed",
+  "request_id":"4610f53513a28d4e28a8c948d0c1e658"
+}

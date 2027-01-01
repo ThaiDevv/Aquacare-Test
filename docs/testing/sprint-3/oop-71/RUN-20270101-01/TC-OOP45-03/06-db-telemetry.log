@@ -1,0 +1,14 @@
+=== TC-OOP45-03-DB ===
+
+[2027-01-01 22:08:45 exit=0 ~/orca/workspaces/Aquacare-Test/burbot]
+$ docker exec aquacare-qa-postgres-1 psql -U postgres -d postgres -c "SELECT channel_code, count(*) AS new_samples, min(recorded_at) AS first_at, max(recorded_at) AS last_at FROM iot_device_schema.telemetry_logs WHERE recorded_at >= '2027-01-01T15:06:35Z' GROUP BY channel_code ORDER BY channel_code;"
+ channel_code | new_samples |          first_at          |          last_at           
+--------------+-------------+----------------------------+----------------------------
+ PH           |          27 | 2027-01-01 15:06:36.219+00 | 2027-01-01 15:08:46.219+00
+ TDS          |          27 | 2027-01-01 15:06:36.219+00 | 2027-01-01 15:08:46.219+00
+ TEMP         |          27 | 2027-01-01 15:06:36.219+00 | 2027-01-01 15:08:46.219+00
+(3 rows)
+
+
+[2027-01-01 22:08:46 exit=0 ~/orca/workspaces/Aquacare-Test/burbot]
+$ exit

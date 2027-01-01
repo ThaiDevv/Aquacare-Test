@@ -1,0 +1,325 @@
+pipeline {
+    agent any
+
+    triggers {
+        pollSCM('H/5 * * * *')
+    }
+
+    parameters {
+        choice(name: 'DIEN_TAP', choices: ['khong', 'hong-unit-test', 'hong-smoke-test'],
+            description: 'Cố ý làm hỏng một bước để nghiệm thu pipeline. Bình thường để "khong".')
+    }
+
+    options {
+        skipDefaultCheckout()
+        timestamps()
+        disableConcurrentBuilds()
+        timeout(time: 60, unit: 'MINUTES')
+        buildDiscarder(logRotator(numToKeepStr: '20'))
+    }
+
+    environment {
+        NHANH = 'sprint-3'
+        CACHE = "${JENKINS_HOME}/cache"
+        SONAR_USER_HOME = "${JENKINS_HOME}/cache/sonar"
+        JACOCO = 'org.jacoco:jacoco-maven-plugin:0.8.15'
+        SONAR_MAVEN = 'org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382'
+    }
+
+    stages {
+        stage('1. Lấy mã') {
+            steps {
+                script {
+                    def ma = git url: 'https://github.com/ThaiDevv/Aquacare-Test.git', branch: env.NHANH
+                    env.MA_COMMIT = ma.GIT_COMMIT.take(7) + (params.DIEN_TAP == 'khong' ? '' : "-dt${env.BUILD_NUMBER}")
+                    currentBuild.displayName = "#${env.BUILD_NUMBER} ${env.MA_COMMIT}"
+                    sh 'git clean -fdq services'
+                }
+            }
+        }
+
+        stage('2. Kiểm hồ sơ') {
+            agent {
+                docker {
+                    image 'python:3.11-slim'
+                    args '--security-opt label=disable'
+                    reuseNode true
+                }
+            }
+            steps {
+                sh 'python3 tests/tools/check_test_cases.py'
+            }
+        }
+
+        stage('3a. Build Java') {
+            agent {
+                docker {
+                    image 'maven:3.9.9-eclipse-temurin-21'
+                    args '--security-opt label=disable'
+                    reuseNode true
+                }
+            }
+            steps {
+                dir('services') {
+                    sh 'mvn -B -ntp -Dmaven.repo.local=$CACHE/m2 clean compile'
+                }
+            }
+        }
+
+        stage('3b. Build web') {
+            agent {
+                docker {
+                    image 'node:24-slim'
+                    args '--security-opt label=disable'
+                    reuseNode true
+                }
+            }
+            steps {
+                dir('web') {
+                    sh 'npm ci --cache $CACHE/npm'
+                    sh 'VITE_KONG_BASE_URL=http://kong.invalid npm run build'
+                }
+            }
+        }
+
+        stage('4a. Unit test web') {
+            agent {
+                docker {
+                    image 'node:24-slim'
+                    args '--security-opt label=disable'
+                    reuseNode true
+                }
+            }
+            environment {
+                OOSD_WEB_DIR = "${WORKSPACE}/web"
+            }
+            steps {
+                dir('tests/sprint-2/oop-49') {
+                    sh 'npm ci --cache $CACHE/npm'
+                    catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
+                        sh 'npx vitest run --reporter=default --reporter=junit --outputFile.junit=ket-qua/junit.xml'
+                    }
+                }
+            }
+            post {
+                always {
+                    junit 'tests/sprint-2/oop-49/ket-qua/junit.xml'
+                }
+            }
+        }
+
+        stage('4b. Unit test Java') {
+            agent {
+                docker {
+                    image 'maven:3.9.9-eclipse-temurin-21'
+                    args '--security-opt label=disable'
+                    reuseNode true
+                }
+            }
+            steps {
+                script {
+                    if (params.DIEN_TAP == 'hong-unit-test') {
+                        writeFile file: 'services/svc-common/src/test/java/com/aquacare/common/DienTapTest.java', text: '''package com.aquacare.common;
+
+class DienTapTest {
+  @org.junit.jupiter.api.Test
+  void coYHong() {
+    org.junit.jupiter.api.Assertions.fail("Dien tap: co y lam hong unit test");
+  }
+}
+'''
+                    }
+                }
+                dir('services') {
+                    sh 'mvn -B -ntp -Dcheckstyle.skip -Dmaven.test.failure.ignore=true -Dmaven.repo.local=$CACHE/m2 $JACOCO:prepare-agent test $JACOCO:report'
+                }
+            }
+            post {
+                always {
+                    junit 'services/*/target/surefire-reports/TEST-*.xml'
+                }
+            }
+        }
+
+        stage('5a. SonarQube Java') {
+            agent {
+                docker {
+                    image 'maven:3.9.9-eclipse-temurin-21'
+                    args '--network aquacare-ci_default --security-opt label=disable'
+                    reuseNode true
+                }
+            }
+            steps {
+                sh 'rm -rf .scannerwork services/target/sonar'
+                withSonarQubeEnv('SonarQube') {
+                    dir('services') {
+                        sh '''mvn -B -ntp -Dcheckstyle.skip -Dmaven.repo.local=$CACHE/m2 \
+                            test-compile $SONAR_MAVEN:sonar \
+                            -Dsonar.projectKey=aquacare-java \
+                            -Dsonar.projectName=aquacare-java \
+                            -Dsonar.projectVersion=$NHANH \
+                            -Dsonar.exclusions='**/package-info.java' \
+                            -Dsonar.coverage.exclusions='**/*Application.java'
+                        '''
+                    }
+                }
+                timeout(time: 10, unit: 'MINUTES') {
+                    waitForQualityGate abortPipeline: false
+                }
+            }
+        }
+
+        stage('5b. SonarQube web và Python') {
+            agent {
+                docker {
+                    image 'sonarsource/sonar-scanner-cli:12.5'
+                    args '--network aquacare-ci_default --security-opt label=disable'
+                    reuseNode true
+                }
+            }
+            steps {
+                sh 'rm -rf .scannerwork services/target/sonar'
+                withSonarQubeEnv('SonarQube') {
+                    sh '''sonar-scanner \
+                        -Dsonar.projectKey=aquacare-web-python \
+                        -Dsonar.projectVersion=$NHANH \
+                        -Dsonar.sources=web/src,services/svc-ai-rag/app,services/svc-feeding-vision/app \
+                        -Dsonar.exclusions='web/src/api/generated/**' \
+                        -Dsonar.python.version=3.11
+                    '''
+                }
+                timeout(time: 10, unit: 'MINUTES') {
+                    waitForQualityGate abortPipeline: false
+                }
+            }
+        }
+
+        stage('5c. Chốt unit test') {
+            steps {
+                script {
+                    if (currentBuild.currentResult != 'SUCCESS') {
+                        error 'Có unit test hỏng. Đã quét SonarQube xong, dừng ở đây.'
+                    }
+                }
+            }
+        }
+
+        stage('6. Đóng gói') {
+            steps {
+                sh 'echo "-Dmaven.test.skip=true" >> services/.mvn/maven.config'
+                sh '''
+                    for s in identity pond-config iot-device commerce-ops notification; do
+                        docker build -f services/svc-$s/Dockerfile -t aquacare-ci/svc-$s:$MA_COMMIT services
+                    done
+                    for s in feeding-vision ai-rag; do
+                        docker build -t aquacare-ci/svc-$s:$MA_COMMIT services/svc-$s
+                    done
+                    docker build -t aquacare-ci/mosquitto:$MA_COMMIT infra/mosquitto
+                    docker build -t aquacare-ci/web:$MA_COMMIT -f tests/ci/web.Dockerfile web/dist
+                '''
+            }
+        }
+
+        stage('7. Test tích hợp') {
+            environment {
+                THE = "${env.MA_COMMIT}"
+                TAM = 'docker compose -p aquacare-tam --env-file .env.tam -f docker-compose.yml -f tests/ci/compose.ci.yml'
+            }
+            stages {
+                stage('7a. Dựng hệ thống tạm') {
+                    steps {
+                        sh 'sh tests/ci/tao-env.sh .env.tam'
+                        sh '$TAM down -v --remove-orphans'
+                        sh '$TAM up -d --wait --wait-timeout 240'
+                    }
+                }
+                stage('7b. Smoke test') {
+                    agent {
+                        docker {
+                            image 'python:3.11-slim'
+                            args '--network aquacare-tam_aquacare-net --security-opt label=disable'
+                            reuseNode true
+                        }
+                    }
+                    steps {
+                        sh 'python tests/ci/smoke.py .env.tam smoke-tam.xml --ghi'
+                    }
+                    post {
+                        always {
+                            junit 'smoke-tam.xml'
+                        }
+                    }
+                }
+            }
+            post {
+                failure {
+                    sh '$TAM logs --no-color > nhat-ky-tam.log'
+                    archiveArtifacts 'nhat-ky-tam.log'
+                }
+                cleanup {
+                    sh '$TAM down -v --remove-orphans'
+                    sh 'rm -f .env.tam'
+                }
+            }
+        }
+
+        stage('Bản dùng thử') {
+            environment {
+                KHO = "${env.JENKINS_HOME}/dung-thu"
+                TEP_ENV = credentials('aquacare-dung-thu-env')
+            }
+            stages {
+                stage('8. Deploy') {
+                    steps {
+                        sh 'bash tests/ci/dung-thu.sh deploy $MA_COMMIT'
+                        script {
+                            if (params.DIEN_TAP == 'hong-smoke-test') {
+                                sh 'docker stop aquacare-dung-thu-svc-notification-1'
+                            }
+                        }
+                    }
+                }
+                stage('9. Smoke test sau deploy') {
+                    agent {
+                        docker {
+                            image 'python:3.11-slim'
+                            args '--network aquacare-dung-thu_aquacare-net --security-opt label=disable'
+                            reuseNode true
+                        }
+                    }
+                    steps {
+                        sh 'python tests/ci/smoke.py $TEP_ENV smoke-dung-thu.xml'
+                    }
+                    post {
+                        always {
+                            junit 'smoke-dung-thu.xml'
+                        }
+                    }
+                }
+            }
+            post {
+                success {
+                    sh 'bash tests/ci/dung-thu.sh chot $MA_COMMIT'
+                }
+                unsuccessful {
+                    sh 'bash tests/ci/dung-thu.sh quay-lui $MA_COMMIT'
+                }
+            }
+        }
+    }
+
+    // 10. Lưu kết quả, kể cả khi hỏng giữa chừng
+    post {
+        always {
+            writeFile file: 'ket-qua.txt', encoding: 'UTF-8', text: """Lượt build: ${env.BUILD_URL ?: env.BUILD_NUMBER}
+Kết quả: ${currentBuild.currentResult}
+Nhánh, mã commit: ${env.NHANH} ${env.MA_COMMIT}
+Diễn tập: ${params.DIEN_TAP}
+SonarQube: http://localhost:9000/dashboard?id=aquacare-java
+SonarQube: http://localhost:9000/dashboard?id=aquacare-web-python
+Bản dùng thử: http://localhost:18080 (API: http://localhost:18000)
+"""
+            archiveArtifacts artifacts: 'ket-qua.txt, services/*/target/site/jacoco/**', allowEmptyArchive: true
+        }
+    }
+}

@@ -1,0 +1,8 @@
+=== TC-OOP33-BROKER-01 Execution Log (2027-01-01T14:32:33.113+07:00 -> 2027-01-01T14:32:50.642+07:00, 17.529s) ===
+- 01_reject_anonymous: PASSED | Từ chối kết nối không tài khoản (allow_anonymous false)
+- 02_reject_wrong_mqtt_password: PASSED | Từ chối sai mật khẩu tài khoản MAC 441BF6FDCA24
+- 03_reject_wrong_ca_certificate: PASSED | Lỗi xác minh TLS khi dùng CA giả khác chuỗi
+- 04_tls_extra_san_verification: PASSED | Chấp nhận DNS trong SAN (mqtt-qa.aquacare.local) và từ chối DNS ngoài SAN (outside-san.aquacare.local)
+- 05_acl_mac_isolation_matrix: PASSED | MAC-A chỉ publish 4 topic của mình và chỉ đọc commands của mình; mọi hành vi chéo MAC / tự gửi commands / wildcard bị ACL chặn
+- 06_asyncapi_mqtt_contract: PASSED | Cả 4 payload MqttTelemetry, MqttHeartbeat, MqttOfflineBatch, MqttAck hợp lệ với contracts/asyncapi.yaml
+- 07_entrypoint_node_accounts_validation: PASSED | Từ chối MQTT_NODE_ACCOUNTS sai định dạng MAC 12-hex viết hoa hoặc thiếu mật khẩu (exit != 0)

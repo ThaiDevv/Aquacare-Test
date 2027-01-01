@@ -1,0 +1,41 @@
+=== TC-NFR-07.03 ===
+
+[2027-01-01 14:49:18 exit=0 /tmp/oop69-local]
+$ echo | openssl s_client -servername app.shyne.page -connect app.shyne.page:443 2>&1 | sed -E "s/[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/<VPS_IP>/g" | grep -E "Connecting|subject=|issuer=|Verify return code|Protocol|Cipher"
+Connecting to <VPS_IP>
+subject=CN=app.shyne.page
+issuer=C=US, O=Let's Encrypt, CN=YE2
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Protocol: TLSv1.3
+Verify return code: 0 (ok)
+
+[2027-01-01 14:49:19 exit=0 /tmp/oop69-local]
+$ echo | openssl s_client -servername app.shyne.page -connect app.shyne.page:443 2>/dev/null | openssl x509 -noout -subject -issuer -dates -ext subjectAltName
+subject=CN=app.shyne.page
+issuer=C=US, O=Let's Encrypt, CN=YE2
+notBefore=Dec 28 02:19:46 2026 GMT
+notAfter=Mar 28 02:19:45 2027 GMT
+X509v3 Subject Alternative Name: 
+    DNS:api.shyne.page, DNS:app.shyne.page
+
+[2027-01-01 14:49:25 exit=0 /tmp/oop69-local]
+$ curl -i -N --max-time 5 -H "Connection: Upgrade" -H "Upgrade: websocket" -H "Sec-WebSocket-Version: 13" -H "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==" -H "Origin: https://app.shyne.page" "http://api.shyne.page/ws/v1/ponds/1b0e2f72-3940-402a-9d79-549ad9fd1bba/live"
+HTTP/1.1 301 Moved Permanently
+Server: nginx
+Date: Fri, 01 Jan 2027 07:49:54 GMT
+Content-Type: text/html
+Content-Length: 162
+Connection: keep-alive
+Location: https://api.shyne.page/ws/v1/ponds/1b0e2f72-3940-402a-9d79-549ad9fd1bba/live
+
+<html>
+<head><title>301 Moved Permanently</title></head>
+<body>
+<center><h1>301 Moved Permanently</h1></center>
+<hr><center>nginx</center>
+</body>
+</html>
+
+[2027-01-01 14:49:54 exit=0 /tmp/oop69-local]
+$ exit
+exit

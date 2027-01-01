@@ -1,0 +1,25 @@
+{
+  "source_repo": "ngnsusinn/aquacare-oosd",
+  "source_branch": "sprint-3",
+  "feature_task": "OOP-44",
+  "feature_pr": "#56",
+  "qa_task": "OOP-70",
+  "build_commit": "13895a7d5c4d7352033a5c64fbcc48175e3d9c9d19f554c54f9a7e10b2af7112",
+  "dependencies_included": [
+    "OOP-30",
+    "OOP-36 (PR #55)",
+    "OOP-37 (PR #53)",
+    "OOP-38 (PR #54)",
+    "OOP-44 (PR #56)"
+  ],
+  "key_product_files_inspected": [
+    "web/src/features/dashboard/Dashboard.tsx",
+    "web/src/features/dashboard/Tile.tsx",
+    "web/src/features/dashboard/layout.ts",
+    "web/src/features/dashboard/useGridDrag.ts",
+    "web/src/features/dashboard/useLayout.ts",
+    "web/src/features/pond/usePondPh.ts",
+    "web/src/features/pond/telemetry.ts",
+    "web/src/features/access/Ponds.tsx"
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "putLog": [
+    {
+      "url": "http://localhost:8000/api/v1/ponds/c54328fe-b1e2-406f-b3b3-ae56be9c407d/layout",
+      "status": 204,
+      "at": "2027-01-01T05:44:28.415Z"
+    },
+    {
+      "url": "http://localhost:8000/api/v1/ponds/c54328fe-b1e2-406f-b3b3-ae56be9c407d/layout",
+      "status": 204,
+      "at": "2027-01-01T05:44:29.469Z"
+    }
+  ],
+  "pond": {
+    "id": "c54328fe-b1e2-406f-b3b3-ae56be9c407d",
+    "pondName": "Ao A (RAS)",
+    "pondType": "RAS",
+    "deviceMac": "A1:B2:C3:D4:E5:F6",
+    "sensors": [
+      {
+        "channel": "PH",
+        "isHidden": false,
+        "isSamplingEnabled": true,
+        "syncStatus": "APPLIED",
+        "threshold": {
+          "min": 6.8,
+          "max": 7.6,
+          "holdSeconds": 30
+        },
+        "notifyChannels": [
+          "WEB_PUSH",
+          "EMAIL"
+        ]
+      },
+      {
+        "channel": "TDS",
+        "isHidden": false,
+        "isSamplingEnabled": true,
+        "syncStatus": "APPLIED",
+        "threshold": {
+          "min": 150,
+          "max": 600,
+          "holdSeconds": 30
+        },
+        "notifyChannels": [
+          "WEB_PUSH",
+          "EMAIL"
+        ]
+      },
+      {
+        "channel": "TEMP",
+        "isHidden": false,
+        "isSamplingEnabled": true,
+        "syncStatus": "APPLIED",
+        "threshold": {
+          "min": 25,
+          "max": 29,
+          "holdSeconds": 30
+        },
+        "notifyChannels": [
+          "WEB_PUSH",
+          "EMAIL"
+        ]
+      },
+      {
+        "channel": "LEVEL",
+        "isHidden": false,
+        "isSamplingEnabled": true,
+        "syncStatus": "APPLIED",
+        "threshold": {
+          "min": 80,
+          "max": 98,
+          "holdSeconds": 30
+        },
+        "notifyChannels": [
+          "WEB_PUSH",
+          "EMAIL"
+        ]
+      }
+    ],
+    "layout": [
+      {
+        "widgetType": "SENSOR",
+        "targetCode": "PH",
+        "x": 0,
+        "y": 0,
+        "w": 3,
+        "h": 2
+      },
+      {
+        "widgetType": "SENSOR",
+        "targetCode": "TEMP",
+        "x": 3,
+        "y": 0,
+        "w": 3,
+        "h": 2
+      },
+      {
+        "widgetType": "SENSOR",
+        "targetCode": "LEVEL",
+        "x": 6,
+        "y": 0,
+        "w": 3,
+        "h": 2
+      },
+      {
+        "widgetType": "RELAY",
+        "targetCode": "AERATOR",
+        "x": 9,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      {
+        "widgetType": "RELAY",
+        "targetCode": "PUMP",
+        "x": 0,
+        "y": 2,
+        "w": 6,
+        "h": 2
+      }
+    ]
+  }
+}

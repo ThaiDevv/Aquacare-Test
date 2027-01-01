@@ -1,0 +1,11 @@
+info:
+  name: TC-POND-10.02 Feeding Profile
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: http://127.0.0.1:8000/api/v1/ponds/216340e0-ceb5-4cf3-b2b3-64f3136c3ae5/feeding/profile
+  auth:
+    type: bearer
+    token: dan-token-vao-day

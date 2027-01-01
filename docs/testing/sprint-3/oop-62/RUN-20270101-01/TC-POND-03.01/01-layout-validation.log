@@ -1,0 +1,15 @@
+=== TC-POND-03.01 Dashboard Layout Validation & Geometry (2027-01-01T16:08:33.454+07:00) ===
+Valid adjacent cards with UUIDs -> HTTP 204
+Object instead of array              -> HTTP 422 {"code":"VALIDATION_ERROR","message":"Bố cục phải là danh sách thẻ.","correlationId":"49ff0b42-ed3a-48b3-b48d-5ecd1c8ff297"}
+Blank widgetType                     -> HTTP 422 {"code":"VALIDATION_ERROR","message":"Loại thẻ hoặc mã đích không hợp lệ.","correlationId":"23822695-54dc-4a76-962a-bc19799e305f"}
+Null targetCode                      -> HTTP 422 {"code":"VALIDATION_ERROR","message":"Loại thẻ hoặc mã đích không hợp lệ.","correlationId":"ba4e0b47-24eb-4eea-8513-964ef2c57786"}
+Non-UUID id                          -> HTTP 422 {"code":"VALIDATION_ERROR","message":"Mã thẻ phải là UUID.","correlationId":"cdb1d574-017a-423b-8432-93ab79c9bf2f"}
+Duplicate id                         -> HTTP 422 {"code":"VALIDATION_ERROR","message":"Mã thẻ sai định dạng hoặc bị trùng.","correlationId":"9e20601a-75ba-4241-9877-2aca02704972"}
+Negative x                           -> HTTP 422 {"code":"VALIDATION_ERROR","message":"Vị trí hoặc kích thước thẻ không hợp lệ: x","correlationId":"ac9c6dff-10dc-4d78-af31-55777b8408b2"}
+Negative y                           -> HTTP 422 {"code":"VALIDATION_ERROR","message":"Vị trí hoặc kích thước thẻ không hợp lệ: y","correlationId":"296c2b4f-0901-4adb-8620-d62ba91ab31a"}
+Zero width                           -> HTTP 422 {"code":"VALIDATION_ERROR","message":"Vị trí hoặc kích thước thẻ không hợp lệ: w","correlationId":"ec5ab972-41f4-4033-a88b-10fdf5dcf2b2"}
+Zero height                          -> HTTP 422 {"code":"VALIDATION_ERROR","message":"Vị trí hoặc kích thước thẻ không hợp lệ: h","correlationId":"1405a86f-45a0-4e99-860c-a03ece449cc4"}
+Float x                              -> HTTP 422 {"code":"VALIDATION_ERROR","message":"Vị trí hoặc kích thước thẻ không hợp lệ: x","correlationId":"e414e074-af3e-4fea-97f9-52794865c720"}
+Overlapping cards                    -> HTTP 422 {"code":"VALIDATION_ERROR","message":"Các thẻ không được chồng lấn.","correlationId":"106149ed-86fd-4d71-b51b-ff9c68f8a84e"}
+Overflow-safe overlap near INT_MAX   -> HTTP 422 {"code":"VALIDATION_ERROR","message":"Các thẻ không được chồng lấn.","correlationId":"cfc49fec-15e6-426f-aab6-8369f3bb200b"}
+GET pondA layout confirmed untouched after 12 rejected requests.

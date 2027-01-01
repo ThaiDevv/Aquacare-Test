@@ -1,0 +1,145 @@
+{
+  "test_case_id": "TC-OOP33-BROKER-01",
+  "status": "PASSED",
+  "started_at": "2027-01-01T14:32:33.113+07:00",
+  "finished_at": "2027-01-01T14:32:50.642+07:00",
+  "duration_seconds": 17.529,
+  "checks": {
+    "01_reject_anonymous": {
+      "expected": "Từ chối kết nối không tài khoản (allow_anonymous false)",
+      "actual": {
+        "connected": false,
+        "rc": 135,
+        "error": "MQTT CONNACK rejected: Not authorized"
+      },
+      "passed": true
+    },
+    "02_reject_wrong_mqtt_password": {
+      "expected": "Từ chối sai mật khẩu tài khoản MAC 441BF6FDCA24",
+      "actual": {
+        "connected": false,
+        "rc": 135,
+        "error": "MQTT CONNACK rejected: Not authorized"
+      },
+      "passed": true
+    },
+    "03_reject_wrong_ca_certificate": {
+      "expected": "Lỗi xác minh TLS khi dùng CA giả khác chuỗi",
+      "actual": {
+        "connected": false,
+        "rc": null,
+        "error": "SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1148)"
+      },
+      "passed": true
+    },
+    "04_tls_extra_san_verification": {
+      "expected": "Chấp nhận DNS trong SAN (mqtt-qa.aquacare.local) và từ chối DNS ngoài SAN (outside-san.aquacare.local)",
+      "san_valid": {
+        "command": "docker run --rm --network oop68-net-b9b6dc5d --add-host mqtt-qa.aquacare.local:172.18.0.2 --entrypoint mosquitto_pub -v <TMP_CERT_DIR>\\ca.crt:/tmp/ca.crt:ro aquacare-mosquitto-oop68:b9b6dc5d -h mqtt-qa.aquacare.local -p 8883 --cafile /tmp/ca.crt -u 441BF6FDCA24 -P ***REDACTED*** -t aquacare/nodes/441BF6FDCA24/heartbeat -m {\"uptimeSec\":1,\"fwVersion\":\"esp32-0.1.0\",\"rssi\":-50}",
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "elapsed_sec": 0.655
+      },
+      "san_invalid": {
+        "command": "docker run --rm --network oop68-net-b9b6dc5d --add-host outside-san.aquacare.local:172.18.0.2 --entrypoint mosquitto_pub -v <TMP_CERT_DIR>\\ca.crt:/tmp/ca.crt:ro aquacare-mosquitto-oop68:b9b6dc5d -h outside-san.aquacare.local -p 8883 --cafile /tmp/ca.crt -u 441BF6FDCA24 -P ***REDACTED*** -t aquacare/nodes/441BF6FDCA24/heartbeat -m {\"uptimeSec\":2,\"fwVersion\":\"esp32-0.1.0\",\"rssi\":-50}",
+        "returncode": 14,
+        "stdout": "",
+        "stderr": "Error: Protocol error",
+        "elapsed_sec": 0.578
+      },
+      "passed": true
+    },
+    "05_acl_mac_isolation_matrix": {
+      "expected": "MAC-A chỉ publish 4 topic của mình và chỉ đọc commands của mình; mọi hành vi chéo MAC / tự gửi commands / wildcard bị ACL chặn",
+      "own_publish_delivered": {
+        "telemetry": true,
+        "heartbeat": true,
+        "offline-sync": true,
+        "ack": true
+      },
+      "a_received_own_command": true,
+      "b_received_own_command": true,
+      "a_spoof_b_blocked": true,
+      "a_self_command_blocked": true,
+      "a_read_b_command_blocked": true,
+      "a_wildcard_leak_blocked": true,
+      "passed": true
+    },
+    "06_asyncapi_mqtt_contract": {
+      "expected": "Cả 4 payload MqttTelemetry, MqttHeartbeat, MqttOfflineBatch, MqttAck hợp lệ với contracts/asyncapi.yaml",
+      "details": {
+        "MqttTelemetry": {
+          "valid": true,
+          "errors": [],
+          "sample": {
+            "seq": 1001,
+            "recordedAt": "2027-01-01T07:32:46.000Z",
+            "readings": {
+              "PH": 7.21,
+              "TDS": 352.0,
+              "TEMP": 28.1,
+              "LEVEL": 80.5
+            }
+          }
+        },
+        "MqttHeartbeat": {
+          "valid": true,
+          "errors": [],
+          "sample": {
+            "uptimeSec": 120,
+            "fwVersion": "esp32-0.1.0",
+            "rssi": -54
+          }
+        },
+        "MqttOfflineBatch": {
+          "valid": true,
+          "errors": [],
+          "sample": {
+            "batchId": "441BF6FDCA24-1001-1",
+            "overflowed": false,
+            "records": [
+              {
+                "seq": 1002,
+                "recordedAt": "2027-01-01T07:32:46.000Z",
+                "readings": {
+                  "PH": 7.18
+                }
+              }
+            ]
+          }
+        },
+        "MqttAck": {
+          "valid": true,
+          "errors": [],
+          "sample": {
+            "commandId": "cmd-oop68-01",
+            "status": "APPLIED"
+          }
+        }
+      },
+      "passed": true
+    },
+    "07_entrypoint_node_accounts_validation": {
+      "expected": "Từ chối MQTT_NODE_ACCOUNTS sai định dạng MAC 12-hex viết hoa hoặc thiếu mật khẩu (exit != 0)",
+      "cases": {
+        "lowercase_mac": {
+          "returncode": 1,
+          "stderr": "ERROR: MQTT_NODE_ACCOUNTS phải có dạng MAC:mật_khẩu, MAC gồm 12 ký tự hex viết hoa.",
+          "rejected_as_expected": true
+        },
+        "missing_password": {
+          "returncode": 1,
+          "stderr": "ERROR: MQTT_NODE_ACCOUNTS phải có dạng MAC:mật_khẩu, MAC gồm 12 ký tự hex viết hoa.",
+          "rejected_as_expected": true
+        },
+        "short_mac": {
+          "returncode": 1,
+          "stderr": "ERROR: MQTT_NODE_ACCOUNTS phải có dạng MAC:mật_khẩu, MAC gồm 12 ký tự hex viết hoa.",
+          "rejected_as_expected": true
+        }
+      },
+      "passed": true
+    }
+  }
+}

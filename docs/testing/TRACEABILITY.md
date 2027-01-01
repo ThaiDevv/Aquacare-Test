@@ -33,11 +33,11 @@ Không có. Cả 58 tiêu chí đều có ít nhất một ca.
 
 ### Tiêu chí có ca nhưng chưa kiểm được trọn vẹn
 
-Mọi ca của các tiêu chí sau đều chờ chốt yêu cầu. Chưa chốt thì tiêu chí chưa có kết luận.
+Các ca dưới đây đều chờ chốt yêu cầu. Chưa chốt thì tiêu chí chưa có kết luận. Riêng `FR-POND-004` AC2 đã kết luận được phần đọc lại kênh nhận ở [POND-08.05](test-cases/POND.md#tc-pond-0805).
 
 | Tiêu chí | Ca | Vấn đề phải chốt |
 |---|---|---|
-| FR-POND-004 AC2 | [POND-08.04](test-cases/POND.md#tc-pond-0804), [POND-08.05](test-cases/POND.md#tc-pond-0805) | [V-36](TEST-PLAN.md#v-36) |
+| FR-POND-004 AC2 | [POND-08.04](test-cases/POND.md#tc-pond-0804) | [V-36](TEST-PLAN.md#v-36), phần sự kiện và `svc-notification` |
 | FR-FEED-004 AC3 | [FEED-08.13](test-cases/FEED.md#tc-feed-0813) | [V-06](TEST-PLAN.md#v-06) |
 | FR-OPS-003 AC1 | [OPS-04.02](test-cases/OPS.md#tc-ops-0402) | [V-48](TEST-PLAN.md#v-48) |
 | FR-OPS-004 AC1 | [OPS-06.01](test-cases/OPS.md#tc-ops-0601), [OPS-06.04](test-cases/OPS.md#tc-ops-0604) | [V-48](TEST-PLAN.md#v-48) |

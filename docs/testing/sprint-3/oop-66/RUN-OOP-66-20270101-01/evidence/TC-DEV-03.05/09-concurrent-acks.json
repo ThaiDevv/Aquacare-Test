@@ -1,0 +1,146 @@
+[
+  {
+    "cmd": "OFFLINE_SYNC_ACK",
+    "batchId": "oop66-concurrent-4016241003-0",
+    "status": "CONFIRMED",
+    "acceptedRecords": 20,
+    "duplicateRecords": 0,
+    "confirmedAt": "2027-01-01T15:03:08.319803617Z"
+  },
+  {
+    "cmd": "OFFLINE_SYNC_ACK",
+    "batchId": "oop66-concurrent-4016241003-1",
+    "status": "CONFIRMED",
+    "acceptedRecords": 20,
+    "duplicateRecords": 0,
+    "confirmedAt": "2027-01-01T15:03:09.335123313Z"
+  },
+  {
+    "cmd": "OFFLINE_SYNC_ACK",
+    "batchId": "oop66-concurrent-4016241003-2",
+    "status": "CONFIRMED",
+    "acceptedRecords": 20,
+    "duplicateRecords": 0,
+    "confirmedAt": "2027-01-01T15:03:10.379523047Z"
+  },
+  {
+    "cmd": "OFFLINE_SYNC_ACK",
+    "batchId": "oop66-concurrent-4016241003-3",
+    "status": "CONFIRMED",
+    "acceptedRecords": 20,
+    "duplicateRecords": 0,
+    "confirmedAt": "2027-01-01T15:03:11.422879865Z"
+  },
+  {
+    "cmd": "OFFLINE_SYNC_ACK",
+    "batchId": "oop66-concurrent-4016241003-4",
+    "status": "CONFIRMED",
+    "acceptedRecords": 20,
+    "duplicateRecords": 0,
+    "confirmedAt": "2027-01-01T15:03:12.467693238Z"
+  },
+  {
+    "cmd": "OFFLINE_SYNC_ACK",
+    "batchId": "oop66-concurrent-4016241003-5",
+    "status": "CONFIRMED",
+    "acceptedRecords": 20,
+    "duplicateRecords": 0,
+    "confirmedAt": "2027-01-01T15:03:13.510250536Z"
+  },
+  {
+    "cmd": "OFFLINE_SYNC_ACK",
+    "batchId": "oop66-concurrent-4016241003-6",
+    "status": "CONFIRMED",
+    "acceptedRecords": 20,
+    "duplicateRecords": 0,
+    "confirmedAt": "2027-01-01T15:03:14.558109335Z"
+  },
+  {
+    "cmd": "OFFLINE_SYNC_ACK",
+    "batchId": "oop66-concurrent-4016241003-7",
+    "status": "CONFIRMED",
+    "acceptedRecords": 20,
+    "duplicateRecords": 0,
+    "confirmedAt": "2027-01-01T15:03:15.605248129Z"
+  },
+  {
+    "cmd": "OFFLINE_SYNC_ACK",
+    "batchId": "oop66-concurrent-4016241003-8",
+    "status": "CONFIRMED",
+    "acceptedRecords": 20,
+    "duplicateRecords": 0,
+    "confirmedAt": "2027-01-01T15:03:16.653782290Z"
+  },
+  {
+    "cmd": "OFFLINE_SYNC_ACK",
+    "batchId": "oop66-concurrent-4016241003-9",
+    "status": "CONFIRMED",
+    "acceptedRecords": 20,
+    "duplicateRecords": 0,
+    "confirmedAt": "2027-01-01T15:03:17.698356910Z"
+  },
+  {
+    "cmd": "OFFLINE_SYNC_ACK",
+    "batchId": "oop66-concurrent-4016241003-10",
+    "status": "CONFIRMED",
+    "acceptedRecords": 20,
+    "duplicateRecords": 0,
+    "confirmedAt": "2027-01-01T15:03:18.741619380Z"
+  },
+  {
+    "cmd": "OFFLINE_SYNC_ACK",
+    "batchId": "oop66-concurrent-4016241003-11",
+    "status": "CONFIRMED",
+    "acceptedRecords": 20,
+    "duplicateRecords": 0,
+    "confirmedAt": "2027-01-01T15:03:19.790693815Z"
+  },
+  {
+    "cmd": "OFFLINE_SYNC_ACK",
+    "batchId": "oop66-concurrent-4016241003-12",
+    "status": "CONFIRMED",
+    "acceptedRecords": 20,
+    "duplicateRecords": 0,
+    "confirmedAt": "2027-01-01T15:03:20.834597337Z"
+  },
+  {
+    "cmd": "OFFLINE_SYNC_ACK",
+    "batchId": "oop66-concurrent-4016241003-13",
+    "status": "CONFIRMED",
+    "acceptedRecords": 20,
+    "duplicateRecords": 0,
+    "confirmedAt": "2027-01-01T15:03:21.877588216Z"
+  },
+  {
+    "cmd": "OFFLINE_SYNC_ACK",
+    "batchId": "oop66-concurrent-4016241003-14",
+    "status": "CONFIRMED",
+    "acceptedRecords": 20,
+    "duplicateRecords": 0,
+    "confirmedAt": "2027-01-01T15:03:22.922835536Z"
+  },
+  {
+    "cmd": "OFFLINE_SYNC_ACK",
+    "batchId": "oop66-concurrent-4016241003-15",
+    "status": "CONFIRMED",
+    "acceptedRecords": 20,
+    "duplicateRecords": 0,
+    "confirmedAt": "2027-01-01T15:03:23.967035563Z"
+  },
+  {
+    "cmd": "OFFLINE_SYNC_ACK",
+    "batchId": "oop66-concurrent-4016241003-16",
+    "status": "CONFIRMED",
+    "acceptedRecords": 20,
+    "duplicateRecords": 0,
+    "confirmedAt": "2027-01-01T15:03:25.013542710Z"
+  },
+  {
+    "cmd": "OFFLINE_SYNC_ACK",
+    "batchId": "oop66-concurrent-4016241003-17",
+    "status": "CONFIRMED",
+    "acceptedRecords": 20,
+    "duplicateRecords": 0,
+    "confirmedAt": "2027-01-01T15:03:26.057482512Z"
+  }
+]

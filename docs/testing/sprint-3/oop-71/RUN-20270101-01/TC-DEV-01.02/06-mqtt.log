@@ -1,0 +1,13 @@
+=== TC-DEV-01.02 ===
+
+[2027-01-01 22:11:08 exit=0 ~/orca/workspaces/Aquacare-Test/burbot]
+$ echo "=== TT-08 MQTT monitor (35s) ===" && (timeout 35 docker exec aquacare-qa-mqtt-broker-1 mosquitto_sub -h localhost -p 1883 -u A1B2C3D4E5F6 -P sim-dev-pass -F "%I %t %p" -t "aquacare/nodes/A1B2C3D4E5F6/commands" & timeout 35 docker exec aquacare-qa-mqtt-broker-1 mosquitto_sub -h localhost -p 1883 -u aquacare_iot -P qa_mqtt_pass_2027 -F "%I %t %p" -t "aquacare/nodes/+/ack" & wait; echo "=== MQTT monitor done ===")
+=== TT-08 MQTT monitor (35s) ===
+2027-01-01T15:11:30+0000 aquacare/nodes/A1B2C3D4E5F6/commands {"cmd":"RELAY","commandId":"c366312c-1940-4478-a372-49a2f8f6ce9e","relay":"PUMP","on":true}
+2027-01-01T15:11:32+0000 aquacare/nodes/A1B2C3D4E5F6/ack {"commandId": "c366312c-1940-4478-a372-49a2f8f6ce9e", "status": "APPLIED"}
+2027-01-01T15:11:36+0000 aquacare/nodes/A1B2C3D4E5F6/commands {"cmd":"RELAY","commandId":"7698121a-a3ec-4cf6-9985-f29b808619ba","relay":"PUMP","on":false}
+2027-01-01T15:11:38+0000 aquacare/nodes/A1B2C3D4E5F6/ack {"commandId": "7698121a-a3ec-4cf6-9985-f29b808619ba", "status": "APPLIED"}
+=== MQTT monitor done ===
+
+[2027-01-01 22:11:44 exit=0 ~/orca/workspaces/Aquacare-Test/burbot]
+$ exit

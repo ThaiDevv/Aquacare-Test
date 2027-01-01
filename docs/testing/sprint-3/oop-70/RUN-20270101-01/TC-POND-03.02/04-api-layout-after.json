@@ -1,0 +1,51 @@
+{
+  "putLog": [
+    {
+      "url": "http://localhost:8000/api/v1/ponds/c54328fe-b1e2-406f-b3b3-ae56be9c407d/layout",
+      "status": 204,
+      "at": "2027-01-01T05:53:33.515Z"
+    }
+  ],
+  "layout": [
+    {
+      "widgetType": "SENSOR",
+      "targetCode": "PH",
+      "x": 0,
+      "y": 0,
+      "w": 4,
+      "h": 2
+    },
+    {
+      "widgetType": "SENSOR",
+      "targetCode": "TEMP",
+      "x": 6,
+      "y": 0,
+      "w": 3,
+      "h": 2
+    },
+    {
+      "widgetType": "SENSOR",
+      "targetCode": "LEVEL",
+      "x": 9,
+      "y": 0,
+      "w": 3,
+      "h": 2
+    },
+    {
+      "widgetType": "SENSOR",
+      "targetCode": "TDS",
+      "x": 0,
+      "y": 2,
+      "w": 3,
+      "h": 2
+    },
+    {
+      "widgetType": "RELAY",
+      "targetCode": "PUMP",
+      "x": 6,
+      "y": 2,
+      "w": 6,
+      "h": 2
+    }
+  ]
+}

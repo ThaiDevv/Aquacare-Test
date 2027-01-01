@@ -1,0 +1,20 @@
+[
+  {
+    "ph": 7.2,
+    "cardText": "Độ pH7.20 pHNgưỡng 6.8 – 7.6 pHTrong ngưỡng12:49:47",
+    "cardClass": "db-content db-reading",
+    "labelText": "Trong ngưỡng"
+  },
+  {
+    "ph": 8.6,
+    "cardText": "Độ pH8.60 pHNgưỡng 6.8 – 7.6 pHTrên ngưỡng12:49:51",
+    "cardClass": "db-content db-reading db-warning",
+    "labelText": "Trên ngưỡng"
+  },
+  {
+    "ph": 12,
+    "cardText": "Độ pH12.00 pHNgưỡng 6.8 – 7.6 pHTrên ngưỡng12:49:55",
+    "cardClass": "db-content db-reading db-warning",
+    "labelText": "Trên ngưỡng"
+  }
+]

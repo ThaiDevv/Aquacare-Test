@@ -1,0 +1,12 @@
+{
+  "run": "RUN-20270101-03",
+  "task": "OOP-62",
+  "source": "OOP-37",
+  "sprint": "3",
+  "build": "120e7cc282bdfa411ae9c2f5e09cfc10617b5628805245dea1e93039c8759198",
+  "tester": "Hồng Sơn",
+  "title": "Kiểm thử svc-pond-config: Hide/Disable và lưu bố cục thẻ (OOP-37 / sprint-3 @ 120e7cc gồm OOP-38)",
+  "platform": "Windows 11; Docker Desktop 29.6.2; Postman; Brave; PowerShell 5.1; Node 24",
+  "environment": "LOCAL",
+  "created_at": "2027-01-01T21:56:35.205+07:00"
+}

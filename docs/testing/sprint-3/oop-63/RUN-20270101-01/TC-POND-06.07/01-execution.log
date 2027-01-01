@@ -1,0 +1,3 @@
+[2027-01-01T22:27:34.813+07:00] TC-POND-06.07: Tắt kênh TDS khi AO-C chưa gắn bo (kiểm tra POND.md vs openapi.yaml PR #58)
+  PATCH /ponds/{AO-C}/sensors/TDS: HTTP 409 body={"code":"NO_BOUND_DEVICE","message":"Hãy gắn bo trước khi đổi lấy mẫu.","correlationId":"1b06d0db-90ef-4918-a1dd-fcf6ce5a7f33"}
+  MQTT commands phát ra: 0

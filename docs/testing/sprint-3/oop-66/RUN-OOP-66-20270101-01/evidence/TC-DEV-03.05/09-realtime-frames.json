@@ -1,0 +1,62 @@
+[
+  {
+    "receivedAt": "2027-01-01T15:03:08.823Z",
+    "type": "telemetry",
+    "pondId": "8998ab8b-272f-4709-8abc-f1b568b2474d",
+    "deviceMac": "A1B2C3D4E5F6",
+    "seq": 4016241363,
+    "recordedAt": "2027-01-01T15:03:08.811Z",
+    "isOfflineSynced": false,
+    "readings": {
+      "PH": 7.2,
+      "TDS": 345.0,
+      "TEMP": 27.0,
+      "LEVEL": 80.0
+    }
+  },
+  {
+    "receivedAt": "2027-01-01T15:03:13.826Z",
+    "type": "telemetry",
+    "pondId": "8998ab8b-272f-4709-8abc-f1b568b2474d",
+    "deviceMac": "A1B2C3D4E5F6",
+    "seq": 4016241364,
+    "recordedAt": "2027-01-01T15:03:13.813Z",
+    "isOfflineSynced": false,
+    "readings": {
+      "PH": 7.2,
+      "TDS": 345.0,
+      "TEMP": 27.0,
+      "LEVEL": 80.0
+    }
+  },
+  {
+    "receivedAt": "2027-01-01T15:03:18.825Z",
+    "type": "telemetry",
+    "pondId": "8998ab8b-272f-4709-8abc-f1b568b2474d",
+    "deviceMac": "A1B2C3D4E5F6",
+    "seq": 4016241365,
+    "recordedAt": "2027-01-01T15:03:18.815Z",
+    "isOfflineSynced": false,
+    "readings": {
+      "PH": 7.2,
+      "TDS": 345.0,
+      "TEMP": 27.0,
+      "LEVEL": 80.0
+    }
+  },
+  {
+    "receivedAt": "2027-01-01T15:03:23.829Z",
+    "type": "telemetry",
+    "pondId": "8998ab8b-272f-4709-8abc-f1b568b2474d",
+    "deviceMac": "A1B2C3D4E5F6",
+    "seq": 4016241366,
+    "recordedAt": "2027-01-01T15:03:23.817Z",
+    "isOfflineSynced": false,
+    "readings": {
+      "PH": 7.2,
+      "TDS": 345.0,
+      "TEMP": 27.0,
+      "LEVEL": 80.0
+    }
+  }
+]

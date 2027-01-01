@@ -1,0 +1,25 @@
+{
+  "channels": {
+    "PH": {
+      "count": 360,
+      "http": 200,
+      "PASS": true
+    },
+    "TDS": {
+      "count": 360,
+      "http": 200,
+      "PASS": true
+    },
+    "TEMP": {
+      "count": 360,
+      "http": 200,
+      "PASS": true
+    },
+    "LEVEL": {
+      "count": 360,
+      "http": 200,
+      "PASS": true
+    }
+  },
+  "Finished_At": "2027-01-01T16:11:19.005762+00:00"
+}

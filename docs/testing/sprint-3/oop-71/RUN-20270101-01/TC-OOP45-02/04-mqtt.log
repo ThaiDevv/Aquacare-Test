@@ -1,0 +1,10 @@
+=== TC-OOP45-02-MQTT ===
+
+[2027-01-01 22:16:16 exit=0 ~/orca/workspaces/Aquacare-Test/burbot]
+$ echo "=== TT-08 MQTT monitor --no-ack (15s) ===" && (timeout 15 docker exec aquacare-qa-mqtt-broker-1 mosquitto_sub -h localhost -p 1883 -u A1B2C3D4E5F6 -P sim-dev-pass -F "%I %t %p" -t "aquacare/nodes/A1B2C3D4E5F6/commands" & timeout 15 docker exec aquacare-qa-mqtt-broker-1 mosquitto_sub -h localhost -p 1883 -u aquacare_iot -P qa_mqtt_pass_2027 -F "%I %t %p" -t "aquacare/nodes/+/ack" & wait; echo "=== MQTT monitor done ===")
+=== TT-08 MQTT monitor --no-ack (15s) ===
+2027-01-01T15:16:20+0000 aquacare/nodes/A1B2C3D4E5F6/commands {"cmd":"RELAY","commandId":"032a582d-69c9-4823-a668-ca0e7edff24b","relay":"AERATOR","on":true}
+=== MQTT monitor done ===
+
+[2027-01-01 22:16:32 exit=0 ~/orca/workspaces/Aquacare-Test/burbot]
+$ exit
