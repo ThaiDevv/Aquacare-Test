@@ -1,0 +1,15 @@
+{
+  "seq": 100336,
+  "mask": 13,
+  "relays": {
+    "PUMP": true,
+    "AERATOR": false
+  },
+  "commands": [
+    "oop72-r1",
+    "oop72-bad1",
+    "oop72-m1"
+  ],
+  "records": [],
+  "batch": null
+}

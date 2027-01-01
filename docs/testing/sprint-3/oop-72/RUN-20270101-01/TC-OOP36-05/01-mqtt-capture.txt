@@ -1,0 +1,117 @@
+2027-01-01T05:10:36+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700001, "recordedAt": "2027-01-01T05:10:36.218Z", "readings": {"PH": 8.5, "TDS": 352.0, "TEMP": 27.8, "LEVEL": 80.0}}
+2027-01-01T05:10:37+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600002, "recordedAt": "2027-01-01T05:10:37.682Z", "readings": {"PH": 6.5, "TDS": 352.0, "TEMP": 27.9, "LEVEL": 79.0}}
+2027-01-01T05:10:39+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700002, "recordedAt": "2027-01-01T05:10:39.226Z", "readings": {"PH": 8.5, "TDS": 351.0, "TEMP": 27.9, "LEVEL": 80.0}}
+2027-01-01T05:10:40+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600003, "recordedAt": "2027-01-01T05:10:40.689Z", "readings": {"PH": 6.5, "TDS": 356.0, "TEMP": 28.0, "LEVEL": 78.9}}
+2027-01-01T05:10:42+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700003, "recordedAt": "2027-01-01T05:10:42.219Z", "readings": {"PH": 8.5, "TDS": 351.0, "TEMP": 27.9, "LEVEL": 80.0}}
+2027-01-01T05:10:43+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600004, "recordedAt": "2027-01-01T05:10:43.697Z", "readings": {"PH": 6.5, "TDS": 352.0, "TEMP": 27.9, "LEVEL": 78.9}}
+2027-01-01T05:10:45+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700004, "recordedAt": "2027-01-01T05:10:45.222Z", "readings": {"PH": 8.5, "TDS": 354.0, "TEMP": 28.0, "LEVEL": 80.2}}
+2027-01-01T05:10:46+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600005, "recordedAt": "2027-01-01T05:10:46.697Z", "readings": {"PH": 6.5, "TDS": 356.0, "TEMP": 27.9, "LEVEL": 78.6}}
+2027-01-01T05:10:48+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700005, "recordedAt": "2027-01-01T05:10:48.226Z", "readings": {"PH": 8.5, "TDS": 358.0, "TEMP": 28.0, "LEVEL": 79.9}}
+2027-01-01T05:10:49+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600006, "recordedAt": "2027-01-01T05:10:49.690Z", "readings": {"PH": 6.5, "TDS": 358.0, "TEMP": 27.8, "LEVEL": 78.4}}
+2027-01-01T05:10:51+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700006, "recordedAt": "2027-01-01T05:10:51.225Z", "readings": {"PH": 8.5, "TDS": 362.0, "TEMP": 28.0, "LEVEL": 79.9}}
+2027-01-01T05:10:52+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600007, "recordedAt": "2027-01-01T05:10:52.675Z", "readings": {"PH": 6.5, "TDS": 362.0, "TEMP": 27.9, "LEVEL": 78.9}}
+2027-01-01T05:10:54+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700007, "recordedAt": "2027-01-01T05:10:54.212Z", "readings": {"PH": 8.5, "TDS": 364.0, "TEMP": 27.9, "LEVEL": 79.7}}
+2027-01-01T05:10:55+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600008, "recordedAt": "2027-01-01T05:10:55.681Z", "readings": {"PH": 6.5, "TDS": 358.0, "TEMP": 28.0, "LEVEL": 79.0}}
+2027-01-01T05:10:57+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700008, "recordedAt": "2027-01-01T05:10:57.208Z", "readings": {"PH": 8.5, "TDS": 359.0, "TEMP": 27.9, "LEVEL": 79.6}}
+2027-01-01T05:10:58+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600009, "recordedAt": "2027-01-01T05:10:58.673Z", "readings": {"PH": 6.5, "TDS": 357.0, "TEMP": 28.1, "LEVEL": 78.6}}
+2027-01-01T05:11:00+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700009, "recordedAt": "2027-01-01T05:11:00.211Z", "readings": {"PH": 8.5, "TDS": 355.0, "TEMP": 28.0, "LEVEL": 79.4}}
+2027-01-01T05:11:01+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600010, "recordedAt": "2027-01-01T05:11:01.684Z", "readings": {"PH": 6.5, "TDS": 355.0, "TEMP": 28.2, "LEVEL": 78.7}}
+2027-01-01T05:11:03+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700010, "recordedAt": "2027-01-01T05:11:03.212Z", "readings": {"PH": 8.5, "TDS": 351.0, "TEMP": 27.9, "LEVEL": 79.2}}
+2027-01-01T05:11:04+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600011, "recordedAt": "2027-01-01T05:11:04.680Z", "readings": {"PH": 6.5, "TDS": 358.0, "TEMP": 28.1, "LEVEL": 78.9}}
+2027-01-01T05:11:06+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700011, "recordedAt": "2027-01-01T05:11:06.213Z", "readings": {"PH": 8.5, "TDS": 355.0, "TEMP": 28.0, "LEVEL": 79.6}}
+2027-01-01T05:11:07+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600012, "recordedAt": "2027-01-01T05:11:07.680Z", "readings": {"PH": 6.5, "TDS": 357.0, "TEMP": 28.1, "LEVEL": 79.2}}
+2027-01-01T05:11:09+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700012, "recordedAt": "2027-01-01T05:11:09.214Z", "readings": {"PH": 8.5, "TDS": 359.0, "TEMP": 27.9, "LEVEL": 79.8}}
+2027-01-01T05:11:10+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600013, "recordedAt": "2027-01-01T05:11:10.677Z", "readings": {"PH": 6.5, "TDS": 355.0, "TEMP": 28.0, "LEVEL": 79.1}}
+2027-01-01T05:11:12+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700013, "recordedAt": "2027-01-01T05:11:12.216Z", "readings": {"PH": 8.5, "TDS": 358.0, "TEMP": 28.0, "LEVEL": 79.6}}
+2027-01-01T05:11:13+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600014, "recordedAt": "2027-01-01T05:11:13.679Z", "readings": {"PH": 6.5, "TDS": 355.0, "TEMP": 28.1, "LEVEL": 78.8}}
+2027-01-01T05:11:15+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700014, "recordedAt": "2027-01-01T05:11:15.213Z", "readings": {"PH": 8.5, "TDS": 356.0, "TEMP": 28.0, "LEVEL": 79.5}}
+2027-01-01T05:11:16+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600015, "recordedAt": "2027-01-01T05:11:16.676Z", "readings": {"PH": 6.5, "TDS": 350.0, "TEMP": 28.0, "LEVEL": 78.9}}
+2027-01-01T05:11:18+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700015, "recordedAt": "2027-01-01T05:11:18.208Z", "readings": {"PH": 8.5, "TDS": 351.0, "TEMP": 28.0, "LEVEL": 79.2}}
+2027-01-01T05:11:19+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600016, "recordedAt": "2027-01-01T05:11:19.689Z", "readings": {"PH": 6.5, "TDS": 350.0, "TEMP": 28.0, "LEVEL": 78.6}}
+2027-01-01T05:11:21+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700016, "recordedAt": "2027-01-01T05:11:21.206Z", "readings": {"PH": 8.5, "TDS": 350.0, "TEMP": 28.0, "LEVEL": 79.3}}
+2027-01-01T05:11:22+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600017, "recordedAt": "2027-01-01T05:11:22.681Z", "readings": {"PH": 6.5, "TDS": 346.0, "TEMP": 28.0, "LEVEL": 78.7}}
+2027-01-01T05:11:24+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700017, "recordedAt": "2027-01-01T05:11:24.205Z", "readings": {"PH": 8.5, "TDS": 351.0, "TEMP": 27.9, "LEVEL": 79.3}}
+2027-01-01T05:11:25+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600018, "recordedAt": "2027-01-01T05:11:25.681Z", "readings": {"PH": 6.5, "TDS": 344.0, "TEMP": 28.1, "LEVEL": 79.1}}
+2027-01-01T05:11:27+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700018, "recordedAt": "2027-01-01T05:11:27.223Z", "readings": {"PH": 8.5, "TDS": 346.0, "TEMP": 27.9, "LEVEL": 78.9}}
+2027-01-01T05:11:28+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600019, "recordedAt": "2027-01-01T05:11:28.672Z", "readings": {"PH": 6.5, "TDS": 349.0, "TEMP": 28.0, "LEVEL": 79.2}}
+2027-01-01T05:11:30+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700019, "recordedAt": "2027-01-01T05:11:30.203Z", "readings": {"PH": 8.5, "TDS": 346.0, "TEMP": 27.8, "LEVEL": 79.1}}
+2027-01-01T05:11:31+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600020, "recordedAt": "2027-01-01T05:11:31.685Z", "readings": {"PH": 6.5, "TDS": 349.0, "TEMP": 28.1, "LEVEL": 79.3}}
+2027-01-01T05:11:33+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700020, "recordedAt": "2027-01-01T05:11:33.201Z", "readings": {"PH": 8.5, "TDS": 343.0, "TEMP": 27.9, "LEVEL": 78.8}}
+2027-01-01T05:11:34+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600021, "recordedAt": "2027-01-01T05:11:34.682Z", "readings": {"PH": 6.5, "TDS": 350.0, "TEMP": 28.1, "LEVEL": 79.5}}
+2027-01-01T05:11:36+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700021, "recordedAt": "2027-01-01T05:11:36.200Z", "readings": {"PH": 8.5, "TDS": 341.0, "TEMP": 27.8, "LEVEL": 79.4}}
+2027-01-01T05:11:37+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600022, "recordedAt": "2027-01-01T05:11:37.680Z", "readings": {"PH": 6.5, "TDS": 352.0, "TEMP": 28.2, "LEVEL": 79.6}}
+2027-01-01T05:11:39+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700022, "recordedAt": "2027-01-01T05:11:39.215Z", "readings": {"PH": 8.5, "TDS": 338.0, "TEMP": 27.7, "LEVEL": 79.0}}
+2027-01-01T05:11:40+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600023, "recordedAt": "2027-01-01T05:11:40.679Z", "readings": {"PH": 6.5, "TDS": 348.0, "TEMP": 28.1, "LEVEL": 79.8}}
+2027-01-01T05:11:42+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700023, "recordedAt": "2027-01-01T05:11:42.208Z", "readings": {"PH": 8.5, "TDS": 337.0, "TEMP": 27.8, "LEVEL": 78.7}}
+2027-01-01T05:11:43+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600024, "recordedAt": "2027-01-01T05:11:43.676Z", "readings": {"PH": 6.5, "TDS": 352.0, "TEMP": 28.1, "LEVEL": 80.0}}
+2027-01-01T05:11:45+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700024, "recordedAt": "2027-01-01T05:11:45.211Z", "readings": {"PH": 8.5, "TDS": 337.0, "TEMP": 27.7, "LEVEL": 79.0}}
+2027-01-01T05:11:45+0000 aquacare/nodes/A1B2C3D4E5F6/ack {"commandId": "oop72-2bo-m1", "status": "APPLIED"}
+2027-01-01T05:11:46+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600025, "recordedAt": "2027-01-01T05:11:46.684Z", "readings": {"PH": 6.5, "TEMP": 28.1}}
+2027-01-01T05:11:48+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700025, "recordedAt": "2027-01-01T05:11:48.216Z", "readings": {"PH": 8.5, "TDS": 335.0, "TEMP": 27.8, "LEVEL": 79.1}}
+2027-01-01T05:11:49+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600026, "recordedAt": "2027-01-01T05:11:49.675Z", "readings": {"PH": 6.5, "TEMP": 28.2}}
+2027-01-01T05:11:50+0000 aquacare/nodes/A1B2C3D4E5F6/ack {"commandId": "oop72-2bo-r1", "status": "APPLIED"}
+2027-01-01T05:11:51+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700026, "recordedAt": "2027-01-01T05:11:51.209Z", "readings": {"PH": 8.5, "TDS": 339.0, "TEMP": 27.8, "LEVEL": 78.7}}
+2027-01-01T05:11:52+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600027, "recordedAt": "2027-01-01T05:11:52.679Z", "readings": {"PH": 6.5, "TEMP": 28.1}}
+2027-01-01T05:11:54+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700027, "recordedAt": "2027-01-01T05:11:54.216Z", "readings": {"PH": 8.5, "TDS": 342.0, "TEMP": 27.9, "LEVEL": 79.1}}
+2027-01-01T05:11:55+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600028, "recordedAt": "2027-01-01T05:11:55.673Z", "readings": {"PH": 6.5, "TEMP": 28.0}}
+2027-01-01T05:11:57+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700028, "recordedAt": "2027-01-01T05:11:57.206Z", "readings": {"PH": 8.5, "TDS": 347.0, "TEMP": 28.0, "LEVEL": 79.1}}
+2027-01-01T05:11:58+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600029, "recordedAt": "2027-01-01T05:11:58.688Z", "readings": {"PH": 6.5, "TEMP": 27.9}}
+2027-01-01T05:12:00+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700029, "recordedAt": "2027-01-01T05:12:00.202Z", "readings": {"PH": 8.5, "TDS": 346.0, "TEMP": 28.0, "LEVEL": 79.7}}
+2027-01-01T05:12:01+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600030, "recordedAt": "2027-01-01T05:12:01.694Z", "readings": {"PH": 6.5, "TEMP": 28.0}}
+2027-01-01T05:12:03+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700030, "recordedAt": "2027-01-01T05:12:03.201Z", "readings": {"PH": 8.5, "TDS": 347.0, "TEMP": 28.0, "LEVEL": 80.0}}
+2027-01-01T05:12:04+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600031, "recordedAt": "2027-01-01T05:12:04.668Z", "readings": {"PH": 6.5, "TEMP": 27.9}}
+2027-01-01T05:12:06+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700031, "recordedAt": "2027-01-01T05:12:06.223Z", "readings": {"PH": 8.5, "TDS": 349.0, "TEMP": 28.0, "LEVEL": 79.7}}
+2027-01-01T05:12:07+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600032, "recordedAt": "2027-01-01T05:12:07.676Z", "readings": {"PH": 6.5, "TEMP": 27.9}}
+2027-01-01T05:12:09+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700032, "recordedAt": "2027-01-01T05:12:09.214Z", "readings": {"PH": 8.5, "TDS": 345.0, "TEMP": 28.0, "LEVEL": 79.8}}
+2027-01-01T05:12:10+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600033, "recordedAt": "2027-01-01T05:12:10.682Z", "readings": {"PH": 6.5, "TEMP": 27.8}}
+2027-01-01T05:12:12+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700033, "recordedAt": "2027-01-01T05:12:12.221Z", "readings": {"PH": 8.5, "TDS": 345.0, "TEMP": 28.0, "LEVEL": 80.3}}
+2027-01-01T05:12:13+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600034, "recordedAt": "2027-01-01T05:12:13.680Z", "readings": {"PH": 6.5, "TEMP": 27.8}}
+2027-01-01T05:12:15+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700034, "recordedAt": "2027-01-01T05:12:15.211Z", "readings": {"PH": 8.5, "TDS": 342.0, "TEMP": 28.1, "LEVEL": 79.9}}
+2027-01-01T05:12:16+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600035, "recordedAt": "2027-01-01T05:12:16.679Z", "readings": {"PH": 6.5, "TEMP": 27.8}}
+2027-01-01T05:12:18+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700035, "recordedAt": "2027-01-01T05:12:18.227Z", "readings": {"PH": 8.5, "TDS": 342.0, "TEMP": 28.0, "LEVEL": 80.1}}
+2027-01-01T05:12:19+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600036, "recordedAt": "2027-01-01T05:12:19.676Z", "readings": {"PH": 6.5, "TEMP": 27.8}}
+2027-01-01T05:12:21+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700036, "recordedAt": "2027-01-01T05:12:21.209Z", "readings": {"PH": 8.5, "TDS": 347.0, "TEMP": 28.0, "LEVEL": 79.9}}
+2027-01-01T05:12:22+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600037, "recordedAt": "2027-01-01T05:12:22.676Z", "readings": {"PH": 6.5, "TEMP": 27.8}}
+2027-01-01T05:12:24+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700037, "recordedAt": "2027-01-01T05:12:24.205Z", "readings": {"PH": 8.5, "TDS": 351.0, "TEMP": 28.1, "LEVEL": 79.5}}
+2027-01-01T05:12:25+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600038, "recordedAt": "2027-01-01T05:12:25.675Z", "readings": {"PH": 6.5, "TEMP": 27.8}}
+2027-01-01T05:12:27+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700038, "recordedAt": "2027-01-01T05:12:27.212Z", "readings": {"PH": 8.5, "TDS": 351.0, "TEMP": 28.0, "LEVEL": 79.1}}
+2027-01-01T05:12:28+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600039, "recordedAt": "2027-01-01T05:12:28.678Z", "readings": {"PH": 6.5, "TEMP": 27.8}}
+2027-01-01T05:12:30+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700039, "recordedAt": "2027-01-01T05:12:30.200Z", "readings": {"PH": 8.5, "TDS": 352.0, "TEMP": 28.0, "LEVEL": 79.5}}
+2027-01-01T05:12:31+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600040, "recordedAt": "2027-01-01T05:12:31.688Z", "readings": {"PH": 6.5, "TEMP": 27.8}}
+2027-01-01T05:12:33+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700040, "recordedAt": "2027-01-01T05:12:33.208Z", "readings": {"PH": 8.5, "TDS": 349.0, "TEMP": 28.1, "LEVEL": 79.8}}
+2027-01-01T05:12:34+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600041, "recordedAt": "2027-01-01T05:12:34.696Z", "readings": {"PH": 6.5, "TEMP": 27.7}}
+2027-01-01T05:12:36+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700041, "recordedAt": "2027-01-01T05:12:36.204Z", "readings": {"PH": 8.5, "TDS": 348.0, "TEMP": 28.0, "LEVEL": 79.6}}
+2027-01-01T05:12:37+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600042, "recordedAt": "2027-01-01T05:12:37.672Z", "readings": {"PH": 6.5, "TEMP": 27.7}}
+2027-01-01T05:12:39+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700042, "recordedAt": "2027-01-01T05:12:39.222Z", "readings": {"PH": 8.5, "TDS": 345.0, "TEMP": 28.0, "LEVEL": 79.6}}
+2027-01-01T05:12:40+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600043, "recordedAt": "2027-01-01T05:12:40.712Z", "readings": {"PH": 6.5, "TEMP": 27.7}}
+2027-01-01T05:12:42+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700043, "recordedAt": "2027-01-01T05:12:42.204Z", "readings": {"PH": 8.5, "TDS": 349.0, "TEMP": 28.1, "LEVEL": 79.8}}
+2027-01-01T05:12:43+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600044, "recordedAt": "2027-01-01T05:12:43.697Z", "readings": {"PH": 6.5, "TEMP": 27.6}}
+2027-01-01T05:12:45+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700044, "recordedAt": "2027-01-01T05:12:45.226Z", "readings": {"PH": 8.5, "TDS": 352.0, "TEMP": 28.1, "LEVEL": 79.6}}
+2027-01-01T05:12:46+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600045, "recordedAt": "2027-01-01T05:12:46.680Z", "readings": {"PH": 6.5, "TEMP": 27.6}}
+2027-01-01T05:12:48+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700045, "recordedAt": "2027-01-01T05:12:48.215Z", "readings": {"PH": 8.5, "TDS": 356.0, "TEMP": 28.1, "LEVEL": 79.3}}
+2027-01-01T05:12:49+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600046, "recordedAt": "2027-01-01T05:12:49.684Z", "readings": {"PH": 6.5, "TEMP": 27.6}}
+2027-01-01T05:12:51+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700046, "recordedAt": "2027-01-01T05:12:51.211Z", "readings": {"PH": 8.5, "TDS": 351.0, "TEMP": 28.2, "LEVEL": 79.6}}
+2027-01-01T05:12:52+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600047, "recordedAt": "2027-01-01T05:12:52.688Z", "readings": {"PH": 6.5, "TEMP": 27.7}}
+2027-01-01T05:12:54+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700047, "recordedAt": "2027-01-01T05:12:54.222Z", "readings": {"PH": 8.5, "TDS": 351.0, "TEMP": 28.2, "LEVEL": 80.0}}
+2027-01-01T05:12:55+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600048, "recordedAt": "2027-01-01T05:12:55.678Z", "readings": {"PH": 6.5, "TEMP": 27.6}}
+2027-01-01T05:12:57+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700048, "recordedAt": "2027-01-01T05:12:57.200Z", "readings": {"PH": 8.5, "TDS": 352.0, "TEMP": 28.2, "LEVEL": 80.2}}
+2027-01-01T05:12:58+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600049, "recordedAt": "2027-01-01T05:12:58.675Z", "readings": {"PH": 6.5, "TEMP": 27.6}}
+2027-01-01T05:13:00+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700049, "recordedAt": "2027-01-01T05:13:00.209Z", "readings": {"PH": 8.5, "TDS": 350.0, "TEMP": 28.2, "LEVEL": 80.2}}
+2027-01-01T05:13:01+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600050, "recordedAt": "2027-01-01T05:13:01.679Z", "readings": {"PH": 6.5, "TEMP": 27.6}}
+2027-01-01T05:13:03+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700050, "recordedAt": "2027-01-01T05:13:03.202Z", "readings": {"PH": 8.5, "TDS": 347.0, "TEMP": 28.1, "LEVEL": 79.7}}
+2027-01-01T05:13:04+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600051, "recordedAt": "2027-01-01T05:13:04.693Z", "readings": {"PH": 6.5, "TEMP": 27.6}}
+2027-01-01T05:13:06+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700051, "recordedAt": "2027-01-01T05:13:06.225Z", "readings": {"PH": 8.5, "TDS": 351.0, "TEMP": 28.0, "LEVEL": 80.2}}
+2027-01-01T05:13:07+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600052, "recordedAt": "2027-01-01T05:13:07.682Z", "readings": {"PH": 6.5, "TEMP": 27.7}}
+2027-01-01T05:13:09+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700052, "recordedAt": "2027-01-01T05:13:09.201Z", "readings": {"PH": 8.5, "TDS": 352.0, "TEMP": 28.1, "LEVEL": 80.3}}
+2027-01-01T05:13:10+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600053, "recordedAt": "2027-01-01T05:13:10.697Z", "readings": {"PH": 6.5, "TEMP": 27.8}}
+2027-01-01T05:13:12+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700053, "recordedAt": "2027-01-01T05:13:12.213Z", "readings": {"PH": 8.5, "TDS": 352.0, "TEMP": 28.2, "LEVEL": 80.7}}
+2027-01-01T05:13:13+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600054, "recordedAt": "2027-01-01T05:13:13.693Z", "readings": {"PH": 6.5, "TEMP": 27.9}}
+2027-01-01T05:13:15+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700054, "recordedAt": "2027-01-01T05:13:15.224Z", "readings": {"PH": 8.5, "TDS": 355.0, "TEMP": 28.1, "LEVEL": 81.0}}
+2027-01-01T05:13:16+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600055, "recordedAt": "2027-01-01T05:13:16.686Z", "readings": {"PH": 6.5, "TEMP": 27.9}}
+2027-01-01T05:13:18+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700055, "recordedAt": "2027-01-01T05:13:18.206Z", "readings": {"PH": 8.5, "TDS": 357.0, "TEMP": 28.2, "LEVEL": 80.7}}
+2027-01-01T05:13:19+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600056, "recordedAt": "2027-01-01T05:13:19.678Z", "readings": {"PH": 6.5, "TEMP": 28.0}}
+2027-01-01T05:13:21+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700056, "recordedAt": "2027-01-01T05:13:21.207Z", "readings": {"PH": 8.5, "TDS": 360.0, "TEMP": 28.1, "LEVEL": 80.2}}
+2027-01-01T05:13:22+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600057, "recordedAt": "2027-01-01T05:13:22.693Z", "readings": {"PH": 6.5, "TEMP": 28.0}}
+2027-01-01T05:13:24+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700057, "recordedAt": "2027-01-01T05:13:24.213Z", "readings": {"PH": 8.5, "TDS": 361.0, "TEMP": 28.0, "LEVEL": 79.8}}
+2027-01-01T05:13:25+0000 aquacare/nodes/A1B2C3D4E5F6/telemetry {"seq": 600058, "recordedAt": "2027-01-01T05:13:25.682Z", "readings": {"PH": 6.5, "TEMP": 28.1}}
+2027-01-01T05:13:27+0000 aquacare/nodes/B1B2C3D4E5F6/telemetry {"seq": 700058, "recordedAt": "2027-01-01T05:13:27.214Z", "readings": {"PH": 8.5, "TDS": 362.0, "TEMP": 28.0, "LEVEL": 79.6}}
