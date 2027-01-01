@@ -1,0 +1,14 @@
+{
+  "tc_id": "TC-POND-03.03",
+  "tester": "Trần Duy Tân",
+  "device": "iPhone OS 18_7; Safari 27.3.1 (Mobile/15E148)",
+  "lan_url": "http://192.168.1.124:5173",
+  "started_at": "2027-01-01T12:58:20+07:00",
+  "finished_at": "2027-01-01T13:00:10+07:00",
+  "manual_status": "PASSED",
+  "touch_operations_verified": ["add_card", "remove_card", "resize_card", "reorder_card", "vertical_scroll"],
+  "no_horizontal_scroll": true,
+  "no_clipped_digits": true,
+  "scroll_does_not_drag_cards": true,
+  "observation": "Thực hiện trực tiếp cả 4 thao tác chạm tay (thêm, gỡ, đổi cỡ, đổi chỗ) và vuốt lên xuống trên iPhone Safari thật; màn hình 2 cột gọn gàng không thanh cuộn ngang, chữ số 80.5%/81.0%/7.20 pH rõ nét không bị cắt, vuốt trang mượt không kéo nhầm thẻ."
+}

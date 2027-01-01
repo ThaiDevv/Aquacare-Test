@@ -1,5 +1,8 @@
 {
+  "firefoxVersion": "162.0.1",
   "identical": true,
+  "chromeCount": 5,
+  "firefoxCount": 5,
   "chromeCards": [
     {
       "kind": "PH",
@@ -27,7 +30,7 @@
       "row": "3 / span 2"
     }
   ],
-  "edgeCards": [
+  "firefoxCards": [
     {
       "kind": "PH",
       "col": "1 / span 3",

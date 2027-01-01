@@ -68,49 +68,75 @@
   },
   "TC-NFR-13.02": {
     "status": "PASSED",
-    "startedAt": "2027-01-01T05:50:21.708Z",
-    "finishedAt": "2027-01-01T05:51:32.399Z",
+    "startedAt": "2027-01-01T06:37:15.522Z",
+    "finishedAt": "2027-01-01T06:38:14.243Z",
     "details": {
+      "allAuthed": true,
       "scores": [
         {
           "route": "/farmer",
-          "finalUrl": "http://localhost:5173/farmer",
           "email": "customer@aquacare.local",
-          "score": 100,
-          "failedAudits": []
+          "authedUrl": "http://localhost:5173/farmer",
+          "finalDisplayedUrl": "http://localhost:5173/farmer",
+          "pageH1": "Ao A (RAS)",
+          "isAuthedPortal": true,
+          "score": 98,
+          "failedAudits": [
+            {
+              "id": "heading-order",
+              "title": "Heading elements are not in a sequentially-descending order",
+              "score": 0,
+              "displayValue": null
+            }
+          ]
         },
         {
           "route": "/admin",
-          "finalUrl": "http://localhost:5173/admin",
           "email": "admin@aquacare.local",
+          "authedUrl": "http://localhost:5173/admin",
+          "finalDisplayedUrl": "http://localhost:5173/admin",
+          "pageH1": "Cổng Quản trị",
+          "isAuthedPortal": true,
           "score": 100,
           "failedAudits": []
         },
         {
           "route": "/warehouse",
-          "finalUrl": "http://localhost:5173/warehouse",
           "email": "warehouse@aquacare.local",
+          "authedUrl": "http://localhost:5173/warehouse",
+          "finalDisplayedUrl": "http://localhost:5173/warehouse",
+          "pageH1": "Cổng Kho",
+          "isAuthedPortal": true,
           "score": 100,
           "failedAudits": []
         },
         {
           "route": "/installation",
-          "finalUrl": "http://localhost:5173/installation",
           "email": "delivery@aquacare.local",
+          "authedUrl": "http://localhost:5173/installation",
+          "finalDisplayedUrl": "http://localhost:5173/installation",
+          "pageH1": "Cổng KTV lắp đặt",
+          "isAuthedPortal": true,
           "score": 100,
           "failedAudits": []
         },
         {
           "route": "/maintenance",
-          "finalUrl": "http://localhost:5173/maintenance",
           "email": "maintenance@aquacare.local",
+          "authedUrl": "http://localhost:5173/maintenance",
+          "finalDisplayedUrl": "http://localhost:5173/maintenance",
+          "pageH1": "Cổng KTV bảo trì",
+          "isAuthedPortal": true,
           "score": 100,
           "failedAudits": []
         },
         {
           "route": "/support",
-          "finalUrl": "http://localhost:5173/support",
           "email": "support@aquacare.local",
+          "authedUrl": "http://localhost:5173/support",
+          "finalDisplayedUrl": "http://localhost:5173/support",
+          "pageH1": "Cổng CSKH",
+          "isAuthedPortal": true,
           "score": 100,
           "failedAudits": []
         }

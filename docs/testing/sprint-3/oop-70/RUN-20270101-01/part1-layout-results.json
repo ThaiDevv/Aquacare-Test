@@ -120,12 +120,13 @@
   },
   "TC-POND-04.02": {
     "status": "PASSED",
-    "startedAt": "2027-01-01T05:44:51.733Z",
-    "finishedAt": "2027-01-01T05:45:07.454Z",
+    "startedAt": "2027-01-01T06:36:53.964Z",
+    "finishedAt": "2027-01-01T06:37:14.573Z",
     "details": {
+      "firefoxVersion": "162.0.1",
       "identical": true,
       "chromeCount": 5,
-      "edgeCount": 5,
+      "firefoxCount": 5,
       "chromeCards": [
         {
           "kind": "PH",
@@ -153,7 +154,7 @@
           "row": "3 / span 2"
         }
       ],
-      "edgeCards": [
+      "firefoxCards": [
         {
           "kind": "PH",
           "col": "1 / span 3",

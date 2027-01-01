@@ -13,7 +13,7 @@ Hồ sơ và hướng dẫn kiểm thử độc lập cho **OOP-44** (`ngnsusinn
 - `TC-POND-03.02` (P1): Kéo giãn cạnh phải thẻ `PH` (`w: 3→4`), kéo thẻ `PUMP` lên vị trí `TDS`, lưu `PUT 204`, kiểm tra 0 cặp thẻ giao nhau.
 - `TC-POND-03.03` (P1): Chỉnh thẻ trực tiếp bằng cảm ứng trên điện thoại thật (`iPhone OS 18_7`, `Safari 27.3.1`) qua LAN: thêm, gỡ, đổi cỡ, đổi chỗ (`PUT 204` xác nhận trong log Kong), vuốt lên xuống không cuộn ngang, không cắt chữ số, không kéo nhầm thẻ.
 - `TC-POND-04.01` (P1): Tải lại trang (`F5`) giữ đúng 100% bố cục độc lập của `AO-A` (`BC-01`, 5 thẻ) và `AO-B` (2 thẻ `TEMP`, `PH`).
-- `TC-POND-04.02` (P1): Đăng nhập lại ở trình duyệt thứ hai (Microsoft Edge InPrivate song song Google Chrome, `1280×800`) hiển thị 100% khớp 5 thẻ `BC-01`.
+- `TC-POND-04.02` (P1): Đăng nhập lại ở trình duyệt thứ hai (**Mozilla Firefox 162.0.1** cửa sổ ẩn danh song song Google Chrome, `1280×800`) hiển thị 100% khớp 5 thẻ `BC-01`.
 - `TC-POND-04.03` (P2): Mất mạng trình duyệt (*DevTools Offline*) khi đang lưu bố cục giữ nguyên vị trí mới kèm thông báo chờ đồng bộ (*"Đã lưu tạm trên máy. Sẽ gửi lại khi có mạng."*), khi có mạng tự đồng bộ `PUT 204` và `F5` còn nguyên.
 - `TC-POND-04.04` (P3): Hai phiên (Chrome & Edge) sửa bố cục cùng lúc cách nhau 5 giây; phát hiện xung đột, chọn *"Giữ bản của tôi"*, `F5` cả hai phiên khớp đúng lần `PUT 204` sau cùng.
 
@@ -22,7 +22,7 @@ Hồ sơ và hướng dẫn kiểm thử độc lập cho **OOP-44** (`ngnsusinn
 - `TC-MON-01.05` (P2): Tắt mạng trình duyệt 30 giây (*DevTools Offline*) rồi bật lại không `F5`, kiểm tra báo mất kết nối trực tiếp và mở lại WebSocket gửi `auth`. *(Đợt chạy `RUN-20270101-01` phát hiện lỗi thật ở `usePondPh.ts`, ghi nhận `FAILED` theo quy ước Sprint 3).*
 - `TC-MON-01.09` (P2): Màu trạng thái theo ngưỡng (`pH 7.2 / 8.6 / 12.0`). *(Ghi nhận `BLOCKED` do vấn đề `V-38` chưa chốt ranh giới `Cảnh báo` và `Nguy hiểm`; đã chụp đủ 3 trạng thái thực tế).*
 - `TC-MON-02.07` (P1): Gửi 10 gói `faults: {"PH":"OUT_OF_RANGE"}` → thẻ pH hiển thị `Lỗi đầu dò` (`OUT_OF_RANGE`), 3 thẻ còn lại vẫn hiện số đo; gửi 5 gói tốt → thẻ pH phục hồi số đo (bỏ bước 2 biểu đồ theo phạm vi Sprint 3).
-- `TC-NFR-13.02` (P3): Chạy Lighthouse Accessibility trên đủ 6 cổng `/farmer`, `/admin`, `/warehouse`, `/installation`, `/maintenance`, `/support` (mục tiêu ≥ 90 điểm).
+- `TC-NFR-13.02` (P3): Chạy Lighthouse Accessibility trực tiếp trên từng tab đã đăng nhập đủ 6 cổng `/farmer`, `/admin`, `/warehouse`, `/installation`, `/maintenance`, `/support` (`disableStorageReset=true`, xác nhận `finalDisplayedUrl` đúng từng cổng, mục tiêu ≥ 90 điểm).
 
 ## Quy trình chuẩn bị và thực hiện
 
