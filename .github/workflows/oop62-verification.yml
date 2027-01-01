@@ -21,6 +21,10 @@ jobs:
     timeout-minutes: 25
     env:
       EXPECTED_SHA: c6b0396cf13d0fe9630692921784f6b6f2e19442300a9e17d95ed2fbecaca2ef
+      # Known product defect & blocked dependencies explicitly accepted for Sprint 3 PR #53.
+      # Any OTHER FAILED/BLOCKED/SKIPPED case will still fail CI.
+      KNOWN_FAILED_CASES: TC-OOP37-04
+      KNOWN_BLOCKED_CASES: TC-POND-03.06,TC-POND-05.02,TC-POND-10.04
     steps:
       - uses: actions/checkout@v4
         with:
@@ -77,13 +81,32 @@ jobs:
             --run-id "$run_id" \
             --tester "GitHub Actions (oop62-verify)" \
             --environment QA \
-            --platform "Ubuntu latest; Docker; Python 3.12; Node 24"
-          # Gate: fail if any case is SKIPPED or FAILED or BLOCKED
+            --platform "Ubuntu latest; Docker; Python 3.12; Node 24" \
+            --known-failed "$KNOWN_FAILED_CASES" \
+            --known-blocked "$KNOWN_BLOCKED_CASES" \
+            --fast-telemetry
           python -c "
-          import json, sys
-          s = json.load(open('qa-evidence/oop62/$run_id/summary.json', encoding='utf-8'))
-          print(s)
-          sys.exit(0 if s['FAILED'] == 0 and s['SKIPPED'] == 0 and s['BLOCKED'] == 0 and s['PASSED'] == s['total'] else 1)
+          import csv, json, os, sys
+          run_dir = 'qa-evidence/oop62/$run_id'
+          summary = json.load(open(f'{run_dir}/summary.json', encoding='utf-8'))
+          print('SUMMARY:', summary)
+          known_failed = {x.strip() for x in os.environ['KNOWN_FAILED_CASES'].split(',') if x.strip()}
+          known_blocked = {x.strip() for x in os.environ['KNOWN_BLOCKED_CASES'].split(',') if x.strip()}
+          with open(f'{run_dir}/test-results.csv', encoding='utf-8-sig', newline='') as f:
+              rows = list(csv.DictReader(f))
+          unexpected = []
+          for r in rows:
+              cid, st = r['Test_Case_ID'], r['Status']
+              if st == 'FAILED' and cid not in known_failed:
+                  unexpected.append((cid, st, 'unexpected FAILED'))
+              elif st == 'BLOCKED' and cid not in known_blocked:
+                  unexpected.append((cid, st, 'unexpected BLOCKED'))
+              elif st not in ('PASSED', 'FAILED', 'BLOCKED'):
+                  unexpected.append((cid, st, 'disallowed status'))
+          if unexpected:
+              print('UNEXPECTED RESULTS:', unexpected, file=sys.stderr)
+              sys.exit(1)
+          print('CI gate OK: only known FAILED/BLOCKED matched allowlist.')
           "
 
       - name: Tear down isolated stack

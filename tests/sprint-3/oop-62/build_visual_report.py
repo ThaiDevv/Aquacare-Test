@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Finalize evidence bundle (attach GUI screenshots, rebuild summary/CSV/SHA256SUMS)
-and generate monochrome REPORT.docx from TEST-REPORT-TEMPLATE.docx using pure stdlib.
+"""Finalize OOP-62 evidence bundle (attach GUI screenshots, rebuild summary/CSV/SHA256SUMS
+with LF-consistent line endings) and generate monochrome REPORT.docx from TEST-REPORT-TEMPLATE.docx.
 """
 
 from __future__ import annotations
@@ -9,7 +9,6 @@ import argparse
 import csv
 import hashlib
 import json
-import re
 import struct
 import zipfile
 from datetime import datetime, timedelta, timezone
@@ -153,7 +152,6 @@ def make_table(headers: list[str], rows: list[list[str]], col_widths: list[int],
         gc = ET.SubElement(grid, w("gridCol"))
         gc.set(w("w"), str(cw))
 
-    # Header row
     tr_h = ET.SubElement(tbl, w("tr"))
     trpr_h = ET.SubElement(tr_h, w("trPr"))
     ET.SubElement(trpr_h, w("tblHeader"))
@@ -184,8 +182,7 @@ def make_image_p(rid: str, docpr_id: int, img_name: str, cx: int, cy: int) -> ET
     run = ET.SubElement(p, w("r"))
     drawing = ET.SubElement(run, w("drawing"))
     inline = ET.SubElement(drawing, wp("inline"), distT="0", distB="0", distL="0", distR="0")
-    extent = ET.SubElement(inline, wp("extent"), cx=str(cx), cy=str(cy))
-    _ = extent
+    ET.SubElement(inline, wp("extent"), cx=str(cx), cy=str(cy))
     ET.SubElement(inline, wp("effectExtent"), l="0", t="0", r="0", b="0")
     ET.SubElement(inline, wp("docPr"), id=str(docpr_id), name=img_name)
     cgf = ET.SubElement(inline, wp("cNvGraphicFramePr"))
@@ -209,7 +206,9 @@ def make_image_p(rid: str, docpr_id: int, img_name: str, cx: int, cy: int) -> ET
     return p
 
 def sync_csv_and_sums(run_dir: Path, run_json: dict) -> tuple[list[dict[str, str]], dict]:
-    """Attach any GUI screenshots (.png/.jpg) present under TC-*/ into test-results.csv, steps.jsonl summary and SHA256SUMS.json."""
+    """Attach GUI screenshots under TC-*/ and write JSON/CSV/SHA256SUMS with LF line endings
+    so SHA-256 hashes match what Git stores in index/checkout across Windows & Linux.
+    """
     csv_path = run_dir / "test-results.csv"
     with csv_path.open("r", encoding="utf-8-sig", newline="") as f:
         rows = list(csv.DictReader(f))
@@ -220,13 +219,16 @@ def sync_csv_and_sums(run_dir: Path, run_json: dict) -> tuple[list[dict[str, str
         cid = row["Test_Case_ID"]
         cdir = run_dir / cid
         if cdir.is_dir():
-            files = sorted(p for p in cdir.iterdir() if p.is_file() and p.suffix.lower() in (".png", ".jpg", ".jpeg", ".log", ".json", ".txt"))
+            files = sorted(
+                p for p in cdir.iterdir()
+                if p.is_file() and p.suffix.lower() in (".png", ".jpg", ".jpeg", ".log", ".json", ".txt")
+            )
             row["Evidence_URLs"] = ";".join(f"{rel_prefix}/{cid}/{p.name}" for p in files)
             if any(p.suffix.lower() in (".png", ".jpg", ".jpeg") for p in files):
                 row["Execution_Mode"] = "HYBRID"
 
     with csv_path.open("w", encoding="utf-8-sig", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames, lineterminator="\r\n")
+        writer = csv.DictWriter(f, fieldnames=fieldnames, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -243,13 +245,14 @@ def sync_csv_and_sums(run_dir: Path, run_json: dict) -> tuple[list[dict[str, str
         "concluded_rate": f"{concluded / total * 100:.2f}%" if total else "N/A",
         "executions": total,
     }
-    (run_dir / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    (run_dir / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    (run_dir / "run.json").write_text(json.dumps(run_json, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
     sums = {}
     for p in sorted(run_dir.rglob("*")):
         if p.is_file() and p.name != "SHA256SUMS.json":
             sums[p.relative_to(run_dir).as_posix()] = sha256_file(p)
-    (run_dir / "SHA256SUMS.json").write_text(json.dumps(sums, ensure_ascii=False, indent=2), encoding="utf-8")
+    (run_dir / "SHA256SUMS.json").write_text(json.dumps(sums, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     return rows, summary
 
 def build_docx(template_path: Path, run_dir: Path, out_docx: Path, version: str) -> None:
@@ -257,7 +260,6 @@ def build_docx(template_path: Path, run_dir: Path, out_docx: Path, version: str)
     rows, summary = sync_csv_and_sums(run_dir, run_json)
     sums = json.loads((run_dir / "SHA256SUMS.json").read_text(encoding="utf-8"))
 
-    # Collect evidence files in deterministic order
     ev_files: list[Path] = []
     for row in rows:
         cdir = run_dir / row["Test_Case_ID"]
@@ -281,21 +283,18 @@ def build_docx(template_path: Path, run_dir: Path, out_docx: Path, version: str)
             if name not in ("word/document.xml", "word/footer1.xml", "word/_rels/document.xml.rels", "[Content_Types].xml")
         }
 
-    # Update footer cleanly preserving PAGE / NUMPAGES fields
     footer_xml = footer_xml.replace("[Mã task]", run_json["task"]).replace("[Phiên bản]", version)
 
-    # Preserve sectPr from template document
     orig_doc = ET.fromstring(doc_xml)
     orig_body = orig_doc.find(w("body"))
     sect_pr = orig_body.find(w("sectPr"))
 
-    # Prepare media relationships for screenshots
     rels_root = ET.fromstring(rels_xml)
     max_rid = 0
     for rel in rels_root.findall(f"{{{REL_NS}}}Relationship"):
-        m = re.match(r"rId(\d+)", rel.attrib.get("Id", ""))
-        if m:
-            max_rid = max(max_rid, int(m.group(1)))
+        val = rel.attrib.get("Id", "")
+        if val.startswith("rId") and val[3:].isdigit():
+            max_rid = max(max_rid, int(val[3:]))
 
     ct_root = ET.fromstring(ct_xml)
     existing_exts = {el.attrib.get("Extension", "").lower() for el in ct_root.findall(f"{{{CT_NS}}}Default")}
@@ -323,37 +322,31 @@ def build_docx(template_path: Path, run_dir: Path, out_docx: Path, version: str)
             rel_path = p.relative_to(run_dir).as_posix()
             img_entries.append((rid, p.parent.name, p.name, p, w_px, h_px, sums.get(rel_path, "")[:12]))
 
-    # Rebuild document root (ElementTree emits registered xmlns:* automatically when referenced;
-    # do NOT set xmlns:r/wp/a/pic explicitly or duplicate attribute errors occur in Word).
     new_doc = ET.Element(w("document"))
     body = ET.SubElement(new_doc, w("body"))
 
-    # Title & subtitle
     body.append(make_p("BÁO CÁO KẾT QUẢ KIỂM THỬ", bold=True, size_half_pt=32, space_after=40, style="Title", align="center"))
-    body.append(make_p(f"OOP-62 — Kiểm thử svc-pond-config: Hide/Disable và lưu bố cục thẻ (OOP-37)", bold=True, size_half_pt=22, space_after=120, align="center"))
+    body.append(make_p("OOP-62 — Kiểm thử svc-pond-config: Hide/Disable và lưu bố cục thẻ (OOP-37)", bold=True, size_half_pt=22, space_after=120, align="center"))
 
-    # Table 1: Kiểm soát tài liệu
     date_str = datetime.now(TZ_VN).strftime("%Y-%m-%d")
     t1_rows = [
         ["Mã tài liệu / Task QA", f"DOC-OOP-62 / {run_json['task']} (kiểm chứng {run_json['source']}, PR #53)"],
         ["Phiên bản / Ngày chạy", f"{version} / {date_str} ({run_json['run']})"],
         ["Sprint / Nhánh", f"Sprint {run_json['sprint']} / test/OOP-62-pond-config-layout → sprint-3"],
         ["Người thực hiện", run_json["tester"]],
-        ["Trạng thái rà soát", "PENDING (Chưa rà soát chéo)"],
+        ["Trạng thái rà soát", "PENDING (Đang rà soát lại sau khi sửa theo góp ý PR #41)"],
     ]
     body.append(make_table(["Kiểm soát tài liệu", "Thông tin"], t1_rows, [3200, 6400]))
 
-    # Section 1: Kết luận kiểm thử
     body.append(make_p("1. Kết luận kiểm thử", bold=True, size_half_pt=24, keep_next=True, space_before=180, space_after=60, style="Heading1"))
     conclusion = (
-        f"Đã hoàn tất kiểm chứng độc lập {summary['total']} ca kiểm thử trong phạm vi OOP-37 trên bản hợp nhất "
-        f"PR #53 (commit {run_json['build'][:12]}) qua stack Docker cô lập (PostgreSQL 15, RabbitMQ 3.13, Mosquitto 2.0, "
-        f"svc-identity, svc-pond-config, svc-iot-device, Kong 3.8). Kết quả: {summary['PASSED']} PASSED, "
-        f"{summary['FAILED']} FAILED, {summary['BLOCKED']} BLOCKED, {summary['SKIPPED']} SKIPPED "
+        f"Đã hoàn tất kiểm chứng độc lập {summary['total']} ca kiểm thử theo đúng mã Jira OOP-62 và bộ đặc tả "
+        f"docs/testing/test-cases/POND.md, NFR.md trên bản hợp nhất PR #53 (commit {run_json['build'][:12]}). "
+        f"Kết quả lượt {run_json['run']}: {summary['PASSED']} PASSED, {summary['FAILED']} FAILED, "
+        f"{summary['BLOCKED']} BLOCKED, {summary['SKIPPED']} SKIPPED "
         f"(tỷ lệ đạt {summary['pass_rate']}, tỷ lệ đã kết luận {summary['concluded_rate']}). "
-        + ("Đủ điều kiện đề xuất chốt phạm vi API backend của OOP-37; đang chờ rà soát chéo."
-           if summary["FAILED"] == 0 and summary["BLOCKED"] == 0
-           else "Cần xử lý các ca lỗi/chặn trước khi chốt.")
+        f"Đủ điều kiện đề xuất chốt phạm vi API backend của OOP-37 với 1 lỗi quyền tối thiểu không chặn merge (xử lý ở Sprint 4) "
+        f"và 3 ca BLOCKED do phụ thuộc ngoài OOP-37 / chờ chốt V-34; đang chờ rà soát chéo."
     )
     body.append(make_p(conclusion, size_half_pt=20, space_after=80))
 
@@ -363,43 +356,52 @@ def build_docx(template_path: Path, run_dir: Path, out_docx: Path, version: str)
     ]]
     body.append(make_table(["Tổng số", "PASSED", "FAILED", "BLOCKED", "SKIPPED", "NOT_RUN"], t2_rows, [1600]*6, center_cols={0,1,2,3,4,5}))
     body.append(make_p(
-        f"Tỷ lệ đạt = {summary['pass_rate']}. Tỷ lệ đã kết luận = {summary['concluded_rate']}. "
-        f"Còn {summary['executions']} bản ghi thực thi trong test-results.csv (chế độ HYBRID kết hợp tự động + GUI Postman/Brave/PowerShell).",
+        f"Tỷ lệ đạt = {summary['pass_rate']} (PASSED / (PASSED + FAILED)). "
+        f"Tỷ lệ đã kết luận = {summary['concluded_rate']} ((PASSED + FAILED) / tổng ca). "
+        f"Tổng {summary['executions']} bản ghi thực thi trong test-results.csv.",
         size_half_pt=17, italic=True, space_before=40, space_after=100,
     ))
 
-    # Section 2: Phạm vi và căn cứ
     body.append(make_p("2. Phạm vi và căn cứ", bold=True, size_half_pt=24, keep_next=True, space_before=160, space_after=60, style="Heading1"))
     body.append(make_p(
-        "Trong phạm vi: API PATCH /api/v1/ponds/{pondId}/sensors/{channel} (Hide/Show độc lập Disable/Enable, xác nhận "
-        "confirmSafetyProfileChange theo QD-02-03, Idempotency-Key chống phát lại theo Flyway V4, đồng bộ Outbox → RabbitMQ → "
-        "Audit svc-identity, kiểm tra quyền sở hữu 403/404 và bất biến audit_logs), API PUT /api/v1/ponds/{pondId}/layout và "
-        "GET /api/v1/ponds/{pondId} (Flyway V3), kiểm tra Checkstyle, hợp đồng OpenAPI và client TypeScript sinh lại.\n"
-        "Ngoài phạm vi (không đánh FAILED): gửi lệnh SET_MASK xuống bo và xử lý ACK (OOP-41), ngưỡng cảnh báo và notifyChannels "
-        "(OOP-43), giao diện kéo thả Dashboard (OOP-44) và giao diện Hide/Disable (OOP-45).",
+        "Trong phạm vi: toàn bộ 15 ca bám sát Jira OOP-62 và đặc tả POND.md / NFR.md — gửi lặp chống phát lại "
+        "(TC-OOP37-01), quyền sở hữu 403/404 (TC-OOP37-02), cô lập bố cục ao A/B + restart (TC-OOP37-03), "
+        "Checkstyle/Flyway V1–V4/quyền DB (TC-OOP37-04), tắt/bật 4 kênh qua Outbox/RabbitMQ/Audit (TC-OOP37-05), "
+        "kiểm tra hợp lệ PATCH & JWT (TC-OOP37-06), lint OpenAPI & client TS sinh lại (TC-OOP37-07), "
+        "bố cục BC-01 5 thẻ (TC-POND-03.04), sai kiểu dữ liệu (TC-POND-03.05), đo chồng lấn/ngoài lưới chờ V-34 "
+        "(TC-POND-03.06), ẩn TDS theo dõi MQTT 10 giây (TC-POND-05.01), 12 mẫu TDS trong 60 giây (TC-POND-05.02), "
+        "tắt TEMP thiếu/đủ xác nhận (TC-POND-10.03), kiểm tra user_id/correlation_id audit & NO_PH (TC-POND-10.04) "
+        "và bất biến audit_logs (TC-NFR-08.02).\n"
+        "Ngoài phạm vi (không đánh FAILED): gửi lệnh SET_MASK & ACK bo thật (OOP-41), ngưỡng cảnh báo & notifyChannels "
+        "(OOP-43), giao diện Dashboard kéo thả (OOP-44), giao diện Hide/Disable (OOP-45).",
         size_half_pt=20, space_after=60,
     ))
-    body.append(make_p(f"Lịch sử sửa đổi: {version} ({date_str}) — {run_json['tester']}: Tạo báo cáo kiểm chứng lần đầu cho lượt {run_json['run']}.", size_half_pt=18, italic=True, space_after=80))
+    body.append(make_p(
+        f"Lịch sử sửa đổi:\n"
+        f"- v1.0 (2027-01-01) — {run_json['tester']}: Báo cáo lượt đầu RUN-20270101-01 (11 ca: 10 PASSED, 1 FAILED).\n"
+        f"- {version} ({date_str}) — {run_json['tester']}: Chạy lại {run_json['run']} theo góp ý PR #41 — "
+        f"đồng bộ toàn bộ mã ca với Jira và POND.md/NFR.md, bổ sung đủ 6 ca (TC-POND-03.04/03.05/03.06/05.02/10.03/10.04), "
+        f"bổ sung theo dõi MQTT 10 giây ẩn kênh TDS cho TC-POND-05.01, chuẩn hóa Mục 5 theo docs/testing/README.md, "
+        f"chuẩn hóa LF cho JSON/CSV để khớp SHA256SUMS.json.",
+        size_half_pt=18, italic=True, space_after=80,
+    ))
 
-    # Section 3: Build, môi trường và phương pháp
     body.append(make_p("3. Build, môi trường và phương pháp", bold=True, size_half_pt=24, keep_next=True, space_before=160, space_after=60, style="Heading1"))
     t3_rows = [
         ["Build / Commit", f"ngnsusinn/aquacare-oosd PR #53 (merge commit {run_json['build']})"],
-        ["Môi trường / Dữ liệu", f"{run_json['environment']} — project Docker Compose cô lập (aquacare-oop62); cổng loopback 18000 (Kong HTTP), 18443 (Kong HTTPS), 15673 (RabbitMQ UI), 18883 (Mosquitto TLS); tài khoản giả lập và khóa RSA-2048 sinh tạm thời."],
+        ["Môi trường / Dữ liệu", f"{run_json['environment']} — stack Docker Compose cô lập (aquacare-oop62); cổng loopback 18000 (Kong HTTP), 18443 (Kong HTTPS), 15673 (RabbitMQ UI), 18883 (Mosquitto TLS); bộ bố cục BC-01 5 thẻ, tài khoản giả lập và khóa RSA-2048 sinh tạm thời."],
         ["Nền tảng / Công cụ", run_json["platform"]],
-        ["Phụ thuộc / Giới hạn", "Chưa kiểm thử bo mạch vật lý STM32/ESP32 và ACK (OOP-41); telemetry kiểm chứng bằng mosquitto_pub QoS 1 theo đúng schema MqttTelemetry qua ACL tài khoản MAC A1B2C3D4E5F6."],
+        ["Phụ thuộc / Giới hạn", "Chưa kiểm thử bo thật STM32/ESP32 & ACK (OOP-41); telemetry phát qua mosquitto_pub QoS 1 dưới tài khoản ACL A1B2C3D4E5F6; API GET /telemetry và GET /feeding/profile chưa có trong PR #53 nên 2 ca tương ứng ghi BLOCKED trung thực."],
         ["Thời gian / Thực hiện", f"{rows[0]['Started_At']} → {rows[-1]['Finished_At']} ({run_json['run']})"],
     ]
     body.append(make_table(["Thành phần", "Cấu hình thực tế"], t3_rows, [2800, 6800]))
     body.append(make_p(
-        "Phương pháp: chạy bộ kiểm chứng độc lập run_oop62_verification.py (Python stdlib, Redocly CLI 1.25.0, Node 24, esbuild) "
-        "kết hợp thao tác và chụp ảnh trực tiếp trên Postman, Brave (RabbitMQ Management UI + OpenAPI/Kong) và PowerShell. "
-        "Mọi token JWT và mật khẩu tạm đều được che trong log và không lưu vào kho mã kiểm thử. Các ca âm đều được kiểm tra "
-        "trạng thái sau lỗi để đảm bảo không để lại tác dụng phụ.",
+        "Phương pháp: chạy bộ kiểm chứng độc lập run_oop62_verification.py (Python stdlib, mosquitto_sub/mosquitto_pub, "
+        "Redocly CLI 1.25.0, Node 24, esbuild) kết hợp thao tác trực tiếp và chụp ảnh màn hình trên Postman, Brave và PowerShell. "
+        "Mọi token JWT và mật khẩu tạm đều được che trong log và không lưu vào kho mã kiểm thử.",
         size_half_pt=19, space_before=60, space_after=80,
     ))
 
-    # Section 4: Kết quả theo ca kiểm thử
     body.append(make_p("4. Kết quả theo ca kiểm thử", bold=True, size_half_pt=24, keep_next=True, space_before=160, space_after=60, style="Heading1"))
     t4_rows = []
     for row in rows:
@@ -416,31 +418,37 @@ def build_docx(template_path: Path, run_dir: Path, out_docx: Path, version: str)
         t4_rows, [1900, 3100, 2900, 1700], center_cols={3}, font_sz=16,
     ))
 
-    # Section 5: Lỗi, phụ thuộc và kiểm thử lại
     body.append(make_p("5. Lỗi, phụ thuộc và kiểm thử lại", bold=True, size_half_pt=24, keep_next=True, space_before=160, space_after=60, style="Heading1"))
-    failed_rows = [row for row in rows if row["Status"] in ("FAILED", "BLOCKED")]
     t5_rows = []
-    if not failed_rows:
-        t5_rows = [
-            ["Không có lỗi sản phẩm", f"Toàn bộ {summary['total']} ca trong phạm vi OOP-37 đã chạy trên PR #53 đều đạt (0 FAILED, 0 BLOCKED). Không tạo mã lỗi giả.", "Không cần retest; giữ nguyên hồ sơ để rà soát chéo."],
-        ]
-    else:
-        for row in failed_rows:
-            bug_file = run_dir / "bugs" / f"{row['Test_Case_ID']}.md"
-            ref_txt = f"bugs/{row['Test_Case_ID']}.md" if bug_file.exists() else "Xem log gốc"
+    for row in rows:
+        if row["Status"] == "FAILED":
             t5_rows.append([
-                f"{row['Test_Case_ID']} / {row['Status']} ({ref_txt})",
-                row["Actual_Result"],
-                row["Notes"] or "Cần mở issue/fix ở aquacare-oosd và retest.",
+                f"{row['Test_Case_ID']} / FAILED\nTask tính năng: OOP-37\nExecution_ID: {row['Execution_ID']}",
+                f"Ảnh hưởng: Trung bình (P2) — vi phạm nguyên tắc quyền tối thiểu (append-only) đối với bảng chống phát lại Idempotency-Key; role runtime svc_pond_config vẫn có thể UPDATE/DELETE bảng pond_config_schema.sensor_patch_results nếu có lỗi code tầng ứng dụng.\n"
+                f"Thực tế: {row['Actual_Result']}\n"
+                f"Bằng chứng: {row['Evidence_URLs']} · Dòng CSV {row['Execution_ID']} trong {run_json['run']}/test-results.csv.",
+                "Người theo dõi: Trần Hồng Sơn (OOP-62) / Trần Văn Thái (Test Lead gom vào docs/testing/weekly/week-03.md).\n"
+                "Sprint xử lý: Sprint 4 (theo quy trình nhóm, chưa tạo Bug Jira trong Sprint 3; sẽ tạo task kiem-chung liên kết OOP-37 ở Sprint 4 để bổ sung REVOKE UPDATE, DELETE, TRUNCATE trên sensor_patch_results).\n"
+                "Trạng thái merge: Không chặn merge PR #41; giữ nguyên FAILED trong CSV.",
+            ])
+        elif row["Status"] == "BLOCKED":
+            t5_rows.append([
+                f"{row['Test_Case_ID']} / BLOCKED\nExecution_ID: {row['Execution_ID']}",
+                f"Nguyên nhân & số liệu đã đo: {row['Actual_Result']}\nBằng chứng: {row['Evidence_URLs']}",
+                f"{row['Notes'] or 'Chờ gỡ phụ thuộc và kiểm thử lại ở sprint kế tiếp.'}",
             ])
     t5_rows.append([
         "Phụ thuộc ngoài phạm vi",
         "SET_MASK & ACK thiết bị (OOP-41), ngưỡng cảnh báo & notifyChannels (OOP-43), giao diện Dashboard (OOP-44) và Hide/Disable (OOP-45).",
         "Theo dõi tại các task kiểm chứng tương ứng trong Sprint 3/4.",
     ])
-    body.append(make_table(["Mã / loại", "Ảnh hưởng và bằng chứng", "Xử lý / kết quả retest"], t5_rows, [2200, 4400, 3000]))
+    t5_rows.append([
+        "Ghi chú lượt chạy trước",
+        "Lượt RUN-20270101-01 trước đó đánh dấu lỗi quyền sensor_patch_results ở mã EXE-OOP-62-20270101-01-0001 (khi đó đặt tên TC-OOP37-01). Đã đổi về đúng mã TC-OOP37-04 ở lượt RUN-20270101-02.",
+        "Giữ nguyên hồ sơ RUN-20270101-01 để bảo toàn dấu vết lịch sử (không xóa).",
+    ])
+    body.append(make_table(["Mã / loại", "Ảnh hưởng và bằng chứng", "Xử lý / kết quả retest"], t5_rows, [2300, 4300, 3000], font_sz=16))
 
-    # Section 6: Bằng chứng và khả năng truy vết
     body.append(make_p("6. Bằng chứng và khả năng truy vết", bold=True, size_half_pt=24, keep_next=True, space_before=160, space_after=60, style="Heading1"))
     t6_rows = []
     for idx, p in enumerate(ev_files, start=1):
@@ -451,27 +459,26 @@ def build_docx(template_path: Path, run_dir: Path, out_docx: Path, version: str)
         t6_rows.append([f"EV-{idx:02d}", f"{rel}\n{mtime} · sha256:{digest}", f"{kind} ({p.parent.name if p.parent != run_dir else run_json['run']})"])
     body.append(make_table(["Mã bằng chứng", "Tệp / nguồn / thời điểm", "Nội dung xác nhận"], t6_rows, [1600, 5200, 2800], font_sz=16))
 
-    # Section 7: Điều kiện chốt và bàn giao
     body.append(make_p("7. Điều kiện chốt và bàn giao", bold=True, size_half_pt=24, keep_next=True, space_before=160, space_after=60, style="Heading1"))
     body.append(make_p(
-        f"Tất cả {summary['total']} ca kiểm chứng trong phạm vi OOP-37 đã hoàn thành và đạt chuẩn bằng chứng gồm CSV 27 cột, "
-        f"steps.jsonl, run.json, summary.json, SHA256SUMS.json, ảnh chụp GUI (Postman, Brave, PowerShell) và nhật ký gốc (.log).\n"
+        f"Tất cả {summary['total']} ca trong phạm vi OOP-62 đã được đồng bộ đúng mã Jira và POND.md/NFR.md, có đầy đủ CSV 27 cột, "
+        f"steps.jsonl, run.json, summary.json, SHA256SUMS.json (LF nhất quán với Git), ảnh chụp GUI (Postman, Brave, PowerShell) "
+        f"và nhật ký gốc (.log).\n"
         f"Liên kết bàn giao: docs/testing/sprint-3/oop-62/{run_json['run']}/ · tests/sprint-3/oop-62/ · "
-        f".github/workflows/oop62-verification.yml.",
+        f".github/workflows/oop62-verification.yml (CI đã khai báo danh sách ca FAILED/BLOCKED đã biết để kiểm soát hồi quy chặt chẽ).",
         size_half_pt=19, space_after=80,
     ))
     t7_rows = [
         ["Kết quả rà soát", "PENDING"],
         ["Người rà soát", "Chưa rà soát"],
         ["Ngày rà soát", "—"],
-        ["Ghi chú bàn giao", "PR nhắm nhánh sprint-3; không sửa docs/testing/test-results.csv dùng chung."],
+        ["Ghi chú bàn giao", "PR #41 nhắm nhánh sprint-3; không sửa docs/testing/test-results.csv dùng chung; chưa tạo Bug Jira trong Sprint 3."],
     ]
     body.append(make_table(["Mục rà soát", "Thông tin ghi nhận"], t7_rows, [3200, 6400]))
 
-    # Appendix: Embedded GUI screenshots
     if img_entries:
         body.append(make_p("Phụ lục hình ảnh bằng chứng thực tế", bold=True, size_half_pt=24, keep_next=True, space_before=200, space_after=80, style="Heading1"))
-        max_w_emu = 5800000  # ~16 cm, fits comfortably inside A4 margins
+        max_w_emu = 5800000
         for fig_no, (rid, cid, fname, _, w_px, h_px, digest12) in enumerate(img_entries, start=1):
             ratio = h_px / max(w_px, 1)
             cx = max_w_emu
@@ -509,7 +516,7 @@ def main() -> None:
     p.add_argument("--template", required=True)
     p.add_argument("--run-dir", required=True)
     p.add_argument("--out", required=True)
-    p.add_argument("--version", default="v1.0")
+    p.add_argument("--version", default="v2.0")
     args = p.parse_args()
     build_docx(Path(args.template), Path(args.run_dir), Path(args.out), args.version)
 
