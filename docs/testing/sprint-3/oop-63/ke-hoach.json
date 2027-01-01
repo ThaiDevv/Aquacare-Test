@@ -13,7 +13,8 @@
       "Chờ bộ giả lập (GL-NODE) nhận SET_MASK và trả ACK APPLIED.",
       "Đọc lại kênh bằng GET /api/v1/ponds/{AO-A} và đối chiếu RabbitMQ + PostgreSQL."
     ],
-    "expected": "Bước 1 trả 200, isSamplingEnabled=false; đúng 1 sự kiện SensorMaskChanged (TDS, false); đúng 1 lệnh SET_MASK adcMask=13 có commandId không rỗng; GET /ponds/{AO-A} trả syncStatus=APPLIED và device_runtime_states có active_adc_mask=13, mask_sync_status=SYNCED."
+    "expected": "Bước 1 trả 200, isSamplingEnabled=false; đúng 1 sự kiện SensorMaskChanged (TDS, false); đúng 1 lệnh SET_MASK adcMask=13 có commandId không rỗng; GET /ponds/{AO-A} trả syncStatus=APPLIED và device_runtime_states có active_adc_mask=13, mask_sync_status=SYNCED.",
+    "version": "1.0"
   },
   {
     "id": "TC-POND-06.02",
@@ -28,7 +29,8 @@
       "Chạy JUnit 5 SensorMaskCombinationTest cho 16 tổ hợp từ cả trạng thái ban đầu 0 và 15.",
       "Kiểm tra bổ sung việc loại bỏ bit cao hơn bit 3."
     ],
-    "expected": "16/16 tổ hợp khớp công thức (tắt hết = 0, chỉ bật TEMP = 4, bật hết = 15, tắt TDS = 13, tắt LEVEL = 7)."
+    "expected": "16/16 tổ hợp khớp công thức (tắt hết = 0, chỉ bật TEMP = 4, bật hết = 15, tắt TDS = 13, tắt LEVEL = 7).",
+    "version": "1.0"
   },
   {
     "id": "TC-POND-06.05",
@@ -44,7 +46,8 @@
       "Chờ ACK APPLIED từ GL-NODE.",
       "Chờ thêm >= 2 chu kỳ lấy mẫu và kiểm tra telemetry_logs cùng sự kiện ThresholdBreached."
     ],
-    "expected": "Đúng 1 lệnh SET_MASK adcMask=15; có dòng TDS mới trong telemetry_logs sau ACK; threshold_projection.is_sampling_enabled=true và phát sự kiện ThresholdBreached khi TDS vượt ngưỡng."
+    "expected": "Đúng 1 lệnh SET_MASK adcMask=15; có dòng TDS mới trong telemetry_logs sau ACK; threshold_projection.is_sampling_enabled=true và phát sự kiện ThresholdBreached khi TDS vượt ngưỡng.",
+    "version": "1.0"
   },
   {
     "id": "TC-POND-06.07",
@@ -60,7 +63,8 @@
       "Quan sát mã HTTP, sự kiện RabbitMQ và lệnh MQTT.",
       "Đối chiếu với đặc tả POND.md và contracts/openapi.yaml."
     ],
-    "expected": "Theo POND.md (v1.0): bước 1 trả 200 (isSamplingEnabled=false, syncStatus=PENDING_SYNC), 0 lệnh MQTT; bước 2 gắn MAC-3 sinh SET_MASK adcMask=13. (Lưu ý: openapi.yaml bản PR #58 ghi 409 khi chưa gắn bo — ghi nhận sai lệch trung thực nếu thực tế trả 409.)"
+    "expected": "Theo POND.md (v1.0): bước 1 trả 200 (isSamplingEnabled=false, syncStatus=PENDING_SYNC), 0 lệnh MQTT; bước 2 gắn MAC-3 sinh SET_MASK adcMask=13. (Lưu ý: openapi.yaml bản PR #58 ghi 409 khi chưa gắn bo — ghi nhận sai lệch trung thực nếu thực tế trả 409.)",
+    "version": "1.0"
   },
   {
     "id": "TC-POND-07.01",
@@ -77,7 +81,8 @@
       "Chờ 5 giây kiểm tra không có lệnh SET_MASK khi offline, trạng thái PENDING_SYNC.",
       "Bật lại GL-NODE và chờ tối đa 60 giây để kiểm tra tự đồng bộ."
     ],
-    "expected": "Bước 2 trả 200, syncStatus=PENDING_SYNC; sau khi GL-NODE nối lại, đúng 1 lệnh SET_MASK adcMask=13 được tự động gửi mà không cần bấm lại; active_adc_mask=13, mask_sync_status=SYNCED và GET /ponds/{AO-A} syncStatus=APPLIED."
+    "expected": "Bước 2 trả 200, syncStatus=PENDING_SYNC; sau khi GL-NODE nối lại, đúng 1 lệnh SET_MASK adcMask=13 được tự động gửi mà không cần bấm lại; active_adc_mask=13, mask_sync_status=SYNCED và GET /ponds/{AO-A} syncStatus=APPLIED.",
+    "version": "1.0"
   },
   {
     "id": "TC-POND-07.02",
@@ -93,7 +98,8 @@
       "Bật lại GL-NODE và chờ đồng bộ hoàn tất.",
       "Kiểm tra mặt nạ cuối cùng trong GL-NODE, MQTT, device_runtime_states và GET /ponds/{AO-A}."
     ],
-    "expected": "Mặt nạ cuối trên GL-NODE và device_runtime_states đều là 7 (chỉ tắt LEVEL); GET /ponds/{AO-A} cho TDS bật, LEVEL tắt, cả hai syncStatus=APPLIED."
+    "expected": "Mặt nạ cuối trên GL-NODE và device_runtime_states đều là 7 (chỉ tắt LEVEL); GET /ponds/{AO-A} cho TDS bật, LEVEL tắt, cả hai syncStatus=APPLIED.",
+    "version": "1.0"
   },
   {
     "id": "TC-POND-07.04",
@@ -109,7 +115,8 @@
       "Khởi động lại hai container svc-iot-device và svc-pond-config, chờ healthy.",
       "Bật lại GL-NODE và chờ tối đa 60 giây."
     ],
-    "expected": "Sau khi restart và bo nối lại, lệnh SET_MASK adcMask=13 vẫn được tự động gửi; device_runtime_states đạt active_adc_mask=13, mask_sync_status=SYNCED và GET /ponds/{AO-A} syncStatus=APPLIED trong 60 giây."
+    "expected": "Sau khi restart và bo nối lại, lệnh SET_MASK adcMask=13 vẫn được tự động gửi; device_runtime_states đạt active_adc_mask=13, mask_sync_status=SYNCED và GET /ponds/{AO-A} syncStatus=APPLIED trong 60 giây.",
+    "version": "1.0"
   },
   {
     "id": "TC-DEV-01.01",
@@ -125,7 +132,8 @@
       "Chờ ACK từ GL-NODE và bản tin WebSocket.",
       "Gửi lại với {\"on\": false} và Idempotency-Key mới."
     ],
-    "expected": "Mỗi lần trả 202 ngay; đúng 1 lệnh MQTT RELAY với commandId riêng, đúng relay và on; GL-NODE đổi đúng rơ-le, rơ-le còn lại không đổi; WebSocket nhận command_result (PENDING -> APPLIED) và device_status mới."
+    "expected": "Mỗi lần trả 202 ngay; đúng 1 lệnh MQTT RELAY với commandId riêng, đúng relay và on; GL-NODE đổi đúng rơ-le, rơ-le còn lại không đổi; WebSocket nhận command_result (PENDING -> APPLIED) và device_status mới.",
+    "version": "1.1"
   },
   {
     "id": "TC-DEV-01.03",
@@ -140,7 +148,8 @@
       "Gửi lệnh bật bơm, ghi nhận thời gian phản hồi HTTP và mở WebSocket monitor trên Brave.",
       "Đo thời gian từ lúc nhận 202 tới khi nhận bản tin hết giờ trên WebSocket."
     ],
-    "expected": "API trả 202 ngay (không có 504). Trong khoảng 3–4 giây WebSocket báo command_result status=TIMEOUT, detail='Thiết bị không phản hồi lệnh', confirmedOn=false và relayBitmap giữ 0."
+    "expected": "API trả 202 ngay (không có 504). Trong khoảng 3–4 giây WebSocket báo command_result status=TIMEOUT, detail='Thiết bị không phản hồi lệnh', confirmedOn=false và relayBitmap giữ 0.",
+    "version": "1.1"
   },
   {
     "id": "TC-DEV-01.04",
@@ -156,7 +165,8 @@
       "Theo dõi WebSocket qua mốc 3 giây (TIMEOUT) và mốc 5 giây (ACK muộn), chờ tổng 10 giây.",
       "Đọc relay_bitmap trong iot_device_schema.device_runtime_states và đếm lệnh RELAY trên MQTT."
     ],
-    "expected": "Sau khi ACK muộn tới, CSDL và WebSocket device_status đều ghi PUMP đang chạy (relay_bitmap=1) khớp GL-NODE; không phát lệnh RELAY thứ hai."
+    "expected": "Sau khi ACK muộn tới, CSDL và WebSocket device_status đều ghi PUMP đang chạy (relay_bitmap=1) khớp GL-NODE; không phát lệnh RELAY thứ hai.",
+    "version": "1.0"
   },
   {
     "id": "TC-DEV-01.05",
@@ -172,7 +182,8 @@
       "Đếm số lệnh MQTT RELAY và so sánh mã HTTP + commandId.",
       "Gửi biến thể C cùng Idempotency-Key nhưng đổi on=false."
     ],
-    "expected": "Hai yêu cầu giống nhau cùng trả 202, cùng commandId và chỉ phát đúng 1 lệnh MQTT RELAY; biến thể C trả 409 IDEMPOTENCY_KEY_REUSED và 0 lệnh MQTT thêm."
+    "expected": "Hai yêu cầu giống nhau cùng trả 202, cùng commandId và chỉ phát đúng 1 lệnh MQTT RELAY; biến thể C trả 409 IDEMPOTENCY_KEY_REUSED và 0 lệnh MQTT thêm.",
+    "version": "1.0"
   },
   {
     "id": "TC-DEV-01.06",
@@ -188,7 +199,8 @@
       "Kiểm tra mã HTTP và lưu lượng MQTT.",
       "Khởi động lại GL-NODE và theo dõi xem có lệnh RELAY cũ tồn trên broker hay không."
     ],
-    "expected": "Bước 1 bị từ chối ngay bằng 409 DEVICE_OFFLINE (không phải 202, không phải 504), 0 lệnh MQTT RELAY; khi GL-NODE kết nối lại không nhận lệnh RELAY cũ, bơm vẫn tắt."
+    "expected": "Bước 1 bị từ chối ngay bằng 409 DEVICE_OFFLINE (không phải 202, không phải 504), 0 lệnh MQTT RELAY; khi GL-NODE kết nối lại không nhận lệnh RELAY cũ, bơm vẫn tắt.",
+    "version": "1.1"
   },
   {
     "id": "TC-DEV-01.07",
@@ -203,7 +215,8 @@
       "Gửi từng biến thể A–F tới POST /api/v1/ponds/{AO-A}/relays/{relay}.",
       "Đếm lệnh RELAY và FEEDER trên MQTT."
     ],
-    "expected": "Tất cả biến thể trả 422 VALIDATION_ERROR; 0 lệnh RELAY và 0 lệnh FEEDER được phát."
+    "expected": "Tất cả biến thể trả 422 VALIDATION_ERROR; 0 lệnh RELAY và 0 lệnh FEEDER được phát.",
+    "version": "1.0"
   },
   {
     "id": "TC-DEV-01.08",
@@ -218,7 +231,8 @@
       "Gửi POST /api/v1/ponds/{AO-A}/relays/PUMP {\"on\": true} với từng biến thể A–D.",
       "Đếm lệnh MQTT."
     ],
-    "expected": "A trả 401 UNAUTHORIZED; B, C, D trả 403 FORBIDDEN; 0 lệnh MQTT."
+    "expected": "A trả 401 UNAUTHORIZED; B, C, D trả 403 FORBIDDEN; 0 lệnh MQTT.",
+    "version": "1.0"
   },
   {
     "id": "TC-OOP41-01",
@@ -234,7 +248,8 @@
       "Ghi nhận thời gian từ ngay trước khi gửi HTTP tới lúc nhận WS command_result status=APPLIED (và độ trễ MQTT command -> ACK).",
       "Tính min, avg, p95, max và vẽ biểu đồ trên giao diện WebSocket monitor."
     ],
-    "expected": "20/20 lần có status=APPLIED và thời gian phản hồi từ lúc gửi lệnh tới lúc có ACK đều < 1000 ms (1 giây)."
+    "expected": "20/20 lần có status=APPLIED và thời gian phản hồi từ lúc gửi lệnh tới lúc có ACK đều < 1000 ms (1 giây).",
+    "version": "1.0"
   },
   {
     "id": "TC-OOP41-02",
@@ -251,6 +266,7 @@
       "Publish bản tin ACK mang commandId của lệnh 1 với status=APPLIED và relayBitmap=1.",
       "Kiểm tra bảng device_commands, device_runtime_states và WebSocket."
     ],
-    "expected": "Lệnh 1 giữ nguyên SUPERSEDED; lệnh 2 giữ nguyên APPLIED; device_runtime_states.relay_bitmap giữ 0 (PUMP=false); ACK cũ bị bỏ qua hoàn toàn."
+    "expected": "Lệnh 1 giữ nguyên SUPERSEDED; lệnh 2 giữ nguyên APPLIED; device_runtime_states.relay_bitmap giữ 0 (PUMP=false); ACK cũ bị bỏ qua hoàn toàn.",
+    "version": "1.0"
   }
 ]
