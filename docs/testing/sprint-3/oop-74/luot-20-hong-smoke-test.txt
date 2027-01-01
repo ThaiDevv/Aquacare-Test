@@ -1,0 +1,65 @@
+Lượt build: http://localhost:8090/job/aquacare/20/
+Kết quả: FAILURE
+Nhánh, mã commit: sprint-3 837c807-dt20
+Diễn tập: hong-smoke-test
+SonarQube: http://localhost:9000/dashboard?id=aquacare-java
+SonarQube: http://localhost:9000/dashboard?id=aquacare-web-python
+Bản dùng thử: http://localhost:18080 (API: http://localhost:18000)
+
+Các dòng chính trong log:
+
+[1. Lấy mã]
+
+[2. Kiểm hồ sơ]
+
+[3a. Build Java]
+
+[3b. Build web]
+
+[4a. Unit test web]
+
+[4b. Unit test Java]
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0
+
+[5a. SonarQube Java]
+SonarQube task '79705bea-f02d-41a1-a62f-bafe16866765' completed. Quality gate is 'OK'
+
+[5b. SonarQube web và Python]
+SonarQube task '432bdc49-a08f-41db-b4c3-d68e1e5e1221' completed. Quality gate is 'OK'
+
+[5c. Chốt unit test]
+
+[6. Đóng gói]
+
+[7. Test tích hợp]
+
+[7a. Dựng hệ thống tạm]
+
+[7b. Smoke test]
+ĐẠT  1. 7 service đều sẵn sàng
+ĐẠT  1b. Trang web mở được
+ĐẠT  2a. Không token thì Kong trả 401
+ĐẠT  2b. GET /packages không cần token
+ĐẠT  3a. CUSTOMER đăng nhập được
+ĐẠT  3b. ADMIN đăng nhập được
+ĐẠT  4. CUSTOMER xem được danh sách ao
+ĐẠT  5. Chủ ao không thấy ao của người khác
+
+[Bản dùng thử]
+
+[8. Deploy]
+Sao lưu CSDL của bản 837c807
+Bật bản 837c807-dt20
+
+[9. Smoke test sau deploy]
+HỎNG 1. 7 service đều sẵn sàng - service chưa sẵn sàng: {'svc-notification': 0}
+ĐẠT  1b. Trang web mở được
+ĐẠT  2a. Không token thì Kong trả 401
+ĐẠT  2b. GET /packages không cần token
+ĐẠT  3a. CUSTOMER đăng nhập được
+ĐẠT  3b. ADMIN đăng nhập được
+ĐẠT  4. CUSTOMER xem được danh sách ao
+Quay lui từ 837c807-dt20 về 837c807
+Đã quay lui về 837c807
+ERROR: script returned exit code 1
+Finished: FAILURE

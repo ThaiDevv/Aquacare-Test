@@ -1,0 +1,53 @@
+Lượt build: http://localhost:8090/job/aquacare/17/
+Kết quả: FAILURE
+Nhánh, mã commit: sprint-3 837c807-dt17
+Diễn tập: hong-unit-test
+SonarQube: http://localhost:9000/dashboard?id=aquacare-java
+SonarQube: http://localhost:9000/dashboard?id=aquacare-web-python
+Bản dùng thử: http://localhost:18080 (API: http://localhost:18000)
+
+Các dòng chính trong log:
+
+[1. Lấy mã]
+
+[2. Kiểm hồ sơ]
+
+[3a. Build Java]
+
+[3b. Build web]
+
+[4a. Unit test web]
+
+[4b. Unit test Java]
+[ERROR] Tests run: 24, Failures: 1, Errors: 0, Skipped: 0
+
+[5a. SonarQube Java]
+SonarQube task 'bd92db73-2e31-4a86-b3fd-df993688bc70' completed. Quality gate is 'OK'
+
+[5b. SonarQube web và Python]
+SonarQube task 'b4684ab7-65d4-44b5-b0a8-4df166b9229f' completed. Quality gate is 'OK'
+
+[5c. Chốt unit test]
+
+[6. Đóng gói]
+Stage "6. Đóng gói" skipped due to earlier failure(s)
+
+[7. Test tích hợp]
+Stage "7. Test tích hợp" skipped due to earlier failure(s)
+
+[7a. Dựng hệ thống tạm]
+Stage "7. Test tích hợp" skipped due to earlier failure(s)
+
+[7b. Smoke test]
+Stage "7. Test tích hợp" skipped due to earlier failure(s)
+
+[Bản dùng thử]
+Stage "Bản dùng thử" skipped due to earlier failure(s)
+
+[8. Deploy]
+Stage "Bản dùng thử" skipped due to earlier failure(s)
+
+[9. Smoke test sau deploy]
+Stage "Bản dùng thử" skipped due to earlier failure(s)
+ERROR: Có unit test hỏng. Đã quét SonarQube xong, dừng ở đây.
+Finished: FAILURE
