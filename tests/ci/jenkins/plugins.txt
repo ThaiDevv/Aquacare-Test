@@ -1,0 +1,8 @@
+workflow-aggregator
+git
+credentials-binding
+docker-workflow
+junit
+timestamper
+pipeline-graph-view
+sonar
