@@ -1,0 +1,70 @@
+name: OOP-63 verification
+
+on:
+  pull_request:
+    paths:
+      - "services/svc-iot-device/src/test/**"
+      - "tests/sprint-3/oop-63/**"
+      - ".github/workflows/oop63-verification.yml"
+  workflow_dispatch:
+    inputs:
+      implementation_ref:
+        description: "Branch, tag, or SHA-256 commit in ngnsusinn/aquacare-oosd"
+        required: false
+        default: "sprint-3"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Checkout ngnsusinn/aquacare-oosd (SHA-256)
+        env:
+          TARGET_REF: ${{ inputs.implementation_ref || 'sprint-3' }}
+        run: |
+          rm -rf .qa-ci-source
+          git init --object-format=sha256 .qa-ci-source
+          git -C .qa-ci-source remote add origin https://github.com/ngnsusinn/aquacare-oosd.git
+          git -C .qa-ci-source fetch --depth 1 origin "$TARGET_REF"
+          git -C .qa-ci-source checkout FETCH_HEAD
+          echo "IMPL_SHA=$(git -C .qa-ci-source rev-parse HEAD)" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install verification dependencies
+        run: pip install paho-mqtt pika websockets requests psycopg[binary] cryptography pillow
+
+      - name: Run OOP-63 suite
+        run: |
+          python tests/sprint-3/oop-63/run_oop63_verification.py \
+            --source "$PWD/.qa-ci-source" \
+            --sha "$IMPL_SHA" \
+            --evidence "$PWD/qa-evidence" \
+            --run-id RUN-CI-01 \
+            --tester "GitHub Actions CI" \
+            --environment CI \
+            --mode AUTOMATED
+          if grep -qiE "skipped=[1-9]|OK \(skipped=" qa-evidence/RUN-CI-01/unittest.log; then
+            echo "::error::Phát hiện test bị skip trong unittest.log"
+            exit 1
+          fi
+
+      - name: Upload evidence artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: oop-63-qa-evidence
+          path: qa-evidence/
