@@ -67,7 +67,7 @@ Mã của `svc-identity` (OOP-26) và lớp kiểm JWT ở Kong (OOP-27) đã me
 | [TC-AUTH-01.14](#tc-auth-0114) | Refresh token hết hạn, giả hoặc rỗng bị từ chối | INTEGRATION | AUTOMATED | P1 | 2 | Chờ đồng bộ |
 | [TC-AUTH-01.15](#tc-auth-0115) | Đăng xuất thu hồi refresh token | INTEGRATION | AUTOMATED | P1 | 2 | Chờ đồng bộ |
 | [TC-AUTH-01.16](#tc-auth-0116) | Không đăng xuất hộ được phiên của người khác | INTEGRATION | AUTOMATED | P2 | 2 | Chờ đồng bộ |
-| [TC-AUTH-01.17](#tc-auth-0117) | Access token sau khi đăng xuất | INTEGRATION | AUTOMATED | P2 | 2 | Chờ chốt yêu cầu;Chờ đồng bộ |
+| [TC-AUTH-01.17](#tc-auth-0117) | Access token sau khi đăng xuất | INTEGRATION | AUTOMATED | P2 | 2 | Chờ đồng bộ |
 | [TC-AUTH-01.18](#tc-auth-0118) | Xác nhận lại mật khẩu để lấy token step_up | INTEGRATION | AUTOMATED | P1 | 4 | Chờ đồng bộ |
 | [TC-AUTH-01.19](#tc-auth-0119) | Step-up sai mật khẩu, sai vai trò hoặc sai mục đích | INTEGRATION | AUTOMATED | P1 | 4 | Chờ đồng bộ |
 | [TC-AUTH-01.20](#tc-auth-0120) | Token step_up không dùng thay access token | INTEGRATION | AUTOMATED | P1 | 4 | Chờ đồng bộ |
@@ -693,12 +693,12 @@ Yêu cầu: `FR-AUTH-001`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | TC-AUTH-01 |
+| Test_Case_Version | 1.1 | Ca gốc SRS | TC-AUTH-01 |
 | Requirement_IDs | FR-AUTH-001 | Acceptance Criteria | FR-AUTH-001: Quy tắc |
 | Test_Level | INTEGRATION | Test_Type | SECURITY |
 | Execution_Mode | AUTOMATED | Priority | P2 |
 | Sprint | Sprint 2 | Environment | LOCAL (MT-2) |
-| Mức sẵn sàng | Chờ chốt yêu cầu;Chờ đồng bộ | Kỹ thuật thiết kế | Chuyển trạng thái |
+| Mức sẵn sàng | Chờ đồng bộ | Kỹ thuật thiết kế | Chuyển trạng thái |
 
 **Preconditions**
 
@@ -712,17 +712,19 @@ Yêu cầu: `FR-AUTH-001`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 1. Đăng xuất phiên.
 2. Gọi ngay `GET /api/v1/auth/me` bằng `JWT_A` cũ.
+3. Chờ `JWT_A` quá hạn 15 phút, gọi lại.
 
 **Expected_Result**
 
 - Bước 1 trả `204`.
-- Bước 2: CHƯA XÁC ĐỊNH. JWT không trạng thái nên vẫn dùng được tới hết 15 phút, SRS không nói có chấp nhận không.
+- Bước 2 trả `200`, đúng thông tin của `TK-A`.
+- Bước 3 trả `401`.
 
-**Bằng chứng:** Phản hồi HTTP hai bước.
+**Bằng chứng:** Phản hồi HTTP ba bước, có giờ gọi.
 
 **Dọn dẹp:** Không cần.
 
-**Ghi chú:** [V-32](../TEST-PLAN.md#v-32).
+**Ghi chú:** [V-32](../TEST-PLAN.md#v-32) đã chốt ngày 02/01/2027: chấp nhận access token cũ còn dùng được tới khi hết hạn 15 phút.
 
 <a id="tc-auth-0118"></a>
 

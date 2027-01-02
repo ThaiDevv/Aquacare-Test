@@ -338,7 +338,7 @@ Yêu cầu: `FR-OPS-001`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 **Dọn dẹp:** Không cần.
 
-**Ghi chú:** Hợp đồng chỉ gắn `422` với sai loại và mã đã xuất, chưa nói mã cho serial không có ([V-46](../TEST-PLAN.md#v-46)).
+**Ghi chú:** Hợp đồng chỉ gắn `422` với sai loại và mã đã xuất, chưa nói mã cho serial không có. Câu chốt [V-46](../TEST-PLAN.md#v-46) ngày 02/01/2027 cũng chưa nói mã này.
 
 <a id="tc-ops-0202"></a>
 
@@ -411,7 +411,7 @@ Yêu cầu: `FR-OPS-001`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 **Dọn dẹp:** Trả các serial đã quét về `IN_STOCK`, xóa đơn thử.
 
-**Ghi chú:** Hợp đồng không nói quét trùng trả gì ([V-46](../TEST-PLAN.md#v-46)). Ghi phản hồi thực tế. Kết luận dựa vào số còn lại.
+**Ghi chú:** Hợp đồng không nói quét trùng trả gì, câu chốt [V-46](../TEST-PLAN.md#v-46) ngày 02/01/2027 cũng chưa nói. Ghi phản hồi thực tế. Kết luận dựa vào số còn lại.
 
 <a id="tc-ops-0204"></a>
 
@@ -481,7 +481,7 @@ Yêu cầu: `FR-OPS-001`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 **Dọn dẹp:** Không cần.
 
-**Ghi chú:** Hợp đồng chỉ có `422` cho đường này, chưa có mã riêng cho sai trạng thái ([V-46](../TEST-PLAN.md#v-46)).
+**Ghi chú:** Hợp đồng chỉ có `422` cho đường này, chưa có mã riêng cho sai trạng thái. Câu chốt [V-46](../TEST-PLAN.md#v-46) ngày 02/01/2027 chỉ quy định `409` cho bước duyệt đơn, chưa nói bước quét.
 
 <a id="tc-ops-03"></a>
 

@@ -53,7 +53,7 @@ Chuỗi số đo sinh bằng công thức, lưu file CSV kèm mã băm SHA-256 v
 | [TC-MON-01.06](#tc-mon-0106) | Kết nối trực tiếp không xác thực thì bị đóng | INTEGRATION | AUTOMATED | P1 | 2 | Sẵn sàng |
 | [TC-MON-01.07](#tc-mon-0107) | Gói số đo hỏng không làm dừng service | INTEGRATION | AUTOMATED | P1 | 2 | Sẵn sàng |
 | [TC-MON-01.08](#tc-mon-0108) | Gói trùng `seq` chỉ lưu một lần | INTEGRATION | AUTOMATED | P1 | 2 | Sẵn sàng |
-| [TC-MON-01.09](#tc-mon-0109) | Màu trạng thái theo ngưỡng | SYSTEM | MANUAL | P2 | 3 | Chờ tính năng;Chờ chốt yêu cầu |
+| [TC-MON-01.09](#tc-mon-0109) | Màu trạng thái theo ngưỡng | SYSTEM | MANUAL | P2 | 3 | Chờ tính năng |
 | [TC-MON-01.10](#tc-mon-0110) | Số đo từ bo chưa gắn ao không vào ao nào | INTEGRATION | AUTOMATED | P1 | 2 | Sẵn sàng |
 | [TC-MON-01.11](#tc-mon-0111) | Số đo của bo thật khớp với web | SYSTEM | MANUAL | P1 | 3 | Chờ tính năng;Chờ thiết bị |
 | [TC-MON-01.12](#tc-mon-0112) | Bo khởi động lại, `seq` lặp lại số cũ, số đo mới vẫn được lưu | INTEGRATION | AUTOMATED | P1 | 3 | Sẵn sàng |
@@ -64,7 +64,7 @@ Chuỗi số đo sinh bằng công thức, lưu file CSV kèm mã băm SHA-256 v
 | [TC-MON-02.05](#tc-mon-0205) | Các khoảng xem 1 giờ, 24 giờ, 7 ngày, 30 ngày và tùy chọn | SYSTEM | MANUAL | P1 | 3 | Chờ tính năng |
 | [TC-MON-02.06](#tc-mon-0206) | Thu phóng và xem chi tiết từng điểm cho 4 thông số | SYSTEM | MANUAL | P1 | 3 | Chờ tính năng |
 | [TC-MON-02.07](#tc-mon-0207) | Đầu dò hỏng hiện Lỗi đầu dò, không vẽ giá trị nhiễu | SYSTEM | HYBRID | P1 | 3 | Chờ tính năng |
-| [TC-MON-02.08](#tc-mon-0208) | API lịch sử trả mã lỗi đầu dò | INTEGRATION | AUTOMATED | P2 | 3 | Chờ tính năng;Chờ chốt yêu cầu |
+| [TC-MON-02.08](#tc-mon-0208) | API lịch sử trả mã lỗi đầu dò | INTEGRATION | AUTOMATED | P2 | 3 | Chờ tính năng |
 | [TC-MON-02.09](#tc-mon-0209) | Đánh dấu vùng dữ liệu gửi bù trên biểu đồ | SYSTEM | MANUAL | P3 | 4 | Chờ tính năng |
 | [TC-MON-02.10](#tc-mon-0210) | Rút đầu dò thật lúc đang đo | SYSTEM | MANUAL | P1 | 3 | Chờ tính năng;Chờ thiết bị |
 | [TC-MON-03.01](#tc-mon-0301) | Vượt ngưỡng đủ lâu thì phát đúng một sự kiện | INTEGRATION | AUTOMATED | P1 | 3 | Chờ tính năng |
@@ -72,7 +72,7 @@ Chuỗi số đo sinh bằng công thức, lưu file CSV kèm mã băm SHA-256 v
 | [TC-MON-03.03](#tc-mon-0303) | Vượt ngắn hơn thời gian duy trì thì không báo | INTEGRATION | AUTOMATED | P1 | 3 | Chờ tính năng |
 | [TC-MON-03.04](#tc-mon-0304) | Xuống dưới ngưỡng tối thiểu cũng báo | INTEGRATION | AUTOMATED | P1 | 3 | Chờ tính năng |
 | [TC-MON-03.05](#tc-mon-0305) | Trở lại bình thường thì phát sự kiện phục hồi | INTEGRATION | AUTOMATED | P1 | 3 | Chờ tính năng |
-| [TC-MON-03.06](#tc-mon-0306) | Cảnh báo web hiện trong 3 giây | SYSTEM | HYBRID | P1 | 3 | Chờ tính năng;Chờ chốt yêu cầu |
+| [TC-MON-03.06](#tc-mon-0306) | Cảnh báo web hiện trong 3 giây | SYSTEM | HYBRID | P1 | 3 | Chờ tính năng |
 | [TC-MON-03.07](#tc-mon-0307) | Email phát đi trong 10 giây | INTEGRATION | AUTOMATED | P1 | 6 | Chờ tính năng;Chờ chốt yêu cầu |
 | [TC-MON-03.08](#tc-mon-0308) | Tin nhắn phát đi trong 10 giây | INTEGRATION | AUTOMATED | P2 | 6 | Chờ tính năng;Chờ chốt yêu cầu |
 | [TC-MON-03.09](#tc-mon-0309) | Nội dung cảnh báo đủ thông tin để xử lý | SYSTEM | MANUAL | P2 | 6 | Chờ tính năng;Chờ chốt yêu cầu |
@@ -81,12 +81,12 @@ Chuỗi số đo sinh bằng công thức, lưu file CSV kèm mã băm SHA-256 v
 | [TC-MON-03.12](#tc-mon-0312) | Mất kết nối thiết bị sinh cảnh báo OFFLINE | INTEGRATION | AUTOMATED | P1 | 3 | Chờ tính năng |
 | [TC-MON-03.13](#tc-mon-0313) | Lọc lịch sử cảnh báo | INTEGRATION | AUTOMATED | P2 | 6 | Chờ tính năng |
 | [TC-MON-03.14](#tc-mon-0314) | Không xem được cảnh báo của ao người khác | INTEGRATION | AUTOMATED | P1 | 6 | Chờ tính năng |
-| [TC-MON-03.15](#tc-mon-0315) | Số đo cũ gửi bù có vượt ngưỡng | INTEGRATION | AUTOMATED | P2 | 4 | Chờ tính năng;Chờ chốt yêu cầu |
-| [TC-MON-04.01](#tc-mon-0401) | Sự cố kéo dài không gửi tin liên tục | INTEGRATION | AUTOMATED | P1 | 6 | Chờ tính năng;Chờ chốt yêu cầu |
+| [TC-MON-03.15](#tc-mon-0315) | Số đo cũ gửi bù có vượt ngưỡng | INTEGRATION | AUTOMATED | P2 | 4 | Chờ tính năng |
+| [TC-MON-04.01](#tc-mon-0401) | Sự cố kéo dài không gửi tin liên tục | INTEGRATION | AUTOMATED | P1 | 6 | Chờ tính năng |
 | [TC-MON-04.02](#tc-mon-0402) | Số đo dao động quanh ngưỡng | INTEGRATION | AUTOMATED | P1 | 3 | Chờ tính năng |
 | [TC-MON-04.03](#tc-mon-0403) | Phát lại cùng một sự kiện | INTEGRATION | AUTOMATED | P1 | 6 | Chờ tính năng |
 | [TC-MON-04.04](#tc-mon-0404) | Hai sự cố khác nhau không bị gộp | INTEGRATION | AUTOMATED | P1 | 6 | Chờ tính năng |
-| [TC-MON-04.05](#tc-mon-0405) | Sự cố mới sau khi đã phục hồi thì báo lại | INTEGRATION | AUTOMATED | P2 | 6 | Chờ tính năng;Chờ chốt yêu cầu |
+| [TC-MON-04.05](#tc-mon-0405) | Sự cố mới sau khi đã phục hồi thì báo lại | INTEGRATION | AUTOMATED | P2 | 6 | Chờ tính năng |
 | [TC-MON-05.01](#tc-mon-0501) | Chuỗi suy giảm dần được báo trước khi chạm ngưỡng | INTEGRATION | AUTOMATED | P1 | 6 | Chờ tính năng |
 | [TC-MON-05.02](#tc-mon-0502) | Chuỗi ổn định không gây cảnh báo sớm | INTEGRATION | AUTOMATED | P1 | 6 | Chờ tính năng |
 | [TC-MON-05.03](#tc-mon-0503) | Vài mẫu nhiễu lẻ không gây cảnh báo sớm | INTEGRATION | AUTOMATED | P2 | 6 | Chờ tính năng |
@@ -420,20 +420,20 @@ Yêu cầu: `FR-MON-001`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | TC-MON-01 |
+| Test_Case_Version | 1.1 | Ca gốc SRS | TC-MON-01 |
 | Requirement_IDs | FR-MON-001;UI-003 | Acceptance Criteria | FR-MON-001: Quy tắc |
 | Test_Level | SYSTEM | Test_Type | FUNCTIONAL;USABILITY |
 | Execution_Mode | MANUAL | Priority | P2 |
 | Sprint | Sprint 3 | Environment | LOCAL (MT-2) |
-| Mức sẵn sàng | Chờ tính năng;Chờ chốt yêu cầu | Kỹ thuật thiết kế | Phân vùng tương đương |
+| Mức sẵn sàng | Chờ tính năng | Kỹ thuật thiết kế | Phân vùng tương đương |
 
 **Preconditions**
 
-- [V-38](../TEST-PLAN.md#v-38) đã chốt ranh giới giữa `Cảnh báo` và `Nguy hiểm`. Ngưỡng pH 6,5–8,5.
+- Web mở `AO-A`. Ngưỡng pH 6,5–8,5, nên mốc `Nguy hiểm` là dưới 6,0 hoặc trên 9,0.
 
 **Test_Data**
 
-- pH 7,2; 8,6; 12,0.
+- pH 7,2; 8,6; 9,0; 9,1; 12,0; 6,0; 5,9.
 
 **Test_Steps**
 
@@ -442,14 +442,15 @@ Yêu cầu: `FR-MON-001`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 **Expected_Result**
 
 - pH 7,2: màu và chữ `An toàn`.
-- pH 8,6 và 12,0: không phải `An toàn`. Giá trị nào là `Nguy hiểm`: CHƯA XÁC ĐỊNH.
+- pH 8,6; 9,0; 6,0: màu và chữ `Cảnh báo`.
+- pH 9,1; 12,0; 5,9: màu và chữ `Nguy hiểm`.
 - Trạng thái đọc được bằng chữ, không chỉ bằng màu.
 
-**Bằng chứng:** Ảnh ba trạng thái.
+**Bằng chứng:** Ảnh từng giá trị.
 
 **Dọn dẹp:** Đưa pH về 7,2.
 
-**Ghi chú:** [V-38](../TEST-PLAN.md#v-38). SRS nêu ba mức nhưng không có quy tắc ([SRS:617](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/docs/SRS.md?plain=1#L617)).
+**Ghi chú:** [V-38](../TEST-PLAN.md#v-38) đã chốt ngày 02/01/2027: ngoài ngưỡng là `Cảnh báo`, lệch quá 25% khoảng ngưỡng là `Nguy hiểm`. SRS nêu ba mức nhưng không có quy tắc ([SRS:617](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/docs/SRS.md?plain=1#L617)).
 
 <a id="tc-mon-0110"></a>
 
@@ -819,7 +820,7 @@ Yêu cầu: `FR-MON-001`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 **Dọn dẹp:** [TT-26](README.md#tt-26).
 
-**Ghi chú:** Danh sách mã lỗi đầu dò không có trong hợp đồng ([V-35](../TEST-PLAN.md#v-35)).
+**Ghi chú:** [V-35](../TEST-PLAN.md#v-35) đã chốt ngày 02/01/2027: có 5 mã lỗi đầu dò, `OUT_OF_RANGE` là một trong số đó. Hợp đồng chưa ghi danh sách này.
 
 <a id="tc-mon-0208"></a>
 
@@ -827,20 +828,20 @@ Yêu cầu: `FR-MON-001`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | TC-MON-02 |
+| Test_Case_Version | 1.1 | Ca gốc SRS | TC-MON-02 |
 | Requirement_IDs | FR-MON-001 | Acceptance Criteria | FR-MON-001: Quy tắc |
 | Test_Level | INTEGRATION | Test_Type | CONTRACT |
 | Execution_Mode | AUTOMATED | Priority | P2 |
 | Sprint | Sprint 3 | Environment | LOCAL (MT-2) |
-| Mức sẵn sàng | Chờ tính năng;Chờ chốt yêu cầu | Kỹ thuật thiết kế | Phân vùng tương đương |
+| Mức sẵn sàng | Chờ tính năng | Kỹ thuật thiết kế | Phân vùng tương đương |
 
 **Preconditions**
 
-- Đã gửi 1 gói có `faults` cho `PH`.
+- Đã gửi 5 gói có `faults` cho `PH`, `readings` không có `PH`. Mỗi gói một mã: `PROBE_OPEN`, `PROBE_SHORT`, `SIGNAL_UNSTABLE`, `OUT_OF_RANGE`, `NOT_CALIBRATED`.
 
 **Test_Data**
 
-- Khoảng thời gian chứa gói đó.
+- Khoảng thời gian chứa 5 gói đó, dài không quá 1 giờ để API trả mẫu thô.
 
 **Test_Steps**
 
@@ -848,14 +849,14 @@ Yêu cầu: `FR-MON-001`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 **Expected_Result**
 
-- Có một điểm với `faultCode` khác `null`.
-- Giá trị của `value` ở điểm đó: CHƯA XÁC ĐỊNH, vì hợp đồng khai báo `value` là số và không cho `null`. Đề xuất bỏ trường `value`.
+- Có 5 điểm, `faultCode` của từng điểm đúng mã đã gửi.
+- `value` ở cả 5 điểm là `null`.
 
 **Bằng chứng:** Phản hồi HTTP.
 
 **Dọn dẹp:** [TT-26](README.md#tt-26).
 
-**Ghi chú:** [V-35](../TEST-PLAN.md#v-35). Nguồn: [openapi:1131](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/contracts/openapi.yaml#L1131).
+**Ghi chú:** [V-35](../TEST-PLAN.md#v-35) đã chốt ngày 02/01/2027: danh sách 5 mã lỗi đầu dò; khi có lỗi, `value` là `null`. openapi từ bản 0.2.3 đã cho `value` là `null`. Nguồn cũ: [openapi:1131](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/contracts/openapi.yaml#L1131).
 
 <a id="tc-mon-0209"></a>
 
@@ -1115,36 +1116,35 @@ Yêu cầu: `FR-MON-002`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | TC-MON-03 |
+| Test_Case_Version | 1.1 | Ca gốc SRS | TC-MON-03 |
 | Requirement_IDs | FR-MON-002;UI-004 | Acceptance Criteria | FR-MON-002: AC1 |
 | Test_Level | SYSTEM | Test_Type | PERFORMANCE |
 | Execution_Mode | HYBRID | Priority | P1 |
 | Sprint | Sprint 3 | Environment | LOCAL (MT-2) |
-| Mức sẵn sàng | Chờ tính năng;Chờ chốt yêu cầu | Kỹ thuật thiết kế | Giá trị biên |
+| Mức sẵn sàng | Chờ tính năng | Kỹ thuật thiết kế | Giá trị biên |
 
 **Preconditions**
 
-- Web mở `AO-A`, đã cho phép thông báo trình duyệt. `WEB_PUSH` bật cho `PH`, `holdSeconds` = 0.
+- Web mở `AO-A`, đã cho phép thông báo trình duyệt. `WEB_PUSH` bật và `holdSeconds` = 0 cho các kênh dùng trong ca.
 
 **Test_Data**
 
-- 10 lần vượt ngưỡng cách nhau đủ xa để không bị gộp.
+- 10 lần vượt ngưỡng. Hai lần liên tiếp trên cùng một kênh cách nhau trên 30 phút để không bị gộp; có thể chia cho nhiều kênh của `AO-A`.
 
 **Test_Steps**
 
-1. Mỗi lần: gửi pH 9,0, ghi giờ mẫu vượt (T0), giờ sự kiện `ThresholdBreached` (T1), giờ thông báo hiện trên web (T2).
+1. Mỗi lần: gửi giá trị vượt ngưỡng (kênh `PH` gửi 9,0), ghi giờ mẫu vượt (T0), giờ sự kiện `ThresholdBreached` (T1), giờ thông báo hiện trên web (T2).
 
 **Expected_Result**
 
 - 10/10 lần có thông báo.
-- T2 − T1 không quá 3 giây ở cả 10 lần.
-- Có tính từ T0 hay từ T1: CHƯA XÁC ĐỊNH. Với `holdSeconds` = 0 thì ghi cả T2 − T0.
+- Mốc bắt đầu là lúc hết thời gian duy trì. Với `holdSeconds` = 0, mốc này là T0. T2 − T0 không quá 3 giây ở cả 10 lần.
 
 **Bằng chứng:** Video có đồng hồ, bảng 10 dòng.
 
-**Dọn dẹp:** Đưa pH về 7,2.
+**Dọn dẹp:** Đưa các kênh về trong ngưỡng.
 
-**Ghi chú:** [V-38](../TEST-PLAN.md#v-38). Thời gian duy trì mặc định 60 giây nên không thể đạt 3 giây nếu tính từ mẫu đầu tiên.
+**Ghi chú:** [V-38](../TEST-PLAN.md#v-38) đã chốt ngày 02/01/2027: mốc 3 giây tính từ lúc hết thời gian duy trì. T1 chỉ dùng để biết chậm ở khâu nào.
 
 <a id="tc-mon-0307"></a>
 
@@ -1152,7 +1152,7 @@ Yêu cầu: `FR-MON-002`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | TC-MON-03 |
+| Test_Case_Version | 1.1 | Ca gốc SRS | TC-MON-03 |
 | Requirement_IDs | FR-MON-002;SYS-INT-006 | Acceptance Criteria | FR-MON-002: AC1 |
 | Test_Level | INTEGRATION | Test_Type | PERFORMANCE |
 | Execution_Mode | AUTOMATED | Priority | P1 |
@@ -1181,7 +1181,7 @@ Yêu cầu: `FR-MON-002`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 **Dọn dẹp:** Xóa thư trong hộp thư bẫy.
 
-**Ghi chú:** [V-38](../TEST-PLAN.md#v-38) cho mốc bắt đầu, [V-36](../TEST-PLAN.md#v-36) cho nguồn địa chỉ nhận.
+**Ghi chú:** [V-38](../TEST-PLAN.md#v-38) đã chốt ngày 02/01/2027: mốc 10 giây tính từ lúc hết thời gian duy trì, tức lúc phát sự kiện. Còn chờ [V-36](../TEST-PLAN.md#v-36) cho nguồn địa chỉ nhận.
 
 <a id="tc-mon-0308"></a>
 
@@ -1438,12 +1438,12 @@ Yêu cầu: `FR-MON-002`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | TC-MON-03 |
+| Test_Case_Version | 1.1 | Ca gốc SRS | TC-MON-03 |
 | Requirement_IDs | FR-MON-002;FR-DEV-002 | Acceptance Criteria | FR-MON-002: Quy tắc |
 | Test_Level | INTEGRATION | Test_Type | FUNCTIONAL |
 | Execution_Mode | AUTOMATED | Priority | P2 |
 | Sprint | Sprint 4 | Environment | LOCAL (MT-2) |
-| Mức sẵn sàng | Chờ tính năng;Chờ chốt yêu cầu | Kỹ thuật thiết kế | Đoán lỗi |
+| Mức sẵn sàng | Chờ tính năng | Kỹ thuật thiết kế | Đoán lỗi |
 
 **Preconditions**
 
@@ -1460,13 +1460,14 @@ Yêu cầu: `FR-MON-002`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 **Expected_Result**
 
-- CHƯA XÁC ĐỊNH. SRS không nói số đo gửi bù có được so ngưỡng không. Đề xuất: ghi vào lịch sử cảnh báo, nêu rõ là sự cố đã qua, không gửi tin tức thời.
+- Lô được lưu đủ, `is_offline_synced` = `true`.
+- Không có `ThresholdBreached` mới, không có cảnh báo mới, không có tin nào được gửi.
 
 **Bằng chứng:** Sự kiện, phản hồi HTTP.
 
 **Dọn dẹp:** [TT-26](README.md#tt-26).
 
-**Ghi chú:** [V-43](../TEST-PLAN.md#v-43).
+**Ghi chú:** [V-43](../TEST-PLAN.md#v-43) đã chốt ngày 02/01/2027: số đo cũ gửi bù không phát cảnh báo.
 
 <a id="tc-mon-04"></a>
 
@@ -1480,12 +1481,12 @@ Yêu cầu: `FR-MON-002`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | TC-MON-04 |
+| Test_Case_Version | 1.1 | Ca gốc SRS | TC-MON-04 |
 | Requirement_IDs | FR-MON-002 | Acceptance Criteria | FR-MON-002: Quy tắc |
 | Test_Level | INTEGRATION | Test_Type | RELIABILITY |
 | Execution_Mode | AUTOMATED | Priority | P1 |
 | Sprint | Sprint 6 | Environment | LOCAL (MT-2) |
-| Mức sẵn sàng | Chờ tính năng;Chờ chốt yêu cầu | Kỹ thuật thiết kế | Chuyển trạng thái |
+| Mức sẵn sàng | Chờ tính năng | Kỹ thuật thiết kế | Chuyển trạng thái |
 
 **Preconditions**
 
@@ -1493,23 +1494,23 @@ Yêu cầu: `FR-MON-002`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 **Test_Data**
 
-- pH = 9,0 liên tục 10 phút (120 mẫu).
+- pH = 9,0 liên tục 35 phút (420 mẫu).
 
 **Test_Steps**
 
-1. Gửi 120 mẫu.
-2. Đếm cảnh báo và lần gửi.
+1. Gửi 420 mẫu.
+2. Đếm cảnh báo và lần gửi ở phút 10 và phút 35.
 
 **Expected_Result**
 
-- 1 cảnh báo cho sự cố này, không phải 120.
-- Số thư gửi nhiều nhất là 1 trong khoảng chống lặp. Độ dài khoảng: CHƯA XÁC ĐỊNH.
+- Phút 10: 1 cảnh báo, 1 thư, không phải 120.
+- Phút 35: có đúng 2 thư, thư thứ hai cách thư đầu 30 phút, sai số 1 phút.
 
-**Bằng chứng:** Kết quả đếm, ảnh hộp thư.
+**Bằng chứng:** Kết quả đếm có giờ, ảnh hộp thư.
 
 **Dọn dẹp:** Đưa pH về 7,2.
 
-**Ghi chú:** [V-38](../TEST-PLAN.md#v-38).
+**Ghi chú:** [V-38](../TEST-PLAN.md#v-38) đã chốt ngày 02/01/2027: cùng một sự cố thì báo lại sau 30 phút. Sai số 1 phút do bộ test đặt.
 
 <a id="tc-mon-0402"></a>
 
@@ -1619,20 +1620,20 @@ Yêu cầu: `FR-MON-002`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | TC-MON-04 |
+| Test_Case_Version | 1.1 | Ca gốc SRS | TC-MON-04 |
 | Requirement_IDs | FR-MON-002 | Acceptance Criteria | FR-MON-002: Quy tắc |
 | Test_Level | INTEGRATION | Test_Type | FUNCTIONAL |
 | Execution_Mode | AUTOMATED | Priority | P2 |
 | Sprint | Sprint 6 | Environment | LOCAL (MT-2) |
-| Mức sẵn sàng | Chờ tính năng;Chờ chốt yêu cầu | Kỹ thuật thiết kế | Chuyển trạng thái |
+| Mức sẵn sàng | Chờ tính năng | Kỹ thuật thiết kế | Chuyển trạng thái |
 
 **Preconditions**
 
-- [V-38](../TEST-PLAN.md#v-38) đã chốt khoảng chống lặp là `K`.
+- `EMAIL` bật cho `PH`, `holdSeconds` = 10. Khoảng báo lại là 30 phút.
 
 **Test_Data**
 
-- Vượt ngưỡng, phục hồi, chờ `K + 1` phút, vượt lại.
+- Vượt ngưỡng, phục hồi, chờ 31 phút, vượt lại.
 
 **Test_Steps**
 
@@ -1642,13 +1643,12 @@ Yêu cầu: `FR-MON-002`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 **Expected_Result**
 
 - 2 cảnh báo, 2 thư.
-- Vượt lại khi chưa hết `K` phút: CHƯA XÁC ĐỊNH có gửi hay không.
 
 **Bằng chứng:** Kết quả đếm có giờ.
 
 **Dọn dẹp:** [TT-26](README.md#tt-26).
 
-**Ghi chú:** [V-38](../TEST-PLAN.md#v-38).
+**Ghi chú:** [V-38](../TEST-PLAN.md#v-38) đã chốt ngày 02/01/2027: cùng một sự cố thì báo lại sau 30 phút. Câu chốt chưa nói trường hợp đã phục hồi rồi vượt lại khi chưa hết 30 phút, nên ca này không kết luận phần đó.
 
 <a id="tc-mon-05"></a>
 

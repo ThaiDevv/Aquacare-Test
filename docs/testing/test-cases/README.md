@@ -236,7 +236,7 @@ SQL
 
 <a id="tt-10"></a>
 
-**TT-10. Camera giả.** Phát file video vào Media Gateway. Địa chỉ Media Gateway CHƯA XÁC ĐỊNH, vì repo chưa có thành phần này (V-23).
+**TT-10. Camera giả.** Phát file video vào Media Gateway, là MediaMTX theo câu chốt V-23. Repo chưa có thành phần này. Khi có thì đặt `RTSP_AO_A` bằng địa chỉ RTSP của MediaMTX cho `AO-A`.
 
 ```bash
 ffmpeg -re -stream_loop -1 -i VD-DOI.mp4 -c copy -f rtsp "$RTSP_AO_A"
