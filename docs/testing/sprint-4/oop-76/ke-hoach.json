@@ -1,0 +1,68 @@
+[
+  {
+    "id": "UT-LIB",
+    "title": "svc-common: AquaCareRole, AccessTokenValidator, AuthorizationGuard, PondOwnershipAuthorizationManager, HttpPondOwnershipClient, CorrelationIdFilter (UT-LIB-01..06)",
+    "requirements": "FR-AUTH-001;NFR-SEC-002;NFR-MAINT-002",
+    "level": "UNIT",
+    "type": "FUNCTIONAL;SECURITY;CONTRACT",
+    "priority": "P1",
+    "preconditions": "JDK 21, Maven 3.9, spring-boot-starter-test trong services/pom.xml. Không dùng CSDL, RabbitMQ, MQTT hay mạng ngoài (UT-LIB-05 dùng HttpServer loopback cổng tạm).",
+    "data": "Bộ đầu vào chuẩn theo docs/testing/UNIT-TESTS.md mục UT-LIB (6 vai trò, 7 JWT, 4 vai trò nhân sự trừ ADMIN chờ V-31, UUID ao/người dùng giả lập, HTTP 200/403/404/500/hang/refused, header X-Correlation-ID abc-1/thiếu/129 ký tự/chứa dấu cách).",
+    "steps": [
+      "1. Chạy Maven Surefire + JaCoCo cho module svc-common (JDK 21).",
+      "2. Kiểm tra đủ @DisplayName UT-LIB-01..06 trong báo cáo Surefire.",
+      "3. Đối chiếu CorrelationIdFilterTest hiện có và bổ sung kiểm tra abc-1/MDC trống cho UT-LIB-06.",
+      "4. Xác nhận kiểm chứng ngược trên bản sao tách biệt: đổi điều kiện isOwner làm test chuyển đỏ."
+    ],
+    "expected": "Toàn bộ test UT-LIB-01..06 đạt (0 failed, 0 error, 0 skipped). Dòng ADMIN của UT-LIB-03 tách riêng chờ chốt V-31."
+  },
+  {
+    "id": "UT-IOT",
+    "title": "svc-iot-device: DeviceMac, TelemetryRecord, HeartbeatRecord, PondMacEvent, DeviceRuntimeState, TelemetryIngestor, LiveTelemetryHub, DeviceRuntimeService (UT-IOT-01..10)",
+    "requirements": "FR-MON-001;FR-DEV-002;NFR-REL-003;NFR-SEC-002",
+    "level": "UNIT",
+    "type": "FUNCTIONAL;CONTRACT;RELIABILITY",
+    "priority": "P1",
+    "preconditions": "JDK 21, Maven 3.9, spring-boot-starter-test trong services/pom.xml. Đồng hồ cố định Clock.fixed, mock repository/outbox/MQTT, không dùng CSDL, RabbitMQ, MQTT hay mạng thật.",
+    "data": "Bộ đầu vào chuẩn theo docs/testing/UNIT-TESTS.md mục UT-IOT (MAC 2 chiều/biên/chữ thường, JSON telemetry/faults/heartbeat/MacBound, 5 tình huống heartbeat cũ, MAC chưa gắn ao/đã gắn/trùng, 2 người xem ao A + 1 ao B + 1 kết nối lỗi, 2 bo quá hạn >90s).",
+    "steps": [
+      "1. Chạy Maven Surefire + JaCoCo cho module svc-iot-device (JDK 21).",
+      "2. Kiểm tra đủ @DisplayName UT-IOT-01..10 trong báo cáo Surefire.",
+      "3. Giữ nguyên kỳ vọng UT-IOT-04 theo SRS:1008 để kiểm chứng nghi vấn N-09.",
+      "4. Xác nhận kiểm chứng ngược trên bản sao tách biệt: đổi điều kiện receivedAt.isBefore trong DeviceRuntimeState làm UT-IOT-07 chuyển đỏ."
+    ],
+    "expected": "UT-IOT-01..03 và UT-IOT-05..10 đạt; UT-IOT-04 yêu cầu hai khóa khác nhau khi khác recordedAt (dự kiến FAILED do nghi vấn N-09: khóa hiện tại chỉ gồm {mac}:{seq}:{channel})."
+  },
+  {
+    "id": "UT-S3-3",
+    "title": "svc-iot-device: tạo lệnh rơ-le và khớp ACK (AckPayload, DeviceCommandService)",
+    "requirements": "FR-DEV-001;NFR-PERF-001;NFR-REL-004",
+    "level": "UNIT",
+    "type": "FUNCTIONAL;CONTRACT;RELIABILITY",
+    "priority": "P1",
+    "preconditions": "Đặc tả đã bổ sung vào docs/testing/UNIT-TESTS.md mục 3. JDK 21, Maven 3.9, đồng hồ cố định, TransactionTemplate đồng bộ trong bộ nhớ, mock repository/MQTT/WebSocket.",
+    "data": "Payload ACK hợp lệ/sai biên, lệnh PUMP/AERATOR online/offline/unbound, Idempotency-Key lặp cùng trạng thái và khác trạng thái, lỗi publish MQTT, ACK đúng hạn (APPLIED/DUPLICATE/REJECTED_LOCAL), ACK MAC lạ/SUPERSEDED, ACK trễ sau expiresAt.",
+    "steps": [
+      "1. Bổ sung thiết kế UT-S3-3 vào docs/testing/UNIT-TESTS.md mục 3.",
+      "2. Chạy RelayCommandAckTest qua Maven Surefire + JaCoCo.",
+      "3. Xác nhận kiểm chứng ngược trên bản sao tách biệt: bỏ kiểm tra biên relayBitmap/adcMask trong AckPayload làm UT-S3-3 chuyển đỏ."
+    ],
+    "expected": "Lưu PENDING (hạn 3000 ms) trước khi publish MQTT QoS 1; xử lý đúng idempotency/409/503; khớp ACK APPLIED/DUPLICATE cập nhật bitmap, REJECTED_LOCAL không đổi bitmap, bỏ qua ACK lạ/SUPERSEDED, ACK trễ giữ TIMEOUT và chỉ đối soát khi chưa có lệnh mới hơn."
+  },
+  {
+    "id": "UT-S4-1",
+    "title": "svc-iot-device: khử trùng lô đồng bộ bù (OfflineSyncBatch, offlineIdempotencyKey, OfflineSyncService)",
+    "requirements": "FR-DEV-002;NFR-REL-002;NFR-REL-004",
+    "level": "UNIT",
+    "type": "FUNCTIONAL;CONTRACT;RELIABILITY",
+    "priority": "P1",
+    "preconditions": "Đặc tả đã bổ sung vào docs/testing/UNIT-TESTS.md mục 3. JDK 21, Maven 3.9, đồng hồ cố định, TransactionTemplate đồng bộ ghi vết begin/commit/rollback, mock repository/outbox/MQTT ACK.",
+    "data": "Lô MqttOfflineBatch có bản ghi trùng (seq, recordedAt micro-giây khác múi giờ Z/+07:00), trùng seq khác recordedAt, bản ghi chỉ có feederEvent, overflowed=true, batch lỗi biên; MAC chưa gắn ao; batchId trùng; lô trùng một phần với DB; giao dịch lỗi.",
+    "steps": [
+      "1. Bổ sung thiết kế UT-S4-1 vào docs/testing/UNIT-TESTS.md mục 3.",
+      "2. Chạy OfflineSyncBatchDedupTest qua Maven Surefire + JaCoCo.",
+      "3. Xác nhận kiểm chứng ngược trên bản sao tách biệt: vô hiệu hóa seen.add(key) trong OfflineSyncBatch làm UT-S4-1 chuyển đỏ."
+    ],
+    "expected": "Khử trùng nội bộ đúng theo (seq, recordedAt micro-giây); offlineIdempotencyKey phân biệt recordedAt; MAC chưa gắn ao không ghi/không ACK; lặp batchId phát lại ACK mà không ghi thêm; lô trùng một phần chỉ ghi TelemetryIngested(isOfflineSynced=true) cho dòng mới và phát OFFLINE_SYNC_ACK sau khi commit; lỗi giao dịch thì không phát ACK."
+  }
+]

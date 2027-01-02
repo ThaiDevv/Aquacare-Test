@@ -1,0 +1,36 @@
+=== JACOCO COVERAGE SUMMARY (0.8.15) ===
+[svc-common]
+  INSTRUCTION: 880/1524 (57.74%)
+  BRANCH: 105/186 (56.45%)
+  LINE: 225/375 (60.00%)
+  COMPLEXITY: 70/170 (41.18%)
+  METHOD: 35/77 (45.45%)
+  CLASS: 10/17 (58.82%)
+    CorrelationIdFilter: LINE 45/45 (100.0%) BRANCH 20/22
+    AquaCareAuthorizationGuard: LINE 19/27 (70.4%) BRANCH 9/14
+    HttpPondOwnershipClient: LINE 29/34 (85.3%) BRANCH 10/14
+    PondOwnershipAuthorizationManager: LINE 30/35 (85.7%) BRANCH 15/26
+    AquaCareAccessTokenValidator: LINE 24/25 (96.0%) BRANCH 18/24
+    AquaCareRole: LINE 14/16 (87.5%) BRANCH 5/6
+[svc-iot-device]
+  INSTRUCTION: 3738/14168 (26.38%)
+  BRANCH: 287/1132 (25.35%)
+  LINE: 760/2950 (25.76%)
+  COMPLEXITY: 223/1051 (21.22%)
+  METHOD: 137/479 (28.60%)
+  CLASS: 42/97 (43.30%)
+    TelemetryRecord: LINE 82/107 (76.6%) BRANCH 53/90
+    AckPayload: LINE 35/40 (87.5%) BRANCH 30/42
+    OfflineSyncBatch: LINE 39/41 (95.1%) BRANCH 26/34
+    PondMacEvent: LINE 25/33 (75.8%) BRANCH 12/20
+    DeviceRuntimeState: LINE 24/31 (77.4%) BRANCH 17/24
+    DeviceMac: LINE 25/29 (86.2%) BRANCH 18/20
+    HeartbeatRecord: LINE 32/39 (82.1%) BRANCH 25/48
+    DeviceRuntimeService: LINE 27/195 (13.8%) BRANCH 5/80
+    OfflineSyncService: LINE 83/87 (95.4%) BRANCH 21/28
+    TelemetryIngestor: LINE 45/51 (88.2%) BRANCH 12/18
+    LiveTelemetryHub: LINE 64/117 (54.7%) BRANCH 6/26
+    DeviceCommandService: LINE 148/398 (37.2%) BRANCH 41/154
+    PondMacEventListener: LINE 0/32 (0.0%) BRANCH 0/8
+    OfflineSyncBatchRepository: LINE 0/21 (0.0%) BRANCH 0/2
+    DeviceRuntimeStateRepository: LINE 1/106 (0.9%) BRANCH 0/22

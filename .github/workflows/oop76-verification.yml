@@ -1,0 +1,114 @@
+name: OOP-76 verification
+
+on:
+  pull_request:
+    paths:
+      - "services/svc-common/src/test/**"
+      - "services/svc-iot-device/src/test/**"
+      - "docs/testing/UNIT-TESTS.md"
+      - "docs/testing/sprint-4/oop-76/ke-hoach.json"
+      - "tests/sprint-4/oop-76/**"
+      - ".github/workflows/oop76-verification.yml"
+  workflow_dispatch:
+    inputs:
+      implementation_ref:
+        description: "Branch, tag, or SHA-256 commit in ngnsusinn/aquacare-oosd"
+        required: false
+        default: "0f5ced57b64608239c4af85033582a13efe66346ae69fe2229dd2cb24170b7c5"
+
+permissions:
+  contents: read
+
+jobs:
+  verify-unit-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Chỉ cho phép duy nhất UT-IOT-04 hỏng do nghi vấn N-09 (SRS:1008 thiếu recordedAt).
+      # Mọi lỗi, failure khác hoặc test bị bỏ qua (skipped > 0) đều làm đỏ CI.
+      KNOWN_FAILED_TEST: "com.aquacare.iotdevice.domain.TelemetryRecordTest::shouldDifferIdempotencyKeyWhenRecordedAtDiffers"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Checkout ngnsusinn/aquacare-oosd (SHA-256) on manual dispatch
+        if: github.event_name == 'workflow_dispatch'
+        shell: bash
+        env:
+          IMPLEMENTATION_REF: ${{ inputs.implementation_ref }}
+        run: |
+          rm -rf .qa-ci-source
+          git init --object-format=sha256 .qa-ci-source
+          git -C .qa-ci-source remote add origin https://github.com/ngnsusinn/aquacare-oosd.git
+          git -C .qa-ci-source fetch --depth 1 origin "$IMPLEMENTATION_REF"
+          git -C .qa-ci-source checkout --detach FETCH_HEAD
+          echo "IMPL_SHA=$(git -C .qa-ci-source rev-parse HEAD)" >> "$GITHUB_ENV"
+          rm -rf services/svc-common/src/main services/svc-iot-device/src/main
+          cp -r .qa-ci-source/services/svc-common/src/main services/svc-common/src/
+          cp -r .qa-ci-source/services/svc-iot-device/src/main services/svc-iot-device/src/
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Run check_test_cases.py
+        run: python3 tests/tools/check_test_cases.py
+
+      - name: Run svc-common and svc-iot-device unit tests with JaCoCo
+        shell: bash
+        run: |
+          set -euo pipefail
+          JACOCO="org.jacoco:jacoco-maven-plugin:0.8.15"
+          mvn -B -ntp -f services/pom.xml -pl svc-common,svc-iot-device -am \
+            -Dcheckstyle.skip -Dmaven.test.failure.ignore=true \
+            "$JACOCO:prepare-agent" test "$JACOCO:report"
+
+          python3 - <<'PY'
+          import os, pathlib, sys, xml.etree.ElementTree as ET
+
+          known_failed = {os.environ["KNOWN_FAILED_TEST"]}
+          unexpected = []
+          total = passed = skipped = 0
+          for svc in ("svc-common", "svc-iot-device"):
+              report_dir = pathlib.Path("services") / svc / "target/surefire-reports"
+              xml_files = sorted(report_dir.glob("TEST-*.xml"))
+              if not xml_files:
+                  print(f"Missing Surefire XML reports in {report_dir}", file=sys.stderr)
+                  sys.exit(1)
+              for xml_path in xml_files:
+                  root = ET.parse(xml_path).getroot()
+                  cls = root.attrib["name"]
+                  for tc in root.findall("testcase"):
+                      total += 1
+                      tid = f"{cls}::{tc.attrib['name']}"
+                      if tc.find("skipped") is not None:
+                          skipped += 1
+                          unexpected.append((tid, "SKIPPED"))
+                      elif tc.find("error") is not None:
+                          unexpected.append((tid, "ERROR"))
+                      elif tc.find("failure") is not None:
+                          if tid not in known_failed:
+                              unexpected.append((tid, "UNEXPECTED_FAILURE"))
+                      else:
+                          passed += 1
+
+          print(f"Surefire gate summary: total={total} passed={passed} skipped={skipped} unexpected={len(unexpected)}")
+          if skipped > 0 or unexpected:
+              print("UNEXPECTED TEST RESULTS:", unexpected, file=sys.stderr)
+              sys.exit(1)
+          print("CI gate OK: zero skips/errors; only allowlisted N-09 test (UT-IOT-04) failed.")
+          PY
+
+      - name: Upload Surefire and JaCoCo artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: oop-76-unit-test-evidence
+          path: |
+            services/svc-common/target/surefire-reports/
+            services/svc-common/target/site/jacoco/
+            services/svc-iot-device/target/surefire-reports/
+            services/svc-iot-device/target/site/jacoco/

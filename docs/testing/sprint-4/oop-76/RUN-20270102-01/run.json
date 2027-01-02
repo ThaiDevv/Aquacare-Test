@@ -1,0 +1,12 @@
+{
+  "run": "RUN-20270102-01",
+  "task": "OOP-76",
+  "source": "ngnsusinn/aquacare-oosd (sync Aquacare-Test@4b508d4)",
+  "sprint": "Sprint 4",
+  "build": "0f5ced57b64608239c4af85033582a13efe66346ae69fe2229dd2cb24170b7c5",
+  "tester": "Trần Hồng Sơn",
+  "title": "Unit test Java svc-iot-device và svc-common (UT-LIB, UT-IOT, UT-S3-3, UT-S4-1)",
+  "platform": "Windows 11 (10.0.26300); OpenJDK 21.0.12 (ms-21.0.12); Maven 3.9.9; Surefire 3.5.3; JaCoCo 0.8.15",
+  "environment": "LOCAL",
+  "created_at": "2027-01-02T12:13:56+07:00"
+}
