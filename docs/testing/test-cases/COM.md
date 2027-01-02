@@ -33,12 +33,12 @@ Dữ liệu dùng chung `GOI-A`, `GOI-B`, `DC-THU`, `SN-01`… ở [README.md](R
 | [TC-COM-01.02](#tc-com-0102) | Đặt đơn hợp lệ | INTEGRATION | AUTOMATED | P1 | 4 | Chờ tính năng |
 | [TC-COM-01.03](#tc-com-0103) | Máy chủ tự tính tiền, không tin số từ trình duyệt | INTEGRATION | AUTOMATED | P1 | 4 | Chờ tính năng |
 | [TC-COM-01.04](#tc-com-0104) | Từ chối đơn thiếu hoặc sai dữ liệu | INTEGRATION | AUTOMATED | P2 | 4 | Chờ tính năng |
-| [TC-COM-01.05](#tc-com-0105) | Luồng mua hàng trọn vẹn trên web | SYSTEM | MANUAL | P1 | 4 | Chờ tính năng;Chờ chốt yêu cầu |
+| [TC-COM-01.05](#tc-com-0105) | Luồng mua hàng trọn vẹn trên web | SYSTEM | MANUAL | P1 | 4 | Chờ tính năng |
 | [TC-COM-01.06](#tc-com-0106) | Khách theo dõi trạng thái đơn theo từng bước | SYSTEM | MANUAL | P1 | 6 | Chờ tính năng |
 | [TC-COM-01.07](#tc-com-0107) | Khách chỉ thấy đơn của mình | INTEGRATION | AUTOMATED | P1 | 4 | Chờ tính năng |
 | [TC-COM-01.08](#tc-com-0108) | Nhân viên không đặt đơn được | INTEGRATION | AUTOMATED | P2 | 4 | Chờ tính năng |
-| [TC-COM-01.09](#tc-com-0109) | Khách hủy đơn chờ duyệt | SYSTEM | MANUAL | P2 | 4 | Chờ tính năng;Chờ chốt yêu cầu |
-| [TC-COM-01.10](#tc-com-0110) | Bấm đặt đơn hai lần | SYSTEM | MANUAL | P2 | 4 | Chờ tính năng;Chờ chốt yêu cầu |
+| [TC-COM-01.09](#tc-com-0109) | Khách hủy đơn chờ duyệt | SYSTEM | MANUAL | P2 | 4 | Chờ tính năng |
+| [TC-COM-01.10](#tc-com-0110) | Bấm đặt đơn hai lần | SYSTEM | MANUAL | P2 | 4 | Chờ tính năng |
 | [TC-COM-02.01](#tc-com-0201) | Biên số lượng so với tồn kho | INTEGRATION | AUTOMATED | P1 | 4 | Chờ tính năng |
 | [TC-COM-02.02](#tc-com-0202) | Hai khách tranh bộ cuối cùng | INTEGRATION | AUTOMATED | P1 | 4 | Chờ tính năng |
 | [TC-COM-02.03](#tc-com-0203) | Một dòng vượt tồn thì cả đơn không được tạo | INTEGRATION | AUTOMATED | P1 | 4 | Chờ tính năng |
@@ -203,7 +203,7 @@ Yêu cầu: `FR-COM-001`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 **Dọn dẹp:** Không cần.
 
-**Ghi chú:** Hợp đồng của `/orders` khai báo cả `404` và `422` nhưng không nói mã nào dùng cho gói không tồn tại ([V-46](../TEST-PLAN.md#v-46)).
+**Ghi chú:** Hợp đồng của `/orders` khai báo cả `404` và `422` nhưng không nói mã nào dùng cho gói không tồn tại. Câu chốt [V-46](../TEST-PLAN.md#v-46) ngày 02/01/2027 cũng chưa nói mã này.
 
 <a id="tc-com-0105"></a>
 
@@ -211,12 +211,12 @@ Yêu cầu: `FR-COM-001`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | TC-COM-01 |
+| Test_Case_Version | 1.1 | Ca gốc SRS | TC-COM-01 |
 | Requirement_IDs | FR-COM-001;UI-009 | Acceptance Criteria | FR-COM-001: AC1 |
 | Test_Level | SYSTEM | Test_Type | FUNCTIONAL;USABILITY |
 | Execution_Mode | MANUAL | Priority | P1 |
 | Sprint | Sprint 4 | Environment | LOCAL (MT-2) |
-| Mức sẵn sàng | Chờ tính năng;Chờ chốt yêu cầu | Kỹ thuật thiết kế | Chuyển trạng thái |
+| Mức sẵn sàng | Chờ tính năng | Kỹ thuật thiết kế | Chuyển trạng thái |
 
 **Preconditions**
 
@@ -224,14 +224,14 @@ Yêu cầu: `FR-COM-001`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 **Test_Data**
 
-- 2 × `GOI-A`, `DC-THU`, ghi chú `Ao gan duong lon`.
+- 2 × `GOI-A`, người nhận `Nguoi Nhan Thu`, `DC-THU`, một phương thức thanh toán có trên web, ghi chú `Ao gan duong lon`.
 
 **Test_Steps**
 
 1. Mở cửa hàng, xem chi tiết `GOI-A`.
 2. Thêm 2 bộ vào giỏ, tải lại trang, mở giỏ.
 3. Điền thông tin và đặt đơn.
-4. Mở trang đơn hàng của tôi.
+4. Mở trang đơn hàng của tôi, xem chi tiết đơn.
 
 **Expected_Result**
 
@@ -239,13 +239,14 @@ Yêu cầu: `FR-COM-001`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 - Bước 2: giỏ vẫn có 2 bộ, tạm tính 3.000.000 đồng.
 - Bước 3: hiện mã đơn duy nhất.
 - Bước 4: đơn ở trạng thái chờ duyệt, có các bước tiếp theo của đơn.
-- Người nhận, phương thức thanh toán, ghi chú có lưu hay không: CHƯA XÁC ĐỊNH, vì hợp đồng chỉ nhận `items` và `shippingAddress`.
+- Chi tiết đơn hiện đúng mã đơn, người nhận, địa chỉ, phương thức thanh toán và ghi chú đã nhập.
+- Sau khi đặt, `GOI-A` còn 3 bộ bán được, vì hàng được giữ từ lúc đặt.
 
 **Bằng chứng:** Ảnh từng bước.
 
 **Dọn dẹp:** Xóa đơn, trả tồn kho.
 
-**Ghi chú:** [V-46](../TEST-PLAN.md#v-46).
+**Ghi chú:** [V-46](../TEST-PLAN.md#v-46) đã chốt ngày 02/01/2027: thêm người nhận, thanh toán, ghi chú, mã đơn và API xem đơn vào hợp đồng; giữ hàng lúc đặt.
 
 <a id="tc-com-0106"></a>
 
@@ -353,12 +354,12 @@ Yêu cầu: `FR-COM-001`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | TC-COM-01 |
+| Test_Case_Version | 1.1 | Ca gốc SRS | TC-COM-01 |
 | Requirement_IDs | FR-COM-001 | Acceptance Criteria | FR-COM-001: Quy tắc |
 | Test_Level | SYSTEM | Test_Type | FUNCTIONAL |
 | Execution_Mode | MANUAL | Priority | P2 |
 | Sprint | Sprint 4 | Environment | LOCAL (MT-2) |
-| Mức sẵn sàng | Chờ tính năng;Chờ chốt yêu cầu | Kỹ thuật thiết kế | Chuyển trạng thái |
+| Mức sẵn sàng | Chờ tính năng | Kỹ thuật thiết kế | Chuyển trạng thái |
 
 **Preconditions**
 
@@ -371,19 +372,19 @@ Yêu cầu: `FR-COM-001`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 **Test_Steps**
 
 1. Bấm hủy từng đơn trên web.
-2. Đọc trạng thái và tồn kho.
+2. Đọc trạng thái và tồn kho trước và sau mỗi lần hủy.
 
 **Expected_Result**
 
 - Đơn `PENDING` chuyển `CANCELLED`.
 - Đơn `APPROVED`: không có nút hủy hoặc bị từ chối, trạng thái giữ nguyên.
-- Tồn kho sau khi hủy và endpoint hủy: CHƯA XÁC ĐỊNH.
+- Hủy đơn `PENDING` thì `GOI-A` bán được tăng lại 2 bộ. Đơn `APPROVED` không làm đổi tồn kho.
 
 **Bằng chứng:** Ảnh web, kết quả truy vấn.
 
 **Dọn dẹp:** Xóa đơn, trả kho.
 
-**Ghi chú:** [V-46](../TEST-PLAN.md#v-46). Hủy chỉ có ở sơ đồ trạng thái ([SRS:2017](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/docs/SRS.md?plain=1#L2017)).
+**Ghi chú:** [V-46](../TEST-PLAN.md#v-46) đã chốt ngày 02/01/2027: thêm API hủy đơn, trả hàng khi hủy. Đường dẫn API lấy từ hợp đồng khi có. Trong SRS, hủy chỉ có ở sơ đồ trạng thái ([SRS:2017](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/docs/SRS.md?plain=1#L2017)).
 
 <a id="tc-com-0110"></a>
 
@@ -391,12 +392,12 @@ Yêu cầu: `FR-COM-001`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | TC-COM-01 |
+| Test_Case_Version | 1.1 | Ca gốc SRS | TC-COM-01 |
 | Requirement_IDs | FR-COM-001 | Acceptance Criteria | FR-COM-001: Quy tắc |
 | Test_Level | SYSTEM | Test_Type | RELIABILITY |
 | Execution_Mode | MANUAL | Priority | P2 |
 | Sprint | Sprint 4 | Environment | LOCAL (MT-2) |
-| Mức sẵn sàng | Chờ tính năng;Chờ chốt yêu cầu | Kỹ thuật thiết kế | Đoán lỗi |
+| Mức sẵn sàng | Chờ tính năng | Kỹ thuật thiết kế | Đoán lỗi |
 
 **Preconditions**
 
@@ -404,23 +405,24 @@ Yêu cầu: `FR-COM-001`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 **Test_Data**
 
-- Bấm nút Đặt đơn hai lần thật nhanh.
+- Bấm nút Đặt đơn hai lần thật nhanh. Một yêu cầu `POST /orders` gửi lại với cùng `Idempotency-Key`.
 
 **Test_Steps**
 
 1. Bấm hai lần.
 2. Đếm đơn mới.
+3. Lấy yêu cầu vừa gửi trong tab Network, gửi lại nguyên thân và `Idempotency-Key`. Đếm lại đơn và tồn kho.
 
 **Expected_Result**
 
 - Đúng 1 đơn mới. Nút bị khóa trong lúc gửi.
-- Gửi lại ở tầng API: CHƯA XÁC ĐỊNH, vì `/orders` không có `Idempotency-Key`.
+- Bước 3: không có đơn thứ hai, phản hồi mang cùng mã đơn, tồn kho không bị trừ thêm.
 
 **Bằng chứng:** Tab Network, kết quả đếm.
 
 **Dọn dẹp:** Xóa đơn, trả kho.
 
-**Ghi chú:** [V-46](../TEST-PLAN.md#v-46).
+**Ghi chú:** [V-46](../TEST-PLAN.md#v-46) đã chốt ngày 02/01/2027: thêm `Idempotency-Key` cho `/orders`.
 
 <a id="tc-com-02"></a>
 

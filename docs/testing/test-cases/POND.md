@@ -22,7 +22,7 @@ Mã phần hồ sơ ao và gắn MAC (OOP-28) đã merge ở nhánh `sprint-2` r
 | `NG-A` | Ngưỡng `AO-A`: pH 6,5–8,5; nhiệt độ 26,0–32,0 |
 | `NG-B` | Ngưỡng `AO-B`: pH 7,0–8,0; nhiệt độ 24,0–28,0 |
 
-Tên `widgetType` và số cột của lưới không có trong SRS hay hợp đồng ([V-34](../TEST-PLAN.md#v-34)). Lấy từ web khi chạy.
+Tên `widgetType` không có trong SRS hay hợp đồng, lấy từ web khi chạy. Lưới tối đa 12 cột ([V-34](../TEST-PLAN.md#v-34)).
 
 **Dải vật lý của từng kênh:** pH 0–14 ([SRS:397](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/docs/SRS.md?plain=1#L397)), TDS 0–1000 ppm ([SRS:398](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/docs/SRS.md?plain=1#L398)), nhiệt độ 0–60 °C ([SRS:399](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/docs/SRS.md?plain=1#L399)), mực nước 0–100 % ([V-35](../TEST-PLAN.md#v-35)).
 
@@ -69,7 +69,7 @@ Tên `widgetType` và số cột của lưới không có trong SRS hay hợp đ
 | [TC-POND-03.03](#tc-pond-0303) | Chỉnh thẻ trên màn hình điện thoại | SYSTEM | MANUAL | P1 | 3 | Chờ tính năng |
 | [TC-POND-03.04](#tc-pond-0304) | Lưu bố cục qua API đúng hợp đồng | INTEGRATION | AUTOMATED | P1 | 3 | Chờ tính năng |
 | [TC-POND-03.05](#tc-pond-0305) | Từ chối thẻ có số đo sai kiểu | INTEGRATION | AUTOMATED | P2 | 3 | Chờ tính năng |
-| [TC-POND-03.06](#tc-pond-0306) | Bố cục có thẻ đè nhau hoặc nằm ngoài lưới | INTEGRATION | AUTOMATED | P2 | 3 | Chờ tính năng;Chờ chốt yêu cầu |
+| [TC-POND-03.06](#tc-pond-0306) | Bố cục có thẻ đè nhau hoặc nằm ngoài lưới | INTEGRATION | AUTOMATED | P2 | 3 | Chờ tính năng |
 | [TC-POND-04.01](#tc-pond-0401) | Tải lại trang giữ đúng bố cục từng ao | SYSTEM | HYBRID | P1 | 3 | Chờ tính năng |
 | [TC-POND-04.02](#tc-pond-0402) | Đăng nhập lại ở trình duyệt khác vẫn đúng bố cục | SYSTEM | MANUAL | P1 | 3 | Chờ tính năng |
 | [TC-POND-04.03](#tc-pond-0403) | Mất mạng khi đang lưu bố cục | SYSTEM | MANUAL | P2 | 3 | Chờ tính năng |
@@ -975,35 +975,37 @@ Yêu cầu: `FR-POND-002`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | TC-POND-03 |
+| Test_Case_Version | 1.1 | Ca gốc SRS | TC-POND-03 |
 | Requirement_IDs | FR-POND-002 | Acceptance Criteria | FR-POND-002: Quy tắc |
 | Test_Level | INTEGRATION | Test_Type | FUNCTIONAL |
 | Execution_Mode | AUTOMATED | Priority | P2 |
 | Sprint | Sprint 3 | Environment | LOCAL (MT-2) |
-| Mức sẵn sàng | Chờ tính năng;Chờ chốt yêu cầu | Kỹ thuật thiết kế | Giá trị biên;Đoán lỗi |
+| Mức sẵn sàng | Chờ tính năng | Kỹ thuật thiết kế | Giá trị biên;Đoán lỗi |
 
 **Preconditions**
 
-- [V-34](../TEST-PLAN.md#v-34) đã chốt. `AO-A` đang dùng `BC-01`.
+- `AO-A` đang dùng `BC-01`.
 
 **Test_Data**
 
-- A: hai thẻ cùng (0,0,3,2). B: `x` = −1. C: `w` = 0. D: `x + w` vượt số cột của lưới. E: hai thẻ cùng `targetCode` = `PH`. F: mảng rỗng.
+- A: hai thẻ cùng (0,0,3,2). B: `x` = −1. C: `w` = 0. D: `x` = 10, `w` = 3, vượt lưới 12 cột. E: hai thẻ cùng `targetCode` = `PH`. F: `x` = 9, `w` = 3, vừa chạm cột 12. G: mảng rỗng.
 
 **Test_Steps**
 
 1. Gửi `PUT .../layout` với từng biến thể.
-2. Đọc lại `layout`.
+2. Sau mỗi biến thể, đọc lại `layout`.
 
 **Expected_Result**
 
-- CHƯA XÁC ĐỊNH. SRS chỉ nói bố cục "không làm chồng lấn các thẻ", hợp đồng không nói máy chủ có kiểm không. Đề xuất: A, B, C, D, E trả `422` và giữ bố cục cũ, F trả `204`.
+- A, B, C, D, E trả `422`, bố cục đọc lại vẫn là `BC-01`.
+- F trả `204`, đọc lại đúng bố cục vừa gửi.
+- G trả `204`, đọc lại là danh sách rỗng.
 
 **Bằng chứng:** Phản hồi HTTP từng biến thể.
 
 **Dọn dẹp:** Lưu lại `BC-01`.
 
-**Ghi chú:** [V-34](../TEST-PLAN.md#v-34). Nguồn: [SRS:519](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/docs/SRS.md?plain=1#L519).
+**Ghi chú:** [V-34](../TEST-PLAN.md#v-34) đã chốt ngày 02/01/2027: lưới tối đa 12 cột; thẻ đè nhau, vượt lưới hoặc trùng kênh thì trả `422` và giữ bố cục cũ. Nguồn: [SRS:519](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/docs/SRS.md?plain=1#L519).
 
 <a id="tc-pond-04"></a>
 
@@ -1989,7 +1991,7 @@ Yêu cầu: `FR-POND-004`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 **Dọn dẹp:** Đặt lại ngưỡng thử.
 
-**Ghi chú:** Dải lấy từ HW-001 đến HW-003 ([SRS:397](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/docs/SRS.md?plain=1#L397)). Bộ giả lập đang dùng TDS 0–2000 và nhiệt độ 0–50 ([V-35](../TEST-PLAN.md#v-35)).
+**Ghi chú:** Dải lấy từ HW-001 đến HW-003 ([SRS:397](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/docs/SRS.md?plain=1#L397)). Bộ giả lập đang dùng TDS 0–2000 và nhiệt độ 0–50, cần sửa theo dải đã chốt ở [V-35](../TEST-PLAN.md#v-35).
 
 <a id="tc-pond-0903"></a>
 

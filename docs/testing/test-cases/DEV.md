@@ -62,11 +62,11 @@ Hiện `svc-iot-device` trong repo này mới nhận telemetry. Phần phát hi�
 | [TC-DEV-02.01](#tc-dev-0201) | Lưu lịch và đồng bộ xuống bo | INTEGRATION | AUTOMATED | P1 | 4 | Chờ tính năng |
 | [TC-DEV-02.02](#tc-dev-0202) | Xóa lịch bằng danh sách rỗng | INTEGRATION | AUTOMATED | P2 | 4 | Chờ tính năng |
 | [TC-DEV-02.03](#tc-dev-0203) | Từ chối lịch sai định dạng | INTEGRATION | AUTOMATED | P2 | 4 | Chờ tính năng |
-| [TC-DEV-02.04](#tc-dev-0204) | Lịch chồng nhau, qua nửa đêm và quá dài | INTEGRATION | AUTOMATED | P2 | 4 | Chờ tính năng;Chờ chốt yêu cầu |
+| [TC-DEV-02.04](#tc-dev-0204) | Lịch chồng nhau, qua nửa đêm và quá dài | INTEGRATION | AUTOMATED | P2 | 4 | Chờ tính năng |
 | [TC-DEV-02.05](#tc-dev-0205) | Đặt lịch cho ao chưa gắn bo | INTEGRATION | AUTOMATED | P2 | 4 | Chờ tính năng |
 | [TC-DEV-02.06](#tc-dev-0206) | Quyền xem và sửa lịch | INTEGRATION | AUTOMATED | P1 | 4 | Chờ tính năng |
 | [TC-DEV-02.07](#tc-dev-0207) | Lịch sục khí vẫn chạy khi tắt WiFi, bo thật | SYSTEM | MANUAL | P1 | 4 | Chờ tính năng;Chờ thiết bị |
-| [TC-DEV-02.08](#tc-dev-0208) | Bo khởi động lại lúc mất mạng vẫn giữ lịch | SYSTEM | MANUAL | P1 | 4 | Chờ tính năng;Chờ thiết bị;Chờ chốt yêu cầu |
+| [TC-DEV-02.08](#tc-dev-0208) | Bo khởi động lại lúc mất mạng vẫn giữ lịch | SYSTEM | MANUAL | P1 | 4 | Chờ tính năng;Chờ thiết bị |
 | [TC-DEV-02.09](#tc-dev-0209) | Đổi lịch khi bo offline | INTEGRATION | AUTOMATED | P2 | 4 | Chờ tính năng |
 | [TC-DEV-10.01](#tc-dev-1001) | Nút Xả N xung bị chặn khi pH ngoài ngưỡng, web nêu lý do | SYSTEM | HYBRID | P1 | 5 | Chờ tính năng |
 | [TC-DEV-10.02](#tc-dev-1002) | Nút Xả N xung bị chặn khi hết hạn mức ngày | SYSTEM | HYBRID | P1 | 5 | Chờ tính năng |
@@ -78,7 +78,7 @@ Hiện `svc-iot-device` trong repo này mới nhận telemetry. Phần phát hi�
 | [TC-DEV-03.01](#tc-dev-0301) | Bo thật mất WiFi 30 phút, không mất bản ghi | SYSTEM | MANUAL | P1 | 4 | Chờ tính năng;Chờ thiết bị |
 | [TC-DEV-03.02](#tc-dev-0302) | Nhận lô gửi bù và ghi đúng thời gian gốc | INTEGRATION | AUTOMATED | P1 | 4 | Chờ tính năng |
 | [TC-DEV-03.03](#tc-dev-0303) | Lô bị gửi lặp không tạo bản ghi trùng | INTEGRATION | AUTOMATED | P1 | 4 | Chờ tính năng |
-| [TC-DEV-03.04](#tc-dev-0304) | Bo chỉ giải phóng Flash sau khi cloud xác nhận | INTEGRATION | AUTOMATED | P1 | 4 | Chờ tính năng;Chờ chốt yêu cầu |
+| [TC-DEV-03.04](#tc-dev-0304) | Bo chỉ giải phóng Flash sau khi cloud xác nhận | INTEGRATION | AUTOMATED | P1 | 4 | Chờ tính năng |
 | [TC-DEV-03.05](#tc-dev-0305) | Số đo hiện tại không bị nghẽn khi đang gửi bù | INTEGRATION | AUTOMATED | P2 | 4 | Chờ tính năng |
 | [TC-DEV-03.06](#tc-dev-0306) | Bộ đệm đầy thì bỏ bản ghi cũ nhất và gắn cờ | UNIT | AUTOMATED | P1 | 4 | Chờ tính năng |
 | [TC-DEV-03.07](#tc-dev-0307) | Mất điện khi đang ghi bộ đệm | SYSTEM | MANUAL | P1 | 4 | Chờ tính năng;Chờ thiết bị |
@@ -96,7 +96,7 @@ Hiện `svc-iot-device` trong repo này mới nhận telemetry. Phần phát hi�
 | [TC-DEV-05.04](#tc-dev-0504) | Chặn cập nhật khi offline hoặc đang xả | INTEGRATION | AUTOMATED | P1 | 4 | Chờ tính năng |
 | [TC-DEV-05.05](#tc-dev-0505) | Quyền kích hoạt và xem tiến trình | INTEGRATION | AUTOMATED | P1 | 4 | Chờ tính năng |
 | [TC-DEV-05.06](#tc-dev-0506) | Lệnh OTA đủ thông tin để bo tự kiểm | INTEGRATION | AUTOMATED | P1 | 4 | Chờ tính năng |
-| [TC-DEV-05.07](#tc-dev-0507) | Báo có bản cập nhật mới | SYSTEM | MANUAL | P3 | 4 | Chờ tính năng;Chờ chốt yêu cầu |
+| [TC-DEV-05.07](#tc-dev-0507) | Báo có bản cập nhật mới | SYSTEM | MANUAL | P3 | 4 | Chờ tính năng |
 | [TC-DEV-05.08](#tc-dev-0508) | Cập nhật STM32 qua ESP32 | SYSTEM | MANUAL | P2 | 4 | Chờ tính năng;Chờ thiết bị |
 | [TC-DEV-06.01](#tc-dev-0601) | Gói sai mã băm, 5 lần | SYSTEM | MANUAL | P1 | 4 | Chờ tính năng;Chờ thiết bị |
 | [TC-DEV-06.02](#tc-dev-0602) | Mất điện giữa lúc nạp, 5 lần | SYSTEM | MANUAL | P1 | 4 | Chờ tính năng;Chờ thiết bị |
@@ -577,16 +577,16 @@ Yêu cầu: `FR-DEV-001`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | TC-DEV-02 |
+| Test_Case_Version | 1.1 | Ca gốc SRS | TC-DEV-02 |
 | Requirement_IDs | FR-DEV-001 | Acceptance Criteria | FR-DEV-001: Quy tắc |
 | Test_Level | INTEGRATION | Test_Type | FUNCTIONAL |
 | Execution_Mode | AUTOMATED | Priority | P2 |
 | Sprint | Sprint 4 | Environment | LOCAL (MT-2) |
-| Mức sẵn sàng | Chờ tính năng;Chờ chốt yêu cầu | Kỹ thuật thiết kế | Giá trị biên;Đoán lỗi |
+| Mức sẵn sàng | Chờ tính năng | Kỹ thuật thiết kế | Giá trị biên;Đoán lỗi |
 
 **Preconditions**
 
-- [V-44](../TEST-PLAN.md#v-44) đã chốt.
+- `GL-NODE` online, `PUMP` của `AO-A` chưa có lịch.
 
 **Test_Data**
 
@@ -595,16 +595,18 @@ Yêu cầu: `FR-DEV-001`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 **Test_Steps**
 
 1. Gửi `PUT .../relay-schedules/PUMP` với từng biến thể.
+2. Sau mỗi biến thể, đọc lại lịch đã lưu.
 
 **Expected_Result**
 
-- CHƯA XÁC ĐỊNH. Đề xuất: A và D trả `422`; B và C trả `202`, sục khí hoặc bơm chạy liên tục qua 00:00.
+- A và D trả `422`, lịch đã lưu không đổi.
+- B và C trả `202`, `GL-NODE` nhận đúng lịch. Với B, bơm chạy liên tục qua 00:00 tới 01:30.
 
 **Bằng chứng:** Phản hồi HTTP, nhật ký `GL-NODE`.
 
 **Dọn dẹp:** Xóa lịch.
 
-**Ghi chú:** [V-44](../TEST-PLAN.md#v-44).
+**Ghi chú:** [V-44](../TEST-PLAN.md#v-44) đã chốt ngày 02/01/2027: lịch chồng nhau trả `422`; nhận lịch qua nửa đêm và lịch dài tối đa 86.400 giây.
 
 <a id="tc-dev-0205"></a>
 
@@ -719,12 +721,12 @@ Yêu cầu: `FR-DEV-001`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | TC-DEV-02 |
+| Test_Case_Version | 1.1 | Ca gốc SRS | TC-DEV-02 |
 | Requirement_IDs | FR-DEV-001;HW-007 | Acceptance Criteria | FR-DEV-001: AC2 |
 | Test_Level | SYSTEM | Test_Type | RELIABILITY |
 | Execution_Mode | MANUAL | Priority | P1 |
 | Sprint | Sprint 4 | Environment | QA (MT-3) |
-| Mức sẵn sàng | Chờ tính năng;Chờ thiết bị;Chờ chốt yêu cầu | Kỹ thuật thiết kế | Đoán lỗi |
+| Mức sẵn sàng | Chờ tính năng;Chờ thiết bị | Kỹ thuật thiết kế | Đoán lỗi |
 
 > **Cảnh báo an toàn.** Dùng tải giả. Chỉ rút adapter 1. Đọc [TT-12](README.md#tt-12) trước khi chạy. Dừng khẩn cấp: rút adapter 2 (nhãn TẢI, `J11`).
 
@@ -744,13 +746,15 @@ Yêu cầu: `FR-DEV-001`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 **Expected_Result**
 
 - Lịch còn trong bộ nhớ bo (nhật ký UART in ra lịch).
-- Đèn có sáng đúng giờ hay không: CHƯA XÁC ĐỊNH, vì bo mất điện có thể mất giờ và chưa có NTP. Đề xuất: không biết giờ thì không chạy lịch và ghi lỗi.
+- Nhật ký UART cho biết bo còn giữ giờ hay đã mất giờ.
+- Còn giờ: đèn sáng đúng giờ hẹn.
+- Mất giờ: đèn không đổi lúc tới giờ hẹn, rơ-le giữ trạng thái cuối, nhật ký UART có dòng báo lỗi mất giờ.
 
 **Bằng chứng:** Video, nhật ký UART.
 
 **Dọn dẹp:** [TT-13](README.md#tt-13).
 
-**Ghi chú:** [V-44](../TEST-PLAN.md#v-44). SRS chỉ nói mất giờ RTC thì khóa cho ăn ([SRS:1077](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/docs/SRS.md?plain=1#L1077)), không nói về bơm và sục khí.
+**Ghi chú:** [V-44](../TEST-PLAN.md#v-44) đã chốt ngày 02/01/2027: bo mất giờ thì không chạy lịch, giữ trạng thái rơ-le cuối và ghi lỗi. SRS chỉ nói mất giờ RTC thì khóa cho ăn ([SRS:1077](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/docs/SRS.md?plain=1#L1077)), không nói về bơm và sục khí.
 
 <a id="tc-dev-0209"></a>
 
@@ -1160,7 +1164,7 @@ Yêu cầu: `FR-DEV-002`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 **Dọn dẹp:** [TT-26](README.md#tt-26).
 
-**Ghi chú:** Khóa khử trùng trong SRS là `(device_mac, recorded_at, sequence_id)`, còn mã hiện tại dùng `{mac}:{seq}:{channel}` ([V-43](../TEST-PLAN.md#v-43)).
+**Ghi chú:** Khóa khử trùng trong SRS là `(device_mac, recorded_at, sequence_id)`, `batchId` chỉ dùng để xác nhận lô ([V-43](../TEST-PLAN.md#v-43)). Biến thể B kiểm việc khử trùng theo từng bản ghi khi `batchId` khác nhau.
 
 <a id="tc-dev-0304"></a>
 
@@ -1168,16 +1172,16 @@ Yêu cầu: `FR-DEV-002`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | TC-DEV-03 |
+| Test_Case_Version | 1.1 | Ca gốc SRS | TC-DEV-03 |
 | Requirement_IDs | FR-DEV-002 | Acceptance Criteria | FR-DEV-002: AC1 |
 | Test_Level | INTEGRATION | Test_Type | RELIABILITY |
 | Execution_Mode | AUTOMATED | Priority | P1 |
 | Sprint | Sprint 4 | Environment | LOCAL (MT-2) |
-| Mức sẵn sàng | Chờ tính năng;Chờ chốt yêu cầu | Kỹ thuật thiết kế | Đoán lỗi |
+| Mức sẵn sàng | Chờ tính năng | Kỹ thuật thiết kế | Đoán lỗi |
 
 **Preconditions**
 
-- [V-43](../TEST-PLAN.md#v-43) đã chốt cách cloud báo đã lưu lô. `GL-NODE` có 3 lô tồn.
+- `GL-NODE` có 3 lô tồn, chỉ xóa lô khi nhận `OFFLINE_SYNC_ACK` đúng `batchId`.
 
 **Test_Data**
 
@@ -1191,15 +1195,15 @@ Yêu cầu: `FR-DEV-002`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 **Expected_Result**
 
-- Khi CSDL chết, `GL-NODE` không xóa lô 2 và lô 3.
+- Khi CSDL chết, không có `OFFLINE_SYNC_ACK` cho lô 2 và lô 3, `GL-NODE` không xóa hai lô này.
 - Sau khi CSDL sống lại, đủ dữ liệu cả 3 lô, 0 trùng.
-- Bản tin xác nhận lô: CHƯA XÁC ĐỊNH, asyncapi không có.
+- Mỗi lô có `OFFLINE_SYNC_ACK` đúng `batchId`, `status` = `CONFIRMED`, trên topic `commands` của `MAC-A`. `GL-NODE` chỉ xóa lô sau bản tin này.
 
-**Bằng chứng:** Nhật ký `GL-NODE`, kết quả đếm.
+**Bằng chứng:** Nhật ký MQTT, nhật ký `GL-NODE`, kết quả đếm.
 
 **Dọn dẹp:** [TT-19](README.md#tt-19) phần khôi phục, [TT-26](README.md#tt-26).
 
-**Ghi chú:** [V-43](../TEST-PLAN.md#v-43). Yêu cầu ở [SRS:1001](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/docs/SRS.md?plain=1#L1001).
+**Ghi chú:** [V-43](../TEST-PLAN.md#v-43) đã chốt ngày 02/01/2027: bo biết lô đã lưu nhờ `OFFLINE_SYNC_ACK` theo `batchId`, có trong asyncapi từ bản 0.2.2. Yêu cầu ở [SRS:1001](https://github.com/ngnsusinn/aquacare-oosd/blob/ac557ba/docs/SRS.md?plain=1#L1001).
 
 <a id="tc-dev-0305"></a>
 
@@ -1721,7 +1725,7 @@ Yêu cầu: `FR-DEV-003`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 **Dọn dẹp:** Giữ `FW-MOI` hoặc cập nhật ngược về `FW-CU`.
 
-**Ghi chú:** Bốn bước hiển thị trong SRS không trùng `status` của hợp đồng ([V-45](../TEST-PLAN.md#v-45)).
+**Ghi chú:** Bốn bước hiển thị trong SRS không trùng `status` của hợp đồng. [V-45](../TEST-PLAN.md#v-45) đã chốt ngày 02/01/2027: Đang tải là `DOWNLOADING`, kiểm tra và khởi động lại là `FLASHING`, Hoàn tất là `SUCCEEDED`.
 
 <a id="tc-dev-0504"></a>
 
@@ -1835,12 +1839,12 @@ Yêu cầu: `FR-DEV-003`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | TC-DEV-05 |
+| Test_Case_Version | 1.1 | Ca gốc SRS | TC-DEV-05 |
 | Requirement_IDs | FR-DEV-003;UI-007 | Acceptance Criteria | FR-DEV-003: Quy tắc |
 | Test_Level | SYSTEM | Test_Type | FUNCTIONAL |
 | Execution_Mode | MANUAL | Priority | P3 |
 | Sprint | Sprint 4 | Environment | LOCAL (MT-2) |
-| Mức sẵn sàng | Chờ tính năng;Chờ chốt yêu cầu | Kỹ thuật thiết kế | Phân vùng tương đương |
+| Mức sẵn sàng | Chờ tính năng | Kỹ thuật thiết kế | Phân vùng tương đương |
 
 **Preconditions**
 
@@ -1852,18 +1856,17 @@ Yêu cầu: `FR-DEV-003`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 **Test_Steps**
 
-1. Mở web bằng `TK-A` và `TK-B`.
+1. Mở web bằng `TK-A` và `TK-B`, tải lại trang sau khi phát hành.
 
 **Expected_Result**
 
-- `TK-A` thấy thông báo có bản `v1.1.0`. `TK-B` không thấy.
-- Cách và thời điểm thông báo: CHƯA XÁC ĐỊNH, hợp đồng không có sự kiện này.
+- Sau khi tải trang, `TK-A` thấy thông báo có bản `v1.1.0`. `TK-B` không thấy.
 
 **Bằng chứng:** Ảnh hai tài khoản.
 
 **Dọn dẹp:** Xóa bản phát hành thử.
 
-**Ghi chú:** [V-45](../TEST-PLAN.md#v-45).
+**Ghi chú:** [V-45](../TEST-PLAN.md#v-45) đã chốt ngày 02/01/2027: web tự so phiên bản bo đang chạy với bản đã phát hành, không cần sự kiện riêng.
 
 <a id="tc-dev-0508"></a>
 
@@ -2034,7 +2037,7 @@ Yêu cầu: `FR-DEV-003`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | TC-DEV-06 |
+| Test_Case_Version | 1.1 | Ca gốc SRS | TC-DEV-06 |
 | Requirement_IDs | FR-DEV-003 | Acceptance Criteria | FR-DEV-003: Quy tắc |
 | Test_Level | INTEGRATION | Test_Type | FUNCTIONAL |
 | Execution_Mode | AUTOMATED | Priority | P2 |
@@ -2052,19 +2055,19 @@ Yêu cầu: `FR-DEV-003`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 **Test_Steps**
 
 1. Tạo tác vụ, cho `GL-NODE` trả kết quả theo biến thể.
-2. Đọc `GET /devices/{MAC-A}/ota-jobs/{jobId}`.
+2. Đọc `GET /devices/{MAC-A}/ota-jobs/{jobId}`. Với C, đọc ở phút 9 và phút 11 sau khi tạo tác vụ.
 
 **Expected_Result**
 
 - A: `FAILED`, có `errorCode`. B: `ROLLED_BACK`, có `errorCode`.
-- C: không đứng mãi ở `PENDING` hoặc `DOWNLOADING`. Thời gian chờ tối đa ghi vào `Actual_Result`.
+- C: phút 9 tác vụ chưa kết thúc. Phút 11 tác vụ đã là `FAILED`, có `errorCode`.
 - `current_fw_version` không đổi ở cả ba.
 
 **Bằng chứng:** Phản hồi HTTP, kết quả truy vấn.
 
 **Dọn dẹp:** [TT-26](README.md#tt-26).
 
-**Ghi chú:** Thời gian chờ của C chưa có trong SRS ([V-45](../TEST-PLAN.md#v-45)).
+**Ghi chú:** [V-45](../TEST-PLAN.md#v-45) đã chốt ngày 02/01/2027: một lần cập nhật chờ tối đa 10 phút. SRS chưa ghi mốc này. Sai số 1 phút do bộ test đặt.
 
 <a id="tc-dev-07"></a>
 

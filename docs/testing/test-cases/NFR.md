@@ -46,7 +46,7 @@
 | [TC-NFR-01.02](#tc-nfr-0102) | P95 của 50 lệnh rơ-le trên bo mạch thật | SYSTEM | MANUAL | P1 | 7 | Chờ tính năng;Chờ thiết bị |
 | [TC-NFR-01.03](#tc-nfr-0103) | P95 của 100 mẫu telemetry tới màn hình trên giả lập | SYSTEM | HYBRID | P1 | 7 | Sẵn sàng |
 | [TC-NFR-01.04](#tc-nfr-0104) | P95 của 100 mẫu telemetry từ ESP32 thật | SYSTEM | MANUAL | P1 | 7 | Chờ tính năng;Chờ thiết bị |
-| [TC-NFR-02.01](#tc-nfr-0201) | Độ trễ video trực tiếp | SYSTEM | MANUAL | P1 | 7 | Chờ tính năng;Chờ thiết bị;Chờ chốt yêu cầu |
+| [TC-NFR-02.01](#tc-nfr-0201) | Độ trễ video trực tiếp | SYSTEM | MANUAL | P1 | 7 | Chờ tính năng;Chờ thiết bị |
 | [TC-NFR-02.02](#tc-nfr-0202) | Tốc độ và độ trễ mỗi khung của nhận diện | SYSTEM | AUTOMATED | P1 | 7 | Chờ tính năng |
 | [TC-NFR-02.03](#tc-nfr-0203) | Tải biểu đồ 24 giờ dưới 2 giây | SYSTEM | HYBRID | P1 | 7 | Chờ tính năng |
 | [TC-NFR-02.04](#tc-nfr-0204) | Phản hồi đầu tiên của trợ lý dưới 5 giây | SYSTEM | HYBRID | P1 | 7 | Chờ tính năng;Chờ chốt yêu cầu |
@@ -59,7 +59,7 @@
 | [TC-NFR-05.02](#tc-nfr-0502) | JWT hỏng bị từ chối ngay tại service | INTEGRATION | AUTOMATED | P1 | 7 | Chờ tính năng;Chờ đồng bộ |
 | [TC-NFR-05.03](#tc-nfr-0503) | Thời hạn access token và refresh token | INTEGRATION | AUTOMATED | P1 | 7 | Chờ đồng bộ |
 | [TC-NFR-05.04](#tc-nfr-0504) | Bo mạch sai thông tin xác thực bị Mosquitto từ chối | INTEGRATION | AUTOMATED | P1 | 7 | Sẵn sàng |
-| [TC-NFR-05.05](#tc-nfr-0505) | Hai bo mạch không dùng chung thông tin xác thực | INTEGRATION | AUTOMATED | P1 | 7 | Chờ tính năng;Chờ chốt yêu cầu |
+| [TC-NFR-05.05](#tc-nfr-0505) | Hai bo mạch không dùng chung thông tin xác thực | INTEGRATION | AUTOMATED | P1 | 7 | Chờ tính năng |
 | [TC-NFR-06.01](#tc-nfr-0601) | Ma trận vai trò trên mọi endpoint | INTEGRATION | AUTOMATED | P1 | 7 | Chờ tính năng;Chờ đồng bộ |
 | [TC-NFR-06.02](#tc-nfr-0602) | Truy cập chéo ao trên mọi endpoint có `pondId` | INTEGRATION | AUTOMATED | P1 | 7 | Chờ tính năng;Chờ đồng bộ |
 | [TC-NFR-06.03](#tc-nfr-0603) | Role CSDL của service này không đọc được schema của service khác | INTEGRATION | AUTOMATED | P1 | 7 | Sẵn sàng |
@@ -68,7 +68,7 @@
 | [TC-NFR-07.02](#tc-nfr-0702) | Phiên bản TLS được chấp nhận | INTEGRATION | AUTOMATED | P1 | 7 | Chờ chốt yêu cầu |
 | [TC-NFR-07.03](#tc-nfr-0703) | Trang và WebSocket trên VPS chỉ chạy qua TLS | SYSTEM | HYBRID | P1 | 7 | Chờ tính năng |
 | [TC-NFR-07.04](#tc-nfr-0704) | Cột mật khẩu chỉ chứa băm Argon2id | INTEGRATION | AUTOMATED | P1 | 7 | Chờ đồng bộ |
-| [TC-NFR-07.05](#tc-nfr-0705) | Gói OTA sai chữ ký bị từ chối trên bo thật | SYSTEM | MANUAL | P1 | 7 | Chờ tính năng;Chờ thiết bị;Chờ chốt yêu cầu |
+| [TC-NFR-07.05](#tc-nfr-0705) | Gói OTA sai chữ ký bị từ chối trên bo thật | SYSTEM | MANUAL | P1 | 7 | Chờ tính năng;Chờ thiết bị |
 | [TC-NFR-08.01](#tc-nfr-0801) | Bảy thao tác nhạy cảm sinh đủ 7 bản ghi | SYSTEM | HYBRID | P2 | 7 | Chờ tính năng |
 | [TC-NFR-08.02](#tc-nfr-0802) | Không sửa, không xóa được nhật ký | INTEGRATION | AUTOMATED | P1 | 7 | Chờ đồng bộ |
 | [TC-NFR-08.03](#tc-nfr-0803) | Thao tác bị từ chối không ghi như đã làm | INTEGRATION | AUTOMATED | P2 | 7 | Chờ tính năng;Chờ chốt yêu cầu |
@@ -76,7 +76,7 @@
 | [TC-NFR-09.02](#tc-nfr-0902) | Diễn tập khôi phục từ `pg_dump` | SYSTEM | MANUAL | P1 | 7 | Chờ tính năng;Chờ chốt yêu cầu |
 | [TC-NFR-09.03](#tc-nfr-0903) | Lịch sao lưu hằng ngày chạy thật | SYSTEM | HYBRID | P1 | 7 | Chờ tính năng;Chờ chốt yêu cầu |
 | [TC-NFR-10.01](#tc-nfr-1001) | Tính dung lượng bộ đệm | UNIT | AUTOMATED | P1 | 7 | Chờ tính năng |
-| [TC-NFR-10.02](#tc-nfr-1002) | Ghi đủ 17.280 bản ghi rồi đồng bộ | SYSTEM | HYBRID | P1 | 7 | Chờ tính năng;Chờ thiết bị;Chờ chốt yêu cầu |
+| [TC-NFR-10.02](#tc-nfr-1002) | Ghi đủ 17.280 bản ghi rồi đồng bộ | SYSTEM | HYBRID | P1 | 7 | Chờ tính năng;Chờ thiết bị |
 | [TC-NFR-10.03](#tc-nfr-1003) | Mất mạng thật 30 phút và 6 giờ | SYSTEM | MANUAL | P1 | 7 | Chờ tính năng;Chờ thiết bị |
 | [TC-NFR-11.01](#tc-nfr-1101) | Mười lần ngắt trên giả lập | SYSTEM | HYBRID | P1 | 7 | Chờ tính năng |
 | [TC-NFR-11.02](#tc-nfr-1102) | Mười lần ngắt trên bo mạch thật | SYSTEM | MANUAL | P1 | 7 | Chờ tính năng;Chờ thiết bị |
@@ -264,37 +264,39 @@ Yêu cầu: `NFR-PERF-002`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | TC-NFR-02 |
+| Test_Case_Version | 1.1 | Ca gốc SRS | TC-NFR-02 |
 | Requirement_IDs | NFR-PERF-002;FR-FEED-003;HW-008 | Acceptance Criteria | NFR-PERF-002: Chỉ tiêu |
 | Test_Level | SYSTEM | Test_Type | PERFORMANCE |
 | Execution_Mode | MANUAL | Priority | P1 |
 | Sprint | Sprint 7 | Environment | QA (MT-3) |
-| Mức sẵn sàng | Chờ tính năng;Chờ thiết bị;Chờ chốt yêu cầu | Kỹ thuật thiết kế | Phân tích thống kê |
+| Mức sẵn sàng | Chờ tính năng;Chờ thiết bị | Kỹ thuật thiết kế | Phân tích thống kê |
 
 > **Cảnh báo an toàn.** Để camera và dây nguồn cách mép nước, không đứng với tay qua mặt bể khi chụp. Đọc [TT-12](README.md#tt-12) trước khi chạy. Dừng khẩn cấp: rút adapter 2 (nhãn TẢI, `J11`).
 
 **Preconditions**
 
-- Camera Tapo C222 phát qua trạm chuyển tiếp tới web.
+- Camera Tapo C222 phát qua MediaMTX tới web. Đo hai lượt: hệ thống chạy bằng Docker Compose ở máy thử, rồi bản trên VPS.
 
 **Test_Data**
 
-- Đồng hồ bấm giây có phần trăm giây đặt trước camera. 20 ảnh chụp, cách nhau 15 giây.
+- Đồng hồ bấm giây có phần trăm giây đặt trước camera. Mỗi lượt 20 ảnh chụp, cách nhau 15 giây.
 
 **Test_Steps**
 
 1. Đặt màn hình web cạnh đồng hồ, dùng điện thoại chụp cả hai trong một khung.
 2. Tính hiệu hai số ở từng ảnh.
+3. Mở web trên VPS qua tên miền, làm lại bước 1 và 2.
 
 **Expected_Result**
 
-- 20/20 ảnh có hiệu ≤ 2,0 giây.
+- Lượt Docker Compose: 20/20 ảnh có hiệu ≤ 2,0 giây.
+- Lượt VPS: 20/20 ảnh có hiệu ≤ 2,0 giây.
 
-**Bằng chứng:** 20 ảnh gốc, bảng hiệu số.
+**Bằng chứng:** 40 ảnh gốc, bảng hiệu số của từng lượt.
 
 **Dọn dẹp:** Tắt luồng xem.
 
-**Ghi chú:** Thành phần chuyển tiếp video chưa chốt ([V-23](../TEST-PLAN.md#v-23)). SRS không nêu số mẫu, 20 là do bộ test đặt.
+**Ghi chú:** [V-23](../TEST-PLAN.md#v-23) đã chốt ngày 02/01/2027: độ trễ video đo thêm trên VPS, trạm chuyển tiếp dùng MediaMTX. SRS không nêu số mẫu, 20 là do bộ test đặt.
 
 <a id="tc-nfr-0202"></a>
 
@@ -757,16 +759,16 @@ Yêu cầu: `NFR-SEC-001`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | TC-NFR-05 |
+| Test_Case_Version | 1.1 | Ca gốc SRS | TC-NFR-05 |
 | Requirement_IDs | NFR-SEC-001;FR-POND-001 | Acceptance Criteria | NFR-SEC-001: Quy tắc |
 | Test_Level | INTEGRATION | Test_Type | SECURITY |
 | Execution_Mode | AUTOMATED | Priority | P1 |
 | Sprint | Sprint 7 | Environment | LOCAL (MT-2) |
-| Mức sẵn sàng | Chờ tính năng;Chờ chốt yêu cầu | Kỹ thuật thiết kế | Phân vùng tương đương |
+| Mức sẵn sàng | Chờ tính năng | Kỹ thuật thiết kế | Phân vùng tương đương |
 
 **Preconditions**
 
-- [V-55](../TEST-PLAN.md#v-55) đã chốt cách cấp tài khoản MQTT. `MAC-A`, `MAC-B` được cấp tự động.
+- Admin đã cấp tài khoản MQTT riêng cho `MAC-A` và `MAC-B` qua API của OOP-52.
 
 **Test_Data**
 
@@ -784,9 +786,9 @@ Yêu cầu: `NFR-SEC-001`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 **Bằng chứng:** Kết quả kết nối. Không ghi mật khẩu vào bằng chứng.
 
-**Dọn dẹp:** Thu hồi hai tài khoản thử.
+**Dọn dẹp:** Admin khóa hai tài khoản thử.
 
-**Ghi chú:** [V-55](../TEST-PLAN.md#v-55).
+**Ghi chú:** [V-55](../TEST-PLAN.md#v-55) đã chốt ngày 02/01/2027: Admin cấp tài khoản MQTT riêng cho từng MAC.
 
 <a id="tc-nfr-06"></a>
 
@@ -1096,12 +1098,12 @@ Yêu cầu: `NFR-SEC-003`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | TC-NFR-07 |
+| Test_Case_Version | 1.1 | Ca gốc SRS | TC-NFR-07 |
 | Requirement_IDs | NFR-SEC-003;FR-DEV-003 | Acceptance Criteria | NFR-SEC-003: Chỉ tiêu |
 | Test_Level | SYSTEM | Test_Type | SECURITY |
 | Execution_Mode | MANUAL | Priority | P1 |
 | Sprint | Sprint 7 | Environment | QA (MT-3) |
-| Mức sẵn sàng | Chờ tính năng;Chờ thiết bị;Chờ chốt yêu cầu | Kỹ thuật thiết kế | Phân vùng tương đương |
+| Mức sẵn sàng | Chờ tính năng;Chờ thiết bị | Kỹ thuật thiết kế | Phân vùng tương đương |
 
 > **Cảnh báo an toàn.** Bo có thể khởi động lại giữa chừng, tháo tải khỏi J11 trước khi gửi lệnh. Đọc [TT-12](README.md#tt-12) trước khi chạy. Dừng khẩn cấp: rút adapter 2 (nhãn TẢI, `J11`).
 
@@ -1127,7 +1129,7 @@ Yêu cầu: `NFR-SEC-003`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 **Dọn dẹp:** [TT-13](README.md#tt-13). Gỡ gói thử.
 
-**Ghi chú:** SRS ghi "SHA-256 / chữ ký số". Bắt buộc có chữ ký hay chỉ mã băm: [V-45](../TEST-PLAN.md#v-45).
+**Ghi chú:** SRS ghi "SHA-256 / chữ ký số". [V-45](../TEST-PLAN.md#v-45) đã chốt ngày 02/01/2027: bắt buộc có chữ ký, mã băm đúng thôi chưa đủ.
 
 <a id="tc-nfr-08"></a>
 
@@ -1410,12 +1412,12 @@ Yêu cầu: `NFR-REL-002`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | TC-NFR-10 |
+| Test_Case_Version | 1.1 | Ca gốc SRS | TC-NFR-10 |
 | Requirement_IDs | NFR-REL-002;FR-DEV-002 | Acceptance Criteria | NFR-REL-002: Chỉ tiêu |
 | Test_Level | SYSTEM | Test_Type | RELIABILITY |
 | Execution_Mode | HYBRID | Priority | P1 |
 | Sprint | Sprint 7 | Environment | QA (MT-3) |
-| Mức sẵn sàng | Chờ tính năng;Chờ thiết bị;Chờ chốt yêu cầu | Kỹ thuật thiết kế | Giá trị biên |
+| Mức sẵn sàng | Chờ tính năng;Chờ thiết bị | Kỹ thuật thiết kế | Giá trị biên |
 
 > **Cảnh báo an toàn.** Không cần tải, tháo đầu cắm khỏi J11 trong suốt ca. Đọc [TT-12](README.md#tt-12) trước khi chạy. Dừng khẩn cấp: rút adapter 2 (nhãn TẢI, `J11`).
 
@@ -1437,12 +1439,13 @@ Yêu cầu: `NFR-REL-002`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 - 17.280 bản ghi có `is_offline_synced` = `true`. Số thiếu = 0. Số trùng = 0.
 - Mốc thời gian là lúc đo, không phải lúc đồng bộ.
+- Bo chỉ xóa từng lô khỏi bộ đệm sau khi nhận `OFFLINE_SYNC_ACK` đúng `batchId`.
 
 **Bằng chứng:** Log bo, kết quả đếm, danh sách số thiếu.
 
 **Dọn dẹp:** [TT-13](README.md#tt-13). Nạp lại firmware chuẩn.
 
-**Ghi chú:** [V-43](../TEST-PLAN.md#v-43): cách bo nhận biết lô đã tới máy chủ chưa chốt.
+**Ghi chú:** [V-43](../TEST-PLAN.md#v-43) đã chốt ngày 02/01/2027: bo biết lô đã lưu nhờ `OFFLINE_SYNC_ACK` theo `batchId`.
 
 <a id="tc-nfr-1003"></a>
 
