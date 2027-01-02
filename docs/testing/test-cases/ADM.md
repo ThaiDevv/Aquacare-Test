@@ -39,7 +39,7 @@ Dải MAC `02:…` là địa chỉ tự quản, không trùng thiết bị th�
 | [TC-ADM-01.03](#tc-adm-0103) | Lô trùng trong chính nó, sai định dạng, rỗng | SYSTEM | MANUAL | P2 | 5 | Chờ tính năng |
 | [TC-ADM-01.04](#tc-adm-0104) | Thiết bị cấp cho khách thì khách nhập MAC là dùng được | INTEGRATION | AUTOMATED | P1 | 5 | Chờ tính năng |
 | [TC-ADM-01.05](#tc-adm-0105) | Duyệt đơn đẩy sang hàng đợi kho | INTEGRATION | AUTOMATED | P1 | 5 | Chờ tính năng |
-| [TC-ADM-01.06](#tc-adm-0106) | Duyệt đơn sai trạng thái | INTEGRATION | AUTOMATED | P2 | 5 | Chờ tính năng;Chờ chốt yêu cầu |
+| [TC-ADM-01.06](#tc-adm-0106) | Duyệt đơn sai trạng thái | INTEGRATION | AUTOMATED | P2 | 5 | Chờ tính năng |
 | [TC-ADM-01.07](#tc-adm-0107) | Chỉ Admin duyệt được đơn | INTEGRATION | AUTOMATED | P1 | 5 | Chờ tính năng |
 | [TC-ADM-01.08](#tc-adm-0108) | Từ chối đơn | SYSTEM | MANUAL | P2 | 5 | Chờ tính năng;Chờ chốt yêu cầu |
 | [TC-ADM-02.01](#tc-adm-0201) | Phân công giao lắp | SYSTEM | MANUAL | P1 | 5 | Chờ tính năng;Chờ chốt yêu cầu |
@@ -249,12 +249,12 @@ Yêu cầu: `FR-ADM-001`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | TC-ADM-01 |
+| Test_Case_Version | 1.1 | Ca gốc SRS | TC-ADM-01 |
 | Requirement_IDs | FR-ADM-001 | Acceptance Criteria | FR-ADM-001: Quy tắc |
 | Test_Level | INTEGRATION | Test_Type | FUNCTIONAL |
 | Execution_Mode | AUTOMATED | Priority | P2 |
 | Sprint | Sprint 5 | Environment | LOCAL (MT-2) |
-| Mức sẵn sàng | Chờ tính năng;Chờ chốt yêu cầu | Kỹ thuật thiết kế | Chuyển trạng thái |
+| Mức sẵn sàng | Chờ tính năng | Kỹ thuật thiết kế | Chuyển trạng thái |
 
 **Preconditions**
 
@@ -270,15 +270,14 @@ Yêu cầu: `FR-ADM-001`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 **Expected_Result**
 
-- 4 đơn: trạng thái không đổi, không có `OrderApproved` mới.
+- 4 đơn: trả `409`, trạng thái không đổi, không có `OrderApproved` mới.
 - `orderId` lạ: `404`.
-- Mã HTTP cho 4 đơn đầu: CHƯA XÁC ĐỊNH, hợp đồng không có `409`.
 
 **Bằng chứng:** Phản hồi HTTP, sự kiện.
 
 **Dọn dẹp:** Xóa đơn.
 
-**Ghi chú:** [V-46](../TEST-PLAN.md#v-46).
+**Ghi chú:** [V-46](../TEST-PLAN.md#v-46) đã chốt ngày 02/01/2027: duyệt sai trạng thái trả `409`.
 
 <a id="tc-adm-0107"></a>
 
@@ -319,7 +318,7 @@ Yêu cầu: `FR-ADM-001`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | TC-ADM-01 |
+| Test_Case_Version | 1.1 | Ca gốc SRS | TC-ADM-01 |
 | Requirement_IDs | FR-ADM-001;UI-012 | Acceptance Criteria | FR-ADM-001: Quy tắc |
 | Test_Level | SYSTEM | Test_Type | FUNCTIONAL |
 | Execution_Mode | MANUAL | Priority | P2 |
@@ -342,13 +341,13 @@ Yêu cầu: `FR-ADM-001`. Nguồn ca gốc: SRS v1.6, Phụ lục C.2.
 **Expected_Result**
 
 - `order_status` = `CANCELLED`. Khách thấy trạng thái và lý do.
-- Tồn kho trở về 5 nếu lúc đặt có giữ hàng. Lúc nào trừ kho: CHƯA XÁC ĐỊNH.
+- Tồn kho là 3 trước khi từ chối, trở về 5 sau khi từ chối.
 
 **Bằng chứng:** Ảnh hai phía, kết quả truy vấn.
 
 **Dọn dẹp:** Xóa đơn.
 
-**Ghi chú:** [V-46](../TEST-PLAN.md#v-46), [V-49](../TEST-PLAN.md#v-49).
+**Ghi chú:** [V-46](../TEST-PLAN.md#v-46) đã chốt ngày 02/01/2027: giữ hàng lúc đặt, trả hàng khi hủy. Còn chờ [V-49](../TEST-PLAN.md#v-49): chưa có API từ chối đơn.
 
 <a id="tc-adm-02"></a>
 

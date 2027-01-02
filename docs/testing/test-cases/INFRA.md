@@ -58,11 +58,11 @@ Mã `TC-INFRA-*` do bộ test đặt, không có trong Phụ lục C.2 của SRS
 | [TC-INFRA-05.01](#tc-infra-0501) | Hồi quy: exchange, xác thực và độ bền | INTEGRATION | HYBRID | P1 | 3 | Sẵn sàng |
 | [TC-INFRA-05.02](#tc-infra-0502) | Bên nhận dừng thì tin chờ, không mất | INTEGRATION | AUTOMATED | P1 | 3 | Chờ tính năng;Chờ đồng bộ |
 | [TC-INFRA-06.01](#tc-infra-0601) | Hồi quy: chứng chỉ TLS của cổng 8883 | INTEGRATION | AUTOMATED | P1 | 3 | Sẵn sàng |
-| [TC-INFRA-06.02](#tc-infra-0602) | Bo mạch chỉ gửi và nhận đúng topic của mình | INTEGRATION | AUTOMATED | P1 | 4 | Chờ tính năng;Chờ chốt yêu cầu |
-| [TC-INFRA-06.03](#tc-infra-0603) | Chỉ `svc-iot-device` gửi được lệnh xuống bo | INTEGRATION | AUTOMATED | P1 | 4 | Chờ tính năng;Chờ chốt yêu cầu |
-| [TC-INFRA-07.01](#tc-infra-0701) | Khách gắn MAC xong thì bo kết nối được, không sửa `.env` | SYSTEM | HYBRID | P1 | 4 | Chờ tính năng;Chờ chốt yêu cầu |
-| [TC-INFRA-07.02](#tc-infra-0702) | Gỡ MAC thì bo mất quyền | SYSTEM | HYBRID | P1 | 4 | Chờ tính năng;Chờ chốt yêu cầu |
-| [TC-INFRA-07.03](#tc-infra-0703) | Cấp 100 tài khoản liên tiếp không làm rớt kết nối đang có | INTEGRATION | AUTOMATED | P2 | 4 | Chờ tính năng;Chờ chốt yêu cầu |
+| [TC-INFRA-06.02](#tc-infra-0602) | Bo mạch chỉ gửi và nhận đúng topic của mình | INTEGRATION | AUTOMATED | P1 | 4 | Chờ tính năng |
+| [TC-INFRA-06.03](#tc-infra-0603) | Chỉ `svc-iot-device` gửi được lệnh xuống bo | INTEGRATION | AUTOMATED | P1 | 4 | Chờ tính năng |
+| [TC-INFRA-07.01](#tc-infra-0701) | Khách gắn MAC xong thì bo kết nối được, không sửa `.env` | SYSTEM | HYBRID | P1 | 4 | Chờ tính năng |
+| [TC-INFRA-07.02](#tc-infra-0702) | Gỡ MAC thì bo mất quyền | SYSTEM | HYBRID | P1 | 4 | Chờ tính năng |
+| [TC-INFRA-07.03](#tc-infra-0703) | Cấp 100 tài khoản liên tiếp không làm rớt kết nối đang có | INTEGRATION | AUTOMATED | P2 | 4 | Chờ tính năng |
 | [TC-INFRA-08.01](#tc-infra-0801) | Hồi quy: bản tin đúng hợp đồng và đếm đúng | INTEGRATION | AUTOMATED | P1 | 3 | Sẵn sàng |
 | [TC-INFRA-08.02](#tc-infra-0802) | Bộ giả lập nhận lệnh và trả ACK | INTEGRATION | AUTOMATED | P1 | 3 | Chờ tính năng |
 | [TC-INFRA-08.03](#tc-infra-0803) | Bộ giả lập gửi bù sau khi mất mạng | INTEGRATION | AUTOMATED | P1 | 3 | Chờ tính năng |
@@ -73,7 +73,7 @@ Mã `TC-INFRA-*` do bộ test đặt, không có trong Phụ lục C.2 của SRS
 | [TC-INFRA-10.01](#tc-infra-1001) | Triển khai lên VPS theo hướng dẫn | ACCEPTANCE | MANUAL | P1 | 3 | Chờ tính năng |
 | [TC-INFRA-10.02](#tc-infra-1002) | Cổng mở trên VPS đúng danh sách | SYSTEM | MANUAL | P1 | 3 | Chờ tính năng |
 | [TC-INFRA-10.03](#tc-infra-1003) | Chứng chỉ tự gia hạn | SYSTEM | MANUAL | P2 | 4 | Chờ tính năng |
-| [TC-INFRA-10.04](#tc-infra-1004) | Luồng camera từ trại lên VPS qua trạm chuyển tiếp | SYSTEM | MANUAL | P1 | 4 | Chờ tính năng;Chờ thiết bị;Chờ chốt yêu cầu |
+| [TC-INFRA-10.04](#tc-infra-1004) | Luồng camera từ trại lên VPS qua trạm chuyển tiếp | SYSTEM | MANUAL | P1 | 4 | Chờ tính năng;Chờ thiết bị |
 | [TC-INFRA-11.01](#tc-infra-1101) | Bộ giải mã khung bỏ mọi khung hỏng | UNIT | AUTOMATED | P1 | 3 | Chờ tính năng |
 | [TC-INFRA-11.02](#tc-infra-1102) | Lệnh rơ-le bị nhiễu trên UART không đóng rơ-le | SYSTEM | MANUAL | P1 | 5 | Chờ tính năng;Chờ thiết bị |
 | [TC-INFRA-11.03](#tc-infra-1103) | Rút dây UART thì không gửi số cũ như số đo mới | SYSTEM | MANUAL | P1 | 3 | Chờ tính năng;Chờ thiết bị |
@@ -771,16 +771,16 @@ Yêu cầu: `SW-ENV-004`, `COM-001`, `COM-002`, `NFR-SEC-001`, `CON-MICRO-003`. 
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | Không có |
+| Test_Case_Version | 1.1 | Ca gốc SRS | Không có |
 | Requirement_IDs | SW-ENV-004;COM-001;COM-002;NFR-SEC-001;CON-MICRO-003 | Acceptance Criteria | SW-ENV-004: Quy tắc |
 | Test_Level | INTEGRATION | Test_Type | SECURITY |
 | Execution_Mode | AUTOMATED | Priority | P1 |
 | Sprint | Sprint 4 | Environment | LOCAL (MT-2) |
-| Mức sẵn sàng | Chờ tính năng;Chờ chốt yêu cầu | Kỹ thuật thiết kế | Bảng quyết định |
+| Mức sẵn sàng | Chờ tính năng | Kỹ thuật thiết kế | Bảng quyết định |
 
 **Preconditions**
 
-- Broker chính `infra/` đã có ACL theo MAC ([V-55](../TEST-PLAN.md#v-55)). Có tài khoản của `MAC-A`, `MAC-B`.
+- Broker chính `infra/` đã có quyền theo MAC. Admin đã cấp tài khoản cho `MAC-A`, `MAC-B`.
 
 **Test_Data**
 
@@ -799,7 +799,7 @@ Yêu cầu: `SW-ENV-004`, `COM-001`, `COM-002`, `NFR-SEC-001`, `CON-MICRO-003`. 
 
 **Dọn dẹp:** Không cần.
 
-**Ghi chú:** Hồ sơ cũ trên broker `deploy/`: `TC-OOP6-03A` đến `TC-OOP6-03C`. Broker `infra/` hiện chưa có ACL.
+**Ghi chú:** Hồ sơ cũ trên broker `deploy/`: `TC-OOP6-03A` đến `TC-OOP6-03C`. Broker `infra/` chưa có ACL tới khi OOP-52 merge. [V-55](../TEST-PLAN.md#v-55) đã chốt ngày 02/01/2027: mỗi MAC một tài khoản, `infra/` và `deploy/` dùng chung một cấu hình Mosquitto.
 
 <a id="tc-infra-0603"></a>
 
@@ -807,16 +807,16 @@ Yêu cầu: `SW-ENV-004`, `COM-001`, `COM-002`, `NFR-SEC-001`, `CON-MICRO-003`. 
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | Không có |
+| Test_Case_Version | 1.1 | Ca gốc SRS | Không có |
 | Requirement_IDs | SW-ENV-004;COM-001;COM-002;NFR-SEC-001;CON-MICRO-003 | Acceptance Criteria | SW-ENV-004: Quy tắc |
 | Test_Level | INTEGRATION | Test_Type | SECURITY |
 | Execution_Mode | AUTOMATED | Priority | P1 |
 | Sprint | Sprint 4 | Environment | LOCAL (MT-2) |
-| Mức sẵn sàng | Chờ tính năng;Chờ chốt yêu cầu | Kỹ thuật thiết kế | Phân vùng tương đương |
+| Mức sẵn sàng | Chờ tính năng | Kỹ thuật thiết kế | Phân vùng tương đương |
 
 **Preconditions**
 
-- ACL đã bật ở broker chính. Mỗi thành phần có tài khoản riêng.
+- Quyền theo MAC đã bật ở broker chính. Mỗi thành phần có tài khoản riêng.
 
 **Test_Data**
 
@@ -836,7 +836,7 @@ Yêu cầu: `SW-ENV-004`, `COM-001`, `COM-002`, `NFR-SEC-001`, `CON-MICRO-003`. 
 
 **Dọn dẹp:** Không cần.
 
-**Ghi chú:** [V-55](../TEST-PLAN.md#v-55).
+**Ghi chú:** [V-55](../TEST-PLAN.md#v-55) đã chốt ngày 02/01/2027: mỗi MAC một tài khoản do Admin cấp.
 
 <a id="tc-infra-07"></a>
 
@@ -850,16 +850,17 @@ Yêu cầu: `NFR-SEC-001`, `SYS-INT-001`, `FR-POND-001`. Nguồn ca gốc: Mã d
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | Không có |
+| Test_Case_Version | 1.1 | Ca gốc SRS | Không có |
 | Requirement_IDs | NFR-SEC-001;SYS-INT-001;FR-POND-001 | Acceptance Criteria | NFR-SEC-001: Quy tắc |
 | Test_Level | SYSTEM | Test_Type | FUNCTIONAL;SECURITY |
 | Execution_Mode | HYBRID | Priority | P1 |
 | Sprint | Sprint 4 | Environment | LOCAL (MT-2) |
-| Mức sẵn sàng | Chờ tính năng;Chờ chốt yêu cầu | Kỹ thuật thiết kế | Chuyển trạng thái |
+| Mức sẵn sàng | Chờ tính năng | Kỹ thuật thiết kế | Chuyển trạng thái |
 
 **Preconditions**
 
 - OOP-52 đã có. `MAC-1` đã bàn giao cho `TK-A`, chưa gắn ao. Ghi mã băm của `.env` và giờ khởi động các container.
+- Sau khi ghi, Admin cấp tài khoản MQTT cho `MAC-1`. Mật khẩu nạp vào bộ giả lập, thay cho bước nạp vào bo lúc xuất xưởng.
 
 **Test_Data**
 
@@ -867,20 +868,21 @@ Yêu cầu: `NFR-SEC-001`, `SYS-INT-001`, `FR-POND-001`. Nguồn ca gốc: Mã d
 
 **Test_Steps**
 
-1. `TK-A` tạo ao với `MAC-1` trên web.
-2. Lấy thông tin kết nối theo cách nhóm đã chốt, chạy bộ giả lập với `MAC-1`.
+1. `TK-A` tạo ao trên web, chỉ nhập `MAC-1`.
+2. Chạy bộ giả lập với `MAC-1` và mật khẩu đã nạp.
 3. So lại mã băm `.env` và giờ khởi động container.
 
 **Expected_Result**
 
 - Bộ giả lập kết nối được trong 60 giây sau khi gắn. Số đo hiện trên web.
+- Web không hỏi và không hiện mật khẩu MQTT cho `TK-A`.
 - `.env` không đổi, không container nào khởi động lại.
 
 **Bằng chứng:** Log bộ giả lập, ảnh web, hai lần so.
 
 **Dọn dẹp:** [TT-26](README.md#tt-26).
 
-**Ghi chú:** [V-55](../TEST-PLAN.md#v-55): bo nhận mật khẩu bằng cách nào chưa chốt. Mốc 60 giây do bộ test đặt.
+**Ghi chú:** [V-55](../TEST-PLAN.md#v-55) đã chốt ngày 02/01/2027: Admin cấp tài khoản theo MAC, nạp vào bo lúc xuất xưởng, khách chỉ nhập MAC. Không ghi mật khẩu vào bằng chứng. Mốc 60 giây do bộ test đặt.
 
 <a id="tc-infra-0702"></a>
 
@@ -888,12 +890,12 @@ Yêu cầu: `NFR-SEC-001`, `SYS-INT-001`, `FR-POND-001`. Nguồn ca gốc: Mã d
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | Không có |
+| Test_Case_Version | 1.1 | Ca gốc SRS | Không có |
 | Requirement_IDs | NFR-SEC-001;SYS-INT-001;FR-POND-001 | Acceptance Criteria | NFR-SEC-001: Quy tắc |
 | Test_Level | SYSTEM | Test_Type | SECURITY |
 | Execution_Mode | HYBRID | Priority | P1 |
 | Sprint | Sprint 4 | Environment | LOCAL (MT-2) |
-| Mức sẵn sàng | Chờ tính năng;Chờ chốt yêu cầu | Kỹ thuật thiết kế | Chuyển trạng thái |
+| Mức sẵn sàng | Chờ tính năng | Kỹ thuật thiết kế | Chuyển trạng thái |
 
 **Preconditions**
 
@@ -901,23 +903,25 @@ Yêu cầu: `NFR-SEC-001`, `SYS-INT-001`, `FR-POND-001`. Nguồn ca gốc: Mã d
 
 **Test_Data**
 
-- Gỡ MAC trên web.
+- `TK-A` gỡ MAC trên web. Admin khóa tài khoản MQTT của `MAC-1`.
 
 **Test_Steps**
 
-1. Gỡ MAC, để bộ giả lập chạy tiếp 2 phút.
-2. Khởi động lại bộ giả lập với mật khẩu cũ.
+1. `TK-A` gỡ MAC, để bộ giả lập chạy tiếp 2 phút.
+2. Admin khóa tài khoản của `MAC-1` trong lúc bộ giả lập còn kết nối.
+3. Khởi động lại bộ giả lập với mật khẩu cũ.
 
 **Expected_Result**
 
-- Số đo sau khi gỡ không vào ao nào.
-- Kết nối đang mở bị ngắt hoặc không dùng được nữa, và kết nối lại bằng mật khẩu cũ bị từ chối: CHƯA XÁC ĐỊNH thời hạn.
+- Bước 1: số đo sau khi gỡ không vào ao nào.
+- Bước 2: phiên đang mở bị ngắt trong 10 giây.
+- Bước 3: kết nối bằng mật khẩu cũ bị từ chối.
 
 **Bằng chứng:** Log broker, kết quả đếm.
 
 **Dọn dẹp:** [TT-26](README.md#tt-26).
 
-**Ghi chú:** [V-55](../TEST-PLAN.md#v-55).
+**Ghi chú:** [V-55](../TEST-PLAN.md#v-55) đã chốt ngày 02/01/2027: Admin cấp tài khoản MQTT cho từng MAC, khách chỉ nhập MAC để gắn bo vào ao. Khóa tài khoản và ngắt phiên theo yêu cầu của OOP-52. Mốc 10 giây do bộ test đặt.
 
 <a id="tc-infra-0703"></a>
 
@@ -925,12 +929,12 @@ Yêu cầu: `NFR-SEC-001`, `SYS-INT-001`, `FR-POND-001`. Nguồn ca gốc: Mã d
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | Không có |
+| Test_Case_Version | 1.1 | Ca gốc SRS | Không có |
 | Requirement_IDs | NFR-SEC-001;SYS-INT-001;FR-POND-001 | Acceptance Criteria | NFR-SEC-001: Quy tắc |
 | Test_Level | INTEGRATION | Test_Type | RELIABILITY |
 | Execution_Mode | AUTOMATED | Priority | P2 |
 | Sprint | Sprint 4 | Environment | LOCAL (MT-2) |
-| Mức sẵn sàng | Chờ tính năng;Chờ chốt yêu cầu | Kỹ thuật thiết kế | Đoán lỗi |
+| Mức sẵn sàng | Chờ tính năng | Kỹ thuật thiết kế | Đoán lỗi |
 
 **Preconditions**
 
@@ -942,7 +946,7 @@ Yêu cầu: `NFR-SEC-001`, `SYS-INT-001`, `FR-POND-001`. Nguồn ca gốc: Mã d
 
 **Test_Steps**
 
-1. Cấp 100 tài khoản liên tiếp.
+1. Dùng quyền Admin gọi API của OOP-52, cấp 100 tài khoản liên tiếp.
 2. Đếm bản tin của `MAC-A` trong lúc cấp.
 
 **Expected_Result**
@@ -952,9 +956,9 @@ Yêu cầu: `NFR-SEC-001`, `SYS-INT-001`, `FR-POND-001`. Nguồn ca gốc: Mã d
 
 **Bằng chứng:** Log broker, log bộ giả lập.
 
-**Dọn dẹp:** Thu hồi 100 tài khoản.
+**Dọn dẹp:** Admin khóa 100 tài khoản thử.
 
-**Ghi chú:** [V-55](../TEST-PLAN.md#v-55).
+**Ghi chú:** [V-55](../TEST-PLAN.md#v-55) đã chốt ngày 02/01/2027: Admin cấp tài khoản MQTT riêng cho từng MAC.
 
 <a id="tc-infra-08"></a>
 
@@ -1262,7 +1266,7 @@ Yêu cầu: `NFR-SEC-003`, `NFR-REL-001`, `SW-ENV-005`, `SW-007`, `SYS-INT-003`.
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | Không có |
+| Test_Case_Version | 1.1 | Ca gốc SRS | Không có |
 | Requirement_IDs | NFR-SEC-003;NFR-REL-001;SW-ENV-005;SW-007;SYS-INT-003 | Acceptance Criteria | NFR-SEC-003: Quy tắc |
 | Test_Level | SYSTEM | Test_Type | SECURITY |
 | Execution_Mode | MANUAL | Priority | P1 |
@@ -1275,7 +1279,7 @@ Yêu cầu: `NFR-SEC-003`, `NFR-REL-001`, `SW-ENV-005`, `SW-007`, `SYS-INT-003`.
 
 **Test_Data**
 
-- Danh sách cổng cho phép: `443` hoặc `8443`, `8883`, SSH, `80` nếu chỉ dùng để chuyển hướng, và cổng nhận video đã chốt ở [V-23](../TEST-PLAN.md#v-23).
+- Danh sách cổng cho phép: `443` hoặc `8443`, `8883`, SSH, `80` nếu chỉ dùng để chuyển hướng, và các cổng MediaMTX cần để nhận và phát video, lấy từ tệp Compose của VPS.
 
 **Test_Steps**
 
@@ -1291,7 +1295,7 @@ Yêu cầu: `NFR-SEC-003`, `NFR-REL-001`, `SW-ENV-005`, `SW-007`, `SYS-INT-003`.
 
 **Dọn dẹp:** Không cần.
 
-**Ghi chú:** Chỉ thử 6 kết nối lẻ, không quét dải cổng trên VPS.
+**Ghi chú:** Chỉ thử 6 kết nối lẻ, không quét dải cổng trên VPS. [V-23](../TEST-PLAN.md#v-23) đã chốt ngày 02/01/2027: trạm chuyển tiếp video dùng MediaMTX.
 
 <a id="tc-infra-1003"></a>
 
@@ -1336,18 +1340,18 @@ Yêu cầu: `NFR-SEC-003`, `NFR-REL-001`, `SW-ENV-005`, `SW-007`, `SYS-INT-003`.
 
 | Trường | Giá trị | Trường | Giá trị |
 |---|---|---|---|
-| Test_Case_Version | 1.0 | Ca gốc SRS | Không có |
+| Test_Case_Version | 1.1 | Ca gốc SRS | Không có |
 | Requirement_IDs | NFR-SEC-003;NFR-REL-001;SW-ENV-005;SW-007;SYS-INT-003 | Acceptance Criteria | NFR-SEC-003: Quy tắc |
 | Test_Level | SYSTEM | Test_Type | FUNCTIONAL;RELIABILITY |
 | Execution_Mode | MANUAL | Priority | P1 |
 | Sprint | Sprint 4 | Environment | QA (MT-3) |
-| Mức sẵn sàng | Chờ tính năng;Chờ thiết bị;Chờ chốt yêu cầu | Kỹ thuật thiết kế | Đoán lỗi |
+| Mức sẵn sàng | Chờ tính năng;Chờ thiết bị | Kỹ thuật thiết kế | Đoán lỗi |
 
 > **Cảnh báo an toàn.** Camera và máy chuyển tiếp đặt xa mép nước, dây nguồn treo cao, không cắm điện khi tay ướt. Đọc [TT-12](README.md#tt-12) trước khi chạy. Dừng khẩn cấp: rút adapter 2 (nhãn TẢI, `J11`).
 
 **Preconditions**
 
-- OOP-54 đã có. Camera Tapo C222 và máy chuyển tiếp cùng mạng LAN ở trại thử.
+- OOP-54 đã có. Camera Tapo C222 và máy chuyển tiếp cùng mạng LAN ở trại thử. Trạm chuyển tiếp chạy MediaMTX.
 
 **Test_Data**
 
@@ -1366,11 +1370,11 @@ Yêu cầu: `NFR-SEC-003`, `NFR-REL-001`, `SW-ENV-005`, `SW-007`, `SYS-INT-003`.
 - `TK-B` và người chưa đăng nhập không xem được.
 - Không phải mở cổng vào mạng của trại. Mật khẩu camera không xuất hiện ở trình duyệt.
 
-**Bằng chứng:** Video màn hình, log trạm chuyển tiếp, tab Network.
+**Bằng chứng:** Video màn hình, log MediaMTX, tab Network.
 
 **Dọn dẹp:** Tắt luồng xem.
 
-**Ghi chú:** [V-23](../TEST-PLAN.md#v-23). Các mốc 5 giây và 60 giây do bộ test đặt.
+**Ghi chú:** [V-23](../TEST-PLAN.md#v-23) đã chốt ngày 02/01/2027: trạm chuyển tiếp dùng MediaMTX. Các mốc 5 giây và 60 giây do bộ test đặt.
 
 <a id="tc-infra-11"></a>
 
