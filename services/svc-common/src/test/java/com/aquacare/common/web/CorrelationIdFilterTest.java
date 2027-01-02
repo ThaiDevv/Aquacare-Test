@@ -14,6 +14,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.regex.Pattern;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -53,6 +54,23 @@ class CorrelationIdFilterTest {
   }
 
   @Test
+  @DisplayName("UT-LIB-06: giữ nguyên X-Correlation-ID hợp lệ (abc-1) và xóa sạch MDC sau request")
+  void shouldEchoExactAbc1HeaderAndLeaveEmptyMdc() throws ServletException, IOException {
+    MockHttpServletRequest request = new MockHttpServletRequest("GET", "/health/ready");
+    request.addHeader(CorrelationIdContext.HEADER_NAME, "abc-1");
+    MockHttpServletResponse response = new MockHttpServletResponse();
+    AtomicReference<String> seenInMdc = new AtomicReference<>();
+
+    filter.doFilter(
+        request, response, (req, res) -> seenInMdc.set(MDC.get(CorrelationIdContext.MDC_KEY)));
+
+    assertThat(seenInMdc.get()).isEqualTo("abc-1");
+    assertThat(response.getHeader(CorrelationIdContext.HEADER_NAME)).isEqualTo("abc-1");
+    assertThat(MDC.getCopyOfContextMap()).isNullOrEmpty();
+  }
+
+  @Test
+  @DisplayName("UT-LIB-06: giữ X-Correlation-ID ở các biên độ dài 1..128 và dọn MDC")
   void shouldPreserveValidHeaderAtBoundariesAndClearMdc() throws ServletException, IOException {
     String exact128 = "a".repeat(128);
     for (String validId : new String[] {"a", "abc123", "corr_1-2.3:4!~", exact128}) {
@@ -71,6 +89,7 @@ class CorrelationIdFilterTest {
   }
 
   @Test
+  @DisplayName("UT-LIB-06: sinh UUID mới khi thiếu X-Correlation-ID và dọn MDC")
   void shouldGenerateUuidV4WhenHeaderMissing() throws ServletException, IOException {
     MockHttpServletRequest request = new MockHttpServletRequest("GET", "/health/live");
     MockHttpServletResponse response = new MockHttpServletResponse();
@@ -84,6 +103,7 @@ class CorrelationIdFilterTest {
   }
 
   @ParameterizedTest
+  @DisplayName("UT-LIB-06: sinh UUID mới khi X-Correlation-ID chứa dấu cách hoặc không hợp lệ")
   @ValueSource(strings = {
       "",
       "   ",
@@ -109,6 +129,7 @@ class CorrelationIdFilterTest {
   }
 
   @Test
+  @DisplayName("UT-LIB-06: sinh UUID mới khi X-Correlation-ID dài 129 ký tự và dọn MDC")
   void shouldGenerateUuidV4WhenHeaderExceeds128Characters() throws ServletException, IOException {
     MockHttpServletRequest request = new MockHttpServletRequest("GET", "/health/ready");
     request.addHeader(CorrelationIdContext.HEADER_NAME, "x".repeat(129));

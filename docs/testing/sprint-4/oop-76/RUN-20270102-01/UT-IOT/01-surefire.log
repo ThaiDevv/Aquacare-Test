@@ -1,0 +1,51 @@
+=== svc-iot-device SUREFIRE REPORT (UTF-8) ===
+CLASS: com.aquacare.iotdevice.domain.DeviceMacTest | tests=9 failures=0 errors=0 skipped=0 time=0.147s
+  [PASSED] shouldRoundTripColonAndCompactFormats (0.006s)
+  [PASSED] shouldRejectInvalidColonMac(String)[1] (0.021s)
+  [PASSED] shouldRejectInvalidColonMac(String)[2] (0.005s)
+  [PASSED] shouldRejectInvalidColonMac(String)[3] (0.004s)
+  [PASSED] shouldRejectInvalidColonMac(String)[4] (0.003s)
+  [PASSED] shouldRejectInvalidCompactMac(String)[1] (0.0s)
+  [PASSED] shouldRejectInvalidCompactMac(String)[2] (0.001s)
+  [PASSED] shouldRejectInvalidCompactMac(String)[3] (0.003s)
+  [PASSED] shouldRejectInvalidCompactMac(String)[4] (0.002s)
+CLASS: com.aquacare.iotdevice.domain.TelemetryRecordTest | tests=10 failures=1 errors=0 skipped=0 time=0.227s
+  [PASSED] shouldRejectEmptyReadingsAndStringReadingValue (0.007s)
+  [PASSED] shouldRejectMissingOrMalformedRequiredFields(String, String)[1] (0.011s)
+  [PASSED] shouldRejectMissingOrMalformedRequiredFields(String, String)[2] (0.004s)
+  [PASSED] shouldRejectMissingOrMalformedRequiredFields(String, String)[3] (0.003s)
+  [PASSED] shouldRejectMissingOrMalformedRequiredFields(String, String)[4] (0.003s)
+  [PASSED] shouldRejectMissingOrMalformedRequiredFields(String, String)[5] (0.002s)
+  [PASSED] shouldAcceptValidTelemetryRecord (0.008s)
+  [PASSED] shouldPreserveSensorFaultCodes (0.053s)
+  [PASSED] shouldKeepKnownChannelAndDropUnknownChannel (0.005s)
+  [FAILED] shouldDifferIdempotencyKeyWhenRecordedAtDiffers (0.047s) -> org.opentest4j.AssertionFailedError: SRS:1008 yêu cầu khóa chống trùng phân biệt theo (device_mac, recorded_at, seq) — xem N-09 ==> expected: not equal but was: <A1B2C3D4E5F6:42:PH>
+CLASS: com.aquacare.iotdevice.domain.HeartbeatRecordTest | tests=7 failures=0 errors=0 skipped=0 time=0.054s
+  [PASSED] shouldAcceptZeroUptimeAndMissingRssi (0.009s)
+  [PASSED] shouldRejectInvalidHeartbeats(String, String)[1] (0.012s)
+  [PASSED] shouldRejectInvalidHeartbeats(String, String)[2] (0.0s)
+  [PASSED] shouldRejectInvalidHeartbeats(String, String)[3] (0.001s)
+  [PASSED] shouldRejectInvalidHeartbeats(String, String)[4] (0.002s)
+  [PASSED] shouldRejectInvalidHeartbeats(String, String)[5] (0.0s)
+  [PASSED] shouldRejectInvalidHeartbeats(String, String)[6] (0.001s)
+CLASS: com.aquacare.iotdevice.domain.PondMacEventTest | tests=9 failures=0 errors=0 skipped=0 time=0.108s
+  [PASSED] shouldRejectLowercaseMac (0.011s)
+  [PASSED] shouldRejectMismatchedEventType (0.018s)
+  [PASSED] shouldRejectWhenRequiredFieldMissing(String)[1] (0.011s)
+  [PASSED] shouldRejectWhenRequiredFieldMissing(String)[2] (0.005s)
+  [PASSED] shouldRejectWhenRequiredFieldMissing(String)[3] (0.001s)
+  [PASSED] shouldRejectWhenRequiredFieldMissing(String)[4] (0.006s)
+  [PASSED] shouldRejectWhenRequiredFieldMissing(String)[5] (0.005s)
+  [PASSED] shouldRejectWhenRequiredFieldMissing(String)[6] (0.006s)
+  [PASSED] shouldParseValidMacBoundEvent (0.003s)
+CLASS: com.aquacare.iotdevice.domain.DeviceRuntimeStateTest | tests=1 failures=0 errors=0 skipped=0 time=0.015s
+  [PASSED] shouldClassifyOnlyLateAndDuplicateHeartbeatsAsStale (0.007s)
+CLASS: com.aquacare.iotdevice.application.TelemetryIngestorTest | tests=3 failures=0 errors=0 skipped=0 time=0.703s
+  [PASSED] shouldSkipDuplicateTelemetry (0.591s)
+  [PASSED] shouldIgnoreUnboundMac (0.015s)
+  [PASSED] shouldPersistPublishAndEmitOnceForBoundNewRecord (0.056s)
+CLASS: com.aquacare.iotdevice.application.LiveTelemetryHubTest | tests=1 failures=0 errors=0 skipped=0 time=0.73s
+  [PASSED] shouldDeliverOnlyToPondAViewersAndIsolateBrokenSession (0.295s)
+CLASS: com.aquacare.iotdevice.application.DeviceRuntimeServiceTest | tests=1 failures=0 errors=0 skipped=0 time=2.517s
+  [PASSED] shouldAppendTwoDeviceOfflineEventsUsing90SecondCutoff (2.468s)
+SUMMARY: tests=41 passed=40 failures=1 errors=0 skipped=0

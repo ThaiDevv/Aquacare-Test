@@ -1,0 +1,10 @@
+=== svc-iot-device SUREFIRE REPORT (UTF-8) ===
+CLASS: com.aquacare.iotdevice.application.OfflineSyncBatchDedupTest | tests=7 failures=0 errors=0 skipped=0 time=0.423s
+  [PASSED] shouldBuildOfflineIdempotencyKeyWithEpochMicros (0.295s)
+  [PASSED] shouldRejectMalformedOfflineBatches (0.06s)
+  [PASSED] shouldPersistOnlyNewRowsAndAckStrictlyAfterCommit (0.03s)
+  [PASSED] shouldNotPublishAckWhenTransactionFails (0.011s)
+  [PASSED] shouldDeduplicateWithinBatchAndCountFeederOnlyRecords (0.006s)
+  [PASSED] shouldSkipUnboundMacWithoutAck (0.004s)
+  [PASSED] shouldReplayAckWithoutRewritingWhenBatchIdAlreadyStored (0.005s)
+SUMMARY: tests=7 passed=7 failures=0 errors=0 skipped=0

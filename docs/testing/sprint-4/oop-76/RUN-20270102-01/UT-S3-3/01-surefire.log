@@ -1,0 +1,21 @@
+=== svc-iot-device SUREFIRE REPORT (UTF-8) ===
+CLASS: com.aquacare.iotdevice.application.RelayCommandAckTest | tests=18 failures=0 errors=0 skipped=0 time=0.33s
+  [PASSED] shouldIgnoreUnmatchedOrSupersededAck (0.11s)
+  [PASSED] shouldHandleRelayIdempotencyReplayAndConflict (0.012s)
+  [PASSED] shouldParseValidAckPayloads (0.002s)
+  [PASSED] shouldReconcileLateAckOnlyWhenNoNewerCommandExists (0.016s)
+  [PASSED] shouldRejectInvalidAckPayloads(String, String)[1] (0.02s)
+  [PASSED] shouldRejectInvalidAckPayloads(String, String)[2] (0.003s)
+  [PASSED] shouldRejectInvalidAckPayloads(String, String)[3] (0.002s)
+  [PASSED] shouldRejectInvalidAckPayloads(String, String)[4] (0.003s)
+  [PASSED] shouldRejectInvalidAckPayloads(String, String)[5] (0.007s)
+  [PASSED] shouldRejectInvalidAckPayloads(String, String)[6] (0.003s)
+  [PASSED] shouldRejectInvalidAckPayloads(String, String)[7] (0.002s)
+  [PASSED] shouldRejectInvalidAckPayloads(String, String)[8] (0.003s)
+  [PASSED] shouldRejectUnboundOrOfflineDevice (0.005s)
+  [PASSED] shouldMarkTimeoutAndThrow503WhenMqttPublishFails (0.014s)
+  [PASSED] shouldPersistPendingRelayCommandBeforePublishingMqtt (0.017s)
+  [PASSED] shouldMatchTimelyAppliedAndDuplicateAck (0.006s)
+  [PASSED] shouldReconcileRelayBitmapOnTimelyDuplicateAck (0.009s)
+  [PASSED] shouldNotMutateRelayBitmapOnRejectedLocalAck (0.018s)
+SUMMARY: tests=18 passed=18 failures=0 errors=0 skipped=0
